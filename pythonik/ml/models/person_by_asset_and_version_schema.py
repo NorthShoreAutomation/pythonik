@@ -33,6 +33,8 @@ class PersonByAssetAndVersionSchema:
         person_version_face_image_url (None | str):
         status (PersonByAssetAndVersionSchemaStatus):
         version_id (UUID):
+        face_count (int | None | Unset):
+        low_confidence_face_count (int | None | Unset):
         system_domain_id (None | Unset | UUID):
     """
 
@@ -49,6 +51,8 @@ class PersonByAssetAndVersionSchema:
     person_version_face_image_url: None | str
     status: PersonByAssetAndVersionSchemaStatus
     version_id: UUID
+    face_count: int | None | Unset = UNSET
+    low_confidence_face_count: int | None | Unset = UNSET
     system_domain_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -90,6 +94,18 @@ class PersonByAssetAndVersionSchema:
 
         version_id = str(self.version_id)
 
+        face_count: int | None | Unset
+        if isinstance(self.face_count, Unset):
+            face_count = UNSET
+        else:
+            face_count = self.face_count
+
+        low_confidence_face_count: int | None | Unset
+        if isinstance(self.low_confidence_face_count, Unset):
+            low_confidence_face_count = UNSET
+        else:
+            low_confidence_face_count = self.low_confidence_face_count
+
         system_domain_id: None | str | Unset
         if isinstance(self.system_domain_id, Unset):
             system_domain_id = UNSET
@@ -117,6 +133,10 @@ class PersonByAssetAndVersionSchema:
                 "version_id": version_id,
             }
         )
+        if face_count is not UNSET:
+            field_dict["face_count"] = face_count
+        if low_confidence_face_count is not UNSET:
+            field_dict["low_confidence_face_count"] = low_confidence_face_count
         if system_domain_id is not UNSET:
             field_dict["system_domain_id"] = system_domain_id
 
@@ -194,6 +214,26 @@ class PersonByAssetAndVersionSchema:
 
         version_id = UUID(d.pop("version_id"))
 
+        def _parse_face_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        face_count = _parse_face_count(d.pop("face_count", UNSET))
+
+        def _parse_low_confidence_face_count(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        low_confidence_face_count = _parse_low_confidence_face_count(
+            d.pop("low_confidence_face_count", UNSET)
+        )
+
         def _parse_system_domain_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
@@ -225,6 +265,8 @@ class PersonByAssetAndVersionSchema:
             person_version_face_image_url=person_version_face_image_url,
             status=status,
             version_id=version_id,
+            face_count=face_count,
+            low_confidence_face_count=low_confidence_face_count,
             system_domain_id=system_domain_id,
         )
 

@@ -5,19 +5,17 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.post_export_locations_by_export_location_id_reindex_body import (
-    PostExportLocationsByExportLocationIdReindexBody,
-)
 from ...models.post_export_locations_by_export_location_id_reindex_response_default import (
     PostExportLocationsByExportLocationIdReindexResponseDefault,
 )
+from ...models.reindex_export_location_schema import ReindexExportLocationSchema
 from ...types import Response
 
 
 def _get_kwargs(
     export_location_id: str,
     *,
-    body: PostExportLocationsByExportLocationIdReindexBody,
+    body: ReindexExportLocationSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -43,9 +41,17 @@ def _parse_response(
         response_201 = cast(Any, None)
         return response_201
 
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     response_default = (
         PostExportLocationsByExportLocationIdReindexResponseDefault.from_dict(
@@ -71,9 +77,9 @@ def sync_detailed(
     export_location_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostExportLocationsByExportLocationIdReindexBody,
+    body: ReindexExportLocationSchema,
 ) -> Response[Any | PostExportLocationsByExportLocationIdReindexResponseDefault]:
-    """Trigger reindexing of a export location
+    """Trigger reindexing of an export location
 
 
     Required roles:
@@ -81,7 +87,7 @@ def sync_detailed(
 
     Args:
         export_location_id (str):
-        body (PostExportLocationsByExportLocationIdReindexBody):
+        body (ReindexExportLocationSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -107,9 +113,9 @@ def sync(
     export_location_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostExportLocationsByExportLocationIdReindexBody,
+    body: ReindexExportLocationSchema,
 ) -> Any | PostExportLocationsByExportLocationIdReindexResponseDefault | None:
-    """Trigger reindexing of a export location
+    """Trigger reindexing of an export location
 
 
     Required roles:
@@ -117,7 +123,7 @@ def sync(
 
     Args:
         export_location_id (str):
-        body (PostExportLocationsByExportLocationIdReindexBody):
+        body (ReindexExportLocationSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -138,9 +144,9 @@ async def asyncio_detailed(
     export_location_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostExportLocationsByExportLocationIdReindexBody,
+    body: ReindexExportLocationSchema,
 ) -> Response[Any | PostExportLocationsByExportLocationIdReindexResponseDefault]:
-    """Trigger reindexing of a export location
+    """Trigger reindexing of an export location
 
 
     Required roles:
@@ -148,7 +154,7 @@ async def asyncio_detailed(
 
     Args:
         export_location_id (str):
-        body (PostExportLocationsByExportLocationIdReindexBody):
+        body (ReindexExportLocationSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -172,9 +178,9 @@ async def asyncio(
     export_location_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostExportLocationsByExportLocationIdReindexBody,
+    body: ReindexExportLocationSchema,
 ) -> Any | PostExportLocationsByExportLocationIdReindexResponseDefault | None:
-    """Trigger reindexing of a export location
+    """Trigger reindexing of an export location
 
 
     Required roles:
@@ -182,7 +188,7 @@ async def asyncio(
 
     Args:
         export_location_id (str):
-        body (PostExportLocationsByExportLocationIdReindexBody):
+        body (ReindexExportLocationSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

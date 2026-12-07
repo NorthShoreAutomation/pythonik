@@ -9,7 +9,7 @@ from ...models.post_by_object_type_by_object_id_shares_by_share_id_users_respons
     PostByObjectTypeByObjectIdSharesByShareIdUsersResponseDefault,
 )
 from ...models.share_user_schema import ShareUserSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
@@ -18,8 +18,15 @@ def _get_kwargs(
     share_id: str,
     *,
     body: ShareUserSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -28,6 +35,7 @@ def _get_kwargs(
             object_id=quote(str(object_id), safe=""),
             share_id=quote(str(share_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -45,6 +53,11 @@ def _parse_response(
     | PostByObjectTypeByObjectIdSharesByShareIdUsersResponseDefault
     | ShareUserSchema
 ):
+    if response.status_code == 200:
+        response_200 = ShareUserSchema.from_dict(response.json())
+
+        return response_200
+
     if response.status_code == 201:
         response_201 = ShareUserSchema.from_dict(response.json())
 
@@ -61,6 +74,10 @@ def _parse_response(
     if response.status_code == 403:
         response_403 = cast(Any, None)
         return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     response_default = (
         PostByObjectTypeByObjectIdSharesByShareIdUsersResponseDefault.from_dict(
@@ -93,6 +110,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ShareUserSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[
     Any
     | PostByObjectTypeByObjectIdSharesByShareIdUsersResponseDefault
@@ -108,6 +126,7 @@ def sync_detailed(
         object_type (str):
         object_id (str):
         share_id (str):
+        index_immediately (bool | Unset):
         body (ShareUserSchema):
 
     Raises:
@@ -123,6 +142,7 @@ def sync_detailed(
         object_id=object_id,
         share_id=share_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -139,6 +159,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ShareUserSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> (
     Any
     | PostByObjectTypeByObjectIdSharesByShareIdUsersResponseDefault
@@ -155,6 +176,7 @@ def sync(
         object_type (str):
         object_id (str):
         share_id (str):
+        index_immediately (bool | Unset):
         body (ShareUserSchema):
 
     Raises:
@@ -171,6 +193,7 @@ def sync(
         share_id=share_id,
         client=client,
         body=body,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -181,6 +204,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ShareUserSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[
     Any
     | PostByObjectTypeByObjectIdSharesByShareIdUsersResponseDefault
@@ -196,6 +220,7 @@ async def asyncio_detailed(
         object_type (str):
         object_id (str):
         share_id (str):
+        index_immediately (bool | Unset):
         body (ShareUserSchema):
 
     Raises:
@@ -211,6 +236,7 @@ async def asyncio_detailed(
         object_id=object_id,
         share_id=share_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -225,6 +251,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ShareUserSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> (
     Any
     | PostByObjectTypeByObjectIdSharesByShareIdUsersResponseDefault
@@ -241,6 +268,7 @@ async def asyncio(
         object_type (str):
         object_id (str):
         share_id (str):
+        index_immediately (bool | Unset):
         body (ShareUserSchema):
 
     Raises:
@@ -258,5 +286,6 @@ async def asyncio(
             share_id=share_id,
             client=client,
             body=body,
+            index_immediately=index_immediately,
         )
     ).parsed

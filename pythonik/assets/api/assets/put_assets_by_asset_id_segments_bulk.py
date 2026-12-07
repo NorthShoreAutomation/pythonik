@@ -17,12 +17,15 @@ def _get_kwargs(
     *,
     body: BulkEditAssetSegmentsSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    should_reindex_assets: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
     params: dict[str, Any] = {}
 
     params["generate_subclip_keyframes"] = generate_subclip_keyframes
+
+    params["should_reindex_assets"] = should_reindex_assets
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -81,6 +84,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: BulkEditAssetSegmentsSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    should_reindex_assets: bool | Unset = UNSET,
 ) -> Response[Any | PutAssetsByAssetIdSegmentsBulkResponseDefault]:
     """Edit multiple asset segments
 
@@ -91,6 +95,7 @@ def sync_detailed(
     Args:
         asset_id (str):
         generate_subclip_keyframes (bool | Unset):
+        should_reindex_assets (bool | Unset):
         body (BulkEditAssetSegmentsSchema):
 
     Raises:
@@ -105,6 +110,7 @@ def sync_detailed(
         asset_id=asset_id,
         body=body,
         generate_subclip_keyframes=generate_subclip_keyframes,
+        should_reindex_assets=should_reindex_assets,
     )
 
     response = client.get_httpx_client().request(
@@ -120,6 +126,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: BulkEditAssetSegmentsSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    should_reindex_assets: bool | Unset = UNSET,
 ) -> Any | PutAssetsByAssetIdSegmentsBulkResponseDefault | None:
     """Edit multiple asset segments
 
@@ -130,6 +137,7 @@ def sync(
     Args:
         asset_id (str):
         generate_subclip_keyframes (bool | Unset):
+        should_reindex_assets (bool | Unset):
         body (BulkEditAssetSegmentsSchema):
 
     Raises:
@@ -145,6 +153,7 @@ def sync(
         client=client,
         body=body,
         generate_subclip_keyframes=generate_subclip_keyframes,
+        should_reindex_assets=should_reindex_assets,
     ).parsed
 
 
@@ -154,6 +163,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: BulkEditAssetSegmentsSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    should_reindex_assets: bool | Unset = UNSET,
 ) -> Response[Any | PutAssetsByAssetIdSegmentsBulkResponseDefault]:
     """Edit multiple asset segments
 
@@ -164,6 +174,7 @@ async def asyncio_detailed(
     Args:
         asset_id (str):
         generate_subclip_keyframes (bool | Unset):
+        should_reindex_assets (bool | Unset):
         body (BulkEditAssetSegmentsSchema):
 
     Raises:
@@ -178,6 +189,7 @@ async def asyncio_detailed(
         asset_id=asset_id,
         body=body,
         generate_subclip_keyframes=generate_subclip_keyframes,
+        should_reindex_assets=should_reindex_assets,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -191,6 +203,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: BulkEditAssetSegmentsSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    should_reindex_assets: bool | Unset = UNSET,
 ) -> Any | PutAssetsByAssetIdSegmentsBulkResponseDefault | None:
     """Edit multiple asset segments
 
@@ -201,6 +214,7 @@ async def asyncio(
     Args:
         asset_id (str):
         generate_subclip_keyframes (bool | Unset):
+        should_reindex_assets (bool | Unset):
         body (BulkEditAssetSegmentsSchema):
 
     Raises:
@@ -217,5 +231,6 @@ async def asyncio(
             client=client,
             body=body,
             generate_subclip_keyframes=generate_subclip_keyframes,
+            should_reindex_assets=should_reindex_assets,
         )
     ).parsed

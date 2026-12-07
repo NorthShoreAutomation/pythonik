@@ -5,7 +5,6 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.asset_history_schema import AssetHistorySchema
 from ...models.delete_assets_by_asset_id_history_by_history_entity_id_response_default import (
     DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault,
 )
@@ -30,16 +29,7 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    Any
-    | AssetHistorySchema
-    | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault
-):
-    if response.status_code == 201:
-        response_201 = AssetHistorySchema.from_dict(response.json())
-
-        return response_201
-
+) -> Any | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault:
     if response.status_code == 204:
         response_204 = cast(Any, None)
         return response_204
@@ -52,6 +42,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = (
         DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault.from_dict(
             response.json()
@@ -63,11 +57,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    Any
-    | AssetHistorySchema
-    | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault
-]:
+) -> Response[Any | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -81,11 +71,7 @@ def sync_detailed(
     history_entity_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[
-    Any
-    | AssetHistorySchema
-    | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault
-]:
+) -> Response[Any | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault]:
     """Deletes an asset history entity
 
 
@@ -101,7 +87,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | AssetHistorySchema | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault]
+        Response[Any | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -121,12 +107,7 @@ def sync(
     history_entity_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> (
-    Any
-    | AssetHistorySchema
-    | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault
-    | None
-):
+) -> Any | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault | None:
     """Deletes an asset history entity
 
 
@@ -142,7 +123,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | AssetHistorySchema | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault
+        Any | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault
     """
 
     return sync_detailed(
@@ -157,11 +138,7 @@ async def asyncio_detailed(
     history_entity_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[
-    Any
-    | AssetHistorySchema
-    | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault
-]:
+) -> Response[Any | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault]:
     """Deletes an asset history entity
 
 
@@ -177,7 +154,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | AssetHistorySchema | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault]
+        Response[Any | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -195,12 +172,7 @@ async def asyncio(
     history_entity_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> (
-    Any
-    | AssetHistorySchema
-    | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault
-    | None
-):
+) -> Any | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault | None:
     """Deletes an asset history entity
 
 
@@ -216,7 +188,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | AssetHistorySchema | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault
+        Any | DeleteAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault
     """
 
     return (

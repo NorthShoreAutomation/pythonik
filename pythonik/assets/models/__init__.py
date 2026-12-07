@@ -65,11 +65,15 @@ from .asset_history_entities_schema import AssetHistoryEntitiesSchema
 from .asset_history_schema import AssetHistorySchema
 from .asset_history_schema_operation_type import AssetHistorySchemaOperationType
 from .asset_person_change_schema import AssetPersonChangeSchema
+from .asset_portals_query_params_schema import AssetPortalsQueryParamsSchema
 from .asset_post_create import AssetPostCreate
 from .asset_post_create_analyze_status import AssetPostCreateAnalyzeStatus
 from .asset_post_create_archive_status import AssetPostCreateArchiveStatus
 from .asset_post_create_face_recognition_status import (
     AssetPostCreateFaceRecognitionStatus,
+)
+from .asset_post_create_publication_metadata_type_0 import (
+    AssetPostCreatePublicationMetadataType0,
 )
 from .asset_post_create_publication_status import AssetPostCreatePublicationStatus
 from .asset_post_create_schema import AssetPostCreateSchema
@@ -77,6 +81,9 @@ from .asset_post_create_schema_analyze_status import AssetPostCreateSchemaAnalyz
 from .asset_post_create_schema_archive_status import AssetPostCreateSchemaArchiveStatus
 from .asset_post_create_schema_face_recognition_status import (
     AssetPostCreateSchemaFaceRecognitionStatus,
+)
+from .asset_post_create_schema_publication_metadata_type_0 import (
+    AssetPostCreateSchemaPublicationMetadataType0,
 )
 from .asset_post_create_schema_publication_status import (
     AssetPostCreateSchemaPublicationStatus,
@@ -89,12 +96,18 @@ from .asset_post_edit import AssetPostEdit
 from .asset_post_edit_analyze_status import AssetPostEditAnalyzeStatus
 from .asset_post_edit_archive_status import AssetPostEditArchiveStatus
 from .asset_post_edit_face_recognition_status import AssetPostEditFaceRecognitionStatus
+from .asset_post_edit_publication_metadata_type_0 import (
+    AssetPostEditPublicationMetadataType0,
+)
 from .asset_post_edit_publication_status import AssetPostEditPublicationStatus
 from .asset_post_edit_schema import AssetPostEditSchema
 from .asset_post_edit_schema_analyze_status import AssetPostEditSchemaAnalyzeStatus
 from .asset_post_edit_schema_archive_status import AssetPostEditSchemaArchiveStatus
 from .asset_post_edit_schema_face_recognition_status import (
     AssetPostEditSchemaFaceRecognitionStatus,
+)
+from .asset_post_edit_schema_publication_metadata_type_0 import (
+    AssetPostEditSchemaPublicationMetadataType0,
 )
 from .asset_post_edit_schema_publication_status import (
     AssetPostEditSchemaPublicationStatus,
@@ -114,6 +127,9 @@ from .asset_post_elastic_formats_type_0_item import AssetPostElasticFormatsType0
 from .asset_post_elastic_keyframes_type_0_item import AssetPostElasticKeyframesType0Item
 from .asset_post_elastic_metadata_type_0 import AssetPostElasticMetadataType0
 from .asset_post_elastic_proxies_type_0_item import AssetPostElasticProxiesType0Item
+from .asset_post_elastic_publication_metadata_type_0 import (
+    AssetPostElasticPublicationMetadataType0,
+)
 from .asset_post_elastic_publication_status import AssetPostElasticPublicationStatus
 from .asset_post_elastic_schema import AssetPostElasticSchema
 from .asset_post_elastic_schema_analyze_status import (
@@ -140,6 +156,9 @@ from .asset_post_elastic_schema_metadata_type_0 import (
 from .asset_post_elastic_schema_proxies_type_0_item import (
     AssetPostElasticSchemaProxiesType0Item,
 )
+from .asset_post_elastic_schema_publication_metadata_type_0 import (
+    AssetPostElasticSchemaPublicationMetadataType0,
+)
 from .asset_post_elastic_schema_publication_status import (
     AssetPostElasticSchemaPublicationStatus,
 )
@@ -152,6 +171,9 @@ from .asset_post_schema_analyze_status import AssetPostSchemaAnalyzeStatus
 from .asset_post_schema_archive_status import AssetPostSchemaArchiveStatus
 from .asset_post_schema_face_recognition_status import (
     AssetPostSchemaFaceRecognitionStatus,
+)
+from .asset_post_schema_publication_metadata_type_0 import (
+    AssetPostSchemaPublicationMetadataType0,
 )
 from .asset_post_schema_publication_status import AssetPostSchemaPublicationStatus
 from .asset_post_schema_status import AssetPostSchemaStatus
@@ -284,6 +306,9 @@ from .bulk_set_approval_schema_status import BulkSetApprovalSchemaStatus
 from .bulk_share_create_schema import BulkShareCreateSchema
 from .bulk_share_create_schema_drm import BulkShareCreateSchemaDrm
 from .bulk_share_create_schema_object_type import BulkShareCreateSchemaObjectType
+from .bulk_share_create_schema_schedule_status import (
+    BulkShareCreateSchemaScheduleStatus,
+)
 from .bulk_share_create_schema_watermark import BulkShareCreateSchemaWatermark
 from .bulk_share_delete_schema import BulkShareDeleteSchema
 from .collection_base_schema import CollectionBaseSchema
@@ -497,6 +522,12 @@ from .delete_projects_by_project_id_members_by_member_id_response_default import
 from .delete_projects_by_project_id_response_default import (
     DeleteProjectsByProjectIdResponseDefault,
 )
+from .delete_publications_drafts_by_draft_id_response_default import (
+    DeletePublicationsDraftsByDraftIdResponseDefault,
+)
+from .delete_publications_drafts_sync_by_draft_id_response_default import (
+    DeletePublicationsDraftsSyncByDraftIdResponseDefault,
+)
 from .delete_queue_assets_query_params_schema import DeleteQueueAssetsQueryParamsSchema
 from .delete_queue_collections_query_params_schema import (
     DeleteQueueCollectionsQueryParamsSchema,
@@ -518,6 +549,8 @@ from .delete_shares_bulk_response_default import DeleteSharesBulkResponseDefault
 from .delete_sync_sessions_by_sync_session_id_response_default import (
     DeleteSyncSessionsBySyncSessionIdResponseDefault,
 )
+from .destination_account_item_schema import DestinationAccountItemSchema
+from .destination_account_items_schema import DestinationAccountItemsSchema
 from .destination_item_schema import DestinationItemSchema
 from .destination_items_schema import DestinationItemsSchema
 from .drawing import Drawing
@@ -588,6 +621,9 @@ from .get_assets_by_asset_id_history_by_history_entity_id_response_default impor
 )
 from .get_assets_by_asset_id_history_response_default import (
     GetAssetsByAssetIdHistoryResponseDefault,
+)
+from .get_assets_by_asset_id_portals_response_default import (
+    GetAssetsByAssetIdPortalsResponseDefault,
 )
 from .get_assets_by_asset_id_relations_by_relation_type_response_default import (
     GetAssetsByAssetIdRelationsByRelationTypeResponseDefault,
@@ -727,8 +763,14 @@ from .get_publications_destinations_accounts_response_default import (
 from .get_publications_destinations_platforms_response_default import (
     GetPublicationsDestinationsPlatformsResponseDefault,
 )
-from .get_publications_drafts_by_asset_id_response_default import (
-    GetPublicationsDraftsByAssetIdResponseDefault,
+from .get_publications_drafts_assets_by_asset_id_response_default import (
+    GetPublicationsDraftsAssetsByAssetIdResponseDefault,
+)
+from .get_publications_drafts_by_draft_id_response_default import (
+    GetPublicationsDraftsByDraftIdResponseDefault,
+)
+from .get_publications_drafts_response_default import (
+    GetPublicationsDraftsResponseDefault,
 )
 from .get_publications_templates_response_default import (
     GetPublicationsTemplatesResponseDefault,
@@ -744,6 +786,7 @@ from .get_sequences_response_default import GetSequencesResponseDefault
 from .get_share_schema import GetShareSchema
 from .get_share_schema_drm import GetShareSchemaDrm
 from .get_share_schema_population_status import GetShareSchemaPopulationStatus
+from .get_share_schema_schedule_status import GetShareSchemaScheduleStatus
 from .get_share_schema_watermark import GetShareSchemaWatermark
 from .get_shares_all_response_default import GetSharesAllResponseDefault
 from .get_shares_allowlist_entries_by_entry_id_response_default import (
@@ -817,6 +860,9 @@ from .patch_portals_by_portal_id_response_default import (
 )
 from .patch_projects_by_project_id_response_default import (
     PatchProjectsByProjectIdResponseDefault,
+)
+from .patch_publications_drafts_sync_by_draft_id_response_default import (
+    PatchPublicationsDraftsSyncByDraftIdResponseDefault,
 )
 from .patch_sequences_by_sequence_id_response_default import (
     PatchSequencesBySequenceIdResponseDefault,
@@ -895,9 +941,6 @@ from .post_approvals_bulk_remove_response_default import (
     PostApprovalsBulkRemoveResponseDefault,
 )
 from .post_approvals_bulk_response_default import PostApprovalsBulkResponseDefault
-from .post_assets_by_asset_id_history_by_history_entity_id_reindex_body import (
-    PostAssetsByAssetIdHistoryByHistoryEntityIdReindexBody,
-)
 from .post_assets_by_asset_id_history_by_history_entity_id_reindex_response_default import (
     PostAssetsByAssetIdHistoryByHistoryEntityIdReindexResponseDefault,
 )
@@ -1066,8 +1109,26 @@ from .post_projects_response_default import PostProjectsResponseDefault
 from .post_publications_by_publication_id_cancel_response_default import (
     PostPublicationsByPublicationIdCancelResponseDefault,
 )
+from .post_publications_drafts_by_draft_id_reindex_response_default import (
+    PostPublicationsDraftsByDraftIdReindexResponseDefault,
+)
+from .post_publications_drafts_sync_response_default import (
+    PostPublicationsDraftsSyncResponseDefault,
+)
 from .post_publications_jobs_response_default import PostPublicationsJobsResponseDefault
 from .post_reindex_bulk_response_default import PostReindexBulkResponseDefault
+from .post_search_criteria_approvals_bulk_remove_response_default import (
+    PostSearchCriteriaApprovalsBulkRemoveResponseDefault,
+)
+from .post_search_criteria_approvals_bulk_response_default import (
+    PostSearchCriteriaApprovalsBulkResponseDefault,
+)
+from .post_search_criteria_delete_queue_bulk_response_default import (
+    PostSearchCriteriaDeleteQueueBulkResponseDefault,
+)
+from .post_search_criteria_reindex_bulk_response_default import (
+    PostSearchCriteriaReindexBulkResponseDefault,
+)
 from .post_segments_reindex_response_default import PostSegmentsReindexResponseDefault
 from .post_sequences_by_sequence_id_items_response_default import (
     PostSequencesBySequenceIdItemsResponseDefault,
@@ -1113,9 +1174,27 @@ from .project_schema import ProjectSchema
 from .project_schema_status import ProjectSchemaStatus
 from .projects_query_params_schema import ProjectsQueryParamsSchema
 from .projects_schema import ProjectsSchema
+from .publication_draft_destination_schema import PublicationDraftDestinationSchema
+from .publication_draft_object_schema import PublicationDraftObjectSchema
+from .publication_draft_object_schema_metadata_type_0 import (
+    PublicationDraftObjectSchemaMetadataType0,
+)
+from .publication_draft_object_schema_status import PublicationDraftObjectSchemaStatus
+from .publication_draft_objects_schema import PublicationDraftObjectsSchema
 from .publication_draft_schema import PublicationDraftSchema
 from .publication_draft_schema_metadata_overrides_type_0 import (
     PublicationDraftSchemaMetadataOverridesType0,
+)
+from .publication_draft_sync_update_schema import PublicationDraftSyncUpdateSchema
+from .publication_draft_sync_update_schema_metadata_type_0 import (
+    PublicationDraftSyncUpdateSchemaMetadataType0,
+)
+from .publication_draft_sync_update_schema_status import (
+    PublicationDraftSyncUpdateSchemaStatus,
+)
+from .publication_drafts_query_params_schema import PublicationDraftsQueryParamsSchema
+from .publication_drafts_query_params_schema_status_type_0_item import (
+    PublicationDraftsQueryParamsSchemaStatusType0Item,
 )
 from .publication_job_thumbnail_schema_base import PublicationJobThumbnailSchemaBase
 from .publication_template import PublicationTemplate
@@ -1227,6 +1306,7 @@ from .reindex_inherited_collections_acl_schema import (
 from .reindex_playlist_schema import ReindexPlaylistSchema
 from .reindex_portal_schema import ReindexPortalSchema
 from .reindex_project_schema import ReindexProjectSchema
+from .reindex_publication_draft_schema import ReindexPublicationDraftSchema
 from .reindex_segment_schema import ReindexSegmentSchema
 from .reindex_segments_schema import ReindexSegmentsSchema
 from .reindex_sequence_schema import ReindexSequenceSchema
@@ -1239,8 +1319,29 @@ from .relation_type_schema import RelationTypeSchema
 from .relation_types_schema import RelationTypesSchema
 from .relations_query_params_schema import RelationsQueryParamsSchema
 from .relations_schema import RelationsSchema
+from .request_analytics import RequestAnalytics
+from .request_analytics_schema import RequestAnalyticsSchema
+from .request_analytics_schema_source import RequestAnalyticsSchemaSource
+from .request_analytics_source import RequestAnalyticsSource
 from .schedule_person_action_schema import SchedulePersonActionSchema
 from .schedule_sync_person_to_versions_schema import ScheduleSyncPersonToVersionsSchema
+from .search_bulk_delete_schema import SearchBulkDeleteSchema
+from .search_bulk_delete_schema_search_criteria import (
+    SearchBulkDeleteSchemaSearchCriteria,
+)
+from .search_bulk_remove_approval_schema import SearchBulkRemoveApprovalSchema
+from .search_bulk_remove_approval_schema_search_criteria import (
+    SearchBulkRemoveApprovalSchemaSearchCriteria,
+)
+from .search_bulk_set_approval_schema import SearchBulkSetApprovalSchema
+from .search_bulk_set_approval_schema_search_criteria import (
+    SearchBulkSetApprovalSchemaSearchCriteria,
+)
+from .search_bulk_set_approval_schema_status import SearchBulkSetApprovalSchemaStatus
+from .search_reindex_bulk_action_schema import SearchReindexBulkActionSchema
+from .search_reindex_bulk_action_schema_search_criteria import (
+    SearchReindexBulkActionSchemaSearchCriteria,
+)
 from .segment import Segment
 from .segment_attribute_match import SegmentAttributeMatch
 from .segment_attribute_match_operator import SegmentAttributeMatchOperator
@@ -1271,6 +1372,8 @@ from .semantic_transcription import SemanticTranscription
 from .semantic_transcription_entity import SemanticTranscriptionEntity
 from .semantic_transcription_entity_schema import SemanticTranscriptionEntitySchema
 from .semantic_transcription_schema import SemanticTranscriptionSchema
+from .semantic_visual import SemanticVisual
+from .semantic_visual_schema import SemanticVisualSchema
 from .sequence_base_schema import SequenceBaseSchema
 from .sequence_create_schema import SequenceCreateSchema
 from .sequence_item_schema import SequenceItemSchema
@@ -1284,33 +1387,42 @@ from .sequences_schema import SequencesSchema
 from .share_base_schema import ShareBaseSchema
 from .share_base_schema_drm import ShareBaseSchemaDrm
 from .share_base_schema_population_status import ShareBaseSchemaPopulationStatus
+from .share_base_schema_schedule_status import ShareBaseSchemaScheduleStatus
 from .share_base_schema_watermark import ShareBaseSchemaWatermark
 from .share_create_schema import ShareCreateSchema
 from .share_create_schema_drm import ShareCreateSchemaDrm
+from .share_create_schema_schedule_status import ShareCreateSchemaScheduleStatus
 from .share_create_schema_watermark import ShareCreateSchemaWatermark
 from .share_elastic_schema import ShareElasticSchema
 from .share_elastic_schema_approval_type_0 import ShareElasticSchemaApprovalType0
 from .share_elastic_schema_drm import ShareElasticSchemaDrm
 from .share_elastic_schema_population_status import ShareElasticSchemaPopulationStatus
+from .share_elastic_schema_schedule_status import ShareElasticSchemaScheduleStatus
 from .share_elastic_schema_watermark import ShareElasticSchemaWatermark
 from .share_login_schema import ShareLoginSchema
 from .share_options_base_schema import ShareOptionsBaseSchema
 from .share_options_base_schema_drm import ShareOptionsBaseSchemaDrm
+from .share_options_base_schema_schedule_status import (
+    ShareOptionsBaseSchemaScheduleStatus,
+)
 from .share_options_base_schema_watermark import ShareOptionsBaseSchemaWatermark
 from .share_roles import ShareRoles
 from .share_schema import ShareSchema
 from .share_schema_drm import ShareSchemaDrm
 from .share_schema_population_status import ShareSchemaPopulationStatus
+from .share_schema_schedule_status import ShareSchemaScheduleStatus
 from .share_schema_watermark import ShareSchemaWatermark
 from .share_token_schema import ShareTokenSchema
 from .share_token_schema_drm import ShareTokenSchemaDrm
 from .share_token_schema_watermark import ShareTokenSchemaWatermark
 from .share_url_create_schema import ShareURLCreateSchema
 from .share_url_create_schema_drm import ShareURLCreateSchemaDrm
+from .share_url_create_schema_schedule_status import ShareURLCreateSchemaScheduleStatus
 from .share_url_create_schema_watermark import ShareURLCreateSchemaWatermark
 from .share_url_schema import ShareURLSchema
 from .share_url_schema_drm import ShareURLSchemaDrm
 from .share_url_schema_population_status import ShareURLSchemaPopulationStatus
+from .share_url_schema_schedule_status import ShareURLSchemaScheduleStatus
 from .share_url_schema_watermark import ShareURLSchemaWatermark
 from .share_user import ShareUser
 from .share_user_schema import ShareUserSchema
@@ -1404,15 +1516,18 @@ __all__ = (
     "AssetHistorySchema",
     "AssetHistorySchemaOperationType",
     "AssetPersonChangeSchema",
+    "AssetPortalsQueryParamsSchema",
     "AssetPostCreate",
     "AssetPostCreateAnalyzeStatus",
     "AssetPostCreateArchiveStatus",
     "AssetPostCreateFaceRecognitionStatus",
+    "AssetPostCreatePublicationMetadataType0",
     "AssetPostCreatePublicationStatus",
     "AssetPostCreateSchema",
     "AssetPostCreateSchemaAnalyzeStatus",
     "AssetPostCreateSchemaArchiveStatus",
     "AssetPostCreateSchemaFaceRecognitionStatus",
+    "AssetPostCreateSchemaPublicationMetadataType0",
     "AssetPostCreateSchemaPublicationStatus",
     "AssetPostCreateSchemaStatus",
     "AssetPostCreateSchemaType",
@@ -1422,11 +1537,13 @@ __all__ = (
     "AssetPostEditAnalyzeStatus",
     "AssetPostEditArchiveStatus",
     "AssetPostEditFaceRecognitionStatus",
+    "AssetPostEditPublicationMetadataType0",
     "AssetPostEditPublicationStatus",
     "AssetPostEditSchema",
     "AssetPostEditSchemaAnalyzeStatus",
     "AssetPostEditSchemaArchiveStatus",
     "AssetPostEditSchemaFaceRecognitionStatus",
+    "AssetPostEditSchemaPublicationMetadataType0",
     "AssetPostEditSchemaPublicationStatus",
     "AssetPostEditSchemaStatus",
     "AssetPostEditSchemaType",
@@ -1441,6 +1558,7 @@ __all__ = (
     "AssetPostElasticKeyframesType0Item",
     "AssetPostElasticMetadataType0",
     "AssetPostElasticProxiesType0Item",
+    "AssetPostElasticPublicationMetadataType0",
     "AssetPostElasticPublicationStatus",
     "AssetPostElasticSchema",
     "AssetPostElasticSchemaAnalyzeStatus",
@@ -1451,6 +1569,7 @@ __all__ = (
     "AssetPostElasticSchemaKeyframesType0Item",
     "AssetPostElasticSchemaMetadataType0",
     "AssetPostElasticSchemaProxiesType0Item",
+    "AssetPostElasticSchemaPublicationMetadataType0",
     "AssetPostElasticSchemaPublicationStatus",
     "AssetPostElasticSchemaStatus",
     "AssetPostElasticSchemaType",
@@ -1460,6 +1579,7 @@ __all__ = (
     "AssetPostSchemaAnalyzeStatus",
     "AssetPostSchemaArchiveStatus",
     "AssetPostSchemaFaceRecognitionStatus",
+    "AssetPostSchemaPublicationMetadataType0",
     "AssetPostSchemaPublicationStatus",
     "AssetPostSchemaStatus",
     "AssetPostSchemaType",
@@ -1543,6 +1663,7 @@ __all__ = (
     "BulkShareCreateSchema",
     "BulkShareCreateSchemaDrm",
     "BulkShareCreateSchemaObjectType",
+    "BulkShareCreateSchemaScheduleStatus",
     "BulkShareCreateSchemaWatermark",
     "BulkShareDeleteSchema",
     "CollectionBaseSchema",
@@ -1646,6 +1767,8 @@ __all__ = (
     "DeletePortalsByPortalIdResponseDefault",
     "DeleteProjectsByProjectIdMembersByMemberIdResponseDefault",
     "DeleteProjectsByProjectIdResponseDefault",
+    "DeletePublicationsDraftsByDraftIdResponseDefault",
+    "DeletePublicationsDraftsSyncByDraftIdResponseDefault",
     "DeleteQueueAssetsQueryParamsSchema",
     "DeleteQueueCollectionsQueryParamsSchema",
     "DeleteQueueSchema",
@@ -1657,6 +1780,8 @@ __all__ = (
     "DeleteSharesBulkAllResponseDefault",
     "DeleteSharesBulkResponseDefault",
     "DeleteSyncSessionsBySyncSessionIdResponseDefault",
+    "DestinationAccountItemSchema",
+    "DestinationAccountItemsSchema",
     "DestinationItemSchema",
     "DestinationItemsSchema",
     "Drawing",
@@ -1708,6 +1833,7 @@ __all__ = (
     "FavoritesSchema",
     "GetAssetsByAssetIdHistoryByHistoryEntityIdResponseDefault",
     "GetAssetsByAssetIdHistoryResponseDefault",
+    "GetAssetsByAssetIdPortalsResponseDefault",
     "GetAssetsByAssetIdRelationsByRelationTypeResponseDefault",
     "GetAssetsByAssetIdRelationsResponseDefault",
     "GetAssetsByAssetIdResponseDefault",
@@ -1762,7 +1888,9 @@ __all__ = (
     "GetProjectsResponseDefault",
     "GetPublicationsDestinationsAccountsResponseDefault",
     "GetPublicationsDestinationsPlatformsResponseDefault",
-    "GetPublicationsDraftsByAssetIdResponseDefault",
+    "GetPublicationsDraftsAssetsByAssetIdResponseDefault",
+    "GetPublicationsDraftsByDraftIdResponseDefault",
+    "GetPublicationsDraftsResponseDefault",
     "GetPublicationsTemplatesResponseDefault",
     "GetPublicationsTokenResponseDefault",
     "GetSequencesBySequenceIdItemsResponseDefault",
@@ -1775,6 +1903,7 @@ __all__ = (
     "GetShareSchema",
     "GetShareSchemaDrm",
     "GetShareSchemaPopulationStatus",
+    "GetShareSchemaScheduleStatus",
     "GetShareSchemaWatermark",
     "GetSharesResponseDefault",
     "GetSyncSessionsBySyncSessionIdResponseDefault",
@@ -1805,6 +1934,7 @@ __all__ = (
     "PatchPlaylistsByPlaylistIdResponseDefault",
     "PatchPortalsByPortalIdResponseDefault",
     "PatchProjectsByProjectIdResponseDefault",
+    "PatchPublicationsDraftsSyncByDraftIdResponseDefault",
     "PatchSequencesBySequenceIdResponseDefault",
     "PatchSyncSessionsBySyncSessionIdResponseDefault",
     "Playlist",
@@ -1854,7 +1984,6 @@ __all__ = (
     "PortalsSchema",
     "PostApprovalsBulkRemoveResponseDefault",
     "PostApprovalsBulkResponseDefault",
-    "PostAssetsByAssetIdHistoryByHistoryEntityIdReindexBody",
     "PostAssetsByAssetIdHistoryByHistoryEntityIdReindexResponseDefault",
     "PostAssetsByAssetIdHistoryResponseDefault",
     "PostAssetsByAssetIdReindexResponseDefault",
@@ -1917,8 +2046,14 @@ __all__ = (
     "PostProjectsByProjectIdReindexResponseDefault",
     "PostProjectsResponseDefault",
     "PostPublicationsByPublicationIdCancelResponseDefault",
+    "PostPublicationsDraftsByDraftIdReindexResponseDefault",
+    "PostPublicationsDraftsSyncResponseDefault",
     "PostPublicationsJobsResponseDefault",
     "PostReindexBulkResponseDefault",
+    "PostSearchCriteriaApprovalsBulkRemoveResponseDefault",
+    "PostSearchCriteriaApprovalsBulkResponseDefault",
+    "PostSearchCriteriaDeleteQueueBulkResponseDefault",
+    "PostSearchCriteriaReindexBulkResponseDefault",
     "PostSegmentsReindexResponseDefault",
     "PostSequencesBySequenceIdItemsResponseDefault",
     "PostSequencesBySequenceIdReindexResponseDefault",
@@ -1946,8 +2081,18 @@ __all__ = (
     "ProjectSchemaStatus",
     "ProjectsQueryParamsSchema",
     "ProjectsSchema",
+    "PublicationDraftDestinationSchema",
+    "PublicationDraftObjectSchema",
+    "PublicationDraftObjectSchemaMetadataType0",
+    "PublicationDraftObjectSchemaStatus",
+    "PublicationDraftObjectsSchema",
     "PublicationDraftSchema",
     "PublicationDraftSchemaMetadataOverridesType0",
+    "PublicationDraftsQueryParamsSchema",
+    "PublicationDraftsQueryParamsSchemaStatusType0Item",
+    "PublicationDraftSyncUpdateSchema",
+    "PublicationDraftSyncUpdateSchemaMetadataType0",
+    "PublicationDraftSyncUpdateSchemaStatus",
     "PublicationJobThumbnailSchemaBase",
     "PublicationTemplate",
     "PublicationTemplateSchema",
@@ -2002,6 +2147,7 @@ __all__ = (
     "ReindexPlaylistSchema",
     "ReindexPortalSchema",
     "ReindexProjectSchema",
+    "ReindexPublicationDraftSchema",
     "ReindexSegmentSchema",
     "ReindexSegmentsSchema",
     "ReindexSequenceSchema",
@@ -2014,8 +2160,21 @@ __all__ = (
     "RelationsSchema",
     "RelationTypeSchema",
     "RelationTypesSchema",
+    "RequestAnalytics",
+    "RequestAnalyticsSchema",
+    "RequestAnalyticsSchemaSource",
+    "RequestAnalyticsSource",
     "SchedulePersonActionSchema",
     "ScheduleSyncPersonToVersionsSchema",
+    "SearchBulkDeleteSchema",
+    "SearchBulkDeleteSchemaSearchCriteria",
+    "SearchBulkRemoveApprovalSchema",
+    "SearchBulkRemoveApprovalSchemaSearchCriteria",
+    "SearchBulkSetApprovalSchema",
+    "SearchBulkSetApprovalSchemaSearchCriteria",
+    "SearchBulkSetApprovalSchemaStatus",
+    "SearchReindexBulkActionSchema",
+    "SearchReindexBulkActionSchemaSearchCriteria",
     "Segment",
     "SegmentAttributeMatch",
     "SegmentAttributeMatchOperator",
@@ -2044,6 +2203,8 @@ __all__ = (
     "SemanticTranscriptionEntity",
     "SemanticTranscriptionEntitySchema",
     "SemanticTranscriptionSchema",
+    "SemanticVisual",
+    "SemanticVisualSchema",
     "SequenceBaseSchema",
     "SequenceCreateSchema",
     "SequenceItemSchema",
@@ -2057,23 +2218,28 @@ __all__ = (
     "ShareBaseSchema",
     "ShareBaseSchemaDrm",
     "ShareBaseSchemaPopulationStatus",
+    "ShareBaseSchemaScheduleStatus",
     "ShareBaseSchemaWatermark",
     "ShareCreateSchema",
     "ShareCreateSchemaDrm",
+    "ShareCreateSchemaScheduleStatus",
     "ShareCreateSchemaWatermark",
     "ShareElasticSchema",
     "ShareElasticSchemaApprovalType0",
     "ShareElasticSchemaDrm",
     "ShareElasticSchemaPopulationStatus",
+    "ShareElasticSchemaScheduleStatus",
     "ShareElasticSchemaWatermark",
     "ShareLoginSchema",
     "ShareOptionsBaseSchema",
     "ShareOptionsBaseSchemaDrm",
+    "ShareOptionsBaseSchemaScheduleStatus",
     "ShareOptionsBaseSchemaWatermark",
     "ShareRoles",
     "ShareSchema",
     "ShareSchemaDrm",
     "ShareSchemaPopulationStatus",
+    "ShareSchemaScheduleStatus",
     "ShareSchemaWatermark",
     "SharesElasticSchema",
     "SharesElasticSchemaFacetsType0",
@@ -2083,10 +2249,12 @@ __all__ = (
     "ShareTokenSchemaWatermark",
     "ShareURLCreateSchema",
     "ShareURLCreateSchemaDrm",
+    "ShareURLCreateSchemaScheduleStatus",
     "ShareURLCreateSchemaWatermark",
     "ShareURLSchema",
     "ShareURLSchemaDrm",
     "ShareURLSchemaPopulationStatus",
+    "ShareURLSchemaScheduleStatus",
     "ShareURLSchemaWatermark",
     "ShareUser",
     "ShareUserSchema",

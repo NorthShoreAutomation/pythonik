@@ -8,14 +8,22 @@ from ...client import AuthenticatedClient, Client
 from ...models.delete_users_by_user_id_acl_by_object_type_by_object_key_response_default import (
     DeleteUsersByUserIdAclByObjectTypeByObjectKeyResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     user_id: str,
     object_type: str,
     object_key: str,
+    *,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["ignore_reindexing"] = ignore_reindexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
@@ -24,6 +32,7 @@ def _get_kwargs(
             object_type=quote(str(object_type), safe=""),
             object_key=quote(str(object_key), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -74,6 +83,7 @@ def sync_detailed(
     object_key: str,
     *,
     client: AuthenticatedClient | Client,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Response[Any | DeleteUsersByUserIdAclByObjectTypeByObjectKeyResponseDefault]:
     """Delete a user acl for an object
 
@@ -85,6 +95,7 @@ def sync_detailed(
         user_id (str):
         object_type (str):
         object_key (str):
+        ignore_reindexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -98,6 +109,7 @@ def sync_detailed(
         user_id=user_id,
         object_type=object_type,
         object_key=object_key,
+        ignore_reindexing=ignore_reindexing,
     )
 
     response = client.get_httpx_client().request(
@@ -113,6 +125,7 @@ def sync(
     object_key: str,
     *,
     client: AuthenticatedClient | Client,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Any | DeleteUsersByUserIdAclByObjectTypeByObjectKeyResponseDefault | None:
     """Delete a user acl for an object
 
@@ -124,6 +137,7 @@ def sync(
         user_id (str):
         object_type (str):
         object_key (str):
+        ignore_reindexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -138,6 +152,7 @@ def sync(
         object_type=object_type,
         object_key=object_key,
         client=client,
+        ignore_reindexing=ignore_reindexing,
     ).parsed
 
 
@@ -147,6 +162,7 @@ async def asyncio_detailed(
     object_key: str,
     *,
     client: AuthenticatedClient | Client,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Response[Any | DeleteUsersByUserIdAclByObjectTypeByObjectKeyResponseDefault]:
     """Delete a user acl for an object
 
@@ -158,6 +174,7 @@ async def asyncio_detailed(
         user_id (str):
         object_type (str):
         object_key (str):
+        ignore_reindexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -171,6 +188,7 @@ async def asyncio_detailed(
         user_id=user_id,
         object_type=object_type,
         object_key=object_key,
+        ignore_reindexing=ignore_reindexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -184,6 +202,7 @@ async def asyncio(
     object_key: str,
     *,
     client: AuthenticatedClient | Client,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Any | DeleteUsersByUserIdAclByObjectTypeByObjectKeyResponseDefault | None:
     """Delete a user acl for an object
 
@@ -195,6 +214,7 @@ async def asyncio(
         user_id (str):
         object_type (str):
         object_key (str):
+        ignore_reindexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -210,5 +230,6 @@ async def asyncio(
             object_type=object_type,
             object_key=object_key,
             client=client,
+            ignore_reindexing=ignore_reindexing,
         )
     ).parsed

@@ -105,20 +105,28 @@ class Iconik:
     def __exit__(self, *args):
         self.close()
 
-    def delete_acl_object(self, object_type: str, *, body):
+    def delete_acl_object(self, object_type: str, *, body, ignore_reindexing=UNSET):
         "Delete acls for multiple objects (DELETE /v1/acl/{object_type}/)"
         from .acls.api.acl import delete_acl_by_object_type as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("acls"), object_type=object_type, body=body
+            client=self._client("acls"),
+            object_type=object_type,
+            body=body,
+            ignore_reindexing=ignore_reindexing,
         )
 
-    def delete_acl_object_content(self, object_type: str, *, body):
+    def delete_acl_object_content(
+        self, object_type: str, *, body, ignore_reindexing=UNSET
+    ):
         "Delete acls for content of multiple objects (DELETE /v1/acl/{object_type}/content/)"
         from .acls.api.acl import delete_acl_by_object_type_content as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("acls"), object_type=object_type, body=body
+            client=self._client("acls"),
+            object_type=object_type,
+            body=body,
+            ignore_reindexing=ignore_reindexing,
         )
 
     def delete_acl_template(self, template_id: str):
@@ -130,9 +138,14 @@ class Iconik:
         )
 
     def delete_group_acl_object_by_object_key(
-        self, group_id: str, object_type: str, object_key: str
+        self,
+        group_id: str,
+        object_type: str,
+        object_key: str,
+        *,
+        ignore_reindexing=UNSET,
     ):
-        "Delete a particular acl by id for an object (DELETE /v1/groups/{group_id}/acl/{object_type}/{object_key}/)"
+        "Delete a group acl for an object (DELETE /v1/groups/{group_id}/acl/{object_type}/{object_key}/)"
         from .acls.api.groups import (
             delete_groups_by_group_id_acl_by_object_type_by_object_key as _endpoint,
         )
@@ -142,10 +155,16 @@ class Iconik:
             group_id=group_id,
             object_type=object_type,
             object_key=object_key,
+            ignore_reindexing=ignore_reindexing,
         )
 
     def delete_share_acl_object_by_object_key(
-        self, share_id: str, object_type: str, object_key: str
+        self,
+        share_id: str,
+        object_type: str,
+        object_key: str,
+        *,
+        ignore_reindexing=UNSET,
     ):
         "Delete a share acl for an object (DELETE /v1/shares/{share_id}/acl/{object_type}/{object_key}/)"
         from .acls.api.shares import (
@@ -157,10 +176,16 @@ class Iconik:
             share_id=share_id,
             object_type=object_type,
             object_key=object_key,
+            ignore_reindexing=ignore_reindexing,
         )
 
     def delete_user_acl_object_by_object_key(
-        self, user_id: str, object_type: str, object_key: str
+        self,
+        user_id: str,
+        object_type: str,
+        object_key: str,
+        *,
+        ignore_reindexing=UNSET,
     ):
         "Delete a user acl for an object (DELETE /v1/users/{user_id}/acl/{object_type}/{object_key}/)"
         from .acls.api.users import (
@@ -172,6 +197,7 @@ class Iconik:
             user_id=user_id,
             object_type=object_type,
             object_key=object_key,
+            ignore_reindexing=ignore_reindexing,
         )
 
     def get_acl_object_by_object_key(
@@ -215,13 +241,13 @@ class Iconik:
         )
 
     def get_acl_templates(self):
-        "Retreive all acl templates (GET /v1/acl/templates/)"
+        "Retrieve all acl templates (GET /v1/acl/templates/)"
         from .acls.api.acl import get_acl_templates as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("acls"))
 
     def get_acl_template(self, template_id: str):
-        "Retreive an acl template (GET /v1/acl/templates/{template_id}/)"
+        "Retrieve an acl template (GET /v1/acl/templates/{template_id}/)"
         from .acls.api.acl import get_acl_templates_by_template_id as _endpoint
 
         return _endpoint.sync_detailed(
@@ -287,7 +313,7 @@ class Iconik:
     def get_share_acl_object_by_object_key_by_permission(
         self, share_id: str, object_type: str, object_key: str, permission: str
     ):
-        "Returns a share acl for an object (GET /v1/shares/{share_id}/acl/{object_type}/{object_key}/{permission}/)"
+        "Check if a share has a particular permission for an object (GET /v1/shares/{share_id}/acl/{object_type}/{object_key}/{permission}/)"
         from .acls.api.shares import (
             get_shares_by_share_id_acl_by_object_type_by_object_key_by_permission as _endpoint,
         )
@@ -318,7 +344,7 @@ class Iconik:
     def get_user_acl_object_by_object_key_by_permission(
         self, user_id: str, object_type: str, object_key: str, permission: str
     ):
-        "Returns a user acl for an object (GET /v1/users/{user_id}/acl/{object_type}/{object_key}/{permission}/)"
+        "Check if a user has a particular permission for an object (GET /v1/users/{user_id}/acl/{object_type}/{object_key}/{permission}/)"
         from .acls.api.users import (
             get_users_by_user_id_acl_by_object_type_by_object_key_by_permission as _endpoint,
         )
@@ -386,7 +412,13 @@ class Iconik:
         )
 
     def post_share_acl_object_by_object_key(
-        self, share_id: str, object_type: str, object_key: str, *, body
+        self,
+        share_id: str,
+        object_type: str,
+        object_key: str,
+        *,
+        body,
+        ignore_reindexing=UNSET,
     ):
         "Create a new share acl for an object (POST /v1/shares/{share_id}/acl/{object_type}/{object_key}/)"
         from .acls.api.shares import (
@@ -399,30 +431,50 @@ class Iconik:
             object_type=object_type,
             object_key=object_key,
             body=body,
+            ignore_reindexing=ignore_reindexing,
         )
 
-    def put_acl_object(self, object_type: str, *, body):
+    def put_acl_object(self, object_type: str, *, body, ignore_reindexing=UNSET):
         "Create a new acl for multiple objects (PUT /v1/acl/{object_type}/)"
         from .acls.api.acl import put_acl_by_object_type as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("acls"), object_type=object_type, body=body
+            client=self._client("acls"),
+            object_type=object_type,
+            body=body,
+            ignore_reindexing=ignore_reindexing,
         )
 
-    def put_acl_object_bulk(self, object_type: str, *, body):
+    def put_acl_object_bulk(self, object_type: str, *, body, ignore_reindexing=UNSET):
         "Create a new acl for multiple objects with multiple permissions (PUT /v1/acl/{object_type}/bulk/)"
         from .acls.api.acl import put_acl_by_object_type_bulk as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("acls"), object_type=object_type, body=body
+            client=self._client("acls"),
+            object_type=object_type,
+            body=body,
+            ignore_reindexing=ignore_reindexing,
         )
 
-    def put_acl_object_content(self, object_type: str, *, body):
+    def put_acl_object_content(
+        self, object_type: str, *, body, ignore_reindexing=UNSET
+    ):
         "Create a new acl for content of multiple objects (PUT /v1/acl/{object_type}/content/)"
         from .acls.api.acl import put_acl_by_object_type_content as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("acls"), object_type=object_type, body=body
+            client=self._client("acls"),
+            object_type=object_type,
+            body=body,
+            ignore_reindexing=ignore_reindexing,
+        )
+
+    def put_acl_search_criteria_content(self, *, body, ignore_reindexing=UNSET):
+        "Create a new acl for the results of a search (PUT /v1/acl/search_criteria/content/)"
+        from .acls.api.acl import put_acl_search_criteria_content as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("acls"), body=body, ignore_reindexing=ignore_reindexing
         )
 
     def put_acl_template(self, template_id: str, *, body):
@@ -434,7 +486,13 @@ class Iconik:
         )
 
     def put_group_acl_object_by_object_key(
-        self, group_id: str, object_type: str, object_key: str, *, body
+        self,
+        group_id: str,
+        object_type: str,
+        object_key: str,
+        *,
+        body,
+        ignore_reindexing=UNSET,
     ):
         "Update or create group acl for an object (PUT /v1/groups/{group_id}/acl/{object_type}/{object_key}/)"
         from .acls.api.groups import (
@@ -447,9 +505,12 @@ class Iconik:
             object_type=object_type,
             object_key=object_key,
             body=body,
+            ignore_reindexing=ignore_reindexing,
         )
 
-    def put_share_acl_object(self, share_id: str, object_type: str, *, body):
+    def put_share_acl_object(
+        self, share_id: str, object_type: str, *, body, ignore_reindexing=UNSET
+    ):
         "Create a new acl for multiple share objects (PUT /v1/shares/{share_id}/acl/{object_type}/)"
         from .acls.api.shares import (
             put_shares_by_share_id_acl_by_object_type as _endpoint,
@@ -460,10 +521,17 @@ class Iconik:
             share_id=share_id,
             object_type=object_type,
             body=body,
+            ignore_reindexing=ignore_reindexing,
         )
 
     def put_share_acl_object_by_object_key(
-        self, share_id: str, object_type: str, object_key: str, *, body
+        self,
+        share_id: str,
+        object_type: str,
+        object_key: str,
+        *,
+        body,
+        ignore_reindexing=UNSET,
     ):
         "Update share acl for an object (PUT /v1/shares/{share_id}/acl/{object_type}/{object_key}/)"
         from .acls.api.shares import (
@@ -476,10 +544,17 @@ class Iconik:
             object_type=object_type,
             object_key=object_key,
             body=body,
+            ignore_reindexing=ignore_reindexing,
         )
 
     def put_user_acl_object_by_object_key(
-        self, user_id: str, object_type: str, object_key: str, *, body
+        self,
+        user_id: str,
+        object_type: str,
+        object_key: str,
+        *,
+        body,
+        ignore_reindexing=UNSET,
     ):
         "Update or create user acl for an object (PUT /v1/users/{user_id}/acl/{object_type}/{object_key}/)"
         from .acls.api.users import (
@@ -492,13 +567,18 @@ class Iconik:
             object_type=object_type,
             object_key=object_key,
             body=body,
+            ignore_reindexing=ignore_reindexing,
         )
 
-    def delete_asset(self, asset_id: str):
+    def delete_asset(self, asset_id: str, *, low_priority_indexing=UNSET):
         "Delete a particular asset by id (DELETE /v1/assets/{asset_id}/)"
         from .assets.api.assets import delete_assets_by_asset_id as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("assets"), asset_id=asset_id)
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            asset_id=asset_id,
+            low_priority_indexing=low_priority_indexing,
+        )
 
     def delete_asset_history_by_history_entity(
         self, asset_id: str, history_entity_id: str
@@ -523,7 +603,7 @@ class Iconik:
     def delete_asset_relations_by_relation_type_by_related_to_asset(
         self, asset_id: str, relation_type: str, related_to_asset_id: str
     ):
-        "Delete a particular asset by id (DELETE /v1/assets/{asset_id}/relations/{relation_type}/{related_to_asset_id}/)"
+        "Delete a particular asset relation (DELETE /v1/assets/{asset_id}/relations/{relation_type}/{related_to_asset_id}/)"
         from .assets.api.assets import (
             delete_assets_by_asset_id_relations_by_relation_type_by_related_to_asset_id as _endpoint,
         )
@@ -566,11 +646,15 @@ class Iconik:
             soft_delete=soft_delete,
         )
 
-    def delete_asset_uploads(self, asset_id: str):
-        "Delete a particular asset by id on failed uplaod (DELETE /v1/assets/{asset_id}/uploads/)"
+    def delete_asset_uploads(self, asset_id: str, *, low_priority_indexing=UNSET):
+        "Delete a particular asset by id on failed upload (DELETE /v1/assets/{asset_id}/uploads/)"
         from .assets.api.assets import delete_assets_by_asset_id_uploads as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("assets"), asset_id=asset_id)
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            asset_id=asset_id,
+            low_priority_indexing=low_priority_indexing,
+        )
 
     def delete_asset_version(
         self, asset_id: str, version_id: str, *, hard_delete=UNSET
@@ -621,7 +705,7 @@ class Iconik:
         )
 
     def delete_object_approvals(self, object_type: str, object_id: str):
-        "Deletes an objects approval status (DELETE /v1/{object_type}/{object_id}/approvals/)"
+        "Deletes an object's approval status (DELETE /v1/{object_type}/{object_id}/approvals/)"
         from .assets.api.object_type import (
             delete_by_object_type_by_object_id_approvals as _endpoint,
         )
@@ -633,7 +717,7 @@ class Iconik:
     def delete_object_approvals_external_by_email(
         self, object_type: str, object_id: str, email: str
     ):
-        "Deletes an objects approval status by user_id (DELETE /v1/{object_type}/{object_id}/approvals/external/{email}/)"
+        "Deletes an object's approval status by email (DELETE /v1/{object_type}/{object_id}/approvals/external/{email}/)"
         from .assets.api.object_type import (
             delete_by_object_type_by_object_id_approvals_external_by_email as _endpoint,
         )
@@ -646,7 +730,7 @@ class Iconik:
         )
 
     def delete_object_approvals_request(self, object_type: str, object_id: str):
-        "Deletes an objects approval request (DELETE /v1/{object_type}/{object_id}/approvals/request/)"
+        "Deletes an object's approval request (DELETE /v1/{object_type}/{object_id}/approvals/request/)"
         from .assets.api.object_type import (
             delete_by_object_type_by_object_id_approvals_request as _endpoint,
         )
@@ -658,7 +742,7 @@ class Iconik:
     def delete_object_approvals_user(
         self, object_type: str, object_id: str, user_id: str
     ):
-        "Deletes an objects approval status by user_id (DELETE /v1/{object_type}/{object_id}/approvals/user/{user_id}/)"
+        "Deletes an object's approval status by user_id (DELETE /v1/{object_type}/{object_id}/approvals/user/{user_id}/)"
         from .assets.api.object_type import (
             delete_by_object_type_by_object_id_approvals_user_by_user_id as _endpoint,
         )
@@ -686,7 +770,7 @@ class Iconik:
     def delete_object_share_users_by_share_user(
         self, object_type: str, object_id: str, share_id: str, share_user_id: str
     ):
-        "Delete a particular share_user user by id (DELETE /v1/{object_type}/{object_id}/shares/{share_id}/users/{share_user_id}/)"
+        "Delete a particular share user by id (DELETE /v1/{object_type}/{object_id}/shares/{share_id}/users/{share_user_id}/)"
         from .assets.api.object_type import (
             delete_by_object_type_by_object_id_shares_by_share_id_users_by_share_user_id as _endpoint,
         )
@@ -699,18 +783,25 @@ class Iconik:
             share_user_id=share_user_id,
         )
 
-    def delete_collection(self, collection_id: str):
+    def delete_collection(self, collection_id: str, *, trigger_storage_event=UNSET):
         "Delete a particular collection by id (DELETE /v1/collections/{collection_id}/)"
         from .assets.api.collections import (
             delete_collections_by_collection_id as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), collection_id=collection_id
+            client=self._client("assets"),
+            collection_id=collection_id,
+            trigger_storage_event=trigger_storage_event,
         )
 
     def delete_collection_contents_object(
-        self, collection_id: str, object_type: str, object_id: str
+        self,
+        collection_id: str,
+        object_type: str,
+        object_id: str,
+        *,
+        low_priority_indexing=UNSET,
     ):
         "Delete a particular content object in a collection by id (DELETE /v1/collections/{collection_id}/contents/{object_type}/{object_id}/)"
         from .assets.api.collections import (
@@ -722,6 +813,7 @@ class Iconik:
             collection_id=collection_id,
             object_type=object_type,
             object_id=object_id,
+            low_priority_indexing=low_priority_indexing,
         )
 
     def delete_collection_contents_ordering_custom(self, collection_id: str):
@@ -745,7 +837,7 @@ class Iconik:
         )
 
     def delete_custom_actions_by_context_by_action(self, context: str, action_id: str):
-        "Deletes an custom action (DELETE /v1/custom_actions/{context}/{action_id}/)"
+        "Deletes a custom action (DELETE /v1/custom_actions/{context}/{action_id}/)"
         from .assets.api.custom_actions import (
             delete_custom_actions_by_context_by_action_id as _endpoint,
         )
@@ -768,11 +860,15 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("assets"), body=body)
 
-    def delete_favorites_assets(self, *, body):
-        "Deletes objects items from a list of favorites (DELETE /v1/favorites/)"
+    def delete_favorites_assets(self, *, body, index_immediately=UNSET):
+        "Deletes objects from a list of favorites (DELETE /v1/favorites/)"
         from .assets.api.favorites import delete_favorites as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            body=body,
+            index_immediately=index_immediately,
+        )
 
     def delete_favorites_all(self):
         "Removes all assets/collections from the list of favourites (DELETE /v1/favorites/all/)"
@@ -794,14 +890,19 @@ class Iconik:
             client=self._client("assets"), playlist_id=playlist_id
         )
 
-    def delete_playlist_item(self, playlist_id: str, item_id: str):
+    def delete_playlist_item(
+        self, playlist_id: str, item_id: str, *, index_immediately=UNSET
+    ):
         "Delete a particular playlist item by id (DELETE /v1/playlists/{playlist_id}/items/{item_id}/)"
         from .assets.api.playlists import (
             delete_playlists_by_playlist_id_items_by_item_id as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), playlist_id=playlist_id, item_id=item_id
+            client=self._client("assets"),
+            playlist_id=playlist_id,
+            item_id=item_id,
+            index_immediately=index_immediately,
         )
 
     def delete_portal(self, portal_id: str):
@@ -837,6 +938,22 @@ class Iconik:
         return _endpoint.sync_detailed(
             client=self._client("assets"), project_id=project_id, member_id=member_id
         )
+
+    def delete_publications_draft(self, draft_id: str):
+        "\u26a0\ufe0f Beta: Deletes a publication draft and its backing Wildmoka clip (DELETE /v1/publications/drafts/{draft_id}/)"
+        from .assets.api.publications import (
+            delete_publications_drafts_by_draft_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("assets"), draft_id=draft_id)
+
+    def delete_publications_drafts_sync_by_draft(self, draft_id: str):
+        "\u26a0\ufe0f Beta: Delete a draft from iconik's mirror (pushed by the publishing backend on clip deletion) (DELETE /v1/publications/drafts/sync/{draft_id}/)"
+        from .assets.api.publications import (
+            delete_publications_drafts_sync_by_draft_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("assets"), draft_id=draft_id)
 
     def delete_sequence(self, sequence_id: str):
         "Delete a particular sequence by id (DELETE /v1/sequences/{sequence_id}/)"
@@ -897,6 +1014,7 @@ class Iconik:
         field_name=UNSET,
         favoured_by=UNSET,
         types=UNSET,
+        ids=UNSET,
     ):
         "Get list of assets (GET /v1/assets/)"
         from .assets.api.assets import get_assets as _endpoint
@@ -911,10 +1029,16 @@ class Iconik:
             field_name=field_name,
             favoured_by=favoured_by,
             types=types,
+            ids=ids,
         )
 
     def get_asset(
-        self, asset_id: str, *, include_collections=UNSET, include_users=UNSET
+        self,
+        asset_id: str,
+        *,
+        include_collections=UNSET,
+        include_users=UNSET,
+        include_elastic_data=UNSET,
     ):
         "Returns a particular asset by id (GET /v1/assets/{asset_id}/)"
         from .assets.api.assets import get_assets_by_asset_id as _endpoint
@@ -924,10 +1048,19 @@ class Iconik:
             asset_id=asset_id,
             include_collections=include_collections,
             include_users=include_users,
+            include_elastic_data=include_elastic_data,
         )
 
     def get_asset_history(
-        self, asset_id: str, *, per_page=UNSET, page=UNSET, sort=UNSET, filter_=UNSET
+        self,
+        asset_id: str,
+        *,
+        per_page=UNSET,
+        page=UNSET,
+        sort=UNSET,
+        filter_=UNSET,
+        query=UNSET,
+        ids=UNSET,
     ):
         "Get list of history entities for asset (GET /v1/assets/{asset_id}/history/)"
         from .assets.api.assets import get_assets_by_asset_id_history as _endpoint
@@ -939,6 +1072,8 @@ class Iconik:
             page=page,
             sort=sort,
             filter_=filter_,
+            query=query,
+            ids=ids,
         )
 
     def get_asset_history_by_history_entity(
@@ -955,6 +1090,17 @@ class Iconik:
             history_entity_id=history_entity_id,
         )
 
+    def get_asset_portals(self, asset_id: str, *, per_page=UNSET, page=UNSET):
+        "Returns the portals an asset is in (GET /v1/assets/{asset_id}/portals/)"
+        from .assets.api.assets import get_assets_by_asset_id_portals as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            asset_id=asset_id,
+            per_page=per_page,
+            page=page,
+        )
+
     def get_asset_relations(
         self,
         asset_id: str,
@@ -965,7 +1111,7 @@ class Iconik:
         sort=UNSET,
         search_after=UNSET,
     ):
-        "Returns an assets relations (GET /v1/assets/{asset_id}/relations/)"
+        "Returns an asset's relations (GET /v1/assets/{asset_id}/relations/)"
         from .assets.api.assets import get_assets_by_asset_id_relations as _endpoint
 
         return _endpoint.sync_detailed(
@@ -988,7 +1134,7 @@ class Iconik:
         page=UNSET,
         search_after=UNSET,
     ):
-        "Returns assets that has a relation to this asset (GET /v1/assets/{asset_id}/relations/{relation_type}/)"
+        "Returns assets that have a relation to this asset (GET /v1/assets/{asset_id}/relations/{relation_type}/)"
         from .assets.api.assets import (
             get_assets_by_asset_id_relations_by_relation_type as _endpoint,
         )
@@ -1060,20 +1206,14 @@ class Iconik:
             include_all_versions=include_all_versions,
         )
 
-    def get_asset_segment(
-        self, asset_id: str, segment_id: str, *, scroll=UNSET, scroll_id=UNSET
-    ):
+    def get_asset_segment(self, asset_id: str, segment_id: str):
         "Get a segment by ID (GET /v1/assets/{asset_id}/segments/{segment_id}/)"
         from .assets.api.assets import (
             get_assets_by_asset_id_segments_by_segment_id as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"),
-            asset_id=asset_id,
-            segment_id=segment_id,
-            scroll=scroll,
-            scroll_id=scroll_id,
+            client=self._client("assets"), asset_id=asset_id, segment_id=segment_id
         )
 
     def get_asset_segments_csv(
@@ -1188,11 +1328,17 @@ class Iconik:
             words_per_line=words_per_line,
         )
 
-    def get_asset_shares_all(self, asset_id: str):
+    def get_asset_shares_all(
+        self, asset_id: str, *, include_automatic_approval_share=UNSET
+    ):
         "Get list of asset's shares including all direct and indirect shares that were made by sharing (GET /v1/assets/{asset_id}/shares/all/)"
         from .assets.api.assets import get_assets_by_asset_id_shares_all as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("assets"), asset_id=asset_id)
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            asset_id=asset_id,
+            include_automatic_approval_share=include_automatic_approval_share,
+        )
 
     def get_asset_version_transcription_properties(
         self, asset_id: str, version_id: str, transcription_id: str
@@ -1233,7 +1379,7 @@ class Iconik:
         )
 
     def get_assets_relation_types(self):
-        "Create a new asset relation type (GET /v1/assets/relation_types/)"
+        "Get list of asset relation types (GET /v1/assets/relation_types/)"
         from .assets.api.assets import get_assets_relation_types as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("assets"))
@@ -1249,7 +1395,7 @@ class Iconik:
         )
 
     def get_object_approvals(self, object_type: str, object_id: str):
-        "Returns an objects approval request (GET /v1/{object_type}/{object_id}/approvals/)"
+        "Returns a list of an object's approvals (GET /v1/{object_type}/{object_id}/approvals/)"
         from .assets.api.object_type import (
             get_by_object_type_by_object_id_approvals as _endpoint,
         )
@@ -1259,7 +1405,7 @@ class Iconik:
         )
 
     def get_object_approvals_request(self, object_type: str, object_id: str):
-        "Returns an objects approval request (GET /v1/{object_type}/{object_id}/approvals/request/)"
+        "Returns an object's approval request (GET /v1/{object_type}/{object_id}/approvals/request/)"
         from .assets.api.object_type import (
             get_by_object_type_by_object_id_approvals_request as _endpoint,
         )
@@ -1339,7 +1485,7 @@ class Iconik:
     def get_object_version_approvals(
         self, object_type: str, object_id: str, version_id: str
     ):
-        "Returns an objects approval request by version (GET /v1/{object_type}/{object_id}/versions/{version_id}/approvals/)"
+        "Returns a list of an object's approvals by version (GET /v1/{object_type}/{object_id}/versions/{version_id}/approvals/)"
         from .assets.api.object_type import (
             get_by_object_type_by_object_id_versions_by_version_id_approvals as _endpoint,
         )
@@ -1354,7 +1500,7 @@ class Iconik:
     def get_object_version_approvals_request(
         self, object_type: str, object_id: str, version_id: str
     ):
-        "Returns an objects approval request by version (GET /v1/{object_type}/{object_id}/versions/{version_id}/approvals/request/)"
+        "Returns an object's approval request by version (GET /v1/{object_type}/{object_id}/versions/{version_id}/approvals/request/)"
         from .assets.api.object_type import (
             get_by_object_type_by_object_id_versions_by_version_id_approvals_request as _endpoint,
         )
@@ -1378,6 +1524,7 @@ class Iconik:
         status=UNSET,
         favoured_by=UNSET,
         include_keyframes=UNSET,
+        ids=UNSET,
     ):
         "Get list of collections (GET /v1/collections/)"
         from .assets.api.collections import get_collections as _endpoint
@@ -1393,16 +1540,19 @@ class Iconik:
             status=status,
             favoured_by=favoured_by,
             include_keyframes=include_keyframes,
+            ids=ids,
         )
 
-    def get_collection(self, collection_id: str):
+    def get_collection(self, collection_id: str, *, include_users=UNSET):
         "Returns a particular collection by id (GET /v1/collections/{collection_id}/)"
         from .assets.api.collections import (
             get_collections_by_collection_id as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), collection_id=collection_id
+            client=self._client("assets"),
+            collection_id=collection_id,
+            include_users=include_users,
         )
 
     def get_collection_ancestors(self, collection_id: str):
@@ -1447,11 +1597,13 @@ class Iconik:
         object_types=UNSET,
         object_ids=UNSET,
         external_id=UNSET,
+        title=UNSET,
         per_page=UNSET,
         page=UNSET,
         sort=UNSET,
         filter_=UNSET,
         include_keyframes=UNSET,
+        types=UNSET,
     ):
         "Returns contents of a collection by id (GET /v1/collections/{collection_id}/contents/)"
         from .assets.api.collections import (
@@ -1464,11 +1616,13 @@ class Iconik:
             object_types=object_types,
             object_ids=object_ids,
             external_id=external_id,
+            title=title,
             per_page=per_page,
             page=page,
             sort=sort,
             filter_=filter_,
             include_keyframes=include_keyframes,
+            types=types,
         )
 
     def get_collection_full_path(self, collection_id: str, *, get_upload_path=UNSET):
@@ -1483,14 +1637,18 @@ class Iconik:
             get_upload_path=get_upload_path,
         )
 
-    def get_collection_shares_all(self, collection_id: str):
+    def get_collection_shares_all(
+        self, collection_id: str, *, include_automatic_approval_share=UNSET
+    ):
         "Get list of collection's shares including all direct and indirect shares that were made by (GET /v1/collections/{collection_id}/shares/all/)"
         from .assets.api.collections import (
             get_collections_by_collection_id_shares_all as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), collection_id=collection_id
+            client=self._client("assets"),
+            collection_id=collection_id,
+            include_automatic_approval_share=include_automatic_approval_share,
         )
 
     def get_collection_size(
@@ -1534,7 +1692,7 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("assets"), context=context)
 
     def get_custom_actions_by_context_by_action(self, context: str, action_id: str):
-        "Get an asset custom action (GET /v1/custom_actions/{context}/{action_id}/)"
+        "Get a custom action (GET /v1/custom_actions/{context}/{action_id}/)"
         from .assets.api.custom_actions import (
             get_custom_actions_by_context_by_action_id as _endpoint,
         )
@@ -1616,12 +1774,14 @@ class Iconik:
             ids=ids,
         )
 
-    def get_playlist(self, playlist_id: str):
+    def get_playlist(self, playlist_id: str, *, include_users=UNSET):
         "Returns a particular playlist by id (GET /v1/playlists/{playlist_id}/)"
         from .assets.api.playlists import get_playlists_by_playlist_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), playlist_id=playlist_id
+            client=self._client("assets"),
+            playlist_id=playlist_id,
+            include_users=include_users,
         )
 
     def get_playlist_items(
@@ -1667,12 +1827,14 @@ class Iconik:
             query=query,
         )
 
-    def get_portal(self, portal_id: str):
+    def get_portal(self, portal_id: str, *, include_users=UNSET):
         "Returns a particular portal by id (GET /v1/portals/{portal_id}/)"
         from .assets.api.portals import get_portals_by_portal_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), portal_id=portal_id
+            client=self._client("assets"),
+            portal_id=portal_id,
+            include_users=include_users,
         )
 
     def get_projects(
@@ -1742,13 +1904,58 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("assets"))
 
-    def get_publications_drafts_by_asset(self, asset_id: str):
-        "\u26a0\ufe0f Beta: Returns the iconik-native fields of a saved draft so the panel can be pre-filled (GET /v1/publications/drafts/{asset_id}/)"
+    def get_publications_drafts(
+        self,
+        *,
+        asset_id=UNSET,
+        clip_id=UNSET,
+        created_by_user=UNSET,
+        updated_by_user=UNSET,
+        template_id=UNSET,
+        destination_id=UNSET,
+        status=UNSET,
+        date_created=UNSET,
+        date_modified=UNSET,
+        query=UNSET,
+        sort=UNSET,
+        page=UNSET,
+        per_page=UNSET,
+    ):
+        "\u26a0\ufe0f Beta: Lists publication drafts, optionally filtered (GET /v1/publications/drafts/)"
+        from .assets.api.publications import get_publications_drafts as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            asset_id=asset_id,
+            clip_id=clip_id,
+            created_by_user=created_by_user,
+            updated_by_user=updated_by_user,
+            template_id=template_id,
+            destination_id=destination_id,
+            status=status,
+            date_created=date_created,
+            date_modified=date_modified,
+            query=query,
+            sort=sort,
+            page=page,
+            per_page=per_page,
+        )
+
+    def get_publications_drafts_asset(self, asset_id: str):
+        "\u26a0\ufe0f Beta: Returns the iconik-native fields of a saved draft so the panel can be pre-filled (GET /v1/publications/drafts/assets/{asset_id}/)"
         from .assets.api.publications import (
-            get_publications_drafts_by_asset_id as _endpoint,
+            get_publications_drafts_assets_by_asset_id as _endpoint,
         )
 
         return _endpoint.sync_detailed(client=self._client("assets"), asset_id=asset_id)
+
+    def get_publications_draft(self, draft_id: str):
+        "\u26a0\ufe0f Beta: Returns a single publication draft (GET /v1/publications/drafts/{draft_id}/)"
+        from .assets.api.publications import (
+            get_publications_drafts_by_draft_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("assets"), draft_id=draft_id)
 
     def get_publications_templates(self):
         "Returns publication templates that can be used for publishing (GET /v1/publications/templates/)"
@@ -1785,12 +1992,14 @@ class Iconik:
             status=status,
         )
 
-    def get_sequence(self, sequence_id: str):
+    def get_sequence(self, sequence_id: str, *, include_users=UNSET):
         "Returns a particular sequence by id (GET /v1/sequences/{sequence_id}/)"
         from .assets.api.sequences import get_sequences_by_sequence_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), sequence_id=sequence_id
+            client=self._client("assets"),
+            sequence_id=sequence_id,
+            include_users=include_users,
         )
 
     def get_sequence_items(self, sequence_id: str, *, per_page=UNSET, page=UNSET):
@@ -1818,6 +2027,8 @@ class Iconik:
         date_created=UNSET,
         date_modified=UNSET,
         expires=UNSET,
+        starts=UNSET,
+        schedule_status=UNSET,
         include_created_by_me=UNSET,
         include_member_of=UNSET,
         page=UNSET,
@@ -1825,6 +2036,7 @@ class Iconik:
         scroll=UNSET,
         scroll_id=UNSET,
         sort=UNSET,
+        include_automatic_approval_share=UNSET,
     ):
         "Get a list of user's shares (GET /v1/shares/)"
         from .assets.api.shares import get_shares as _endpoint
@@ -1840,6 +2052,8 @@ class Iconik:
             date_created=date_created,
             date_modified=date_modified,
             expires=expires,
+            starts=starts,
+            schedule_status=schedule_status,
             include_created_by_me=include_created_by_me,
             include_member_of=include_member_of,
             page=page,
@@ -1847,6 +2061,7 @@ class Iconik:
             scroll=scroll,
             scroll_id=scroll_id,
             sort=sort,
+            include_automatic_approval_share=include_automatic_approval_share,
         )
 
     def get_shares_all(
@@ -1863,11 +2078,14 @@ class Iconik:
         date_created=UNSET,
         date_modified=UNSET,
         expires=UNSET,
+        starts=UNSET,
+        schedule_status=UNSET,
         page=UNSET,
         per_page=UNSET,
         scroll=UNSET,
         scroll_id=UNSET,
         sort=UNSET,
+        include_automatic_approval_share=UNSET,
     ):
         "Get a list of all domain shares (GET /v1/shares/all/)"
         from .assets.api.shares import get_shares_all as _endpoint
@@ -1885,11 +2103,14 @@ class Iconik:
             date_created=date_created,
             date_modified=date_modified,
             expires=expires,
+            starts=starts,
+            schedule_status=schedule_status,
             page=page,
             per_page=per_page,
             scroll=scroll,
             scroll_id=scroll_id,
             sort=sort,
+            include_automatic_approval_share=include_automatic_approval_share,
         )
 
     def get_shares_allowlist_entries(self):
@@ -1928,7 +2149,14 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("assets"), body=body)
 
-    def patch_asset(self, asset_id: str, *, body, generate_subclip_keyframes=UNSET):
+    def patch_asset(
+        self,
+        asset_id: str,
+        *,
+        body,
+        generate_subclip_keyframes=UNSET,
+        low_priority_indexing=UNSET,
+    ):
         "Update asset (PATCH /v1/assets/{asset_id}/)"
         from .assets.api.assets import patch_assets_by_asset_id as _endpoint
 
@@ -1937,10 +2165,17 @@ class Iconik:
             asset_id=asset_id,
             body=body,
             generate_subclip_keyframes=generate_subclip_keyframes,
+            low_priority_indexing=low_priority_indexing,
         )
 
     def patch_asset_segment(
-        self, asset_id: str, segment_id: str, *, body, generate_subclip_keyframes=UNSET
+        self,
+        asset_id: str,
+        segment_id: str,
+        *,
+        body,
+        generate_subclip_keyframes=UNSET,
+        index_immediately=UNSET,
     ):
         "Update segment (PATCH /v1/assets/{asset_id}/segments/{segment_id}/)"
         from .assets.api.assets import (
@@ -1953,6 +2188,7 @@ class Iconik:
             segment_id=segment_id,
             body=body,
             generate_subclip_keyframes=generate_subclip_keyframes,
+            index_immediately=index_immediately,
         )
 
     def patch_asset_version(self, asset_id: str, version_id: str, *, body):
@@ -2030,7 +2266,15 @@ class Iconik:
             body=body,
         )
 
-    def patch_collection(self, collection_id: str, *, body, change_parent_mode=UNSET):
+    def patch_collection(
+        self,
+        collection_id: str,
+        *,
+        body,
+        change_parent_mode=UNSET,
+        low_priority_indexing=UNSET,
+        copy_acl=UNSET,
+    ):
         "Update collection (PATCH /v1/collections/{collection_id}/)"
         from .assets.api.collections import (
             patch_collections_by_collection_id as _endpoint,
@@ -2041,12 +2285,14 @@ class Iconik:
             collection_id=collection_id,
             body=body,
             change_parent_mode=change_parent_mode,
+            low_priority_indexing=low_priority_indexing,
+            copy_acl=copy_acl,
         )
 
     def patch_custom_actions_by_context_by_action(
         self, context: str, action_id: str, *, body
     ):
-        "Update an custom action (PATCH /v1/custom_actions/{context}/{action_id}/)"
+        "Update a custom action (PATCH /v1/custom_actions/{context}/{action_id}/)"
         from .assets.api.custom_actions import (
             patch_custom_actions_by_context_by_action_id as _endpoint,
         )
@@ -2058,15 +2304,28 @@ class Iconik:
             body=body,
         )
 
-    def patch_playlist(self, playlist_id: str, *, body):
+    def patch_playlist(
+        self,
+        playlist_id: str,
+        *,
+        body,
+        index_immediately=UNSET,
+        low_priority_indexing=UNSET,
+    ):
         "Update a playlist (PATCH /v1/playlists/{playlist_id}/)"
         from .assets.api.playlists import patch_playlists_by_playlist_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), playlist_id=playlist_id, body=body
+            client=self._client("assets"),
+            playlist_id=playlist_id,
+            body=body,
+            index_immediately=index_immediately,
+            low_priority_indexing=low_priority_indexing,
         )
 
-    def patch_playlist_item(self, playlist_id: str, item_id: str, *, body):
+    def patch_playlist_item(
+        self, playlist_id: str, item_id: str, *, body, index_immediately=UNSET
+    ):
         "Update a playlist item (PATCH /v1/playlists/{playlist_id}/items/{item_id}/)"
         from .assets.api.playlists import (
             patch_playlists_by_playlist_id_items_by_item_id as _endpoint,
@@ -2077,30 +2336,50 @@ class Iconik:
             playlist_id=playlist_id,
             item_id=item_id,
             body=body,
+            index_immediately=index_immediately,
         )
 
-    def patch_portal(self, portal_id: str, *, body):
+    def patch_portal(self, portal_id: str, *, body, low_priority_indexing=UNSET):
         "Update a portal (PATCH /v1/portals/{portal_id}/)"
         from .assets.api.portals import patch_portals_by_portal_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), portal_id=portal_id, body=body
+            client=self._client("assets"),
+            portal_id=portal_id,
+            body=body,
+            low_priority_indexing=low_priority_indexing,
         )
 
-    def patch_project(self, project_id: str, *, body):
+    def patch_project(self, project_id: str, *, body, low_priority_indexing=UNSET):
         "Update project (PATCH /v1/projects/{project_id}/)"
         from .assets.api.projects import patch_projects_by_project_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), project_id=project_id, body=body
+            client=self._client("assets"),
+            project_id=project_id,
+            body=body,
+            low_priority_indexing=low_priority_indexing,
         )
 
-    def patch_sequence(self, sequence_id: str, *, body):
+    def patch_publications_drafts_sync_by_draft(self, draft_id: str, *, body):
+        "\u26a0\ufe0f Beta: Apply a partial update to a draft in iconik's mirror (pushed by the publishing backend) (PATCH /v1/publications/drafts/sync/{draft_id}/)"
+        from .assets.api.publications import (
+            patch_publications_drafts_sync_by_draft_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"), draft_id=draft_id, body=body
+        )
+
+    def patch_sequence(self, sequence_id: str, *, body, low_priority_indexing=UNSET):
         "Update a sequence (PATCH /v1/sequences/{sequence_id}/)"
         from .assets.api.sequences import patch_sequences_by_sequence_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), sequence_id=sequence_id, body=body
+            client=self._client("assets"),
+            sequence_id=sequence_id,
+            body=body,
+            low_priority_indexing=low_priority_indexing,
         )
 
     def patch_sync_sessions_by_sync_session(
@@ -2137,6 +2416,7 @@ class Iconik:
         assign_to_collection=UNSET,
         generate_subclip_keyframes=UNSET,
         apply_acl_template_id=UNSET,
+        low_priority_indexing=UNSET,
     ):
         "Create a new asset (POST /v1/assets/)"
         from .assets.api.assets import post_assets as _endpoint
@@ -2149,14 +2429,20 @@ class Iconik:
             assign_to_collection=assign_to_collection,
             generate_subclip_keyframes=generate_subclip_keyframes,
             apply_acl_template_id=apply_acl_template_id,
+            low_priority_indexing=low_priority_indexing,
         )
 
-    def post_asset_history(self, asset_id: str, *, body):
+    def post_asset_history(
+        self, asset_id: str, *, body, update_asset_date_modified=UNSET
+    ):
         "Create an asset history entity (POST /v1/assets/{asset_id}/history/)"
         from .assets.api.assets import post_assets_by_asset_id_history as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), asset_id=asset_id, body=body
+            client=self._client("assets"),
+            asset_id=asset_id,
+            body=body,
+            update_asset_date_modified=update_asset_date_modified,
         )
 
     def post_asset_history_reindex_by_history_entity(
@@ -2174,12 +2460,27 @@ class Iconik:
             body=body,
         )
 
-    def post_asset_reindex(self, asset_id: str, *, body):
+    def post_asset_reindex(
+        self,
+        asset_id: str,
+        *,
+        body,
+        old_parent_id=UNSET,
+        new_parent_id=UNSET,
+        low_priority_indexing=UNSET,
+        dc_sync=UNSET,
+    ):
         "Reindex asset (POST /v1/assets/{asset_id}/reindex/)"
         from .assets.api.assets import post_assets_by_asset_id_reindex as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), asset_id=asset_id, body=body
+            client=self._client("assets"),
+            asset_id=asset_id,
+            body=body,
+            old_parent_id=old_parent_id,
+            new_parent_id=new_parent_id,
+            low_priority_indexing=low_priority_indexing,
+            dc_sync=dc_sync,
         )
 
     def post_asset_relations(self, asset_id: str, *, body):
@@ -2221,7 +2522,15 @@ class Iconik:
             related_to_asset_id=related_to_asset_id,
         )
 
-    def post_asset_segments(self, asset_id: str, *, body, share_user_email=UNSET):
+    def post_asset_segments(
+        self,
+        asset_id: str,
+        *,
+        body,
+        ignore_reindexing=UNSET,
+        should_reindex_assets=UNSET,
+        share_user_email=UNSET,
+    ):
         "Create a new segment (POST /v1/assets/{asset_id}/segments/)"
         from .assets.api.assets import post_assets_by_asset_id_segments as _endpoint
 
@@ -2229,21 +2538,28 @@ class Iconik:
             client=self._client("assets"),
             asset_id=asset_id,
             body=body,
+            ignore_reindexing=ignore_reindexing,
+            should_reindex_assets=should_reindex_assets,
             share_user_email=share_user_email,
         )
 
-    def post_asset_segments_bulk(self, asset_id: str, *, body):
+    def post_asset_segments_bulk(
+        self, asset_id: str, *, body, should_reindex_assets=UNSET
+    ):
         "Create multiple new segments for a single asset (POST /v1/assets/{asset_id}/segments/bulk/)"
         from .assets.api.assets import (
             post_assets_by_asset_id_segments_bulk as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), asset_id=asset_id, body=body
+            client=self._client("assets"),
+            asset_id=asset_id,
+            body=body,
+            should_reindex_assets=should_reindex_assets,
         )
 
     def post_asset_segment_reindex(self, asset_id: str, segment_id: str, *, body):
-        "Reindex assets segment (POST /v1/assets/{asset_id}/segments/{segment_id}/reindex/)"
+        "Reindex asset segment (POST /v1/assets/{asset_id}/segments/{segment_id}/reindex/)"
         from .assets.api.assets import (
             post_assets_by_asset_id_segments_by_segment_id_reindex as _endpoint,
         )
@@ -2256,7 +2572,7 @@ class Iconik:
         )
 
     def post_asset_segments_reindex(self, asset_id: str, *, body):
-        "Reindex assets segments (POST /v1/assets/{asset_id}/segments/reindex/)"
+        "Reindex asset segments (POST /v1/assets/{asset_id}/segments/reindex/)"
         from .assets.api.assets import (
             post_assets_by_asset_id_segments_reindex as _endpoint,
         )
@@ -2291,7 +2607,7 @@ class Iconik:
     def post_asset_version_transcriptions_subtitles(
         self, asset_id: str, version_id: str, *, body
     ):
-        "Add a new transcription properties (POST /v1/assets/{asset_id}/versions/{version_id}/transcriptions/subtitles/)"
+        "Create a transcription from a subtitle (POST /v1/assets/{asset_id}/versions/{version_id}/transcriptions/subtitles/)"
         from .assets.api.assets import (
             post_assets_by_asset_id_versions_by_version_id_transcriptions_subtitles as _endpoint,
         )
@@ -2333,17 +2649,25 @@ class Iconik:
             body=body,
         )
 
-    def post_asset_views(self, asset_id: str):
+    def post_asset_views(self, asset_id: str, *, low_priority_indexing=UNSET):
         "Mark asset as viewed (POST /v1/assets/{asset_id}/views/)"
         from .assets.api.assets import post_assets_by_asset_id_views as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("assets"), asset_id=asset_id)
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            asset_id=asset_id,
+            low_priority_indexing=low_priority_indexing,
+        )
 
-    def post_assets_reindex(self, *, body=UNSET):
+    def post_assets_reindex(self, *, body=UNSET, low_priority_indexing=UNSET):
         "Trigger reindexing of all assets (POST /v1/assets/reindex/)"
         from .assets.api.assets import post_assets_reindex as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            body=body,
+            low_priority_indexing=low_priority_indexing,
+        )
 
     def post_assets_relation_types(self, *, body):
         "Create a new asset relation type (POST /v1/assets/relation_types/)"
@@ -2358,7 +2682,7 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("assets"), body=body)
 
     def post_object_approvals_request(self, object_type: str, object_id: str, *, body):
-        "Creates an objects approval request (POST /v1/{object_type}/{object_id}/approvals/request/)"
+        "Creates an object's approval request (POST /v1/{object_type}/{object_id}/approvals/request/)"
         from .assets.api.object_type import (
             post_by_object_type_by_object_id_approvals_request as _endpoint,
         )
@@ -2370,7 +2694,9 @@ class Iconik:
             body=body,
         )
 
-    def post_object_shares(self, object_type: str, object_id: str, *, body):
+    def post_object_shares(
+        self, object_type: str, object_id: str, *, body, is_approval=UNSET
+    ):
         "Create a new share. (POST /v1/{object_type}/{object_id}/shares/)"
         from .assets.api.object_type import (
             post_by_object_type_by_object_id_shares as _endpoint,
@@ -2381,10 +2707,17 @@ class Iconik:
             object_type=object_type,
             object_id=object_id,
             body=body,
+            is_approval=is_approval,
         )
 
     def post_object_share_reindex(
-        self, object_type: str, object_id: str, share_id: str, *, body
+        self,
+        object_type: str,
+        object_id: str,
+        share_id: str,
+        *,
+        body,
+        index_immediately=UNSET,
     ):
         "Reindex the share (POST /v1/{object_type}/{object_id}/shares/{share_id}/reindex/)"
         from .assets.api.object_type import (
@@ -2397,10 +2730,17 @@ class Iconik:
             object_id=object_id,
             share_id=share_id,
             body=body,
+            index_immediately=index_immediately,
         )
 
     def post_object_share_users(
-        self, object_type: str, object_id: str, share_id: str, *, body
+        self,
+        object_type: str,
+        object_id: str,
+        share_id: str,
+        *,
+        body,
+        index_immediately=UNSET,
     ):
         "Add a new share_user to a share (POST /v1/{object_type}/{object_id}/shares/{share_id}/users/)"
         from .assets.api.object_type import (
@@ -2413,6 +2753,7 @@ class Iconik:
             object_id=object_id,
             share_id=share_id,
             body=body,
+            index_immediately=index_immediately,
         )
 
     def post_object_shares_url(self, object_type: str, object_id: str, *, body):
@@ -2436,6 +2777,7 @@ class Iconik:
         apply_collection_acls=UNSET,
         restrict_collection_acls=UNSET,
         apply_acl_template_id=UNSET,
+        low_priority_indexing=UNSET,
     ):
         "Create a new collection (POST /v1/collections/)"
         from .assets.api.collections import post_collections as _endpoint
@@ -2447,20 +2789,38 @@ class Iconik:
             apply_collection_acls=apply_collection_acls,
             restrict_collection_acls=restrict_collection_acls,
             apply_acl_template_id=apply_acl_template_id,
+            low_priority_indexing=low_priority_indexing,
         )
 
-    def post_collection_contents(self, collection_id: str, *, body):
+    def post_collection_contents(
+        self,
+        collection_id: str,
+        *,
+        body,
+        low_priority_indexing=UNSET,
+        index_immediately=UNSET,
+    ):
         "Add an object to a collection (POST /v1/collections/{collection_id}/contents/)"
         from .assets.api.collections import (
             post_collections_by_collection_id_contents as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), collection_id=collection_id, body=body
+            client=self._client("assets"),
+            collection_id=collection_id,
+            body=body,
+            low_priority_indexing=low_priority_indexing,
+            index_immediately=index_immediately,
         )
 
     def post_collection_contents_object_reindex(
-        self, collection_id: str, object_type: str, object_id: str, *, body
+        self,
+        collection_id: str,
+        object_type: str,
+        object_id: str,
+        *,
+        body,
+        low_priority_indexing=UNSET,
     ):
         "Reindex collection content (POST /v1/collections/{collection_id}/contents/{object_type}/{object_id}/reindex/)"
         from .assets.api.collections import (
@@ -2473,6 +2833,7 @@ class Iconik:
             object_type=object_type,
             object_id=object_id,
             body=body,
+            low_priority_indexing=low_priority_indexing,
         )
 
     def post_collection_contents_ordering_custom(self, collection_id: str, *, body):
@@ -2495,30 +2856,50 @@ class Iconik:
             client=self._client("assets"), collection_id=collection_id, body=body
         )
 
-    def post_collection_reindex(self, collection_id: str, *, body):
+    def post_collection_reindex(
+        self,
+        collection_id: str,
+        *,
+        body,
+        low_priority_indexing=UNSET,
+        dc_sync=UNSET,
+        old_parent_id=UNSET,
+        new_parent_id=UNSET,
+    ):
         "Reindex collection (POST /v1/collections/{collection_id}/reindex/)"
         from .assets.api.collections import (
             post_collections_by_collection_id_reindex as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), collection_id=collection_id, body=body
+            client=self._client("assets"),
+            collection_id=collection_id,
+            body=body,
+            low_priority_indexing=low_priority_indexing,
+            dc_sync=dc_sync,
+            old_parent_id=old_parent_id,
+            new_parent_id=new_parent_id,
         )
 
-    def post_collection_reindex_contents(self, collection_id: str, *, body):
+    def post_collection_reindex_contents(
+        self, collection_id: str, *, body, low_priority_indexing=UNSET
+    ):
         "Reindex collection and its content (POST /v1/collections/{collection_id}/reindex/contents/)"
         from .assets.api.collections import (
             post_collections_by_collection_id_reindex_contents as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), collection_id=collection_id, body=body
+            client=self._client("assets"),
+            collection_id=collection_id,
+            body=body,
+            low_priority_indexing=low_priority_indexing,
         )
 
     def post_collection_subcollections(
         self, collection_id: str, *, body, copy_acl=UNSET, copy_keyframes=UNSET
     ):
-        "Copy a collection (recursively) in to another collection (POST /v1/collections/{collection_id}/subcollections/)"
+        "Copy a collection (recursively) into another collection (POST /v1/collections/{collection_id}/subcollections/)"
         from .assets.api.collections import (
             post_collections_by_collection_id_subcollections as _endpoint,
         )
@@ -2531,24 +2912,30 @@ class Iconik:
             copy_keyframes=copy_keyframes,
         )
 
-    def post_collection_views(self, collection_id: str):
+    def post_collection_views(self, collection_id: str, *, low_priority_indexing=UNSET):
         "Mark collection as viewed (POST /v1/collections/{collection_id}/views/)"
         from .assets.api.collections import (
             post_collections_by_collection_id_views as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), collection_id=collection_id
+            client=self._client("assets"),
+            collection_id=collection_id,
+            low_priority_indexing=low_priority_indexing,
         )
 
-    def post_collections_reindex(self, *, body=UNSET):
+    def post_collections_reindex(self, *, body=UNSET, low_priority_indexing=UNSET):
         "Trigger reindexing of all collections (POST /v1/collections/reindex/)"
         from .assets.api.collections import post_collections_reindex as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            body=body,
+            low_priority_indexing=low_priority_indexing,
+        )
 
     def post_custom_actions_by_context(self, context: str, *, body):
-        "Create an custom action (POST /v1/custom_actions/{context}/)"
+        "Create a custom action (POST /v1/custom_actions/{context}/)"
         from .assets.api.custom_actions import (
             post_custom_actions_by_context as _endpoint,
         )
@@ -2657,26 +3044,54 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("assets"))
 
-    def post_favorites_assets(self, *, body):
+    def post_favorites_assets(self, *, body, index_immediately=UNSET):
         "Adds multiple objects to a list of favorites (POST /v1/favorites/)"
         from .assets.api.favorites import post_favorites as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            body=body,
+            index_immediately=index_immediately,
+        )
 
-    def post_playlists(self, *, body):
+    def post_playlists(
+        self,
+        *,
+        body,
+        apply_default_acls=UNSET,
+        index_immediately=UNSET,
+        low_priority_indexing=UNSET,
+    ):
         "Create a new playlist (POST /v1/playlists/)"
         from .assets.api.playlists import post_playlists as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            body=body,
+            apply_default_acls=apply_default_acls,
+            index_immediately=index_immediately,
+            low_priority_indexing=low_priority_indexing,
+        )
 
-    def post_playlist_items(self, playlist_id: str, *, body):
+    def post_playlist_items(
+        self,
+        playlist_id: str,
+        *,
+        body,
+        index_immediately=UNSET,
+        low_priority_indexing=UNSET,
+    ):
         "Add an item to a playlist (POST /v1/playlists/{playlist_id}/items/)"
         from .assets.api.playlists import (
             post_playlists_by_playlist_id_items as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), playlist_id=playlist_id, body=body
+            client=self._client("assets"),
+            playlist_id=playlist_id,
+            body=body,
+            index_immediately=index_immediately,
+            low_priority_indexing=low_priority_indexing,
         )
 
     def post_playlist_keyframes_assets(self, playlist_id: str, *, body):
@@ -2689,43 +3104,69 @@ class Iconik:
             client=self._client("assets"), playlist_id=playlist_id, body=body
         )
 
-    def post_playlist_reindex(self, playlist_id: str, *, body):
+    def post_playlist_reindex(self, playlist_id: str, *, body, index_immediately=UNSET):
         "Reindex the playlist (POST /v1/playlists/{playlist_id}/reindex/)"
         from .assets.api.playlists import (
             post_playlists_by_playlist_id_reindex as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), playlist_id=playlist_id, body=body
+            client=self._client("assets"),
+            playlist_id=playlist_id,
+            body=body,
+            index_immediately=index_immediately,
         )
 
-    def post_portals(self, *, body):
+    def post_portals(
+        self,
+        *,
+        body,
+        apply_default_acls=UNSET,
+        index_immediately=UNSET,
+        low_priority_indexing=UNSET,
+    ):
         "Create a new portal (POST /v1/portals/)"
         from .assets.api.portals import post_portals as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            body=body,
+            apply_default_acls=apply_default_acls,
+            index_immediately=index_immediately,
+            low_priority_indexing=low_priority_indexing,
+        )
 
-    def post_portal_logo(self, portal_id: str, *, body):
+    def post_portal_logo(self, portal_id: str, *, body, low_priority_indexing=UNSET):
         "Upload a portal logo image (POST /v1/portals/{portal_id}/logo/)"
         from .assets.api.portals import post_portals_by_portal_id_logo as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), portal_id=portal_id, body=body
+            client=self._client("assets"),
+            portal_id=portal_id,
+            body=body,
+            low_priority_indexing=low_priority_indexing,
         )
 
-    def post_portal_reindex(self, portal_id: str, *, body):
+    def post_portal_reindex(self, portal_id: str, *, body, index_immediately=UNSET):
         "Reindex the portal (POST /v1/portals/{portal_id}/reindex/)"
         from .assets.api.portals import post_portals_by_portal_id_reindex as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), portal_id=portal_id, body=body
+            client=self._client("assets"),
+            portal_id=portal_id,
+            body=body,
+            index_immediately=index_immediately,
         )
 
-    def post_projects(self, *, body):
+    def post_projects(self, *, body, low_priority_indexing=UNSET):
         "Create a new project (POST /v1/projects/)"
         from .assets.api.projects import post_projects as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            body=body,
+            low_priority_indexing=low_priority_indexing,
+        )
 
     def post_project_members(self, project_id: str, *, body):
         "Add a member to a project (POST /v1/projects/{project_id}/members/)"
@@ -2737,14 +3178,17 @@ class Iconik:
             client=self._client("assets"), project_id=project_id, body=body
         )
 
-    def post_project_reindex(self, project_id: str, *, body):
+    def post_project_reindex(self, project_id: str, *, body, index_immediately=UNSET):
         "Reindex the project (POST /v1/projects/{project_id}/reindex/)"
         from .assets.api.projects import (
             post_projects_by_project_id_reindex as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), project_id=project_id, body=body
+            client=self._client("assets"),
+            project_id=project_id,
+            body=body,
+            index_immediately=index_immediately,
         )
 
     def post_publication_cancel(self, publication_id: str):
@@ -2756,6 +3200,27 @@ class Iconik:
         return _endpoint.sync_detailed(
             client=self._client("assets"), publication_id=publication_id
         )
+
+    def post_publications_draft_reindex(
+        self, draft_id: str, *, body, index_immediately=UNSET
+    ):
+        "Reindex a publication draft (also the cross-datacenter reindex target) (POST /v1/publications/drafts/{draft_id}/reindex/)"
+        from .assets.api.publications import (
+            post_publications_drafts_by_draft_id_reindex as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            draft_id=draft_id,
+            body=body,
+            index_immediately=index_immediately,
+        )
+
+    def post_publications_drafts_sync(self, *, body):
+        "\u26a0\ufe0f Beta: Create a draft in iconik's mirror (pushed by the publishing backend on clip creation) (POST /v1/publications/drafts/sync/)"
+        from .assets.api.publications import post_publications_drafts_sync as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
 
     def post_publications_jobs(self, *, body):
         "\u26a0\ufe0f Beta: Schedules publishing for an asset to a list of destinations based on template_id (POST /v1/publications/jobs/)"
@@ -2769,17 +3234,53 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("assets"), body=body)
 
+    def post_search_criteria_approvals_bulk(self, *, body):
+        "Create a job for bulk set approval of the results of a search (POST /v1/search_criteria/approvals/bulk/)"
+        from .assets.api.search_criteria import (
+            post_search_criteria_approvals_bulk as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+
+    def post_search_criteria_approvals_bulk_remove(self, *, body):
+        "Create a job for bulk approval status removal of the results of a search (POST /v1/search_criteria/approvals/bulk_remove/)"
+        from .assets.api.search_criteria import (
+            post_search_criteria_approvals_bulk_remove as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+
+    def post_search_criteria_delete_queue_bulk(self, *, body):
+        "Bulk delete the results of a search (POST /v1/search_criteria/delete_queue/bulk/)"
+        from .assets.api.search_criteria import (
+            post_search_criteria_delete_queue_bulk as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+
+    def post_search_criteria_reindex_bulk(self, *, body):
+        "Create a job for bulk reindexing of the results of a search (POST /v1/search_criteria/reindex/bulk/)"
+        from .assets.api.search_criteria import (
+            post_search_criteria_reindex_bulk as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+
     def post_segments_reindex(self, *, body):
         "Trigger reindexing of specific segment ids (POST /v1/segments/reindex/)"
         from .assets.api.segments import post_segments_reindex as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("assets"), body=body)
 
-    def post_sequences(self, *, body):
+    def post_sequences(self, *, body, low_priority_indexing=UNSET):
         "Create a new sequence (POST /v1/sequences/)"
         from .assets.api.sequences import post_sequences as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            body=body,
+            low_priority_indexing=low_priority_indexing,
+        )
 
     def post_sequence_items(self, sequence_id: str, *, body):
         "Add an item to a sequence (POST /v1/sequences/{sequence_id}/items/)"
@@ -2791,14 +3292,17 @@ class Iconik:
             client=self._client("assets"), sequence_id=sequence_id, body=body
         )
 
-    def post_sequence_reindex(self, sequence_id: str, *, body):
+    def post_sequence_reindex(self, sequence_id: str, *, body, index_immediately=UNSET):
         "Reindex the sequence (POST /v1/sequences/{sequence_id}/reindex/)"
         from .assets.api.sequences import (
             post_sequences_by_sequence_id_reindex as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), sequence_id=sequence_id, body=body
+            client=self._client("assets"),
+            sequence_id=sequence_id,
+            body=body,
+            index_immediately=index_immediately,
         )
 
     def post_share_object(self, object_type: str, *, body):
@@ -2861,7 +3365,14 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("assets"), body=body)
 
-    def put_asset(self, asset_id: str, *, body, generate_subclip_keyframes=UNSET):
+    def put_asset(
+        self,
+        asset_id: str,
+        *,
+        body,
+        generate_subclip_keyframes=UNSET,
+        low_priority_indexing=UNSET,
+    ):
         "Update asset (PUT /v1/assets/{asset_id}/)"
         from .assets.api.assets import put_assets_by_asset_id as _endpoint
 
@@ -2870,6 +3381,7 @@ class Iconik:
             asset_id=asset_id,
             body=body,
             generate_subclip_keyframes=generate_subclip_keyframes,
+            low_priority_indexing=low_priority_indexing,
         )
 
     def put_asset_restore(self, asset_id: str):
@@ -2889,7 +3401,12 @@ class Iconik:
         )
 
     def put_asset_segments_bulk(
-        self, asset_id: str, *, body, generate_subclip_keyframes=UNSET
+        self,
+        asset_id: str,
+        *,
+        body,
+        generate_subclip_keyframes=UNSET,
+        should_reindex_assets=UNSET,
     ):
         "Edit multiple asset segments (PUT /v1/assets/{asset_id}/segments/bulk/)"
         from .assets.api.assets import put_assets_by_asset_id_segments_bulk as _endpoint
@@ -2899,10 +3416,17 @@ class Iconik:
             asset_id=asset_id,
             body=body,
             generate_subclip_keyframes=generate_subclip_keyframes,
+            should_reindex_assets=should_reindex_assets,
         )
 
     def put_asset_segment(
-        self, asset_id: str, segment_id: str, *, body, generate_subclip_keyframes=UNSET
+        self,
+        asset_id: str,
+        segment_id: str,
+        *,
+        body,
+        generate_subclip_keyframes=UNSET,
+        index_immediately=UNSET,
     ):
         "Update segment (PUT /v1/assets/{asset_id}/segments/{segment_id}/)"
         from .assets.api.assets import (
@@ -2915,6 +3439,7 @@ class Iconik:
             segment_id=segment_id,
             body=body,
             generate_subclip_keyframes=generate_subclip_keyframes,
+            index_immediately=index_immediately,
         )
 
     def put_asset_version(self, asset_id: str, version_id: str, *, body):
@@ -2967,7 +3492,7 @@ class Iconik:
         )
 
     def put_object_approvals(self, object_type: str, object_id: str, *, body):
-        "Adds the approval by user and returns an objects approval status (PUT /v1/{object_type}/{object_id}/approvals/)"
+        "Adds the approval by user and returns an object's approval status (PUT /v1/{object_type}/{object_id}/approvals/)"
         from .assets.api.object_type import (
             put_by_object_type_by_object_id_approvals as _endpoint,
         )
@@ -2993,7 +3518,13 @@ class Iconik:
         )
 
     def put_object_share(
-        self, object_type: str, object_id: str, share_id: str, *, body
+        self,
+        object_type: str,
+        object_id: str,
+        share_id: str,
+        *,
+        body,
+        index_immediately=UNSET,
     ):
         "Update share (PUT /v1/{object_type}/{object_id}/shares/{share_id}/)"
         from .assets.api.object_type import (
@@ -3006,6 +3537,7 @@ class Iconik:
             object_id=object_id,
             share_id=share_id,
             body=body,
+            index_immediately=index_immediately,
         )
 
     def put_object_share_users_by_share_user(
@@ -3031,7 +3563,15 @@ class Iconik:
             body=body,
         )
 
-    def put_collection(self, collection_id: str, *, body, change_parent_mode=UNSET):
+    def put_collection(
+        self,
+        collection_id: str,
+        *,
+        body,
+        change_parent_mode=UNSET,
+        low_priority_indexing=UNSET,
+        copy_acl=UNSET,
+    ):
         "Update collection (PUT /v1/collections/{collection_id}/)"
         from .assets.api.collections import (
             put_collections_by_collection_id as _endpoint,
@@ -3042,10 +3582,18 @@ class Iconik:
             collection_id=collection_id,
             body=body,
             change_parent_mode=change_parent_mode,
+            low_priority_indexing=low_priority_indexing,
+            copy_acl=copy_acl,
         )
 
     def put_collection_contents_object(
-        self, collection_id: str, object_type: str, object_id: str, *, body
+        self,
+        collection_id: str,
+        object_type: str,
+        object_id: str,
+        *,
+        body,
+        low_priority_indexing=UNSET,
     ):
         "Update an order of a particular content object in a collection (PUT /v1/collections/{collection_id}/contents/{object_type}/{object_id}/)"
         from .assets.api.collections import (
@@ -3058,6 +3606,7 @@ class Iconik:
             object_type=object_type,
             object_id=object_id,
             body=body,
+            low_priority_indexing=low_priority_indexing,
         )
 
     def put_collection_restore(self, collection_id: str):
@@ -3083,7 +3632,7 @@ class Iconik:
     def put_custom_actions_by_context_by_action(
         self, context: str, action_id: str, *, body
     ):
-        "Update an custom action (PUT /v1/custom_actions/{context}/{action_id}/)"
+        "Update a custom action (PUT /v1/custom_actions/{context}/{action_id}/)"
         from .assets.api.custom_actions import (
             put_custom_actions_by_context_by_action_id as _endpoint,
         )
@@ -3095,15 +3644,28 @@ class Iconik:
             body=body,
         )
 
-    def put_playlist(self, playlist_id: str, *, body):
+    def put_playlist(
+        self,
+        playlist_id: str,
+        *,
+        body,
+        index_immediately=UNSET,
+        low_priority_indexing=UNSET,
+    ):
         "Update a playlist (PUT /v1/playlists/{playlist_id}/)"
         from .assets.api.playlists import put_playlists_by_playlist_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), playlist_id=playlist_id, body=body
+            client=self._client("assets"),
+            playlist_id=playlist_id,
+            body=body,
+            index_immediately=index_immediately,
+            low_priority_indexing=low_priority_indexing,
         )
 
-    def put_playlist_item(self, playlist_id: str, item_id: str, *, body):
+    def put_playlist_item(
+        self, playlist_id: str, item_id: str, *, body, index_immediately=UNSET
+    ):
         "Update a playlist item (PUT /v1/playlists/{playlist_id}/items/{item_id}/)"
         from .assets.api.playlists import (
             put_playlists_by_playlist_id_items_by_item_id as _endpoint,
@@ -3114,9 +3676,12 @@ class Iconik:
             playlist_id=playlist_id,
             item_id=item_id,
             body=body,
+            index_immediately=index_immediately,
         )
 
-    def put_playlist_item_position(self, playlist_id: str, item_id: str, *, body):
+    def put_playlist_item_position(
+        self, playlist_id: str, item_id: str, *, body, index_immediately=UNSET
+    ):
         "Update a playlist item position (PUT /v1/playlists/{playlist_id}/items/{item_id}/position/)"
         from .assets.api.playlists import (
             put_playlists_by_playlist_id_items_by_item_id_position as _endpoint,
@@ -3127,30 +3692,40 @@ class Iconik:
             playlist_id=playlist_id,
             item_id=item_id,
             body=body,
+            index_immediately=index_immediately,
         )
 
-    def put_portal(self, portal_id: str, *, body):
+    def put_portal(self, portal_id: str, *, body, low_priority_indexing=UNSET):
         "Update a portal (PUT /v1/portals/{portal_id}/)"
         from .assets.api.portals import put_portals_by_portal_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), portal_id=portal_id, body=body
+            client=self._client("assets"),
+            portal_id=portal_id,
+            body=body,
+            low_priority_indexing=low_priority_indexing,
         )
 
-    def put_project(self, project_id: str, *, body):
+    def put_project(self, project_id: str, *, body, low_priority_indexing=UNSET):
         "Update project (PUT /v1/projects/{project_id}/)"
         from .assets.api.projects import put_projects_by_project_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), project_id=project_id, body=body
+            client=self._client("assets"),
+            project_id=project_id,
+            body=body,
+            low_priority_indexing=low_priority_indexing,
         )
 
-    def put_sequence(self, sequence_id: str, *, body):
+    def put_sequence(self, sequence_id: str, *, body, low_priority_indexing=UNSET):
         "Update a sequence (PUT /v1/sequences/{sequence_id}/)"
         from .assets.api.sequences import put_sequences_by_sequence_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("assets"), sequence_id=sequence_id, body=body
+            client=self._client("assets"),
+            sequence_id=sequence_id,
+            body=body,
+            low_priority_indexing=low_priority_indexing,
         )
 
     def put_sequence_item_position(self, sequence_id: str, item_id: str, *, body):
@@ -3343,7 +3918,7 @@ class Iconik:
         )
 
     def get_auth_saml_metadata_by_public(self, public_id: str):
-        "SAML Single Logout Service (GET /v1/auth/saml/metadata/{public_id}/)"
+        "SAML Service Provider metadata (GET /v1/auth/saml/metadata/{public_id}/)"
         from .auth.api.auth import get_auth_saml_metadata_by_public_id as _endpoint
 
         return _endpoint.sync_detailed(
@@ -3353,7 +3928,7 @@ class Iconik:
     def get_auth_saml_metadata_by_system_domain_by_identity_provider(
         self, system_domain_id: str, identity_provider_id: str
     ):
-        "SAML Single Logout Service (GET /v1/auth/saml/metadata/{system_domain_id}/{identity_provider_id}/)"
+        "SAML Service Provider metadata (GET /v1/auth/saml/metadata/{system_domain_id}/{identity_provider_id}/)"
         from .auth.api.auth import (
             get_auth_saml_metadata_by_system_domain_id_by_identity_provider_id as _endpoint,
         )
@@ -3386,16 +3961,21 @@ class Iconik:
             identity_provider_id=identity_provider_id,
         )
 
-    def get_auth_saml_sso_by_public(self, public_id: str):
+    def get_auth_saml_sso_by_public(
+        self, public_id: str, *, grant_type=UNSET, next_=UNSET
+    ):
         "SAML Single sign-on Service (GET /v1/auth/saml/sso/{public_id}/)"
         from .auth.api.auth import get_auth_saml_sso_by_public_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("auth", ()), public_id=public_id
+            client=self._client("auth", ()),
+            public_id=public_id,
+            grant_type=grant_type,
+            next_=next_,
         )
 
     def get_auth_saml_sso_by_system_domain_by_identity_provider(
-        self, system_domain_id: str, identity_provider_id: str
+        self, system_domain_id: str, identity_provider_id: str, *, next_=UNSET
     ):
         "SAML Single sign-on Service (GET /v1/auth/saml/sso/{system_domain_id}/{identity_provider_id}/)"
         from .auth.api.auth import (
@@ -3406,6 +3986,7 @@ class Iconik:
             client=self._client("auth", ()),
             system_domain_id=system_domain_id,
             identity_provider_id=identity_provider_id,
+            next_=next_,
         )
 
     def get_current_auth_token(self):
@@ -3466,7 +4047,7 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("auth"))
 
     def get_referral_codes(self):
-        "Get all referral_codes (GET /v1/referral_codes/)"
+        "Get all referral codes (GET /v1/referral_codes/)"
         from .auth.api.referral_codes import get_referral_codes as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("auth"))
@@ -3491,12 +4072,18 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("auth"))
 
-    def get_system_domains(self, *, query=UNSET, statuses=UNSET):
+    def get_system_domains(
+        self, *, query=UNSET, statuses=UNSET, types=UNSET, fields=UNSET
+    ):
         "List of system domains (GET /v1/system_domains/)"
         from .auth.api.system_domains import get_system_domains as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("auth"), query=query, statuses=statuses
+            client=self._client("auth"),
+            query=query,
+            statuses=statuses,
+            types=types,
+            fields=fields,
         )
 
     def get_system_domains_basic_by_system_domain(self, system_domain_id: str):
@@ -3519,6 +4106,16 @@ class Iconik:
             client=self._client("auth"), system_domain_id=system_domain_id
         )
 
+    def get_system_domain_config_wildmoka_public(self, system_domain_id: str):
+        "Returns the Wildmoka config of a system domain with the secret key redacted (GET /v1/system_domains/{system_domain_id}/config/wildmoka/public/)"
+        from .auth.api.system_domains import (
+            get_system_domains_by_system_domain_id_config_wildmoka_public as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth"), system_domain_id=system_domain_id
+        )
+
     def get_system_domains_search(
         self,
         *,
@@ -3529,6 +4126,8 @@ class Iconik:
         statuses=UNSET,
         types=UNSET,
         field_name=UNSET,
+        ids=UNSET,
+        fields=UNSET,
     ):
         "List of system domains from Elasticsearch (GET /v1/system_domains/search/)"
         from .auth.api.system_domains import get_system_domains_search as _endpoint
@@ -3542,6 +4141,8 @@ class Iconik:
             statuses=statuses,
             types=types,
             field_name=field_name,
+            ids=ids,
+            fields=fields,
         )
 
     def get_system_domains_templates(self):
@@ -3599,7 +4200,7 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("auth"), body=body)
 
     def post_app_token(self, app_id: str, *, expires_in=UNSET):
-        "Creates app token by id and returns it's data (POST /v1/apps/{app_id}/token/)"
+        "Creates app token by id and returns its data (POST /v1/apps/{app_id}/token/)"
         from .auth.api.apps import post_apps_by_app_id_token as _endpoint
 
         return _endpoint.sync_detailed(
@@ -3644,12 +4245,15 @@ class Iconik:
             client=self._client("auth", ()), body=body, format_=format_
         )
 
-    def post_auth_multidomain_login(self, *, body, temp_auth_token):
+    def post_auth_multidomain_login(self, *, body, grant_type=UNSET, temp_auth_token):
         "Login by using temp token (POST /v1/auth/multidomain/login/)"
         from .auth.api.auth import post_auth_multidomain_login as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("auth", ()), body=body, temp_auth_token=temp_auth_token
+            client=self._client("auth", ()),
+            body=body,
+            grant_type=grant_type,
+            temp_auth_token=temp_auth_token,
         )
 
     def post_auth_otp_generate(self, *, body, temp_auth_token):
@@ -3660,16 +4264,16 @@ class Iconik:
             client=self._client("auth", ()), body=body, temp_auth_token=temp_auth_token
         )
 
-    def post_auth_saml_acs_by_public(self, public_id: str):
+    def post_auth_saml_acs_by_public(self, public_id: str, *, app_name=UNSET):
         "SAML Assertion Consumer Service (POST /v1/auth/saml/acs/{public_id}/)"
         from .auth.api.auth import post_auth_saml_acs_by_public_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("auth", ()), public_id=public_id
+            client=self._client("auth", ()), public_id=public_id, app_name=app_name
         )
 
     def post_auth_saml_acs_by_system_domain_by_identity_provider(
-        self, system_domain_id: str, identity_provider_id: str
+        self, system_domain_id: str, identity_provider_id: str, *, app_name=UNSET
     ):
         "SAML Assertion Consumer Service (POST /v1/auth/saml/acs/{system_domain_id}/{identity_provider_id}/)"
         from .auth.api.auth import (
@@ -3680,6 +4284,7 @@ class Iconik:
             client=self._client("auth", ()),
             system_domain_id=system_domain_id,
             identity_provider_id=identity_provider_id,
+            app_name=app_name,
         )
 
     def post_auth_saml_domains(self, *, body):
@@ -3720,11 +4325,13 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("auth", ()), body=body)
 
-    def post_auth_simple_login(self, *, body):
+    def post_auth_simple_login(self, *, body, grant_type=UNSET):
         "Login by using email and password (POST /v1/auth/simple/login/)"
         from .auth.api.auth import post_auth_simple_login as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("auth", ()), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("auth", ()), body=body, grant_type=grant_type
+        )
 
     def post_auth_token(self, *, expires_in=UNSET):
         "Create new token without invalidating the old one (POST /v1/auth/token/)"
@@ -3769,6 +4376,12 @@ class Iconik:
             code_challenge_method=code_challenge_method,
         )
 
+    def post_oauth_register(self, *, body):
+        "Register an OAuth2 client (Dynamic Client Registration, RFC 7591) (POST /v1/oauth/register/)"
+        from .auth.api.oauth import post_oauth_register as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth", ()), body=body)
+
     def post_oauth_token(self, *, body, expires_in=UNSET, authorization=UNSET):
         "Issue an OAuth token (POST /v1/oauth/token/)"
         from .auth.api.oauth import post_oauth_token as _endpoint
@@ -3798,14 +4411,16 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("auth", ()), body=body)
 
-    def post_registrations_verify_by_email_hash(self, email_hash: str):
+    def post_registrations_verify_by_email_hash(
+        self, email_hash: str, *, app_name=UNSET
+    ):
         "Verify email address, create system domain from template, and authenticate user (POST /v1/registrations/verify/{email_hash}/)"
         from .auth.api.registrations import (
             post_registrations_verify_by_email_hash as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("auth", ()), email_hash=email_hash
+            client=self._client("auth", ()), email_hash=email_hash, app_name=app_name
         )
 
     def post_system_domains(self, *, body):
@@ -3884,14 +4499,19 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("auth"))
 
-    def put_invitation_complete_by_reset_hash(self, reset_hash: str, *, body):
+    def put_invitation_complete_by_reset_hash(
+        self, reset_hash: str, *, body, app_name=UNSET
+    ):
         "Completes invitation by setting password and other user details (PUT /v1/invitation/complete/{reset_hash}/)"
         from .auth.api.invitation import (
             put_invitation_complete_by_reset_hash as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("auth", ()), reset_hash=reset_hash, body=body
+            client=self._client("auth", ()),
+            reset_hash=reset_hash,
+            body=body,
+            app_name=app_name,
         )
 
     def put_password_reset_by_reset_hash(self, reset_hash: str, *, body):
@@ -3971,7 +4591,7 @@ class Iconik:
         )
 
     def get_automation_runs_estimate(self, automation_id: str):
-        "Get estimated number objects that might be affected by an automation run (GET /v1/automations/{automation_id}/runs/estimate/)"
+        "Get estimated number of objects that might be affected by an automation run (GET /v1/automations/{automation_id}/runs/estimate/)"
         from .automations.api.automations import (
             get_automations_by_automation_id_runs_estimate as _endpoint,
         )
@@ -4078,14 +4698,19 @@ class Iconik:
             immediately=immediately,
         )
 
-    def delete_asset_file_set_purge(self, asset_id: str, file_set_id: str):
+    def delete_asset_file_set_purge(
+        self, asset_id: str, file_set_id: str, *, keep_source=UNSET
+    ):
         "Purge deleted asset's file set, file entries, and actual files. (DELETE /v1/assets/{asset_id}/file_sets/{file_set_id}/purge/)"
         from .files.api.assets import (
             delete_assets_by_asset_id_file_sets_by_file_set_id_purge as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("files"), asset_id=asset_id, file_set_id=file_set_id
+            client=self._client("files"),
+            asset_id=asset_id,
+            file_set_id=file_set_id,
+            keep_source=keep_source,
         )
 
     def delete_asset_file(self, asset_id: str, file_id: str):
@@ -4098,7 +4723,14 @@ class Iconik:
             client=self._client("files"), asset_id=asset_id, file_id=file_id
         )
 
-    def delete_asset_format(self, asset_id: str, format_id: str, *, immediately=UNSET):
+    def delete_asset_format(
+        self,
+        asset_id: str,
+        format_id: str,
+        *,
+        immediately=UNSET,
+        ignore_reindexing=UNSET,
+    ):
         "Delete asset's format (DELETE /v1/assets/{asset_id}/formats/{format_id}/)"
         from .files.api.assets import (
             delete_assets_by_asset_id_formats_by_format_id as _endpoint,
@@ -4109,6 +4741,7 @@ class Iconik:
             asset_id=asset_id,
             format_id=format_id,
             immediately=immediately,
+            ignore_reindexing=ignore_reindexing,
         )
 
     def delete_asset_format_archive(self, asset_id: str, format_id: str, *, body):
@@ -4210,7 +4843,7 @@ class Iconik:
         )
 
     def delete_asset_segment_attachment(
-        self, asset_id: str, segment_id: str, attachment_id: str
+        self, asset_id: str, segment_id: str, attachment_id: str, *, reindex=UNSET
     ):
         "Delete a segment's attachment (DELETE /v1/assets/{asset_id}/segments/{segment_id}/attachments/{attachment_id}/)"
         from .files.api.assets import (
@@ -4222,6 +4855,7 @@ class Iconik:
             asset_id=asset_id,
             segment_id=segment_id,
             attachment_id=attachment_id,
+            reindex=reindex,
         )
 
     def delete_asset_subtitle(self, asset_id: str, subtitle_id: str):
@@ -4260,7 +4894,7 @@ class Iconik:
         )
 
     def delete_asset_versions_all_file_sets(
-        self, asset_id: str, *, per_page=UNSET, last_id=UNSET
+        self, asset_id: str, *, keep_source=UNSET, immediately=UNSET
     ):
         "Delete asset's file sets (DELETE /v1/assets/{asset_id}/versions/all/file_sets/)"
         from .files.api.assets import (
@@ -4270,30 +4904,35 @@ class Iconik:
         return _endpoint.sync_detailed(
             client=self._client("files"),
             asset_id=asset_id,
-            per_page=per_page,
-            last_id=last_id,
+            keep_source=keep_source,
+            immediately=immediately,
         )
 
     def delete_asset_versions_all_files(self, asset_id: str):
-        "Delete asset's files entries by version (Not the actual file, use DELETE file_set for that) (DELETE /v1/assets/{asset_id}/versions/all/files/)"
+        "Delete asset's files entries for all versions (Not the actual file, use DELETE file_set) (DELETE /v1/assets/{asset_id}/versions/all/files/)"
         from .files.api.assets import (
             delete_assets_by_asset_id_versions_all_files as _endpoint,
         )
 
         return _endpoint.sync_detailed(client=self._client("files"), asset_id=asset_id)
 
-    def delete_asset_versions_all_formats(self, asset_id: str, *, immediately=UNSET):
+    def delete_asset_versions_all_formats(
+        self, asset_id: str, *, immediately=UNSET, ignore_reindexing=UNSET
+    ):
         "Delete asset's formats all versions (DELETE /v1/assets/{asset_id}/versions/all/formats/)"
         from .files.api.assets import (
             delete_assets_by_asset_id_versions_all_formats as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("files"), asset_id=asset_id, immediately=immediately
+            client=self._client("files"),
+            asset_id=asset_id,
+            immediately=immediately,
+            ignore_reindexing=ignore_reindexing,
         )
 
     def delete_asset_versions_all_keyframes(self, asset_id: str):
-        "Delete asset's keyframes all versions (DELETE /v1/assets/{asset_id}/versions/all/keyframes/)"
+        "Delete asset's keyframes for all versions (DELETE /v1/assets/{asset_id}/versions/all/keyframes/)"
         from .files.api.assets import (
             delete_assets_by_asset_id_versions_all_keyframes as _endpoint,
         )
@@ -4309,7 +4948,7 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("files"), asset_id=asset_id)
 
     def delete_asset_versions_all_subtitles(self, asset_id: str):
-        "Delete asset's subtitles all versions (DELETE /v1/assets/{asset_id}/versions/all/subtitles/)"
+        "Delete asset's subtitles for all versions (DELETE /v1/assets/{asset_id}/versions/all/subtitles/)"
         from .files.api.assets import (
             delete_assets_by_asset_id_versions_all_subtitles as _endpoint,
         )
@@ -4317,7 +4956,7 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("files"), asset_id=asset_id)
 
     def delete_asset_version_file_sets(
-        self, asset_id: str, version_id: str, *, per_page=UNSET, last_id=UNSET
+        self, asset_id: str, version_id: str, *, keep_source=UNSET, immediately=UNSET
     ):
         "Delete asset's file sets by version (DELETE /v1/assets/{asset_id}/versions/{version_id}/file_sets/)"
         from .files.api.assets import (
@@ -4328,8 +4967,8 @@ class Iconik:
             client=self._client("files"),
             asset_id=asset_id,
             version_id=version_id,
-            per_page=per_page,
-            last_id=last_id,
+            keep_source=keep_source,
+            immediately=immediately,
         )
 
     def delete_asset_version_files(self, asset_id: str, version_id: str):
@@ -4343,7 +4982,12 @@ class Iconik:
         )
 
     def delete_asset_version_formats(
-        self, asset_id: str, version_id: str, *, immediately=UNSET
+        self,
+        asset_id: str,
+        version_id: str,
+        *,
+        immediately=UNSET,
+        ignore_reindexing=UNSET,
     ):
         "Delete asset's formats by version (DELETE /v1/assets/{asset_id}/versions/{version_id}/formats/)"
         from .files.api.assets import (
@@ -4355,6 +4999,7 @@ class Iconik:
             asset_id=asset_id,
             version_id=version_id,
             immediately=immediately,
+            ignore_reindexing=ignore_reindexing,
         )
 
     def delete_asset_version_keyframes(
@@ -4393,7 +5038,12 @@ class Iconik:
         )
 
     def delete_collection_keyframe(
-        self, collection_id: str, keyframe_id: str, *, regenerate_keyframes=UNSET
+        self,
+        collection_id: str,
+        keyframe_id: str,
+        *,
+        regenerate_keyframes=UNSET,
+        update_collection=UNSET,
     ):
         "Delete collection's keyframe (DELETE /v1/collections/{collection_id}/keyframes/{keyframe_id}/)"
         from .files.api.collections import (
@@ -4405,6 +5055,7 @@ class Iconik:
             collection_id=collection_id,
             keyframe_id=keyframe_id,
             regenerate_keyframes=regenerate_keyframes,
+            update_collection=update_collection,
         )
 
     def delete_delete_queue_file_sets(self, *, body):
@@ -4488,7 +5139,12 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("files"), logo_id=logo_id)
 
     def delete_playlist_keyframe(
-        self, playlist_id: str, keyframe_id: str, *, regenerate_keyframes=UNSET
+        self,
+        playlist_id: str,
+        keyframe_id: str,
+        *,
+        regenerate_keyframes=UNSET,
+        update_playlist=UNSET,
     ):
         "Delete playlist's keyframe (DELETE /v1/playlists/{playlist_id}/keyframes/{keyframe_id}/)"
         from .files.api.playlists import (
@@ -4500,6 +5156,17 @@ class Iconik:
             playlist_id=playlist_id,
             keyframe_id=keyframe_id,
             regenerate_keyframes=regenerate_keyframes,
+            update_playlist=update_playlist,
+        )
+
+    def delete_search_criteria_storage_files(self, storage_id: str, *, body):
+        "Delete files from a particular storage from the results of a search (DELETE /v1/search_criteria/storages/{storage_id}/files/)"
+        from .files.api.search_criteria import (
+            delete_search_criteria_storages_by_storage_id_files as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("files"), storage_id=storage_id, body=body
         )
 
     def delete_storage_gateway_clusters_by_cluster(self, cluster_id: str):
@@ -4587,6 +5254,10 @@ class Iconik:
         status=UNSET,
         date_created=UNSET,
         date_modified=UNSET,
+        original_name=UNSET,
+        size=UNSET,
+        asset_id=UNSET,
+        format_id=UNSET,
     ):
         "DELETE files (with copies in different storages) from a storage folder, or a storage (DELETE /v1/storages/{storage_id}/files/)"
         from .files.api.storages import delete_storages_by_storage_id_files as _endpoint
@@ -4604,6 +5275,10 @@ class Iconik:
             status=status,
             date_created=date_created,
             date_modified=date_modified,
+            original_name=original_name,
+            size=size,
+            asset_id=asset_id,
+            format_id=format_id,
         )
 
     def delete_storage_gateway_event(self, storage_id: str, event_id: str):
@@ -4726,7 +5401,13 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("files"))
 
     def get_asset_file_sets(
-        self, asset_id: str, *, per_page=UNSET, last_id=UNSET, file_count=UNSET
+        self,
+        asset_id: str,
+        *,
+        per_page=UNSET,
+        last_id=UNSET,
+        file_count=UNSET,
+        skip_archived=UNSET,
     ):
         "Get all asset's file sets (GET /v1/assets/{asset_id}/file_sets/)"
         from .files.api.assets import get_assets_by_asset_id_file_sets as _endpoint
@@ -4737,6 +5418,7 @@ class Iconik:
             per_page=per_page,
             last_id=last_id,
             file_count=file_count,
+            skip_archived=skip_archived,
         )
 
     def get_asset_file_set(self, asset_id: str, file_set_id: str):
@@ -4782,6 +5464,7 @@ class Iconik:
         generate_signed_url=UNSET,
         content_disposition=UNSET,
         last_id=UNSET,
+        fields=UNSET,
     ):
         "Get all asset's files (GET /v1/assets/{asset_id}/files/)"
         from .files.api.assets import get_assets_by_asset_id_files as _endpoint
@@ -4793,6 +5476,7 @@ class Iconik:
             generate_signed_url=generate_signed_url,
             content_disposition=content_disposition,
             last_id=last_id,
+            fields=fields,
         )
 
     def get_asset_file(
@@ -4828,6 +5512,39 @@ class Iconik:
 
         return _endpoint.sync_detailed(
             client=self._client("files"), asset_id=asset_id, file_id=file_id
+        )
+
+    def get_asset_file_imgproxy_url(
+        self,
+        asset_id: str,
+        file_id: str,
+        *,
+        rs=UNSET,
+        w=UNSET,
+        h=UNSET,
+        q=UNSET,
+        f=UNSET,
+        g=UNSET,
+        att=UNSET,
+        fn=UNSET,
+    ):
+        "Get an imgproxy URL for an asset's file (GET /v1/assets/{asset_id}/files/{file_id}/imgproxy_url/)"
+        from .files.api.assets import (
+            get_assets_by_asset_id_files_by_file_id_imgproxy_url as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("files"),
+            asset_id=asset_id,
+            file_id=file_id,
+            rs=rs,
+            w=w,
+            h=h,
+            q=q,
+            f=f,
+            g=g,
+            att=att,
+            fn=fn,
         )
 
     def get_asset_file_isg_handler_url(self, asset_id: str, file_id: str):
@@ -4899,6 +5616,7 @@ class Iconik:
         per_page=UNSET,
         last_id=UNSET,
         include_all_versions=UNSET,
+        fields=UNSET,
     ):
         "Get all asset's formats (GET /v1/assets/{asset_id}/formats/)"
         from .files.api.assets import get_assets_by_asset_id_formats as _endpoint
@@ -4909,6 +5627,7 @@ class Iconik:
             per_page=per_page,
             last_id=last_id,
             include_all_versions=include_all_versions,
+            fields=fields,
         )
 
     def get_asset_format(self, asset_id: str, format_id: str):
@@ -4963,7 +5682,7 @@ class Iconik:
         )
 
     def get_asset_format_file_sets_sources(self, asset_id: str, format_id: str):
-        "Get all file sets with matching format and storage method (GET /v1/assets/{asset_id}/formats/{format_id}/file_sets/sources/)"
+        "Get all file sets with matching format (GET /v1/assets/{asset_id}/formats/{format_id}/file_sets/sources/)"
         from .files.api.assets import (
             get_assets_by_asset_id_formats_by_format_id_file_sets_sources as _endpoint,
         )
@@ -5019,6 +5738,7 @@ class Iconik:
         content_disposition=UNSET,
         last_id=UNSET,
         include_all_versions=UNSET,
+        fields=UNSET,
     ):
         "Get all asset's keyframes (GET /v1/assets/{asset_id}/keyframes/)"
         from .files.api.assets import get_assets_by_asset_id_keyframes as _endpoint
@@ -5031,6 +5751,7 @@ class Iconik:
             content_disposition=content_disposition,
             last_id=last_id,
             include_all_versions=include_all_versions,
+            fields=fields,
         )
 
     def get_asset_keyframe(
@@ -5040,8 +5761,9 @@ class Iconik:
         *,
         content_disposition=UNSET,
         content_type=UNSET,
+        generate_signed_post_url=UNSET,
     ):
-        "Get asset's proxy (GET /v1/assets/{asset_id}/keyframes/{keyframe_id}/)"
+        "Get asset's keyframe by ID (GET /v1/assets/{asset_id}/keyframes/{keyframe_id}/)"
         from .files.api.assets import (
             get_assets_by_asset_id_keyframes_by_keyframe_id as _endpoint,
         )
@@ -5052,6 +5774,7 @@ class Iconik:
             keyframe_id=keyframe_id,
             content_disposition=content_disposition,
             content_type=content_type,
+            generate_signed_post_url=generate_signed_post_url,
         )
 
     def get_asset_proxies(
@@ -5086,6 +5809,7 @@ class Iconik:
         *,
         content_disposition=UNSET,
         content_type=UNSET,
+        generate_signed_post_url=UNSET,
     ):
         "Get asset's proxy (GET /v1/assets/{asset_id}/proxies/{proxy_id}/)"
         from .files.api.assets import (
@@ -5098,6 +5822,7 @@ class Iconik:
             proxy_id=proxy_id,
             content_disposition=content_disposition,
             content_type=content_type,
+            generate_signed_post_url=generate_signed_post_url,
         )
 
     def get_asset_proxy_download_url(self, asset_id: str, proxy_id: str):
@@ -5108,6 +5833,39 @@ class Iconik:
 
         return _endpoint.sync_detailed(
             client=self._client("files"), asset_id=asset_id, proxy_id=proxy_id
+        )
+
+    def get_asset_proxy_imgproxy_url(
+        self,
+        asset_id: str,
+        proxy_id: str,
+        *,
+        rs=UNSET,
+        w=UNSET,
+        h=UNSET,
+        q=UNSET,
+        f=UNSET,
+        g=UNSET,
+        att=UNSET,
+        fn=UNSET,
+    ):
+        "Get an imgproxy URL for an asset's proxy (GET /v1/assets/{asset_id}/proxies/{proxy_id}/imgproxy_url/)"
+        from .files.api.assets import (
+            get_assets_by_asset_id_proxies_by_proxy_id_imgproxy_url as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("files"),
+            asset_id=asset_id,
+            proxy_id=proxy_id,
+            rs=rs,
+            w=w,
+            h=h,
+            q=q,
+            f=f,
+            g=g,
+            att=att,
+            fn=fn,
         )
 
     def get_asset_proxy_multipart_url(
@@ -5167,6 +5925,7 @@ class Iconik:
         generate_signed_url=UNSET,
         content_disposition=UNSET,
         last_id=UNSET,
+        fields=UNSET,
     ):
         "Get all attachments for a segment (GET /v1/assets/{asset_id}/segments/{segment_id}/attachments/)"
         from .files.api.assets import (
@@ -5181,6 +5940,7 @@ class Iconik:
             generate_signed_url=generate_signed_url,
             content_disposition=content_disposition,
             last_id=last_id,
+            fields=fields,
         )
 
     def get_asset_segment_attachment(
@@ -5190,7 +5950,6 @@ class Iconik:
         attachment_id: str,
         *,
         content_disposition=UNSET,
-        content_type=UNSET,
     ):
         "Get a segment's attachment (GET /v1/assets/{asset_id}/segments/{segment_id}/attachments/{attachment_id}/)"
         from .files.api.assets import (
@@ -5203,7 +5962,6 @@ class Iconik:
             segment_id=segment_id,
             attachment_id=attachment_id,
             content_disposition=content_disposition,
-            content_type=content_type,
         )
 
     def get_asset_subtitles(self, asset_id: str, *, per_page=UNSET, last_id=UNSET):
@@ -5248,7 +6006,7 @@ class Iconik:
         )
 
     def get_asset_subtitle(self, asset_id: str, subtitle_id: str):
-        "Get asset's subtitle for a language (GET /v1/assets/{asset_id}/subtitles/{subtitle_id}/)"
+        "Get asset's subtitle (GET /v1/assets/{asset_id}/subtitles/{subtitle_id}/)"
         from .files.api.assets import (
             get_assets_by_asset_id_subtitles_by_subtitle_id as _endpoint,
         )
@@ -5280,6 +6038,7 @@ class Iconik:
         per_page=UNSET,
         last_id=UNSET,
         file_count=UNSET,
+        skip_archived=UNSET,
     ):
         "Get all asset's file sets by version (GET /v1/assets/{asset_id}/versions/{version_id}/file_sets/)"
         from .files.api.assets import (
@@ -5293,6 +6052,7 @@ class Iconik:
             per_page=per_page,
             last_id=last_id,
             file_count=file_count,
+            skip_archived=skip_archived,
         )
 
     def get_asset_version_files(
@@ -5304,6 +6064,7 @@ class Iconik:
         generate_signed_url=UNSET,
         content_disposition=UNSET,
         last_id=UNSET,
+        fields=UNSET,
     ):
         "Get all asset's files by version (GET /v1/assets/{asset_id}/versions/{version_id}/files/)"
         from .files.api.assets import (
@@ -5318,10 +6079,17 @@ class Iconik:
             generate_signed_url=generate_signed_url,
             content_disposition=content_disposition,
             last_id=last_id,
+            fields=fields,
         )
 
     def get_asset_version_formats(
-        self, asset_id: str, version_id: str, *, per_page=UNSET, last_id=UNSET
+        self,
+        asset_id: str,
+        version_id: str,
+        *,
+        per_page=UNSET,
+        last_id=UNSET,
+        fields=UNSET,
     ):
         "Get all asset's formats by version (GET /v1/assets/{asset_id}/versions/{version_id}/formats/)"
         from .files.api.assets import (
@@ -5334,6 +6102,7 @@ class Iconik:
             version_id=version_id,
             per_page=per_page,
             last_id=last_id,
+            fields=fields,
         )
 
     def get_asset_version_keyframes(
@@ -5345,6 +6114,7 @@ class Iconik:
         generate_signed_url=UNSET,
         content_disposition=UNSET,
         last_id=UNSET,
+        fields=UNSET,
     ):
         "Get all asset's keyframes by version (GET /v1/assets/{asset_id}/versions/{version_id}/keyframes/)"
         from .files.api.assets import (
@@ -5359,6 +6129,7 @@ class Iconik:
             generate_signed_url=generate_signed_url,
             content_disposition=content_disposition,
             last_id=last_id,
+            fields=fields,
         )
 
     def get_asset_version_proxies(
@@ -5502,7 +6273,7 @@ class Iconik:
         )
 
     def get_collection_keyframe(self, collection_id: str, keyframe_id: str):
-        "Get collection's proxy (GET /v1/collections/{collection_id}/keyframes/{keyframe_id}/)"
+        "Get collection's keyframe (GET /v1/collections/{collection_id}/keyframes/{keyframe_id}/)"
         from .files.api.collections import (
             get_collections_by_collection_id_keyframes_by_keyframe_id as _endpoint,
         )
@@ -5544,7 +6315,14 @@ class Iconik:
         )
 
     def get_export_locations(
-        self, *, query=UNSET, ids=UNSET, per_page=UNSET, last_id=UNSET, sort=UNSET
+        self,
+        *,
+        query=UNSET,
+        ids=UNSET,
+        per_page=UNSET,
+        last_id=UNSET,
+        sort=UNSET,
+        page=UNSET,
     ):
         "Get all export_locations (GET /v1/export_locations/)"
         from .files.api.export_locations import get_export_locations as _endpoint
@@ -5556,6 +6334,7 @@ class Iconik:
             per_page=per_page,
             last_id=last_id,
             sort=sort,
+            page=page,
         )
 
     def get_export_location(self, export_location_id: str):
@@ -5602,11 +6381,15 @@ class Iconik:
             last_id=last_id,
         )
 
-    def get_logo(self, logo_id: str):
+    def get_logo(self, logo_id: str, *, generate_signed_url=UNSET):
         "Returns a particular logo by id (GET /v1/logos/{logo_id}/)"
         from .files.api.logos import get_logos_by_logo_id as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("files"), logo_id=logo_id)
+        return _endpoint.sync_detailed(
+            client=self._client("files"),
+            logo_id=logo_id,
+            generate_signed_url=generate_signed_url,
+        )
 
     def get_playlist_keyframes(
         self,
@@ -5680,7 +6463,12 @@ class Iconik:
         )
 
     def get_storage_gateway_clusters_by_cluster(
-        self, cluster_id: str, *, view_nodes=UNSET, view_stats=UNSET
+        self,
+        cluster_id: str,
+        *,
+        view_nodes=UNSET,
+        view_stats=UNSET,
+        get_connection_uri=UNSET,
     ):
         "Get a specific storage gateway cluster (GET /v1/storage_gateway_clusters/{cluster_id}/)"
         from .files.api.storage_gateway_clusters import (
@@ -5692,6 +6480,7 @@ class Iconik:
             cluster_id=cluster_id,
             view_nodes=view_nodes,
             view_stats=view_stats,
+            get_connection_uri=get_connection_uri,
         )
 
     def get_storage_gateways(
@@ -5855,6 +6644,11 @@ class Iconik:
         status=UNSET,
         date_created=UNSET,
         date_modified=UNSET,
+        original_name=UNSET,
+        size=UNSET,
+        asset_id=UNSET,
+        format_id=UNSET,
+        include_parent_statuses=UNSET,
     ):
         "Get files in a storage folder, or all files on a storage (GET /v1/storages/{storage_id}/files/)"
         from .files.api.storages import get_storages_by_storage_id_files as _endpoint
@@ -5877,6 +6671,11 @@ class Iconik:
             status=status,
             date_created=date_created,
             date_modified=date_modified,
+            original_name=original_name,
+            size=size,
+            asset_id=asset_id,
+            format_id=format_id,
+            include_parent_statuses=include_parent_statuses,
         )
 
     def get_storage_gateway_events(self, storage_id: str, *, last_id=UNSET):
@@ -5997,6 +6796,20 @@ class Iconik:
 
         return _endpoint.sync_detailed(
             client=self._client("files"), storage_id=storage_id
+        )
+
+    def get_storages_dropbox_oauth(self):
+        "Get the parameters needed to start a Dropbox authorization (GET /v1/storages/dropbox/oauth/)"
+        from .files.api.storages import get_storages_dropbox_oauth as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("files"))
+
+    def get_storages_dropbox_webhook(self, *, challenge):
+        "Echo the Dropbox webhook verification challenge (GET /v1/storages/dropbox/webhook/)"
+        from .files.api.storages import get_storages_dropbox_webhook as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("files", ()), challenge=challenge
         )
 
     def get_storages_isg_latest_version(self):
@@ -6311,12 +7124,15 @@ class Iconik:
             body=body,
         )
 
-    def patch_storage(self, storage_id: str, *, body):
+    def patch_storage(self, storage_id: str, *, body, send_storage_gateway_event=UNSET):
         "Update storage (PATCH /v1/storages/{storage_id}/)"
         from .files.api.storages import patch_storages_by_storage_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("files"), storage_id=storage_id, body=body
+            client=self._client("files"),
+            storage_id=storage_id,
+            body=body,
+            send_storage_gateway_event=send_storage_gateway_event,
         )
 
     def patch_storage_files(self, storage_id: str, *, body):
@@ -6715,7 +7531,7 @@ class Iconik:
         body,
         allow_host_transfer=UNSET,
     ):
-        "Transfer formats file sets to another storage. (POST /v2/assets/{asset_id}/formats/{format_id}/storages/{storage_id}/)"
+        "Transfer format's file sets to another storage. (POST /v2/assets/{asset_id}/formats/{format_id}/storages/{storage_id}/)"
         from .files.api.assets import (
             post_assets_by_asset_id_formats_by_format_id_storages_by_storage_id as _endpoint,
         )
@@ -6874,7 +7690,7 @@ class Iconik:
         )
 
     def post_asset_subtitles(self, asset_id: str, *, body):
-        "Create subtitle proxy and associate to asset (POST /v1/assets/{asset_id}/subtitles/)"
+        "Create subtitle and associate to asset (POST /v1/assets/{asset_id}/subtitles/)"
         from .files.api.assets import post_assets_by_asset_id_subtitles as _endpoint
 
         return _endpoint.sync_detailed(
@@ -6960,7 +7776,7 @@ class Iconik:
         )
 
     def post_collections_bulk_archive_v2(self, *, body, allow_host_transfer=UNSET):
-        "Archive multiple assets to a storage. (POST /v2/collections/bulk/archive/)"
+        "Archive multiple collections to a storage. (POST /v2/collections/bulk/archive/)"
         from .files.api.collections import post_collections_bulk_archive as _endpoint
 
         return _endpoint.sync_detailed(
@@ -7026,7 +7842,7 @@ class Iconik:
         )
 
     def post_collection_keyframes_copy(self, collection_id: str, *, body):
-        "Copy collection keyframe to another collection (POST /v1/collections/{collection_id}/keyframes/copy/)"
+        "Copy keyframes from another collection to this collection (POST /v1/collections/{collection_id}/keyframes/copy/)"
         from .files.api.collections import (
             post_collections_by_collection_id_keyframes_copy as _endpoint,
         )
@@ -7140,7 +7956,7 @@ class Iconik:
         )
 
     def post_export_location_reindex(self, export_location_id: str, *, body):
-        "Trigger reindexing of a export location (POST /v1/export_locations/{export_location_id}/reindex/)"
+        "Trigger reindexing of an export location (POST /v1/export_locations/{export_location_id}/reindex/)"
         from .files.api.export_locations import (
             post_export_locations_by_export_location_id_reindex as _endpoint,
         )
@@ -7200,7 +8016,7 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("files"), body=body)
 
     def post_format_storage(self, format_id: str, storage_id: str, *, body):
-        "Queue copying of a formats file sets with files from one storage to another (POST /v1/formats/{format_id}/storages/{storage_id}/)"
+        "Queue copying of a format's file sets with files from one storage to another (POST /v1/formats/{format_id}/storages/{storage_id}/)"
         from .files.api.formats import (
             post_formats_by_format_id_storages_by_storage_id as _endpoint,
         )
@@ -7259,7 +8075,7 @@ class Iconik:
         )
 
     def post_saved_searches_bulk_archive_v2(self, *, body, allow_host_transfer=UNSET):
-        "Transfer multiple objects. (POST /v2/saved_searches/bulk/archive/)"
+        "Archive multiple saved searches to a storage. (POST /v2/saved_searches/bulk/archive/)"
         from .files.api.saved_searches import (
             post_saved_searches_bulk_archive as _endpoint,
         )
@@ -7303,6 +8119,59 @@ class Iconik:
         "Transfer multiple objects. (POST /v2/saved_searches/storages/{storage_id}/bulk/transfer/)"
         from .files.api.saved_searches import (
             post_saved_searches_storages_by_storage_id_bulk_transfer as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("files"),
+            storage_id=storage_id,
+            body=body,
+            allow_host_transfer=allow_host_transfer,
+        )
+
+    def post_search_criteria_assets_bulk_keyframes(self, *, body):
+        "Create a transcode job for proxy and keyframes generation of the results of a search (POST /v1/search_criteria/assets/bulk/keyframes/)"
+        from .files.api.search_criteria import (
+            post_search_criteria_assets_bulk_keyframes as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("files"), body=body)
+
+    def post_search_criteria_formats_archive_bulk_by_format_name(
+        self, format_name: str, *, body, allow_host_transfer=UNSET
+    ):
+        "Queue bulk archiving of the results of a search (POST /v1/search_criteria/formats/{format_name}/archive/bulk/)"
+        from .files.api.search_criteria import (
+            post_search_criteria_formats_by_format_name_archive_bulk as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("files"),
+            format_name=format_name,
+            body=body,
+            allow_host_transfer=allow_host_transfer,
+        )
+
+    def post_search_criteria_formats_restore_bulk_by_format_name(
+        self, format_name: str, *, body, allow_host_transfer=UNSET
+    ):
+        "Queue bulk restore of the previously archived results of a search (POST /v1/search_criteria/formats/{format_name}/restore/bulk/)"
+        from .files.api.search_criteria import (
+            post_search_criteria_formats_by_format_name_restore_bulk as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("files"),
+            format_name=format_name,
+            body=body,
+            allow_host_transfer=allow_host_transfer,
+        )
+
+    def post_search_criteria_storage_bulk(
+        self, storage_id: str, *, body, allow_host_transfer=UNSET
+    ):
+        "Queue copying of files of the results of a search from current storage to specified one (POST /v1/search_criteria/storages/{storage_id}/bulk/)"
+        from .files.api.search_criteria import (
+            post_search_criteria_storages_by_storage_id_bulk as _endpoint,
         )
 
         return _endpoint.sync_detailed(
@@ -7407,7 +8276,7 @@ class Iconik:
         )
 
     def post_storage_files_reindex(self, storage_id: str, *, body):
-        "Trigger reindexing of all files (POST /v1/storages/{storage_id}/files/reindex/)"
+        "Trigger reindexing of all files on a storage (POST /v1/storages/{storage_id}/files/reindex/)"
         from .files.api.storages import (
             post_storages_by_storage_id_files_reindex as _endpoint,
         )
@@ -7460,6 +8329,14 @@ class Iconik:
             client=self._client("files"), storage_id=storage_id, body=body
         )
 
+    def post_storages_dropbox_webhook(self, *, x_dropbox_signature):
+        "Receive a Dropbox change notification (POST /v1/storages/dropbox/webhook/)"
+        from .files.api.storages import post_storages_dropbox_webhook as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("files", ()), x_dropbox_signature=x_dropbox_signature
+        )
+
     def post_storages_files_reindex(self, *, body):
         "Trigger reindexing of all files (POST /v1/storages/files/reindex/)"
         from .files.api.storages import post_storages_files_reindex as _endpoint
@@ -7498,14 +8375,14 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("files"), body=body)
 
-    def post_transcoder_logs(self, transcoder_id: str, *, filename):
+    def post_transcoder_logs(self, transcoder_id: str, *, body):
         "Upload transcoder logs (POST /v1/transcoders/{transcoder_id}/logs/)"
         from .files.api.transcoders import (
             post_transcoders_by_transcoder_id_logs as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("files"), transcoder_id=transcoder_id, filename=filename
+            client=self._client("files"), transcoder_id=transcoder_id, body=body
         )
 
     def post_transcoder_reindex(self, transcoder_id: str, *, body):
@@ -7519,7 +8396,7 @@ class Iconik:
         )
 
     def post_transfer_urls(self, transfer_id: str):
-        "Generates a url for direct file downloads (for IGSs) (POST /v1/transfers/{transfer_id}/urls/)"
+        "Generates a url for direct file downloads (for ISGs) (POST /v1/transfers/{transfer_id}/urls/)"
         from .files.api.transfers import post_transfers_by_transfer_id_urls as _endpoint
 
         return _endpoint.sync_detailed(
@@ -7562,7 +8439,7 @@ class Iconik:
         )
 
     def put_asset_file_set_restore(self, asset_id: str, file_set_id: str):
-        "Restore delete asset's file set (PUT /v1/assets/{asset_id}/file_sets/{file_set_id}/restore/)"
+        "Restore deleted asset's file set (PUT /v1/assets/{asset_id}/file_sets/{file_set_id}/restore/)"
         from .files.api.assets import (
             put_assets_by_asset_id_file_sets_by_file_set_id_restore as _endpoint,
         )
@@ -7598,7 +8475,7 @@ class Iconik:
         )
 
     def put_asset_format_component(
-        self, asset_id: str, format_id: str, component_id: str
+        self, asset_id: str, format_id: str, component_id: str, *, body
     ):
         "Update a component in a format (PUT /v1/assets/{asset_id}/formats/{format_id}/components/{component_id}/)"
         from .files.api.assets import (
@@ -7610,6 +8487,7 @@ class Iconik:
             asset_id=asset_id,
             format_id=format_id,
             component_id=component_id,
+            body=body,
         )
 
     def put_asset_format_restore(self, asset_id: str, format_id: str):
@@ -7746,6 +8624,14 @@ class Iconik:
             body=body,
         )
 
+    def put_multipart_gcs_compose(self, *, body, token):
+        "Compose the parts of a GCS parallel upload into a single object. (PUT /v1/multipart/gcs/compose/)"
+        from .files.api.multipart import put_multipart_gcs_compose as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("files", ()), body=body, token=token
+        )
+
     def put_playlist_keyframe(self, playlist_id: str, keyframe_id: str, *, body):
         "Update keyframe information (PUT /v1/playlists/{playlist_id}/keyframes/{keyframe_id}/)"
         from .files.api.playlists import (
@@ -7781,12 +8667,15 @@ class Iconik:
             body=body,
         )
 
-    def put_storage(self, storage_id: str, *, body):
+    def put_storage(self, storage_id: str, *, body, send_storage_gateway_event=UNSET):
         "Update storage (PUT /v1/storages/{storage_id}/)"
         from .files.api.storages import put_storages_by_storage_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("files"), storage_id=storage_id, body=body
+            client=self._client("files"),
+            storage_id=storage_id,
+            body=body,
+            send_storage_gateway_event=send_storage_gateway_event,
         )
 
     def put_storage_files(self, storage_id: str, *, body):
@@ -7828,7 +8717,7 @@ class Iconik:
         )
 
     def put_storage_transcoder(self, storage_id: str, transcoder_id: str):
-        "Create a new transcoder for storage (PUT /v1/storages/{storage_id}/transcoders/{transcoder_id}/)"
+        "Add a transcoder to storage (PUT /v1/storages/{storage_id}/transcoders/{transcoder_id}/)"
         from .files.api.storages import (
             put_storages_by_storage_id_transcoders_by_transcoder_id as _endpoint,
         )
@@ -8157,7 +9046,7 @@ class Iconik:
         *,
         reencode_values_to_string=UNSET,
     ):
-        "Get object metadata by object type, object ID, version ID and view ID (GET /v1/assets/{asset_id}/versions/{version_id}/views/{view_id}/)"
+        "Get asset metadata by asset ID, version ID and view ID (GET /v1/assets/{asset_id}/versions/{version_id}/views/{view_id}/)"
         from .metadata.api.assets import (
             get_assets_by_asset_id_versions_by_version_id_views_by_view_id as _endpoint,
         )
@@ -8446,19 +9335,32 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("metadata"), body=body)
 
-    def post_view_reindex_metadata(self, view_id: str, *, body):
+    def post_view_reindex_metadata(
+        self, view_id: str, *, body, low_priority_indexing=UNSET, dc_sync=UNSET
+    ):
         "Reindex metadata views (POST /v1/views/{view_id}/reindex/)"
         from .metadata.api.views import post_views_by_view_id_reindex as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("metadata"), view_id=view_id, body=body
+            client=self._client("metadata"),
+            view_id=view_id,
+            body=body,
+            low_priority_indexing=low_priority_indexing,
+            dc_sync=dc_sync,
         )
 
-    def post_views_reindex_metadata(self, *, body):
+    def post_views_reindex_metadata(
+        self, *, body, low_priority_indexing=UNSET, dc_sync=UNSET
+    ):
         "Reindex all metadata views for the current domain (POST /v1/views/reindex/)"
         from .metadata.api.views import post_views_reindex as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("metadata"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("metadata"),
+            body=body,
+            low_priority_indexing=low_priority_indexing,
+            dc_sync=dc_sync,
+        )
 
     def put_asset_object_view_metadata(
         self,
@@ -8493,6 +9395,7 @@ class Iconik:
         body,
         check_if_subclip=UNSET,
         ignore_unchanged=UNSET,
+        ignore_reindexing=UNSET,
     ):
         "Edit metadata values directly without a view. Admin access required. (PUT /v1/{object_type}/{object_id}/)"
         from .metadata.api.object_type import (
@@ -8506,6 +9409,7 @@ class Iconik:
             body=body,
             check_if_subclip=check_if_subclip,
             ignore_unchanged=ignore_unchanged,
+            ignore_reindexing=ignore_reindexing,
         )
 
     def put_object_metadata(
@@ -8693,6 +9597,16 @@ class Iconik:
             client=self._client("metadata"), field_name=field_name, body=body
         )
 
+    def put_search_criteria_content_view_metadata(self, view_id: str, *, body):
+        "Edit view metadata values for the results of a search. (PUT /v1/search_criteria/content/views/{view_id}/)"
+        from .metadata.api.search_criteria import (
+            put_search_criteria_content_views_by_view_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("metadata"), view_id=view_id, body=body
+        )
+
     def put_view_metadata(self, view_id: str, *, body):
         "Update view (PUT /v1/views/{view_id}/)"
         from .metadata.api.views import put_views_by_view_id as _endpoint
@@ -8743,7 +9657,7 @@ class Iconik:
         )
 
     def delete_face_recognition_person_bulk(self, person_id: str, *, body):
-        "Delete a persons's instances in bulk (DELETE /v1/face_recognition/persons/{person_id}/bulk/)"
+        "Delete a person's instances in bulk (DELETE /v1/face_recognition/persons/{person_id}/bulk/)"
         from .ml.api.face_recognition import (
             delete_face_recognition_persons_by_person_id_bulk as _endpoint,
         )
@@ -8767,6 +9681,49 @@ class Iconik:
             fetch_image_url=fetch_image_url,
         )
 
+    def get_face_recognition_cleanup_runs(self, *, page=UNSET, per_page=UNSET):
+        "List the persons clean-up runs of the domain, newest first (GET /v1/face_recognition/cleanup/runs/)"
+        from .ml.api.face_recognition import (
+            get_face_recognition_cleanup_runs as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), page=page, per_page=per_page
+        )
+
+    def get_face_recognition_cleanup_run(self, run_id: str):
+        "One persons clean-up run with its counts and metrics (GET /v1/face_recognition/cleanup/runs/{run_id}/)"
+        from .ml.api.face_recognition import (
+            get_face_recognition_cleanup_runs_by_run_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("ml"), run_id=run_id)
+
+    def get_face_recognition_cleanup_run_findings(
+        self,
+        run_id: str,
+        *,
+        kind=UNSET,
+        action=UNSET,
+        person_id=UNSET,
+        page=UNSET,
+        per_page=UNSET,
+    ):
+        "List the findings of a persons clean-up run (GET /v1/face_recognition/cleanup/runs/{run_id}/findings/)"
+        from .ml.api.face_recognition import (
+            get_face_recognition_cleanup_runs_by_run_id_findings as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"),
+            run_id=run_id,
+            kind=kind,
+            action=action,
+            person_id=person_id,
+            page=page,
+            per_page=per_page,
+        )
+
     def get_face_recognition_persons(
         self,
         *,
@@ -8779,6 +9736,7 @@ class Iconik:
         name=UNSET,
         status_in=UNSET,
         has_name=UNSET,
+        ids=UNSET,
     ):
         "Get all persons (GET /v1/face_recognition/persons/)"
         from .ml.api.face_recognition import get_face_recognition_persons as _endpoint
@@ -8794,6 +9752,7 @@ class Iconik:
             name=name,
             status_in=status_in,
             has_name=has_name,
+            ids=ids,
         )
 
     def get_face_recognition_person(self, person_id: str):
@@ -8803,6 +9762,39 @@ class Iconik:
         )
 
         return _endpoint.sync_detailed(client=self._client("ml"), person_id=person_id)
+
+    def get_face_recognition_person_cleanup_decisions(self, person_id: str):
+        "The review decisions recorded for a person (GET /v1/face_recognition/persons/{person_id}/cleanup/decisions/)"
+        from .ml.api.face_recognition import (
+            get_face_recognition_persons_by_person_id_cleanup_decisions as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("ml"), person_id=person_id)
+
+    def get_face_recognition_person_cleanup_findings(
+        self,
+        person_id: str,
+        *,
+        run_id=UNSET,
+        kind=UNSET,
+        action=UNSET,
+        page=UNSET,
+        per_page=UNSET,
+    ):
+        "List the clean-up findings about a person, newest run first (GET /v1/face_recognition/persons/{person_id}/cleanup/findings/)"
+        from .ml.api.face_recognition import (
+            get_face_recognition_persons_by_person_id_cleanup_findings as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"),
+            person_id=person_id,
+            run_id=run_id,
+            kind=kind,
+            action=action,
+            page=page,
+            per_page=per_page,
+        )
 
     def get_face_recognition_person_face_image_url(
         self, person_id: str, face_id: str, *, storage_id=UNSET
@@ -8827,6 +9819,8 @@ class Iconik:
         page=UNSET,
         include_admin_details=UNSET,
         use_instance_as_main_face=UNSET,
+        status=UNSET,
+        sort=UNSET,
     ):
         "List all person_id instances across assets versions (GET /v1/face_recognition/persons/{person_id}/versions/)"
         from .ml.api.face_recognition import (
@@ -8840,7 +9834,50 @@ class Iconik:
             page=page,
             include_admin_details=include_admin_details,
             use_instance_as_main_face=use_instance_as_main_face,
+            status=status,
+            sort=sort,
         )
+
+    def get_metadata_filling_asset_version_state(self, asset_id: str, version_id: str):
+        "Get whether the caller can trigger metadata filling for an asset version (GET /v1/metadata_filling/assets/{asset_id}/versions/{version_id}/state/)"
+        from .ml.api.metadata_filling import (
+            get_metadata_filling_assets_by_asset_id_versions_by_version_id_state as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), asset_id=asset_id, version_id=version_id
+        )
+
+    def get_metadata_filling_playground_run(self, run_id: str):
+        "Fetch the status and generated values of an AI metadata playground run (GET /v1/metadata_filling/playground/runs/{run_id}/)"
+        from .ml.api.metadata_filling import (
+            get_metadata_filling_playground_runs_by_run_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("ml"), run_id=run_id)
+
+    def get_metadata_filling_proposals_asset_version(
+        self, asset_id: str, version_id: str, *, user_id
+    ):
+        "Fetch the caller's PENDING_USER LLM proposal for an asset version (GET /v1/metadata_filling/proposals/assets/{asset_id}/versions/{version_id}/)"
+        from .ml.api.metadata_filling import (
+            get_metadata_filling_proposals_assets_by_asset_id_versions_by_version_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"),
+            asset_id=asset_id,
+            version_id=version_id,
+            user_id=user_id,
+        )
+
+    def get_metadata_filling_proposals_by_job(self, job_id: str):
+        "Fetch the LLM-generated metadata proposal for a completed sub-job (GET /v1/metadata_filling/proposals/{job_id}/)"
+        from .ml.api.metadata_filling import (
+            get_metadata_filling_proposals_by_job_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("ml"), job_id=job_id)
 
     def patch_face_recognition_person(self, person_id: str, *, body):
         "Update an existing person (PATCH /v1/face_recognition/persons/{person_id}/)"
@@ -8860,23 +9897,46 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("ml"), body=body)
 
-    def post_face_recognition_embedding_reindex(self, embedding_id: str, *, body):
+    def post_face_recognition_cleanup_findings_dismiss_by_run_by_kind_by_finding(
+        self, run_id: str, kind: str, finding_id: str
+    ):
+        "Dismiss a clean-up finding without acting on it (POST /v1/face_recognition/cleanup/findings/{run_id}/{kind}/{finding_id}/dismiss/)"
+        from .ml.api.face_recognition import (
+            post_face_recognition_cleanup_findings_by_run_id_by_kind_by_finding_id_dismiss as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), run_id=run_id, kind=kind, finding_id=finding_id
+        )
+
+    def post_face_recognition_embedding_reindex(
+        self, embedding_id: str, *, body, low_priority_indexing=UNSET
+    ):
         "Reindex embedding (POST /v1/face_recognition/embeddings/{embedding_id}/reindex/)"
         from .ml.api.face_recognition import (
             post_face_recognition_embeddings_by_embedding_id_reindex as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("ml"), embedding_id=embedding_id, body=body
+            client=self._client("ml"),
+            embedding_id=embedding_id,
+            body=body,
+            low_priority_indexing=low_priority_indexing,
         )
 
-    def post_face_recognition_embeddings_reindex(self, *, body=UNSET):
+    def post_face_recognition_embeddings_reindex(
+        self, *, body=UNSET, low_priority_indexing=UNSET
+    ):
         "Trigger reindexing of all embeddings (POST /v1/face_recognition/embeddings/reindex/)"
         from .ml.api.face_recognition import (
             post_face_recognition_embeddings_reindex as _endpoint,
         )
 
-        return _endpoint.sync_detailed(client=self._client("ml"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("ml"),
+            body=body,
+            low_priority_indexing=low_priority_indexing,
+        )
 
     def post_face_recognition_extract_asset_version(
         self,
@@ -8936,6 +9996,66 @@ class Iconik:
             asset_id=asset_id,
             version_id=version_id,
             use_instance_as_main_face=use_instance_as_main_face,
+        )
+
+    def post_face_recognition_person_cleanup_decisions_different_people(
+        self, person_id: str, *, body
+    ):
+        "Decide that two persons are different humans: the pair is never proposed again (POST /v1/face_recognition/persons/{person_id}/cleanup/decisions/different_people/)"
+        from .ml.api.face_recognition import (
+            post_face_recognition_persons_by_person_id_cleanup_decisions_different_people as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), person_id=person_id, body=body
+        )
+
+    def post_face_recognition_person_cleanup_decisions_faces(
+        self, person_id: str, *, body
+    ):
+        "Demote faces of a person to LOW_CONFIDENCE or confirm them, from a clean-up finding (POST /v1/face_recognition/persons/{person_id}/cleanup/decisions/faces/)"
+        from .ml.api.face_recognition import (
+            post_face_recognition_persons_by_person_id_cleanup_decisions_faces as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), person_id=person_id, body=body
+        )
+
+    def post_face_recognition_person_cleanup_decisions_keep_together(
+        self, person_id: str, *, body=UNSET
+    ):
+        "Decide that a split suspect is one human: the same split is not proposed again (POST /v1/face_recognition/persons/{person_id}/cleanup/decisions/keep_together/)"
+        from .ml.api.face_recognition import (
+            post_face_recognition_persons_by_person_id_cleanup_decisions_keep_together as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), person_id=person_id, body=body
+        )
+
+    def post_face_recognition_person_cleanup_decisions_same_person(
+        self, person_id: str, *, body
+    ):
+        "Decide that two persons are the same human: merge them and remember the decision (POST /v1/face_recognition/persons/{person_id}/cleanup/decisions/same_person/)"
+        from .ml.api.face_recognition import (
+            post_face_recognition_persons_by_person_id_cleanup_decisions_same_person as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), person_id=person_id, body=body
+        )
+
+    def post_face_recognition_person_cleanup_decisions_split(
+        self, person_id: str, *, body
+    ):
+        "Split a person: move one exemplar group (or explicit faces) to a new person (POST /v1/face_recognition/persons/{person_id}/cleanup/decisions/split/)"
+        from .ml.api.face_recognition import (
+            post_face_recognition_persons_by_person_id_cleanup_decisions_split as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), person_id=person_id, body=body
         )
 
     def post_face_recognition_person_confirm_person(self, person_id: str, *, body):
@@ -9006,6 +10126,111 @@ class Iconik:
             low_priority_indexing=low_priority_indexing,
         )
 
+    def post_metadata_filling_asset_version(
+        self, asset_id: str, version_id: str, *, body
+    ):
+        "Enqueue enriched metadata filling for a single asset version (POST /v1/metadata_filling/assets/{asset_id}/versions/{version_id}/)"
+        from .ml.api.metadata_filling import (
+            post_metadata_filling_assets_by_asset_id_versions_by_version_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"),
+            asset_id=asset_id,
+            version_id=version_id,
+            body=body,
+        )
+
+    def post_metadata_filling_bulk(self, *, body):
+        "Run bulk AI metadata filling (POST /v1/metadata_filling/bulk/)"
+        from .ml.api.metadata_filling import post_metadata_filling_bulk as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("ml"), body=body)
+
+    def post_metadata_filling_playground_view_asset(
+        self, view_id: str, asset_id: str, *, body=UNSET
+    ):
+        "Run the AI metadata playground for one asset of a metadata view (POST /v1/metadata_filling/playground/views/{view_id}/assets/{asset_id}/)"
+        from .ml.api.metadata_filling import (
+            post_metadata_filling_playground_views_by_view_id_assets_by_asset_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), view_id=view_id, asset_id=asset_id, body=body
+        )
+
+    def post_metadata_filling_proposals_accept_by_job(self, job_id: str, *, user_id):
+        "Accept an AI metadata-filling proposal (POST /v1/metadata_filling/proposals/{job_id}/accept/)"
+        from .ml.api.metadata_filling import (
+            post_metadata_filling_proposals_by_job_id_accept as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), job_id=job_id, user_id=user_id
+        )
+
+    def post_metadata_filling_proposals_discard_by_job(self, job_id: str, *, user_id):
+        "Discard an AI metadata-filling proposal (POST /v1/metadata_filling/proposals/{job_id}/discard/)"
+        from .ml.api.metadata_filling import (
+            post_metadata_filling_proposals_by_job_id_discard as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), job_id=job_id, user_id=user_id
+        )
+
+    def post_metadata_filling_proposals_regenerate_by_job(
+        self, job_id: str, *, user_id
+    ):
+        "Regenerate an AI metadata-filling proposal (POST /v1/metadata_filling/proposals/{job_id}/regenerate/)"
+        from .ml.api.metadata_filling import (
+            post_metadata_filling_proposals_by_job_id_regenerate as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), job_id=job_id, user_id=user_id
+        )
+
+    def post_metadata_filling_proposals_bulk_accept_by_parent_job(
+        self, parent_job_id: str, *, user_id
+    ):
+        "Accept every pending AI metadata-filling proposal under a bulk job (POST /v1/metadata_filling/proposals/{parent_job_id}/bulk/accept/)"
+        from .ml.api.metadata_filling import (
+            post_metadata_filling_proposals_by_parent_job_id_bulk_accept as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), parent_job_id=parent_job_id, user_id=user_id
+        )
+
+    def post_metadata_filling_proposals_bulk_discard_by_parent_job(
+        self, parent_job_id: str, *, user_id
+    ):
+        "Discard every pending AI metadata-filling proposal under a bulk job (POST /v1/metadata_filling/proposals/{parent_job_id}/bulk/discard/)"
+        from .ml.api.metadata_filling import (
+            post_metadata_filling_proposals_by_parent_job_id_bulk_discard as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), parent_job_id=parent_job_id, user_id=user_id
+        )
+
+    def post_search_criteria_face_recognition_bulk_extract(self, *, body):
+        "Run face recognition in bulk for the results of a search (POST /v1/search_criteria/face_recognition/bulk/extract/)"
+        from .ml.api.search_criteria import (
+            post_search_criteria_face_recognition_bulk_extract as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("ml"), body=body)
+
+    def post_search_criteria_metadata_filling_bulk(self, *, body):
+        "Run bulk AI metadata filling for the results of a search (POST /v1/search_criteria/metadata_filling/bulk/)"
+        from .ml.api.search_criteria import (
+            post_search_criteria_metadata_filling_bulk as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("ml"), body=body)
+
     def put_face_recognition_change_person_jobs_state(self, *, body):
         "Abort Change Person job (PUT /v1/face_recognition/change_person/jobs/state/)"
         from .ml.api.face_recognition import (
@@ -9038,6 +10263,18 @@ class Iconik:
 
         return _endpoint.sync_detailed(
             client=self._client("ml"), person_id=person_id, body=body
+        )
+
+    def put_face_recognition_person_face_status(
+        self, person_id: str, face_id: str, *, body
+    ):
+        "Set the status of one face of a person (PUT /v1/face_recognition/persons/{person_id}/faces/{face_id}/status/)"
+        from .ml.api.face_recognition import (
+            put_face_recognition_persons_by_person_id_faces_by_face_id_status as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("ml"), person_id=person_id, face_id=face_id, body=body
         )
 
     def delete_webhook(self, webhook_id: str):
@@ -9088,11 +10325,15 @@ class Iconik:
             client=self._client("search"), entity_id=entity_id
         )
 
-    def delete_favorites_search(self, *, body):
+    def delete_favorites_search(self, *, body, index_immediately=UNSET):
         "Deletes multiple saved searches from a list of favorites (DELETE /v1/favorites/)"
         from .search.api.favorites import delete_favorites as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("search"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("search"),
+            body=body,
+            index_immediately=index_immediately,
+        )
 
     def delete_search_backends_by_backend_v2(self, backend_id: str):
         "Delete a configured search backend (DELETE /v2/search_backends/{backend_id}/)"
@@ -9123,7 +10364,7 @@ class Iconik:
         )
 
     def delete_search_saved_group(self, group_id: str):
-        "Delete a saved search group by it's id (DELETE /v1/search/saved/group/{group_id}/)"
+        "Delete a saved search group by its id (DELETE /v1/search/saved/group/{group_id}/)"
         from .search.api.search import (
             delete_search_saved_group_by_group_id as _endpoint,
         )
@@ -9214,6 +10455,9 @@ class Iconik:
         self,
         search_history_id: str,
         *,
+        per_page=UNSET,
+        page=UNSET,
+        generate_signed_url=UNSET,
         generate_signed_download_url=UNSET,
         generate_signed_proxy_url=UNSET,
     ):
@@ -9225,6 +10469,9 @@ class Iconik:
         return _endpoint.sync_detailed(
             client=self._client("search"),
             search_history_id=search_history_id,
+            per_page=per_page,
+            page=page,
+            generate_signed_url=generate_signed_url,
             generate_signed_download_url=generate_signed_download_url,
             generate_signed_proxy_url=generate_signed_proxy_url,
         )
@@ -9270,6 +10517,7 @@ class Iconik:
         scroll=UNSET,
         scroll_id=UNSET,
         search_after=UNSET,
+        types=UNSET,
     ):
         "Returns results of saved search (GET /v1/search/saved/{search_id}/)"
         from .search.api.search import get_search_saved_by_search_id as _endpoint
@@ -9285,6 +10533,7 @@ class Iconik:
             scroll=scroll,
             scroll_id=scroll_id,
             search_after=search_after,
+            types=types,
         )
 
     def get_search_saved_content_info_by_search(
@@ -9309,7 +10558,7 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("search"), group_id=group_id)
 
     def get_search_saved_groups(
-        self, *, per_page=UNSET, page=UNSET, ids=UNSET, sort=UNSET
+        self, *, per_page=UNSET, page=UNSET, ids=UNSET, sort=UNSET, query=UNSET
     ):
         "Returns paginated list of search groups (GET /v1/search/saved/groups/)"
         from .search.api.search import get_search_saved_groups as _endpoint
@@ -9320,6 +10569,7 @@ class Iconik:
             page=page,
             ids=ids,
             sort=sort,
+            query=query,
         )
 
     def get_views(self):
@@ -9391,11 +10641,15 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("search"), body=body)
 
-    def post_favorites_search(self, *, body):
+    def post_favorites_search(self, *, body, index_immediately=UNSET):
         "Adds multiple saved searches to a list of favorites (POST /v1/favorites/)"
         from .search.api.favorites import post_favorites as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("search"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("search"),
+            body=body,
+            index_immediately=index_immediately,
+        )
 
     def post_nltf_parse(self, *, body):
         "Parse a natural language query into structured search filters (POST /v1/nltf_parse/)"
@@ -9422,6 +10676,7 @@ class Iconik:
         generate_signed_proxy_url=UNSET,
         save_search_history=UNSET,
         types=UNSET,
+        include_users=UNSET,
     ):
         "Search (POST /v1/search/)"
         from .search.api.search import post_search as _endpoint
@@ -9438,6 +10693,7 @@ class Iconik:
             generate_signed_proxy_url=generate_signed_proxy_url,
             save_search_history=save_search_history,
             types=types,
+            include_users=include_users,
         )
 
     def post_search_v2(
@@ -9527,11 +10783,15 @@ class Iconik:
             include_users=include_users,
         )
 
-    def post_search_saved(self, *, body):
+    def post_search_saved(self, *, body, index_immediately=UNSET):
         "Search, save and return result of this search (POST /v1/search/saved/)"
         from .search.api.search import post_search_saved as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("search"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("search"),
+            body=body,
+            index_immediately=index_immediately,
+        )
 
     def post_search_saved_convert_to_collection_by_search(
         self, search_id: str, *, body
@@ -9555,20 +10815,29 @@ class Iconik:
             client=self._client("search"), search_id=search_id, body=body
         )
 
-    def post_search_saved_group(self, *, body):
+    def post_search_saved_group(self, *, body, index_immediately=UNSET):
         "Create and return saved search group data (POST /v1/search/saved/group/)"
         from .search.api.search import post_search_saved_group as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("search"), body=body)
+        return _endpoint.sync_detailed(
+            client=self._client("search"),
+            body=body,
+            index_immediately=index_immediately,
+        )
 
-    def post_search_saved_group_search(self, group_id: str, search_id: str):
+    def post_search_saved_group_search(
+        self, group_id: str, search_id: str, *, index_immediately=UNSET
+    ):
         "Adds saved search to group (POST /v1/search/saved/group/{group_id}/search/{search_id}/)"
         from .search.api.search import (
             post_search_saved_group_by_group_id_search_by_search_id as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("search"), group_id=group_id, search_id=search_id
+            client=self._client("search"),
+            group_id=group_id,
+            search_id=search_id,
+            index_immediately=index_immediately,
         )
 
     def post_search_saved_group_reindex(self, group_id: str, *, body):
@@ -9985,7 +11254,7 @@ class Iconik:
         )
 
     def delete_billing_customer_card(self):
-        "Creates billing customer card (DELETE /v1/billing/customer/card/)"
+        "Deletes billing customer card (DELETE /v1/billing/customer/card/)"
         from .stats.api.billing import delete_billing_customer_card as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("stats"))
@@ -10024,7 +11293,9 @@ class Iconik:
             client=self._client("stats"), logs_recipient_id=logs_recipient_id
         )
 
-    def get_assets_by_by_period(self, period: str, *, from_date=UNSET, to_date=UNSET):
+    def get_assets_by_by_period(
+        self, period: str, *, from_date=UNSET, to_date=UNSET, system_domain_id=UNSET
+    ):
         "Returns all asset usage (GET /v1/assets/by/{period}/)"
         from .stats.api.assets import get_assets_by_by_period as _endpoint
 
@@ -10033,6 +11304,7 @@ class Iconik:
             period=period,
             from_date=from_date,
             to_date=to_date,
+            system_domain_id=system_domain_id,
         )
 
     def get_automations_usage_by_day(self, *, from_date=UNSET, to_date=UNSET):
@@ -10044,7 +11316,13 @@ class Iconik:
         )
 
     def get_billing(
-        self, *, from_date=UNSET, to_date=UNSET, per_page=UNSET, last_id=UNSET
+        self,
+        *,
+        from_date=UNSET,
+        to_date=UNSET,
+        per_page=UNSET,
+        last_id=UNSET,
+        system_domain_id=UNSET,
     ):
         "Returns billing info (GET /v1/billing/)"
         from .stats.api.billing import get_billing as _endpoint
@@ -10055,6 +11333,7 @@ class Iconik:
             to_date=to_date,
             per_page=per_page,
             last_id=last_id,
+            system_domain_id=system_domain_id,
         )
 
     def get_billing_charge_receipt_url(self, charge_id: str):
@@ -10079,11 +11358,15 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("stats"))
 
-    def get_billing_expiration(self, *, per_page=UNSET):
+    def get_billing_expiration(self, *, per_page=UNSET, system_domain_id=UNSET):
         "Returns billing expiration info (GET /v1/billing_expiration/)"
         from .stats.api.billing_expiration import get_billing_expiration as _endpoint
 
-        return _endpoint.sync_detailed(client=self._client("stats"), per_page=per_page)
+        return _endpoint.sync_detailed(
+            client=self._client("stats"),
+            per_page=per_page,
+            system_domain_id=system_domain_id,
+        )
 
     def get_billing_invoices(self, *, starting_after=UNSET, limit=UNSET):
         "Returns billing invoices (GET /v1/billing/invoices/)"
@@ -10110,13 +11393,13 @@ class Iconik:
         )
 
     def get_billing_recipients(self):
-        "Updates Billing Recipients (GET /v1/billing/recipients/)"
+        "Returns Billing Recipients (GET /v1/billing/recipients/)"
         from .stats.api.billing import get_billing_recipients as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("stats"))
 
     def get_billing_settings(self):
-        "Updates Billing Settings (GET /v1/billing/settings/)"
+        "Returns Billing Settings (GET /v1/billing/settings/)"
         from .stats.api.billing import get_billing_settings as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("stats"))
@@ -10187,6 +11470,62 @@ class Iconik:
         from .stats.api.paygo_costs import get_paygo_costs as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("stats"))
+
+    def get_ping_stats_v2(self):
+        "Routing health check (GET /v2/ping/)"
+        from .stats.api.ping import get_ping as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("stats"))
+
+    def get_prometheus_api_format_query_v2(self, *, query):
+        "Pretty-print a PromQL expression (GET /v2/prometheus/api/v1/format_query)"
+        from .stats.api.prometheus import get_prometheus_api_format_query as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("stats"), query=query)
+
+    def get_prometheus_api_label_values_by_name_v2(
+        self, name: str, *, match=UNSET, start=UNSET, end=UNSET
+    ):
+        "Values of one label (GET /v2/prometheus/api/v1/label/{name}/values)"
+        from .stats.api.prometheus import (
+            get_prometheus_api_label_by_name_values as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("stats"), name=name, match=match, start=start, end=end
+        )
+
+    def get_prometheus_api_labels_v2(self, *, match=UNSET, start=UNSET, end=UNSET):
+        "Label names (GET /v2/prometheus/api/v1/labels)"
+        from .stats.api.prometheus import get_prometheus_api_labels as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("stats"), match=match, start=start, end=end
+        )
+
+    def get_prometheus_api_query_v2(self, *, query, time=UNSET):
+        "Instant query (GET /v2/prometheus/api/v1/query)"
+        from .stats.api.prometheus import get_prometheus_api_query as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("stats"), query=query, time=time
+        )
+
+    def get_prometheus_api_query_range_v2(self, *, query, start, end, step):
+        "Range query (GET /v2/prometheus/api/v1/query_range)"
+        from .stats.api.prometheus import get_prometheus_api_query_range as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("stats"), query=query, start=start, end=end, step=step
+        )
+
+    def get_prometheus_api_series_v2(self, *, match, start=UNSET, end=UNSET):
+        "Series matching a selector (GET /v2/prometheus/api/v1/series)"
+        from .stats.api.prometheus import get_prometheus_api_series as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("stats"), match=match, start=start, end=end
+        )
 
     def get_storage_access_by_by_period(
         self, period: str, *, from_date=UNSET, to_date=UNSET
@@ -10291,7 +11630,7 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("stats"), body=body)
 
     def post_billing(self, *, body):
-        "Updates Billing (Requires super admin access). (POST /v1/billing/)"
+        "Creates a billing record (Requires super admin access). (POST /v1/billing/)"
         from .stats.api.billing import post_billing as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("stats"), body=body)
@@ -10319,6 +11658,56 @@ class Iconik:
         from .stats.api.billing import post_billing_customer_card as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("stats"), body=body)
+
+    def post_prometheus_api_format_query_v2(self, *, query):
+        "Pretty-print a PromQL expression (POST /v2/prometheus/api/v1/format_query)"
+        from .stats.api.prometheus import post_prometheus_api_format_query as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("stats"), query=query)
+
+    def post_prometheus_api_label_values_by_name_v2(
+        self, name: str, *, match=UNSET, start=UNSET, end=UNSET
+    ):
+        "Values of one label (POST /v2/prometheus/api/v1/label/{name}/values)"
+        from .stats.api.prometheus import (
+            post_prometheus_api_label_by_name_values as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("stats"), name=name, match=match, start=start, end=end
+        )
+
+    def post_prometheus_api_labels_v2(self, *, match=UNSET, start=UNSET, end=UNSET):
+        "Label names (POST /v2/prometheus/api/v1/labels)"
+        from .stats.api.prometheus import post_prometheus_api_labels as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("stats"), match=match, start=start, end=end
+        )
+
+    def post_prometheus_api_query_v2(self, *, query, time=UNSET):
+        "Instant query (POST /v2/prometheus/api/v1/query)"
+        from .stats.api.prometheus import post_prometheus_api_query as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("stats"), query=query, time=time
+        )
+
+    def post_prometheus_api_query_range_v2(self, *, query, start, end, step):
+        "Range query (POST /v2/prometheus/api/v1/query_range)"
+        from .stats.api.prometheus import post_prometheus_api_query_range as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("stats"), query=query, start=start, end=end, step=step
+        )
+
+    def post_prometheus_api_series_v2(self, *, match, start=UNSET, end=UNSET):
+        "Series matching a selector (POST /v2/prometheus/api/v1/series)"
+        from .stats.api.prometheus import post_prometheus_api_series as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("stats"), match=match, start=start, end=end
+        )
 
     def post_system_logs_recipients(self, *, body):
         "Create logs recipient settings (POST /v1/system/logs/recipients/)"
@@ -10382,7 +11771,7 @@ class Iconik:
         )
 
     def delete_edge_transcode_worker(self, worker_id: str):
-        "Delete a edge transcode worker (DELETE /v1/edge_transcode/workers/{worker_id}/)"
+        "Delete an edge transcode worker (DELETE /v1/edge_transcode/workers/{worker_id}/)"
         from .transcode.api.edge_transcode import (
             delete_edge_transcode_workers_by_worker_id as _endpoint,
         )
@@ -10429,16 +11818,18 @@ class Iconik:
             client=self._client("transcode"), transcode_job_id=transcode_job_id
         )
 
-    def get_edge_transcode_workers(self):
+    def get_edge_transcode_workers(self, *, per_page=UNSET, last_id=UNSET):
         "Get edge transcode workers (GET /v1/edge_transcode/workers/)"
         from .transcode.api.edge_transcode import (
             get_edge_transcode_workers as _endpoint,
         )
 
-        return _endpoint.sync_detailed(client=self._client("transcode"))
+        return _endpoint.sync_detailed(
+            client=self._client("transcode"), per_page=per_page, last_id=last_id
+        )
 
     def get_edge_transcode_worker(self, worker_id: str):
-        "Get a edge transcode worker (GET /v1/edge_transcode/workers/{worker_id}/)"
+        "Get an edge transcode worker (GET /v1/edge_transcode/workers/{worker_id}/)"
         from .transcode.api.edge_transcode import (
             get_edge_transcode_workers_by_worker_id as _endpoint,
         )
@@ -10447,31 +11838,8 @@ class Iconik:
             client=self._client("transcode"), worker_id=worker_id
         )
 
-    def get_metadata_filling_proposals_asset_version(
-        self, asset_id: str, version_id: str, *, user_id
-    ):
-        "Fetch the caller's PENDING_USER LLM proposal for an asset version (GET /v1/metadata_filling/proposals/assets/{asset_id}/versions/{version_id}/)"
-        from .transcode.api.metadata_filling import (
-            get_metadata_filling_proposals_assets_by_asset_id_versions_by_version_id as _endpoint,
-        )
-
-        return _endpoint.sync_detailed(
-            client=self._client("transcode"),
-            asset_id=asset_id,
-            version_id=version_id,
-            user_id=user_id,
-        )
-
-    def get_metadata_filling_proposals_by_job(self, job_id: str):
-        "Fetch the LLM-generated metadata proposal for a completed sub-job (GET /v1/metadata_filling/proposals/{job_id}/)"
-        from .transcode.api.metadata_filling import (
-            get_metadata_filling_proposals_by_job_id as _endpoint,
-        )
-
-        return _endpoint.sync_detailed(client=self._client("transcode"), job_id=job_id)
-
     def get_storage_edge_transcode_jobs(self, storage_id: str, *, limit=UNSET):
-        "Get a edge transcode jobs from the job queue (GET /v1/storages/{storage_id}/edge_transcode/jobs/)"
+        "Get edge transcode jobs from the job queue (GET /v1/storages/{storage_id}/edge_transcode/jobs/)"
         from .transcode.api.storages import (
             get_storages_by_storage_id_edge_transcode_jobs as _endpoint,
         )
@@ -10563,7 +11931,7 @@ class Iconik:
         )
 
     def patch_edge_transcode_worker(self, worker_id: str, *, body):
-        "Update a edge transcode worker (PATCH /v1/edge_transcode/workers/{worker_id}/)"
+        "Update an edge transcode worker (PATCH /v1/edge_transcode/workers/{worker_id}/)"
         from .transcode.api.edge_transcode import (
             patch_edge_transcode_workers_by_worker_id as _endpoint,
         )
@@ -10660,92 +12028,31 @@ class Iconik:
             client=self._client("transcode"), playlist_id=playlist_id, body=body
         )
 
-    def post_metadata_filling_asset_version(
-        self, asset_id: str, version_id: str, *, body
-    ):
-        "Enqueue enriched metadata filling for a single asset version (POST /v1/metadata_filling/assets/{asset_id}/versions/{version_id}/)"
-        from .transcode.api.metadata_filling import (
-            post_metadata_filling_assets_by_asset_id_versions_by_version_id as _endpoint,
-        )
-
-        return _endpoint.sync_detailed(
-            client=self._client("transcode"),
-            asset_id=asset_id,
-            version_id=version_id,
-            body=body,
-        )
-
-    def post_metadata_filling_bulk(self, *, body):
-        "Run bulk AI metadata filling (POST /v1/metadata_filling/bulk/)"
-        from .transcode.api.metadata_filling import (
-            post_metadata_filling_bulk as _endpoint,
+    def post_search_criteria_analyze_bulk(self, *, body):
+        "Start a job that sends the assets matching a search for analysis (POST /v1/search_criteria/analyze/bulk/)"
+        from .transcode.api.search_criteria import (
+            post_search_criteria_analyze_bulk as _endpoint,
         )
 
         return _endpoint.sync_detailed(client=self._client("transcode"), body=body)
 
-    def post_metadata_filling_proposals_accept_by_job(self, job_id: str, *, user_id):
-        "Accept an AI metadata-filling proposal (POST /v1/metadata_filling/proposals/{job_id}/accept/)"
-        from .transcode.api.metadata_filling import (
-            post_metadata_filling_proposals_by_job_id_accept as _endpoint,
+    def post_search_criteria_transcribe_bulk(self, *, body):
+        "Start a job that sends the assets matching a search to transcription service (POST /v1/search_criteria/transcribe/bulk/)"
+        from .transcode.api.search_criteria import (
+            post_search_criteria_transcribe_bulk as _endpoint,
         )
 
-        return _endpoint.sync_detailed(
-            client=self._client("transcode"), job_id=job_id, user_id=user_id
-        )
-
-    def post_metadata_filling_proposals_discard_by_job(self, job_id: str, *, user_id):
-        "Discard an AI metadata-filling proposal (POST /v1/metadata_filling/proposals/{job_id}/discard/)"
-        from .transcode.api.metadata_filling import (
-            post_metadata_filling_proposals_by_job_id_discard as _endpoint,
-        )
-
-        return _endpoint.sync_detailed(
-            client=self._client("transcode"), job_id=job_id, user_id=user_id
-        )
-
-    def post_metadata_filling_proposals_regenerate_by_job(
-        self, job_id: str, *, user_id
-    ):
-        "Regenerate an AI metadata-filling proposal (POST /v1/metadata_filling/proposals/{job_id}/regenerate/)"
-        from .transcode.api.metadata_filling import (
-            post_metadata_filling_proposals_by_job_id_regenerate as _endpoint,
-        )
-
-        return _endpoint.sync_detailed(
-            client=self._client("transcode"), job_id=job_id, user_id=user_id
-        )
-
-    def post_metadata_filling_proposals_bulk_accept_by_parent_job(
-        self, parent_job_id: str, *, user_id
-    ):
-        "Accept every pending AI metadata-filling proposal under a bulk job (POST /v1/metadata_filling/proposals/{parent_job_id}/bulk/accept/)"
-        from .transcode.api.metadata_filling import (
-            post_metadata_filling_proposals_by_parent_job_id_bulk_accept as _endpoint,
-        )
-
-        return _endpoint.sync_detailed(
-            client=self._client("transcode"),
-            parent_job_id=parent_job_id,
-            user_id=user_id,
-        )
-
-    def post_metadata_filling_proposals_bulk_discard_by_parent_job(
-        self, parent_job_id: str, *, user_id
-    ):
-        "Discard every pending AI metadata-filling proposal under a bulk job (POST /v1/metadata_filling/proposals/{parent_job_id}/bulk/discard/)"
-        from .transcode.api.metadata_filling import (
-            post_metadata_filling_proposals_by_parent_job_id_bulk_discard as _endpoint,
-        )
-
-        return _endpoint.sync_detailed(
-            client=self._client("transcode"),
-            parent_job_id=parent_job_id,
-            user_id=user_id,
-        )
+        return _endpoint.sync_detailed(client=self._client("transcode"), body=body)
 
     def post_transcode(self, *, body):
         "Starts a new transcode. (POST /v1/transcode/)"
         from .transcode.api.transcode import post_transcode as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("transcode"), body=body)
+
+    def post_transcode_v2(self, *, body=UNSET):
+        "Starts a new transcode. (POST /v2/transcode/)"
+        from .transcode.api.transcode import post_transcode_1 as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("transcode"), body=body)
 
@@ -10780,7 +12087,7 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("transcode"), body=body)
 
     def put_edge_transcode_worker(self, worker_id: str, *, body):
-        "Update a edge transcode worker (PUT /v1/edge_transcode/workers/{worker_id}/)"
+        "Update an edge transcode worker (PUT /v1/edge_transcode/workers/{worker_id}/)"
         from .transcode.api.edge_transcode import (
             put_edge_transcode_workers_by_worker_id as _endpoint,
         )
@@ -10894,7 +12201,7 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("users"))
 
     def delete_users_current_totp_configure(self, *, body):
-        "Delete totp confguration (DELETE /v1/users/current/totp/configure/)"
+        "Delete totp configuration (DELETE /v1/users/current/totp/configure/)"
         from .users.api.users import delete_users_current_totp_configure as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("users"), body=body)
@@ -10944,12 +12251,33 @@ class Iconik:
             ids=ids,
         )
 
-    def get_groups_all_basic(self, *, page=UNSET, per_page=UNSET, ids=UNSET):
+    def get_groups_all_basic(
+        self,
+        *,
+        page=UNSET,
+        per_page=UNSET,
+        sort=UNSET,
+        ids=UNSET,
+        alias=UNSET,
+        description=UNSET,
+        name=UNSET,
+        group_type=UNSET,
+        query=UNSET,
+    ):
         "List all groups without details (GET /v1/groups/all/basic/)"
         from .users.api.groups import get_groups_all_basic as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("users"), page=page, per_page=per_page, ids=ids
+            client=self._client("users"),
+            page=page,
+            per_page=per_page,
+            sort=sort,
+            ids=ids,
+            alias=alias,
+            description=description,
+            name=name,
+            group_type=group_type,
+            query=query,
         )
 
     def get_groups_basic(
@@ -11160,6 +12488,8 @@ class Iconik:
         hide_email=UNSET,
         hide_phone=UNSET,
         is_admin=UNSET,
+        is_super_admin=UNSET,
+        is_super_admin_light=UNSET,
         password_changed=UNSET,
         phone=UNSET,
         photo=UNSET,
@@ -11184,6 +12514,8 @@ class Iconik:
             hide_email=hide_email,
             hide_phone=hide_phone,
             is_admin=is_admin,
+            is_super_admin=is_super_admin,
+            is_super_admin_light=is_super_admin_light,
             password_changed=password_changed,
             phone=phone,
             photo=photo,
@@ -11234,7 +12566,7 @@ class Iconik:
         return _endpoint.sync_detailed(client=self._client("users"), user_id=user_id)
 
     def get_user_roles_by_role(self, user_id: str, role: str):
-        "Returns user roles by user_id (GET /v1/users/{user_id}/roles/{role}/)"
+        "Check if a user has a particular role (GET /v1/users/{user_id}/roles/{role}/)"
         from .users.api.users import get_users_by_user_id_roles_by_role as _endpoint
 
         return _endpoint.sync_detailed(
@@ -11319,14 +12651,17 @@ class Iconik:
             client=self._client("users"), group_id=group_id, body=body
         )
 
-    def post_group_user(self, group_id: str, user_id: str):
+    def post_group_user(self, group_id: str, user_id: str, *, index_immediately=UNSET):
         "Add user into a group (POST /v1/groups/{group_id}/users/{user_id}/)"
         from .users.api.groups import (
             post_groups_by_group_id_users_by_user_id as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("users"), group_id=group_id, user_id=user_id
+            client=self._client("users"),
+            group_id=group_id,
+            user_id=user_id,
+            index_immediately=index_immediately,
         )
 
     def post_groups_mappings(self, *, body):
@@ -11341,14 +12676,19 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("users"), body=body)
 
-    def post_role_groups_user_by_group(self, group_id: str, user_id: str):
+    def post_role_groups_user_by_group(
+        self, group_id: str, user_id: str, *, index_immediately=UNSET
+    ):
         "Add user into a role group (POST /v1/role_groups/{group_id}/users/{user_id}/)"
         from .users.api.role_groups import (
             post_role_groups_by_group_id_users_by_user_id as _endpoint,
         )
 
         return _endpoint.sync_detailed(
-            client=self._client("users"), group_id=group_id, user_id=user_id
+            client=self._client("users"),
+            group_id=group_id,
+            user_id=user_id,
+            index_immediately=index_immediately,
         )
 
     def post_teams(self, *, body):
@@ -11365,12 +12705,15 @@ class Iconik:
             client=self._client("users"), team_id=team_id, body=body
         )
 
-    def post_team_user(self, team_id: str, user_id: str):
+    def post_team_user(self, team_id: str, user_id: str, *, index_immediately=UNSET):
         "Add user into a team (POST /v1/teams/{team_id}/users/{user_id}/)"
         from .users.api.teams import post_teams_by_team_id_users_by_user_id as _endpoint
 
         return _endpoint.sync_detailed(
-            client=self._client("users"), team_id=team_id, user_id=user_id
+            client=self._client("users"),
+            team_id=team_id,
+            user_id=user_id,
+            index_immediately=index_immediately,
         )
 
     def post_users(self, *, body):
@@ -11566,7 +12909,7 @@ class Iconik:
         )
 
     def get_notification_settings(self, *, per_page=UNSET, last_id=UNSET):
-        "Returns a particular notification_setting by id (GET /v1/notification_settings/)"
+        "Returns a list of notification_settings (GET /v1/notification_settings/)"
         from .usersnotifications.api.notification_settings import (
             get_notification_settings as _endpoint,
         )
@@ -11580,7 +12923,7 @@ class Iconik:
     def get_notification_settings_object_by_sub_object_type_by_event_type_by_protocol(
         self, object_type: str, sub_object_type: str, event_type: str, protocol: str
     ):
-        "Returns a particular notification_setting by id (GET /v1/notification_settings/{object_type}/{sub_object_type}/{event_type}/{protocol}/)"
+        "Returns a particular notification_setting (GET /v1/notification_settings/{object_type}/{sub_object_type}/{event_type}/{protocol}/)"
         from .usersnotifications.api.notification_settings import (
             get_notification_settings_by_object_type_by_sub_object_type_by_event_type_by_protocol as _endpoint,
         )
@@ -11727,7 +13070,7 @@ class Iconik:
         *,
         body,
     ):
-        "Create a new notification_setting (PUT /v1/notification_settings/{object_type}/{sub_object_type}/{event_type}/{protocol}/)"
+        "Create or update a notification_setting (PUT /v1/notification_settings/{object_type}/{sub_object_type}/{event_type}/{protocol}/)"
         from .usersnotifications.api.notification_settings import (
             put_notification_settings_by_object_type_by_sub_object_type_by_event_type_by_protocol as _endpoint,
         )
@@ -11742,7 +13085,7 @@ class Iconik:
         )
 
     def put_notifications_all_read(self):
-        "Update notification (PUT /v1/notifications/all/read/)"
+        "Mark the latest 100 notifications as read (PUT /v1/notifications/all/read/)"
         from .usersnotifications.api.notifications import (
             put_notifications_all_read as _endpoint,
         )

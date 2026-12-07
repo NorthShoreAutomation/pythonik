@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...models.delete_storages_by_storage_id_files_response_default import (
     DeleteStoragesByStorageIdFilesResponseDefault,
 )
-from ...models.files_elastic_schema import FilesElasticSchema
 from ...types import UNSET, Response, Unset
 
 
@@ -25,6 +24,10 @@ def _get_kwargs(
     status: str | Unset = UNSET,
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
+    original_name: str | Unset = UNSET,
+    size: str | Unset = UNSET,
+    asset_id: str | Unset = UNSET,
+    format_id: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -49,6 +52,14 @@ def _get_kwargs(
 
     params["date_modified"] = date_modified
 
+    params["original_name"] = original_name
+
+    params["size"] = size
+
+    params["asset_id"] = asset_id
+
+    params["format_id"] = format_id
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
@@ -64,15 +75,14 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | DeleteStoragesByStorageIdFilesResponseDefault | FilesElasticSchema:
-    if response.status_code == 200:
-        response_200 = FilesElasticSchema.from_dict(response.json())
-
-        return response_200
-
+) -> Any | DeleteStoragesByStorageIdFilesResponseDefault:
     if response.status_code == 204:
         response_204 = cast(Any, None)
         return response_204
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -91,7 +101,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | DeleteStoragesByStorageIdFilesResponseDefault | FilesElasticSchema]:
+) -> Response[Any | DeleteStoragesByStorageIdFilesResponseDefault]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -114,7 +124,11 @@ def sync_detailed(
     status: str | Unset = UNSET,
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
-) -> Response[Any | DeleteStoragesByStorageIdFilesResponseDefault | FilesElasticSchema]:
+    original_name: str | Unset = UNSET,
+    size: str | Unset = UNSET,
+    asset_id: str | Unset = UNSET,
+    format_id: str | Unset = UNSET,
+) -> Response[Any | DeleteStoragesByStorageIdFilesResponseDefault]:
     """DELETE files (with copies in different storages) from a storage folder, or a storage
 
 
@@ -134,13 +148,17 @@ def sync_detailed(
         status (str | Unset):
         date_created (str | Unset):
         date_modified (str | Unset):
+        original_name (str | Unset):
+        size (str | Unset):
+        asset_id (str | Unset):
+        format_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | DeleteStoragesByStorageIdFilesResponseDefault | FilesElasticSchema]
+        Response[Any | DeleteStoragesByStorageIdFilesResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -155,6 +173,10 @@ def sync_detailed(
         status=status,
         date_created=date_created,
         date_modified=date_modified,
+        original_name=original_name,
+        size=size,
+        asset_id=asset_id,
+        format_id=format_id,
     )
 
     response = client.get_httpx_client().request(
@@ -178,7 +200,11 @@ def sync(
     status: str | Unset = UNSET,
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
-) -> Any | DeleteStoragesByStorageIdFilesResponseDefault | FilesElasticSchema | None:
+    original_name: str | Unset = UNSET,
+    size: str | Unset = UNSET,
+    asset_id: str | Unset = UNSET,
+    format_id: str | Unset = UNSET,
+) -> Any | DeleteStoragesByStorageIdFilesResponseDefault | None:
     """DELETE files (with copies in different storages) from a storage folder, or a storage
 
 
@@ -198,13 +224,17 @@ def sync(
         status (str | Unset):
         date_created (str | Unset):
         date_modified (str | Unset):
+        original_name (str | Unset):
+        size (str | Unset):
+        asset_id (str | Unset):
+        format_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | DeleteStoragesByStorageIdFilesResponseDefault | FilesElasticSchema
+        Any | DeleteStoragesByStorageIdFilesResponseDefault
     """
 
     return sync_detailed(
@@ -220,6 +250,10 @@ def sync(
         status=status,
         date_created=date_created,
         date_modified=date_modified,
+        original_name=original_name,
+        size=size,
+        asset_id=asset_id,
+        format_id=format_id,
     ).parsed
 
 
@@ -237,7 +271,11 @@ async def asyncio_detailed(
     status: str | Unset = UNSET,
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
-) -> Response[Any | DeleteStoragesByStorageIdFilesResponseDefault | FilesElasticSchema]:
+    original_name: str | Unset = UNSET,
+    size: str | Unset = UNSET,
+    asset_id: str | Unset = UNSET,
+    format_id: str | Unset = UNSET,
+) -> Response[Any | DeleteStoragesByStorageIdFilesResponseDefault]:
     """DELETE files (with copies in different storages) from a storage folder, or a storage
 
 
@@ -257,13 +295,17 @@ async def asyncio_detailed(
         status (str | Unset):
         date_created (str | Unset):
         date_modified (str | Unset):
+        original_name (str | Unset):
+        size (str | Unset):
+        asset_id (str | Unset):
+        format_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | DeleteStoragesByStorageIdFilesResponseDefault | FilesElasticSchema]
+        Response[Any | DeleteStoragesByStorageIdFilesResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -278,6 +320,10 @@ async def asyncio_detailed(
         status=status,
         date_created=date_created,
         date_modified=date_modified,
+        original_name=original_name,
+        size=size,
+        asset_id=asset_id,
+        format_id=format_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -299,7 +345,11 @@ async def asyncio(
     status: str | Unset = UNSET,
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
-) -> Any | DeleteStoragesByStorageIdFilesResponseDefault | FilesElasticSchema | None:
+    original_name: str | Unset = UNSET,
+    size: str | Unset = UNSET,
+    asset_id: str | Unset = UNSET,
+    format_id: str | Unset = UNSET,
+) -> Any | DeleteStoragesByStorageIdFilesResponseDefault | None:
     """DELETE files (with copies in different storages) from a storage folder, or a storage
 
 
@@ -319,13 +369,17 @@ async def asyncio(
         status (str | Unset):
         date_created (str | Unset):
         date_modified (str | Unset):
+        original_name (str | Unset):
+        size (str | Unset):
+        asset_id (str | Unset):
+        format_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | DeleteStoragesByStorageIdFilesResponseDefault | FilesElasticSchema
+        Any | DeleteStoragesByStorageIdFilesResponseDefault
     """
 
     return (
@@ -342,5 +396,9 @@ async def asyncio(
             status=status,
             date_created=date_created,
             date_modified=date_modified,
+            original_name=original_name,
+            size=size,
+            asset_id=asset_id,
+            format_id=format_id,
         )
     ).parsed

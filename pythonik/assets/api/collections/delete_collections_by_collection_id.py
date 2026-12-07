@@ -8,18 +8,27 @@ from ...client import AuthenticatedClient, Client
 from ...models.delete_collections_by_collection_id_response_default import (
     DeleteCollectionsByCollectionIdResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     collection_id: str,
+    *,
+    trigger_storage_event: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["trigger_storage_event"] = trigger_storage_event
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/v1/collections/{collection_id}/".format(
             collection_id=quote(str(collection_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -43,6 +52,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if response.status_code == 404:
         response_404 = cast(Any, None)
@@ -70,6 +83,7 @@ def sync_detailed(
     collection_id: str,
     *,
     client: AuthenticatedClient | Client,
+    trigger_storage_event: bool | Unset = UNSET,
 ) -> Response[Any | DeleteCollectionsByCollectionIdResponseDefault]:
     """Delete a particular collection by id
 
@@ -79,6 +93,7 @@ def sync_detailed(
 
     Args:
         collection_id (str):
+        trigger_storage_event (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -90,6 +105,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         collection_id=collection_id,
+        trigger_storage_event=trigger_storage_event,
     )
 
     response = client.get_httpx_client().request(
@@ -103,6 +119,7 @@ def sync(
     collection_id: str,
     *,
     client: AuthenticatedClient | Client,
+    trigger_storage_event: bool | Unset = UNSET,
 ) -> Any | DeleteCollectionsByCollectionIdResponseDefault | None:
     """Delete a particular collection by id
 
@@ -112,6 +129,7 @@ def sync(
 
     Args:
         collection_id (str):
+        trigger_storage_event (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -124,6 +142,7 @@ def sync(
     return sync_detailed(
         collection_id=collection_id,
         client=client,
+        trigger_storage_event=trigger_storage_event,
     ).parsed
 
 
@@ -131,6 +150,7 @@ async def asyncio_detailed(
     collection_id: str,
     *,
     client: AuthenticatedClient | Client,
+    trigger_storage_event: bool | Unset = UNSET,
 ) -> Response[Any | DeleteCollectionsByCollectionIdResponseDefault]:
     """Delete a particular collection by id
 
@@ -140,6 +160,7 @@ async def asyncio_detailed(
 
     Args:
         collection_id (str):
+        trigger_storage_event (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -151,6 +172,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         collection_id=collection_id,
+        trigger_storage_event=trigger_storage_event,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -162,6 +184,7 @@ async def asyncio(
     collection_id: str,
     *,
     client: AuthenticatedClient | Client,
+    trigger_storage_event: bool | Unset = UNSET,
 ) -> Any | DeleteCollectionsByCollectionIdResponseDefault | None:
     """Delete a particular collection by id
 
@@ -171,6 +194,7 @@ async def asyncio(
 
     Args:
         collection_id (str):
+        trigger_storage_event (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -184,5 +208,6 @@ async def asyncio(
         await asyncio_detailed(
             collection_id=collection_id,
             client=client,
+            trigger_storage_event=trigger_storage_event,
         )
     ).parsed

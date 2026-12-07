@@ -76,7 +76,7 @@ def sync_detailed(
 ) -> Response[
     Any | ApprovalsBySchema | GetByObjectTypeByObjectIdApprovalsResponseDefault
 ]:
-    """Returns an objects approval request
+    """Returns a list of an object's approvals
 
 
     Required roles:
@@ -112,7 +112,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | ApprovalsBySchema | GetByObjectTypeByObjectIdApprovalsResponseDefault | None:
-    """Returns an objects approval request
+    """Returns a list of an object's approvals
 
 
     Required roles:
@@ -145,7 +145,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | ApprovalsBySchema | GetByObjectTypeByObjectIdApprovalsResponseDefault
 ]:
-    """Returns an objects approval request
+    """Returns a list of an object's approvals
 
 
     Required roles:
@@ -179,7 +179,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | ApprovalsBySchema | GetByObjectTypeByObjectIdApprovalsResponseDefault | None:
-    """Returns an objects approval request
+    """Returns a list of an object's approvals
 
 
     Required roles:

@@ -5,6 +5,7 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
+from ...models.file_schema import FileSchema
 from ...models.post_assets_by_asset_id_proxies_by_proxy_id_containers_by_container_id_files_response_default import (
     PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault,
 )
@@ -49,17 +50,13 @@ def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> (
     Any
+    | FileSchema
     | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault
-    | ProxyFileSchema
 ):
     if response.status_code == 201:
-        response_201 = ProxyFileSchema.from_dict(response.json())
+        response_201 = FileSchema.from_dict(response.json())
 
         return response_201
-
-    if response.status_code == 302:
-        response_302 = cast(Any, None)
-        return response_302
 
     if response.status_code == 400:
         response_400 = cast(Any, None)
@@ -69,9 +66,9 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
-    if response.status_code == 425:
-        response_425 = cast(Any, None)
-        return response_425
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     response_default = PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault.from_dict(
         response.json()
@@ -84,8 +81,8 @@ def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
     Any
+    | FileSchema
     | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault
-    | ProxyFileSchema
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -106,8 +103,8 @@ def sync_detailed(
     watermark: str | Unset = UNSET,
 ) -> Response[
     Any
+    | FileSchema
     | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault
-    | ProxyFileSchema
 ]:
     """Create Proxy file
 
@@ -128,7 +125,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault | ProxyFileSchema]
+        Response[Any | FileSchema | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -158,8 +155,8 @@ def sync(
     watermark: str | Unset = UNSET,
 ) -> (
     Any
+    | FileSchema
     | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault
-    | ProxyFileSchema
     | None
 ):
     """Create Proxy file
@@ -181,7 +178,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault | ProxyFileSchema
+        Any | FileSchema | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault
     """
 
     return sync_detailed(
@@ -206,8 +203,8 @@ async def asyncio_detailed(
     watermark: str | Unset = UNSET,
 ) -> Response[
     Any
+    | FileSchema
     | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault
-    | ProxyFileSchema
 ]:
     """Create Proxy file
 
@@ -228,7 +225,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault | ProxyFileSchema]
+        Response[Any | FileSchema | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -256,8 +253,8 @@ async def asyncio(
     watermark: str | Unset = UNSET,
 ) -> (
     Any
+    | FileSchema
     | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault
-    | ProxyFileSchema
     | None
 ):
     """Create Proxy file
@@ -279,7 +276,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault | ProxyFileSchema
+        Any | FileSchema | PostAssetsByAssetIdProxiesByProxyIdContainersByContainerIdFilesResponseDefault
     """
 
     return (

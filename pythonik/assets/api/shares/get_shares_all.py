@@ -22,11 +22,14 @@ def _get_kwargs(
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
     expires: str | Unset = UNSET,
+    starts: str | Unset = UNSET,
+    schedule_status: str | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     scroll: bool | Unset = UNSET,
     scroll_id: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -53,6 +56,10 @@ def _get_kwargs(
 
     params["expires"] = expires
 
+    params["starts"] = starts
+
+    params["schedule_status"] = schedule_status
+
     params["page"] = page
 
     params["per_page"] = per_page
@@ -62,6 +69,8 @@ def _get_kwargs(
     params["scroll_id"] = scroll_id
 
     params["sort"] = sort
+
+    params["include_automatic_approval_share"] = include_automatic_approval_share
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -124,11 +133,14 @@ def sync_detailed(
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
     expires: str | Unset = UNSET,
+    starts: str | Unset = UNSET,
+    schedule_status: str | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     scroll: bool | Unset = UNSET,
     scroll_id: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> Response[Any | GetSharesAllResponseDefault | SharesElasticSchema]:
     """Get a list of all domain shares
 
@@ -148,11 +160,14 @@ def sync_detailed(
         date_created (str | Unset):
         date_modified (str | Unset):
         expires (str | Unset):
+        starts (str | Unset):
+        schedule_status (str | Unset):
         page (int | Unset):
         per_page (int | Unset):
         scroll (bool | Unset):
         scroll_id (str | Unset):
         sort (str | Unset):
+        include_automatic_approval_share (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -174,11 +189,14 @@ def sync_detailed(
         date_created=date_created,
         date_modified=date_modified,
         expires=expires,
+        starts=starts,
+        schedule_status=schedule_status,
         page=page,
         per_page=per_page,
         scroll=scroll,
         scroll_id=scroll_id,
         sort=sort,
+        include_automatic_approval_share=include_automatic_approval_share,
     )
 
     response = client.get_httpx_client().request(
@@ -202,11 +220,14 @@ def sync(
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
     expires: str | Unset = UNSET,
+    starts: str | Unset = UNSET,
+    schedule_status: str | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     scroll: bool | Unset = UNSET,
     scroll_id: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> Any | GetSharesAllResponseDefault | SharesElasticSchema | None:
     """Get a list of all domain shares
 
@@ -226,11 +247,14 @@ def sync(
         date_created (str | Unset):
         date_modified (str | Unset):
         expires (str | Unset):
+        starts (str | Unset):
+        schedule_status (str | Unset):
         page (int | Unset):
         per_page (int | Unset):
         scroll (bool | Unset):
         scroll_id (str | Unset):
         sort (str | Unset):
+        include_automatic_approval_share (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -253,11 +277,14 @@ def sync(
         date_created=date_created,
         date_modified=date_modified,
         expires=expires,
+        starts=starts,
+        schedule_status=schedule_status,
         page=page,
         per_page=per_page,
         scroll=scroll,
         scroll_id=scroll_id,
         sort=sort,
+        include_automatic_approval_share=include_automatic_approval_share,
     ).parsed
 
 
@@ -275,11 +302,14 @@ async def asyncio_detailed(
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
     expires: str | Unset = UNSET,
+    starts: str | Unset = UNSET,
+    schedule_status: str | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     scroll: bool | Unset = UNSET,
     scroll_id: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> Response[Any | GetSharesAllResponseDefault | SharesElasticSchema]:
     """Get a list of all domain shares
 
@@ -299,11 +329,14 @@ async def asyncio_detailed(
         date_created (str | Unset):
         date_modified (str | Unset):
         expires (str | Unset):
+        starts (str | Unset):
+        schedule_status (str | Unset):
         page (int | Unset):
         per_page (int | Unset):
         scroll (bool | Unset):
         scroll_id (str | Unset):
         sort (str | Unset):
+        include_automatic_approval_share (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -325,11 +358,14 @@ async def asyncio_detailed(
         date_created=date_created,
         date_modified=date_modified,
         expires=expires,
+        starts=starts,
+        schedule_status=schedule_status,
         page=page,
         per_page=per_page,
         scroll=scroll,
         scroll_id=scroll_id,
         sort=sort,
+        include_automatic_approval_share=include_automatic_approval_share,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -351,11 +387,14 @@ async def asyncio(
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
     expires: str | Unset = UNSET,
+    starts: str | Unset = UNSET,
+    schedule_status: str | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     scroll: bool | Unset = UNSET,
     scroll_id: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> Any | GetSharesAllResponseDefault | SharesElasticSchema | None:
     """Get a list of all domain shares
 
@@ -375,11 +414,14 @@ async def asyncio(
         date_created (str | Unset):
         date_modified (str | Unset):
         expires (str | Unset):
+        starts (str | Unset):
+        schedule_status (str | Unset):
         page (int | Unset):
         per_page (int | Unset):
         scroll (bool | Unset):
         scroll_id (str | Unset):
         sort (str | Unset):
+        include_automatic_approval_share (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -403,10 +445,13 @@ async def asyncio(
             date_created=date_created,
             date_modified=date_modified,
             expires=expires,
+            starts=starts,
+            schedule_status=schedule_status,
             page=page,
             per_page=per_page,
             scroll=scroll,
             scroll_id=scroll_id,
             sort=sort,
+            include_automatic_approval_share=include_automatic_approval_share,
         )
     ).parsed

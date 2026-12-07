@@ -9,7 +9,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.storage_file_schema_status import StorageFileSchemaStatus
-from ..models.storage_file_schema_template_engine import StorageFileSchemaTemplateEngine
+from ..models.storage_file_schema_template_engine_type_1 import (
+    StorageFileSchemaTemplateEngineType1,
+)
 from ..models.storage_file_schema_type import StorageFileSchemaType
 from ..types import UNSET, Unset
 
@@ -39,7 +41,7 @@ class StorageFileSchema:
         status (None | StorageFileSchemaStatus | Unset):
         storage_id (None | Unset | UUID): Deprecated field. Use destination_storage_id instead
         template (None | str | Unset):
-        template_engine (None | StorageFileSchemaTemplateEngine | Unset):
+        template_engine (None | StorageFileSchemaTemplateEngineType1 | Unset):
         url (None | str | Unset):
         user_id (None | Unset | UUID):
         version_id (None | Unset | UUID):
@@ -64,7 +66,7 @@ class StorageFileSchema:
     status: None | StorageFileSchemaStatus | Unset = UNSET
     storage_id: None | Unset | UUID = UNSET
     template: None | str | Unset = UNSET
-    template_engine: None | StorageFileSchemaTemplateEngine | Unset = UNSET
+    template_engine: None | StorageFileSchemaTemplateEngineType1 | Unset = UNSET
     url: None | str | Unset = UNSET
     user_id: None | Unset | UUID = UNSET
     version_id: None | Unset | UUID = UNSET
@@ -200,7 +202,7 @@ class StorageFileSchema:
         template_engine: None | str | Unset
         if isinstance(self.template_engine, Unset):
             template_engine = UNSET
-        elif isinstance(self.template_engine, StorageFileSchemaTemplateEngine):
+        elif isinstance(self.template_engine, StorageFileSchemaTemplateEngineType1):
             template_engine = self.template_engine.value
         else:
             template_engine = self.template_engine
@@ -534,7 +536,7 @@ class StorageFileSchema:
 
         def _parse_template_engine(
             data: object,
-        ) -> None | StorageFileSchemaTemplateEngine | Unset:
+        ) -> None | StorageFileSchemaTemplateEngineType1 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -542,12 +544,14 @@ class StorageFileSchema:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                template_engine_type_1 = StorageFileSchemaTemplateEngine(data)
+                componentsschemas_storage_file_schema_template_engine_type_1 = (
+                    StorageFileSchemaTemplateEngineType1(data)
+                )
 
-                return template_engine_type_1
+                return componentsschemas_storage_file_schema_template_engine_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | StorageFileSchemaTemplateEngine | Unset, data)
+            return cast(None | StorageFileSchemaTemplateEngineType1 | Unset, data)
 
         template_engine = _parse_template_engine(d.pop("template_engine", UNSET))
 

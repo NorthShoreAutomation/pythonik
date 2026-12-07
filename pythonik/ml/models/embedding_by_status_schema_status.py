@@ -2,6 +2,7 @@ from enum import Enum
 
 
 class EmbeddingByStatusSchemaStatus(str, Enum):
+    LOW_CONFIDENCE = "LOW_CONFIDENCE"
     NEW = "NEW"
     SYSTEM_CONFIRMED = "SYSTEM_CONFIRMED"
     UNCONFIRMED = "UNCONFIRMED"

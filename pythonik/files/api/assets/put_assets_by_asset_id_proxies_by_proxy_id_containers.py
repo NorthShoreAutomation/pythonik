@@ -55,10 +55,6 @@ def _parse_response(
 
         return response_201
 
-    if response.status_code == 302:
-        response_302 = cast(Any, None)
-        return response_302
-
     if response.status_code == 400:
         response_400 = cast(Any, None)
         return response_400
@@ -67,9 +63,9 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
-    if response.status_code == 425:
-        response_425 = cast(Any, None)
-        return response_425
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     response_default = (
         PutAssetsByAssetIdProxiesByProxyIdContainersResponseDefault.from_dict(

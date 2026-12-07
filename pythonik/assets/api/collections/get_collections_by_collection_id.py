@@ -9,18 +9,27 @@ from ...models.collection_schema import CollectionSchema
 from ...models.get_collections_by_collection_id_response_default import (
     GetCollectionsByCollectionIdResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     collection_id: str,
+    *,
+    include_users: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["include_users"] = include_users
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/collections/{collection_id}/".format(
             collection_id=quote(str(collection_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -41,6 +50,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     response_default = GetCollectionsByCollectionIdResponseDefault.from_dict(
         response.json()
@@ -64,6 +77,7 @@ def sync_detailed(
     collection_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_users: bool | Unset = UNSET,
 ) -> Response[Any | CollectionSchema | GetCollectionsByCollectionIdResponseDefault]:
     """Returns a particular collection by id
 
@@ -73,6 +87,7 @@ def sync_detailed(
 
     Args:
         collection_id (str):
+        include_users (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -84,6 +99,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         collection_id=collection_id,
+        include_users=include_users,
     )
 
     response = client.get_httpx_client().request(
@@ -97,6 +113,7 @@ def sync(
     collection_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_users: bool | Unset = UNSET,
 ) -> Any | CollectionSchema | GetCollectionsByCollectionIdResponseDefault | None:
     """Returns a particular collection by id
 
@@ -106,6 +123,7 @@ def sync(
 
     Args:
         collection_id (str):
+        include_users (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -118,6 +136,7 @@ def sync(
     return sync_detailed(
         collection_id=collection_id,
         client=client,
+        include_users=include_users,
     ).parsed
 
 
@@ -125,6 +144,7 @@ async def asyncio_detailed(
     collection_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_users: bool | Unset = UNSET,
 ) -> Response[Any | CollectionSchema | GetCollectionsByCollectionIdResponseDefault]:
     """Returns a particular collection by id
 
@@ -134,6 +154,7 @@ async def asyncio_detailed(
 
     Args:
         collection_id (str):
+        include_users (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -145,6 +166,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         collection_id=collection_id,
+        include_users=include_users,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -156,6 +178,7 @@ async def asyncio(
     collection_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_users: bool | Unset = UNSET,
 ) -> Any | CollectionSchema | GetCollectionsByCollectionIdResponseDefault | None:
     """Returns a particular collection by id
 
@@ -165,6 +188,7 @@ async def asyncio(
 
     Args:
         collection_id (str):
+        include_users (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -178,5 +202,6 @@ async def asyncio(
         await asyncio_detailed(
             collection_id=collection_id,
             client=client,
+            include_users=include_users,
         )
     ).parsed

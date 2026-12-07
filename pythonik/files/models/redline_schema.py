@@ -7,7 +7,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.redline_schema_format import RedlineSchemaFormat
-from ..models.redline_schema_prcodec import RedlineSchemaPrcodec
+from ..models.redline_schema_prcodec_type_1 import RedlineSchemaPrcodecType1
 from ..models.redline_schema_qt_codec import RedlineSchemaQtCodec
 from ..types import UNSET, Unset
 
@@ -28,7 +28,7 @@ class RedlineSchema:
         keep_redline_proxy (bool | None | Unset):
         local (bool | None | Unset):
         opencl_device_indexes (list[str] | None | Unset):
-        prcodec (None | RedlineSchemaPrcodec | Unset):
+        prcodec (None | RedlineSchemaPrcodecType1 | Unset):
         priority (int | None | Unset):
         qt_codec (None | RedlineSchemaQtCodec | Unset):
         render_resolution (int | None | Unset):
@@ -46,7 +46,7 @@ class RedlineSchema:
     keep_redline_proxy: bool | None | Unset = UNSET
     local: bool | None | Unset = UNSET
     opencl_device_indexes: list[str] | None | Unset = UNSET
-    prcodec: None | RedlineSchemaPrcodec | Unset = UNSET
+    prcodec: None | RedlineSchemaPrcodecType1 | Unset = UNSET
     priority: int | None | Unset = UNSET
     qt_codec: None | RedlineSchemaQtCodec | Unset = UNSET
     render_resolution: int | None | Unset = UNSET
@@ -129,7 +129,7 @@ class RedlineSchema:
         prcodec: None | str | Unset
         if isinstance(self.prcodec, Unset):
             prcodec = UNSET
-        elif isinstance(self.prcodec, RedlineSchemaPrcodec):
+        elif isinstance(self.prcodec, RedlineSchemaPrcodecType1):
             prcodec = self.prcodec.value
         else:
             prcodec = self.prcodec
@@ -346,7 +346,7 @@ class RedlineSchema:
             d.pop("opencl_device_indexes", UNSET)
         )
 
-        def _parse_prcodec(data: object) -> None | RedlineSchemaPrcodec | Unset:
+        def _parse_prcodec(data: object) -> None | RedlineSchemaPrcodecType1 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -354,12 +354,14 @@ class RedlineSchema:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                prcodec_type_1 = RedlineSchemaPrcodec(data)
+                componentsschemas_redline_schema_prcodec_type_1 = (
+                    RedlineSchemaPrcodecType1(data)
+                )
 
-                return prcodec_type_1
+                return componentsschemas_redline_schema_prcodec_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | RedlineSchemaPrcodec | Unset, data)
+            return cast(None | RedlineSchemaPrcodecType1 | Unset, data)
 
         prcodec = _parse_prcodec(d.pop("prcodec", UNSET))
 

@@ -22,6 +22,7 @@ class AppCreateSchema:
         name (str):
         allowed_origins (list[str] | None | Unset):
         allowed_scopes (list[str] | None | Unset):
+        client_id (None | str | Unset):
         client_secret (None | str | Unset):
         date_created (datetime.datetime | None | Unset):
         date_modified (datetime.datetime | None | Unset):
@@ -38,6 +39,7 @@ class AppCreateSchema:
     name: str
     allowed_origins: list[str] | None | Unset = UNSET
     allowed_scopes: list[str] | None | Unset = UNSET
+    client_id: None | str | Unset = UNSET
     client_secret: None | str | Unset = UNSET
     date_created: datetime.datetime | None | Unset = UNSET
     date_modified: datetime.datetime | None | Unset = UNSET
@@ -71,6 +73,12 @@ class AppCreateSchema:
 
         else:
             allowed_scopes = self.allowed_scopes
+
+        client_id: None | str | Unset
+        if isinstance(self.client_id, Unset):
+            client_id = UNSET
+        else:
+            client_id = self.client_id
 
         client_secret: None | str | Unset
         if isinstance(self.client_secret, Unset):
@@ -166,6 +174,8 @@ class AppCreateSchema:
             field_dict["allowed_origins"] = allowed_origins
         if allowed_scopes is not UNSET:
             field_dict["allowed_scopes"] = allowed_scopes
+        if client_id is not UNSET:
+            field_dict["client_id"] = client_id
         if client_secret is not UNSET:
             field_dict["client_secret"] = client_secret
         if date_created is not UNSET:
@@ -229,6 +239,15 @@ class AppCreateSchema:
             return cast(list[str] | None | Unset, data)
 
         allowed_scopes = _parse_allowed_scopes(d.pop("allowed_scopes", UNSET))
+
+        def _parse_client_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        client_id = _parse_client_id(d.pop("client_id", UNSET))
 
         def _parse_client_secret(data: object) -> None | str | Unset:
             if data is None:
@@ -399,6 +418,7 @@ class AppCreateSchema:
             name=name,
             allowed_origins=allowed_origins,
             allowed_scopes=allowed_scopes,
+            client_id=client_id,
             client_secret=client_secret,
             date_created=date_created,
             date_modified=date_modified,

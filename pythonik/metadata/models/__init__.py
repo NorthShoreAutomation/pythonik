@@ -144,8 +144,18 @@ from .put_by_object_type_views_by_view_id_response_default import (
 from .put_fields_by_field_name_response_default import (
     PutFieldsByFieldNameResponseDefault,
 )
+from .put_search_criteria_content_views_by_view_id_response_default import (
+    PutSearchCriteriaContentViewsByViewIdResponseDefault,
+)
 from .put_views_by_view_id_response_default import PutViewsByViewIdResponseDefault
 from .reindex_metadata_view_schema import ReindexMetadataViewSchema
+from .search_metadata_values_batch_schema import SearchMetadataValuesBatchSchema
+from .search_metadata_values_batch_schema_metadata_values import (
+    SearchMetadataValuesBatchSchemaMetadataValues,
+)
+from .search_metadata_values_batch_schema_search_criteria import (
+    SearchMetadataValuesBatchSchemaSearchCriteria,
+)
 from .segments_copy_mapping import SegmentsCopyMapping
 from .segments_copy_mapping_schema import SegmentsCopyMappingSchema
 
@@ -230,8 +240,12 @@ __all__ = (
     "PutByObjectTypeContentViewsByViewIdResponseDefault",
     "PutByObjectTypeViewsByViewIdResponseDefault",
     "PutFieldsByFieldNameResponseDefault",
+    "PutSearchCriteriaContentViewsByViewIdResponseDefault",
     "PutViewsByViewIdResponseDefault",
     "ReindexMetadataViewSchema",
+    "SearchMetadataValuesBatchSchema",
+    "SearchMetadataValuesBatchSchemaMetadataValues",
+    "SearchMetadataValuesBatchSchemaSearchCriteria",
     "SegmentsCopyMapping",
     "SegmentsCopyMappingSchema",
 )

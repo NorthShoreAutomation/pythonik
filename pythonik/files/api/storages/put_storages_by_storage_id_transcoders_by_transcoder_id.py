@@ -86,7 +86,7 @@ def sync_detailed(
     | PutStoragesByStorageIdTranscodersByTranscoderIdResponseDefault
     | TranscoderByStorageReadSchema
 ]:
-    """Create a new transcoder for storage
+    """Add a transcoder to storage
 
 
     Required roles:
@@ -127,7 +127,7 @@ def sync(
     | TranscoderByStorageReadSchema
     | None
 ):
-    """Create a new transcoder for storage
+    """Add a transcoder to storage
 
 
     Required roles:
@@ -162,7 +162,7 @@ async def asyncio_detailed(
     | PutStoragesByStorageIdTranscodersByTranscoderIdResponseDefault
     | TranscoderByStorageReadSchema
 ]:
-    """Create a new transcoder for storage
+    """Add a transcoder to storage
 
 
     Required roles:
@@ -201,7 +201,7 @@ async def asyncio(
     | TranscoderByStorageReadSchema
     | None
 ):
-    """Create a new transcoder for storage
+    """Add a transcoder to storage
 
 
     Required roles:

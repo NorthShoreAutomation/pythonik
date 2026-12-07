@@ -20,6 +20,7 @@ def _get_kwargs(
     content_disposition: str | Unset = UNSET,
     last_id: str | Unset = UNSET,
     include_all_versions: bool | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -33,6 +34,8 @@ def _get_kwargs(
     params["last_id"] = last_id
 
     params["include_all_versions"] = include_all_versions
+
+    params["fields"] = fields
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -54,6 +57,10 @@ def _parse_response(
         response_200 = KeyframesSchema.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -90,6 +97,7 @@ def sync_detailed(
     content_disposition: str | Unset = UNSET,
     last_id: str | Unset = UNSET,
     include_all_versions: bool | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Response[Any | GetAssetsByAssetIdKeyframesResponseDefault | KeyframesSchema]:
     """Get all asset's keyframes
 
@@ -104,6 +112,7 @@ def sync_detailed(
         content_disposition (str | Unset):
         last_id (str | Unset):
         include_all_versions (bool | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -120,6 +129,7 @@ def sync_detailed(
         content_disposition=content_disposition,
         last_id=last_id,
         include_all_versions=include_all_versions,
+        fields=fields,
     )
 
     response = client.get_httpx_client().request(
@@ -138,6 +148,7 @@ def sync(
     content_disposition: str | Unset = UNSET,
     last_id: str | Unset = UNSET,
     include_all_versions: bool | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Any | GetAssetsByAssetIdKeyframesResponseDefault | KeyframesSchema | None:
     """Get all asset's keyframes
 
@@ -152,6 +163,7 @@ def sync(
         content_disposition (str | Unset):
         last_id (str | Unset):
         include_all_versions (bool | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -169,6 +181,7 @@ def sync(
         content_disposition=content_disposition,
         last_id=last_id,
         include_all_versions=include_all_versions,
+        fields=fields,
     ).parsed
 
 
@@ -181,6 +194,7 @@ async def asyncio_detailed(
     content_disposition: str | Unset = UNSET,
     last_id: str | Unset = UNSET,
     include_all_versions: bool | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Response[Any | GetAssetsByAssetIdKeyframesResponseDefault | KeyframesSchema]:
     """Get all asset's keyframes
 
@@ -195,6 +209,7 @@ async def asyncio_detailed(
         content_disposition (str | Unset):
         last_id (str | Unset):
         include_all_versions (bool | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -211,6 +226,7 @@ async def asyncio_detailed(
         content_disposition=content_disposition,
         last_id=last_id,
         include_all_versions=include_all_versions,
+        fields=fields,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -227,6 +243,7 @@ async def asyncio(
     content_disposition: str | Unset = UNSET,
     last_id: str | Unset = UNSET,
     include_all_versions: bool | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Any | GetAssetsByAssetIdKeyframesResponseDefault | KeyframesSchema | None:
     """Get all asset's keyframes
 
@@ -241,6 +258,7 @@ async def asyncio(
         content_disposition (str | Unset):
         last_id (str | Unset):
         include_all_versions (bool | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -259,5 +277,6 @@ async def asyncio(
             content_disposition=content_disposition,
             last_id=last_id,
             include_all_versions=include_all_versions,
+            fields=fields,
         )
     ).parsed

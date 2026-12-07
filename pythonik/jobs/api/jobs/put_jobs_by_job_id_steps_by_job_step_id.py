@@ -6,7 +6,7 @@ import httpx
 
 from ...client import AuthenticatedClient, Client
 from ...models.job_schema import JobSchema
-from ...models.job_step_schema import JobStepSchema
+from ...models.job_step_update_schema import JobStepUpdateSchema
 from ...models.put_jobs_by_job_id_steps_by_job_step_id_response_default import (
     PutJobsByJobIdStepsByJobStepIdResponseDefault,
 )
@@ -17,7 +17,7 @@ def _get_kwargs(
     job_id: str,
     job_step_id: str,
     *,
-    body: JobStepSchema,
+    body: JobStepUpdateSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -53,6 +53,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = PutJobsByJobIdStepsByJobStepIdResponseDefault.from_dict(
         response.json()
     )
@@ -76,7 +80,7 @@ def sync_detailed(
     job_step_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: JobStepSchema,
+    body: JobStepUpdateSchema,
 ) -> Response[Any | JobSchema | PutJobsByJobIdStepsByJobStepIdResponseDefault]:
     """Update job step
 
@@ -87,7 +91,7 @@ def sync_detailed(
     Args:
         job_id (str):
         job_step_id (str):
-        body (JobStepSchema):
+        body (JobStepUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -115,7 +119,7 @@ def sync(
     job_step_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: JobStepSchema,
+    body: JobStepUpdateSchema,
 ) -> Any | JobSchema | PutJobsByJobIdStepsByJobStepIdResponseDefault | None:
     """Update job step
 
@@ -126,7 +130,7 @@ def sync(
     Args:
         job_id (str):
         job_step_id (str):
-        body (JobStepSchema):
+        body (JobStepUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -149,7 +153,7 @@ async def asyncio_detailed(
     job_step_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: JobStepSchema,
+    body: JobStepUpdateSchema,
 ) -> Response[Any | JobSchema | PutJobsByJobIdStepsByJobStepIdResponseDefault]:
     """Update job step
 
@@ -160,7 +164,7 @@ async def asyncio_detailed(
     Args:
         job_id (str):
         job_step_id (str):
-        body (JobStepSchema):
+        body (JobStepUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -186,7 +190,7 @@ async def asyncio(
     job_step_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: JobStepSchema,
+    body: JobStepUpdateSchema,
 ) -> Any | JobSchema | PutJobsByJobIdStepsByJobStepIdResponseDefault | None:
     """Update job step
 
@@ -197,7 +201,7 @@ async def asyncio(
     Args:
         job_id (str):
         job_step_id (str):
-        body (JobStepSchema):
+        body (JobStepUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

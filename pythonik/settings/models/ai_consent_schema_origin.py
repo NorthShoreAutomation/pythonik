@@ -6,6 +6,7 @@ class AIConsentSchemaOrigin(str, Enum):
     LEGACY_BETA_AGREEMENT = "LEGACY_BETA_AGREEMENT"
     LEGACY_UI_CONSENT = "LEGACY_UI_CONSENT"
     NOTICE_ELAPSED = "NOTICE_ELAPSED"
+    SIGNUP = "SIGNUP"
 
     def __str__(self) -> str:
         return str(self.value)

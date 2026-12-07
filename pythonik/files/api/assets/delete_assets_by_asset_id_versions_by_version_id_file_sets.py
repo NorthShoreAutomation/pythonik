@@ -15,15 +15,15 @@ def _get_kwargs(
     asset_id: str,
     version_id: str,
     *,
-    per_page: int | Unset = UNSET,
-    last_id: str | Unset = UNSET,
+    keep_source: bool | Unset = UNSET,
+    immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
-    params["per_page"] = per_page
+    params["keep_source"] = keep_source
 
-    params["last_id"] = last_id
+    params["immediately"] = immediately
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -49,6 +49,10 @@ def _parse_response(
     if response.status_code == 204:
         response_204 = cast(Any, None)
         return response_204
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -83,8 +87,8 @@ def sync_detailed(
     version_id: str,
     *,
     client: AuthenticatedClient | Client,
-    per_page: int | Unset = UNSET,
-    last_id: str | Unset = UNSET,
+    keep_source: bool | Unset = UNSET,
+    immediately: bool | Unset = UNSET,
 ) -> Response[Any | DeleteAssetsByAssetIdVersionsByVersionIdFileSetsResponseDefault]:
     """Delete asset's file sets by version
 
@@ -95,8 +99,8 @@ def sync_detailed(
     Args:
         asset_id (str):
         version_id (str):
-        per_page (int | Unset):
-        last_id (str | Unset):
+        keep_source (bool | Unset):
+        immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,8 +113,8 @@ def sync_detailed(
     kwargs = _get_kwargs(
         asset_id=asset_id,
         version_id=version_id,
-        per_page=per_page,
-        last_id=last_id,
+        keep_source=keep_source,
+        immediately=immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -125,8 +129,8 @@ def sync(
     version_id: str,
     *,
     client: AuthenticatedClient | Client,
-    per_page: int | Unset = UNSET,
-    last_id: str | Unset = UNSET,
+    keep_source: bool | Unset = UNSET,
+    immediately: bool | Unset = UNSET,
 ) -> Any | DeleteAssetsByAssetIdVersionsByVersionIdFileSetsResponseDefault | None:
     """Delete asset's file sets by version
 
@@ -137,8 +141,8 @@ def sync(
     Args:
         asset_id (str):
         version_id (str):
-        per_page (int | Unset):
-        last_id (str | Unset):
+        keep_source (bool | Unset):
+        immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -152,8 +156,8 @@ def sync(
         asset_id=asset_id,
         version_id=version_id,
         client=client,
-        per_page=per_page,
-        last_id=last_id,
+        keep_source=keep_source,
+        immediately=immediately,
     ).parsed
 
 
@@ -162,8 +166,8 @@ async def asyncio_detailed(
     version_id: str,
     *,
     client: AuthenticatedClient | Client,
-    per_page: int | Unset = UNSET,
-    last_id: str | Unset = UNSET,
+    keep_source: bool | Unset = UNSET,
+    immediately: bool | Unset = UNSET,
 ) -> Response[Any | DeleteAssetsByAssetIdVersionsByVersionIdFileSetsResponseDefault]:
     """Delete asset's file sets by version
 
@@ -174,8 +178,8 @@ async def asyncio_detailed(
     Args:
         asset_id (str):
         version_id (str):
-        per_page (int | Unset):
-        last_id (str | Unset):
+        keep_source (bool | Unset):
+        immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -188,8 +192,8 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         asset_id=asset_id,
         version_id=version_id,
-        per_page=per_page,
-        last_id=last_id,
+        keep_source=keep_source,
+        immediately=immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -202,8 +206,8 @@ async def asyncio(
     version_id: str,
     *,
     client: AuthenticatedClient | Client,
-    per_page: int | Unset = UNSET,
-    last_id: str | Unset = UNSET,
+    keep_source: bool | Unset = UNSET,
+    immediately: bool | Unset = UNSET,
 ) -> Any | DeleteAssetsByAssetIdVersionsByVersionIdFileSetsResponseDefault | None:
     """Delete asset's file sets by version
 
@@ -214,8 +218,8 @@ async def asyncio(
     Args:
         asset_id (str):
         version_id (str):
-        per_page (int | Unset):
-        last_id (str | Unset):
+        keep_source (bool | Unset):
+        immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -230,7 +234,7 @@ async def asyncio(
             asset_id=asset_id,
             version_id=version_id,
             client=client,
-            per_page=per_page,
-            last_id=last_id,
+            keep_source=keep_source,
+            immediately=immediately,
         )
     ).parsed

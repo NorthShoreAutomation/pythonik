@@ -9,7 +9,7 @@ from ...models.post_shares_by_share_id_acl_by_object_type_by_object_key_response
     PostSharesByShareIdAclByObjectTypeByObjectKeyResponseDefault,
 )
 from ...models.share_acl_schema import ShareACLSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
@@ -18,8 +18,15 @@ def _get_kwargs(
     object_key: str,
     *,
     body: ShareACLSchema,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["ignore_reindexing"] = ignore_reindexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -28,6 +35,7 @@ def _get_kwargs(
             object_type=quote(str(object_type), safe=""),
             object_key=quote(str(object_key), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -85,6 +93,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ShareACLSchema,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Response[
     Any | PostSharesByShareIdAclByObjectTypeByObjectKeyResponseDefault | ShareACLSchema
 ]:
@@ -98,6 +107,7 @@ def sync_detailed(
         share_id (str):
         object_type (str):
         object_key (str):
+        ignore_reindexing (bool | Unset):
         body (ShareACLSchema):
 
     Raises:
@@ -113,6 +123,7 @@ def sync_detailed(
         object_type=object_type,
         object_key=object_key,
         body=body,
+        ignore_reindexing=ignore_reindexing,
     )
 
     response = client.get_httpx_client().request(
@@ -129,6 +140,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ShareACLSchema,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> (
     Any
     | PostSharesByShareIdAclByObjectTypeByObjectKeyResponseDefault
@@ -145,6 +157,7 @@ def sync(
         share_id (str):
         object_type (str):
         object_key (str):
+        ignore_reindexing (bool | Unset):
         body (ShareACLSchema):
 
     Raises:
@@ -161,6 +174,7 @@ def sync(
         object_key=object_key,
         client=client,
         body=body,
+        ignore_reindexing=ignore_reindexing,
     ).parsed
 
 
@@ -171,6 +185,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ShareACLSchema,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Response[
     Any | PostSharesByShareIdAclByObjectTypeByObjectKeyResponseDefault | ShareACLSchema
 ]:
@@ -184,6 +199,7 @@ async def asyncio_detailed(
         share_id (str):
         object_type (str):
         object_key (str):
+        ignore_reindexing (bool | Unset):
         body (ShareACLSchema):
 
     Raises:
@@ -199,6 +215,7 @@ async def asyncio_detailed(
         object_type=object_type,
         object_key=object_key,
         body=body,
+        ignore_reindexing=ignore_reindexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -213,6 +230,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ShareACLSchema,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> (
     Any
     | PostSharesByShareIdAclByObjectTypeByObjectKeyResponseDefault
@@ -229,6 +247,7 @@ async def asyncio(
         share_id (str):
         object_type (str):
         object_key (str):
+        ignore_reindexing (bool | Unset):
         body (ShareACLSchema):
 
     Raises:
@@ -246,5 +265,6 @@ async def asyncio(
             object_key=object_key,
             client=client,
             body=body,
+            ignore_reindexing=ignore_reindexing,
         )
     ).parsed

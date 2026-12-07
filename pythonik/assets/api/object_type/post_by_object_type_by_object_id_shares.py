@@ -10,7 +10,7 @@ from ...models.post_by_object_type_by_object_id_shares_response_default import (
 )
 from ...models.share_create_schema import ShareCreateSchema
 from ...models.share_schema import ShareSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
@@ -18,8 +18,15 @@ def _get_kwargs(
     object_id: str,
     *,
     body: ShareCreateSchema,
+    is_approval: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["is_approval"] = is_approval
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -27,6 +34,7 @@ def _get_kwargs(
             object_type=quote(str(object_type), safe=""),
             object_id=quote(str(object_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -81,6 +89,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ShareCreateSchema,
+    is_approval: bool | Unset = UNSET,
 ) -> Response[Any | PostByObjectTypeByObjectIdSharesResponseDefault | ShareSchema]:
     """Create a new share.
 
@@ -91,6 +100,7 @@ def sync_detailed(
     Args:
         object_type (str):
         object_id (str):
+        is_approval (bool | Unset):
         body (ShareCreateSchema):
 
     Raises:
@@ -105,6 +115,7 @@ def sync_detailed(
         object_type=object_type,
         object_id=object_id,
         body=body,
+        is_approval=is_approval,
     )
 
     response = client.get_httpx_client().request(
@@ -120,6 +131,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ShareCreateSchema,
+    is_approval: bool | Unset = UNSET,
 ) -> Any | PostByObjectTypeByObjectIdSharesResponseDefault | ShareSchema | None:
     """Create a new share.
 
@@ -130,6 +142,7 @@ def sync(
     Args:
         object_type (str):
         object_id (str):
+        is_approval (bool | Unset):
         body (ShareCreateSchema):
 
     Raises:
@@ -145,6 +158,7 @@ def sync(
         object_id=object_id,
         client=client,
         body=body,
+        is_approval=is_approval,
     ).parsed
 
 
@@ -154,6 +168,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ShareCreateSchema,
+    is_approval: bool | Unset = UNSET,
 ) -> Response[Any | PostByObjectTypeByObjectIdSharesResponseDefault | ShareSchema]:
     """Create a new share.
 
@@ -164,6 +179,7 @@ async def asyncio_detailed(
     Args:
         object_type (str):
         object_id (str):
+        is_approval (bool | Unset):
         body (ShareCreateSchema):
 
     Raises:
@@ -178,6 +194,7 @@ async def asyncio_detailed(
         object_type=object_type,
         object_id=object_id,
         body=body,
+        is_approval=is_approval,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -191,6 +208,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ShareCreateSchema,
+    is_approval: bool | Unset = UNSET,
 ) -> Any | PostByObjectTypeByObjectIdSharesResponseDefault | ShareSchema | None:
     """Create a new share.
 
@@ -201,6 +219,7 @@ async def asyncio(
     Args:
         object_type (str):
         object_id (str):
+        is_approval (bool | Unset):
         body (ShareCreateSchema):
 
     Raises:
@@ -217,5 +236,6 @@ async def asyncio(
             object_id=object_id,
             client=client,
             body=body,
+            is_approval=is_approval,
         )
     ).parsed

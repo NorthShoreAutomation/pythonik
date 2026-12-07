@@ -9,21 +9,29 @@ from ...models.post_portals_by_portal_id_reindex_response_default import (
     PostPortalsByPortalIdReindexResponseDefault,
 )
 from ...models.reindex_portal_schema import ReindexPortalSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     portal_id: str,
     *,
     body: ReindexPortalSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/portals/{portal_id}/reindex/".format(
             portal_id=quote(str(portal_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -76,6 +84,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexPortalSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostPortalsByPortalIdReindexResponseDefault]:
     """Reindex the portal
 
@@ -85,6 +94,7 @@ def sync_detailed(
 
     Args:
         portal_id (str):
+        index_immediately (bool | Unset):
         body (ReindexPortalSchema):
 
     Raises:
@@ -98,6 +108,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         portal_id=portal_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -112,6 +123,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexPortalSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostPortalsByPortalIdReindexResponseDefault | None:
     """Reindex the portal
 
@@ -121,6 +133,7 @@ def sync(
 
     Args:
         portal_id (str):
+        index_immediately (bool | Unset):
         body (ReindexPortalSchema):
 
     Raises:
@@ -135,6 +148,7 @@ def sync(
         portal_id=portal_id,
         client=client,
         body=body,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -143,6 +157,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexPortalSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostPortalsByPortalIdReindexResponseDefault]:
     """Reindex the portal
 
@@ -152,6 +167,7 @@ async def asyncio_detailed(
 
     Args:
         portal_id (str):
+        index_immediately (bool | Unset):
         body (ReindexPortalSchema):
 
     Raises:
@@ -165,6 +181,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         portal_id=portal_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -177,6 +194,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexPortalSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostPortalsByPortalIdReindexResponseDefault | None:
     """Reindex the portal
 
@@ -186,6 +204,7 @@ async def asyncio(
 
     Args:
         portal_id (str):
+        index_immediately (bool | Unset):
         body (ReindexPortalSchema):
 
     Raises:
@@ -201,5 +220,6 @@ async def asyncio(
             portal_id=portal_id,
             client=client,
             body=body,
+            index_immediately=index_immediately,
         )
     ).parsed

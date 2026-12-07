@@ -63,6 +63,10 @@ def _parse_response(
         response_409 = cast(Any, None)
         return response_409
 
+    if response.status_code == 501:
+        response_501 = cast(Any, None)
+        return response_501
+
     response_default = (
         PostFormatsByFormatIdStoragesByStorageIdResponseDefault.from_dict(
             response.json()
@@ -90,7 +94,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: TransferFromStorageSchema,
 ) -> Response[Any | PostFormatsByFormatIdStoragesByStorageIdResponseDefault]:
-    """Queue copying of a formats file sets with files from one storage to another
+    """Queue copying of a format's file sets with files from one storage to another
 
 
     Required roles:
@@ -130,7 +134,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: TransferFromStorageSchema,
 ) -> Any | PostFormatsByFormatIdStoragesByStorageIdResponseDefault | None:
-    """Queue copying of a formats file sets with files from one storage to another
+    """Queue copying of a format's file sets with files from one storage to another
 
 
     Required roles:
@@ -165,7 +169,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: TransferFromStorageSchema,
 ) -> Response[Any | PostFormatsByFormatIdStoragesByStorageIdResponseDefault]:
-    """Queue copying of a formats file sets with files from one storage to another
+    """Queue copying of a format's file sets with files from one storage to another
 
 
     Required roles:
@@ -203,7 +207,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: TransferFromStorageSchema,
 ) -> Any | PostFormatsByFormatIdStoragesByStorageIdResponseDefault | None:
-    """Queue copying of a formats file sets with files from one storage to another
+    """Queue copying of a format's file sets with files from one storage to another
 
 
     Required roles:

@@ -33,10 +33,10 @@ def _get_kwargs(
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Any | BillingCreditsVerifySchema | PostBillingCreditsVerifyResponseDefault:
-    if response.status_code == 201:
-        response_201 = BillingCreditsVerifySchema.from_dict(response.json())
+    if response.status_code == 200:
+        response_200 = BillingCreditsVerifySchema.from_dict(response.json())
 
-        return response_201
+        return response_200
 
     if response.status_code == 400:
         response_400 = cast(Any, None)
@@ -49,6 +49,10 @@ def _parse_response(
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
+
+    if response.status_code == 408:
+        response_408 = cast(Any, None)
+        return response_408
 
     response_default = PostBillingCreditsVerifyResponseDefault.from_dict(
         response.json()

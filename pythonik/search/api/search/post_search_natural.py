@@ -66,6 +66,11 @@ def _parse_response(
 
         return response_401
 
+    if response.status_code == 403:
+        response_403 = ErrorResponse.from_dict(response.json())
+
+        return response_403
+
     if response.status_code == 422:
         response_422 = HTTPValidationError.from_dict(response.json())
 
@@ -106,6 +111,7 @@ def sync_detailed(
 
      Required roles:
     - can_search
+    - can_search_with_ai
 
     Args:
         generate_signed_url (bool | Unset):
@@ -150,6 +156,7 @@ def sync(
 
      Required roles:
     - can_search
+    - can_search_with_ai
 
     Args:
         generate_signed_url (bool | Unset):
@@ -189,6 +196,7 @@ async def asyncio_detailed(
 
      Required roles:
     - can_search
+    - can_search_with_ai
 
     Args:
         generate_signed_url (bool | Unset):
@@ -231,6 +239,7 @@ async def asyncio(
 
      Required roles:
     - can_search
+    - can_search_with_ai
 
     Args:
         generate_signed_url (bool | Unset):

@@ -40,9 +40,9 @@ def _get_kwargs(
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Any | DeleteStoragesByStorageIdResponseDefault:
-    if response.status_code == 202:
-        response_202 = cast(Any, None)
-        return response_202
+    if response.status_code == 200:
+        response_200 = cast(Any, None)
+        return response_200
 
     if response.status_code == 204:
         response_204 = cast(Any, None)
@@ -55,10 +55,6 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
-
-    if response.status_code == 404:
-        response_404 = cast(Any, None)
-        return response_404
 
     response_default = DeleteStoragesByStorageIdResponseDefault.from_dict(
         response.json()

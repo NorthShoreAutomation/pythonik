@@ -53,6 +53,14 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
+    if response.status_code == 502:
+        response_502 = cast(Any, None)
+        return response_502
+
     response_default = PostPublicationsJobsResponseDefault.from_dict(response.json())
 
     return response_default

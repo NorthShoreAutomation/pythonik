@@ -30,6 +30,11 @@ def _get_kwargs(
     status: str | Unset = UNSET,
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
+    original_name: str | Unset = UNSET,
+    size: str | Unset = UNSET,
+    asset_id: str | Unset = UNSET,
+    format_id: str | Unset = UNSET,
+    include_parent_statuses: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -64,6 +69,16 @@ def _get_kwargs(
 
     params["date_modified"] = date_modified
 
+    params["original_name"] = original_name
+
+    params["size"] = size
+
+    params["asset_id"] = asset_id
+
+    params["format_id"] = format_id
+
+    params["include_parent_statuses"] = include_parent_statuses
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
@@ -84,6 +99,10 @@ def _parse_response(
         response_200 = FilesElasticSchema.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -130,6 +149,11 @@ def sync_detailed(
     status: str | Unset = UNSET,
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
+    original_name: str | Unset = UNSET,
+    size: str | Unset = UNSET,
+    asset_id: str | Unset = UNSET,
+    format_id: str | Unset = UNSET,
+    include_parent_statuses: bool | Unset = UNSET,
 ) -> Response[Any | FilesElasticSchema | GetStoragesByStorageIdFilesResponseDefault]:
     """Get files in a storage folder, or all files on a storage
 
@@ -154,6 +178,11 @@ def sync_detailed(
         status (str | Unset):
         date_created (str | Unset):
         date_modified (str | Unset):
+        original_name (str | Unset):
+        size (str | Unset):
+        asset_id (str | Unset):
+        format_id (str | Unset):
+        include_parent_statuses (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -180,6 +209,11 @@ def sync_detailed(
         status=status,
         date_created=date_created,
         date_modified=date_modified,
+        original_name=original_name,
+        size=size,
+        asset_id=asset_id,
+        format_id=format_id,
+        include_parent_statuses=include_parent_statuses,
     )
 
     response = client.get_httpx_client().request(
@@ -208,6 +242,11 @@ def sync(
     status: str | Unset = UNSET,
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
+    original_name: str | Unset = UNSET,
+    size: str | Unset = UNSET,
+    asset_id: str | Unset = UNSET,
+    format_id: str | Unset = UNSET,
+    include_parent_statuses: bool | Unset = UNSET,
 ) -> Any | FilesElasticSchema | GetStoragesByStorageIdFilesResponseDefault | None:
     """Get files in a storage folder, or all files on a storage
 
@@ -232,6 +271,11 @@ def sync(
         status (str | Unset):
         date_created (str | Unset):
         date_modified (str | Unset):
+        original_name (str | Unset):
+        size (str | Unset):
+        asset_id (str | Unset):
+        format_id (str | Unset):
+        include_parent_statuses (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -259,6 +303,11 @@ def sync(
         status=status,
         date_created=date_created,
         date_modified=date_modified,
+        original_name=original_name,
+        size=size,
+        asset_id=asset_id,
+        format_id=format_id,
+        include_parent_statuses=include_parent_statuses,
     ).parsed
 
 
@@ -281,6 +330,11 @@ async def asyncio_detailed(
     status: str | Unset = UNSET,
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
+    original_name: str | Unset = UNSET,
+    size: str | Unset = UNSET,
+    asset_id: str | Unset = UNSET,
+    format_id: str | Unset = UNSET,
+    include_parent_statuses: bool | Unset = UNSET,
 ) -> Response[Any | FilesElasticSchema | GetStoragesByStorageIdFilesResponseDefault]:
     """Get files in a storage folder, or all files on a storage
 
@@ -305,6 +359,11 @@ async def asyncio_detailed(
         status (str | Unset):
         date_created (str | Unset):
         date_modified (str | Unset):
+        original_name (str | Unset):
+        size (str | Unset):
+        asset_id (str | Unset):
+        format_id (str | Unset):
+        include_parent_statuses (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -331,6 +390,11 @@ async def asyncio_detailed(
         status=status,
         date_created=date_created,
         date_modified=date_modified,
+        original_name=original_name,
+        size=size,
+        asset_id=asset_id,
+        format_id=format_id,
+        include_parent_statuses=include_parent_statuses,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -357,6 +421,11 @@ async def asyncio(
     status: str | Unset = UNSET,
     date_created: str | Unset = UNSET,
     date_modified: str | Unset = UNSET,
+    original_name: str | Unset = UNSET,
+    size: str | Unset = UNSET,
+    asset_id: str | Unset = UNSET,
+    format_id: str | Unset = UNSET,
+    include_parent_statuses: bool | Unset = UNSET,
 ) -> Any | FilesElasticSchema | GetStoragesByStorageIdFilesResponseDefault | None:
     """Get files in a storage folder, or all files on a storage
 
@@ -381,6 +450,11 @@ async def asyncio(
         status (str | Unset):
         date_created (str | Unset):
         date_modified (str | Unset):
+        original_name (str | Unset):
+        size (str | Unset):
+        asset_id (str | Unset):
+        format_id (str | Unset):
+        include_parent_statuses (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -409,5 +483,10 @@ async def asyncio(
             status=status,
             date_created=date_created,
             date_modified=date_modified,
+            original_name=original_name,
+            size=size,
+            asset_id=asset_id,
+            format_id=format_id,
+            include_parent_statuses=include_parent_statuses,
         )
     ).parsed

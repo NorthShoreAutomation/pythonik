@@ -18,6 +18,7 @@ def _get_kwargs(
     apply_collection_acls: bool | Unset = UNSET,
     restrict_collection_acls: bool | Unset = UNSET,
     apply_acl_template_id: UUID | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -33,6 +34,8 @@ def _get_kwargs(
     if not isinstance(apply_acl_template_id, Unset):
         json_apply_acl_template_id = str(apply_acl_template_id)
     params["apply_acl_template_id"] = json_apply_acl_template_id
+
+    params["low_priority_indexing"] = low_priority_indexing
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -66,6 +69,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     response_default = PostCollectionsResponseDefault.from_dict(response.json())
 
     return response_default
@@ -90,6 +97,7 @@ def sync_detailed(
     apply_collection_acls: bool | Unset = UNSET,
     restrict_collection_acls: bool | Unset = UNSET,
     apply_acl_template_id: UUID | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | CollectionSchema | PostCollectionsResponseDefault]:
     """Create a new collection
 
@@ -102,6 +110,7 @@ def sync_detailed(
         apply_collection_acls (bool | Unset):
         restrict_collection_acls (bool | Unset):
         apply_acl_template_id (UUID | Unset):
+        low_priority_indexing (bool | Unset):
         body (CollectionInputSchema):
 
     Raises:
@@ -118,6 +127,7 @@ def sync_detailed(
         apply_collection_acls=apply_collection_acls,
         restrict_collection_acls=restrict_collection_acls,
         apply_acl_template_id=apply_acl_template_id,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -135,6 +145,7 @@ def sync(
     apply_collection_acls: bool | Unset = UNSET,
     restrict_collection_acls: bool | Unset = UNSET,
     apply_acl_template_id: UUID | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | CollectionSchema | PostCollectionsResponseDefault | None:
     """Create a new collection
 
@@ -147,6 +158,7 @@ def sync(
         apply_collection_acls (bool | Unset):
         restrict_collection_acls (bool | Unset):
         apply_acl_template_id (UUID | Unset):
+        low_priority_indexing (bool | Unset):
         body (CollectionInputSchema):
 
     Raises:
@@ -164,6 +176,7 @@ def sync(
         apply_collection_acls=apply_collection_acls,
         restrict_collection_acls=restrict_collection_acls,
         apply_acl_template_id=apply_acl_template_id,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -175,6 +188,7 @@ async def asyncio_detailed(
     apply_collection_acls: bool | Unset = UNSET,
     restrict_collection_acls: bool | Unset = UNSET,
     apply_acl_template_id: UUID | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | CollectionSchema | PostCollectionsResponseDefault]:
     """Create a new collection
 
@@ -187,6 +201,7 @@ async def asyncio_detailed(
         apply_collection_acls (bool | Unset):
         restrict_collection_acls (bool | Unset):
         apply_acl_template_id (UUID | Unset):
+        low_priority_indexing (bool | Unset):
         body (CollectionInputSchema):
 
     Raises:
@@ -203,6 +218,7 @@ async def asyncio_detailed(
         apply_collection_acls=apply_collection_acls,
         restrict_collection_acls=restrict_collection_acls,
         apply_acl_template_id=apply_acl_template_id,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -218,6 +234,7 @@ async def asyncio(
     apply_collection_acls: bool | Unset = UNSET,
     restrict_collection_acls: bool | Unset = UNSET,
     apply_acl_template_id: UUID | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | CollectionSchema | PostCollectionsResponseDefault | None:
     """Create a new collection
 
@@ -230,6 +247,7 @@ async def asyncio(
         apply_collection_acls (bool | Unset):
         restrict_collection_acls (bool | Unset):
         apply_acl_template_id (UUID | Unset):
+        low_priority_indexing (bool | Unset):
         body (CollectionInputSchema):
 
     Raises:
@@ -248,5 +266,6 @@ async def asyncio(
             apply_collection_acls=apply_collection_acls,
             restrict_collection_acls=restrict_collection_acls,
             apply_acl_template_id=apply_acl_template_id,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

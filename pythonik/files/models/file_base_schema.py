@@ -9,7 +9,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.file_base_schema_status import FileBaseSchemaStatus
-from ..models.file_base_schema_template_engine import FileBaseSchemaTemplateEngine
+from ..models.file_base_schema_template_engine_type_1 import (
+    FileBaseSchemaTemplateEngineType1,
+)
 from ..models.file_base_schema_type import FileBaseSchemaType
 from ..types import UNSET, Unset
 
@@ -38,7 +40,7 @@ class FileBaseSchema:
         status (FileBaseSchemaStatus | None | Unset):
         storage_id (None | Unset | UUID):
         template (None | str | Unset):
-        template_engine (FileBaseSchemaTemplateEngine | None | Unset):
+        template_engine (FileBaseSchemaTemplateEngineType1 | None | Unset):
         user_id (None | Unset | UUID):
         version_id (None | Unset | UUID):
     """
@@ -61,7 +63,7 @@ class FileBaseSchema:
     status: FileBaseSchemaStatus | None | Unset = UNSET
     storage_id: None | Unset | UUID = UNSET
     template: None | str | Unset = UNSET
-    template_engine: FileBaseSchemaTemplateEngine | None | Unset = UNSET
+    template_engine: FileBaseSchemaTemplateEngineType1 | None | Unset = UNSET
     user_id: None | Unset | UUID = UNSET
     version_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -188,7 +190,7 @@ class FileBaseSchema:
         template_engine: None | str | Unset
         if isinstance(self.template_engine, Unset):
             template_engine = UNSET
-        elif isinstance(self.template_engine, FileBaseSchemaTemplateEngine):
+        elif isinstance(self.template_engine, FileBaseSchemaTemplateEngineType1):
             template_engine = self.template_engine.value
         else:
             template_engine = self.template_engine
@@ -493,7 +495,7 @@ class FileBaseSchema:
 
         def _parse_template_engine(
             data: object,
-        ) -> FileBaseSchemaTemplateEngine | None | Unset:
+        ) -> FileBaseSchemaTemplateEngineType1 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -501,12 +503,14 @@ class FileBaseSchema:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                template_engine_type_1 = FileBaseSchemaTemplateEngine(data)
+                componentsschemas_file_base_schema_template_engine_type_1 = (
+                    FileBaseSchemaTemplateEngineType1(data)
+                )
 
-                return template_engine_type_1
+                return componentsschemas_file_base_schema_template_engine_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(FileBaseSchemaTemplateEngine | None | Unset, data)
+            return cast(FileBaseSchemaTemplateEngineType1 | None | Unset, data)
 
         template_engine = _parse_template_engine(d.pop("template_engine", UNSET))
 

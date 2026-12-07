@@ -15,7 +15,7 @@ T = TypeVar("T", bound="PostAuthSamlLogoutByPublicIdResponse200")
 class PostAuthSamlLogoutByPublicIdResponse200:
     """
     Attributes:
-        url (None | str | Unset): saml sso url. No url is returned if Single Logout is unsupported by IdP
+        url (None | str | Unset): saml slo url. No url is returned if Single Logout is unsupported by IdP
     """
 
     url: None | str | Unset = UNSET

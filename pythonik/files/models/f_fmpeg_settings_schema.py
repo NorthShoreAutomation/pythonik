@@ -22,6 +22,8 @@ class FFmpegSettingsSchema:
         bitrate (int | None | Unset):
         data (None | str | Unset):
         edit_proxy_folder (None | str | Unset):
+        enable_media_understanding (bool | None | Unset): Add Iconik Media Understanding to v2 (WildMoka) transcodes,
+            when the enable_media_understanding system setting is on too
         enable_multi_channel_audio (bool | None | Unset):
         exclude_patterns (list[str] | None | Unset):
         hdr_brightness (float | None | Unset):
@@ -45,6 +47,7 @@ class FFmpegSettingsSchema:
     bitrate: int | None | Unset = UNSET
     data: None | str | Unset = UNSET
     edit_proxy_folder: None | str | Unset = UNSET
+    enable_media_understanding: bool | None | Unset = UNSET
     enable_multi_channel_audio: bool | None | Unset = UNSET
     exclude_patterns: list[str] | None | Unset = UNSET
     hdr_brightness: float | None | Unset = UNSET
@@ -88,6 +91,12 @@ class FFmpegSettingsSchema:
             edit_proxy_folder = UNSET
         else:
             edit_proxy_folder = self.edit_proxy_folder
+
+        enable_media_understanding: bool | None | Unset
+        if isinstance(self.enable_media_understanding, Unset):
+            enable_media_understanding = UNSET
+        else:
+            enable_media_understanding = self.enable_media_understanding
 
         enable_multi_channel_audio: bool | None | Unset
         if isinstance(self.enable_multi_channel_audio, Unset):
@@ -210,6 +219,8 @@ class FFmpegSettingsSchema:
             field_dict["data"] = data
         if edit_proxy_folder is not UNSET:
             field_dict["edit_proxy_folder"] = edit_proxy_folder
+        if enable_media_understanding is not UNSET:
+            field_dict["enable_media_understanding"] = enable_media_understanding
         if enable_multi_channel_audio is not UNSET:
             field_dict["enable_multi_channel_audio"] = enable_multi_channel_audio
         if exclude_patterns is not UNSET:
@@ -290,6 +301,17 @@ class FFmpegSettingsSchema:
             return cast(None | str | Unset, data)
 
         edit_proxy_folder = _parse_edit_proxy_folder(d.pop("edit_proxy_folder", UNSET))
+
+        def _parse_enable_media_understanding(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        enable_media_understanding = _parse_enable_media_understanding(
+            d.pop("enable_media_understanding", UNSET)
+        )
 
         def _parse_enable_multi_channel_audio(data: object) -> bool | None | Unset:
             if data is None:
@@ -483,6 +505,7 @@ class FFmpegSettingsSchema:
             bitrate=bitrate,
             data=data,
             edit_proxy_folder=edit_proxy_folder,
+            enable_media_understanding=enable_media_understanding,
             enable_multi_channel_audio=enable_multi_channel_audio,
             exclude_patterns=exclude_patterns,
             hdr_brightness=hdr_brightness,

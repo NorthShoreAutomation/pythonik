@@ -18,14 +18,11 @@ def _get_kwargs(
     attachment_id: str,
     *,
     content_disposition: str | Unset = UNSET,
-    content_type: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["content_disposition"] = content_disposition
-
-    params["content_type"] = content_type
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -53,6 +50,10 @@ def _parse_response(
         response_200 = AttachmentSchema.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -91,7 +92,6 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     content_disposition: str | Unset = UNSET,
-    content_type: str | Unset = UNSET,
 ) -> Response[
     Any
     | AttachmentSchema
@@ -109,7 +109,6 @@ def sync_detailed(
         segment_id (str):
         attachment_id (str):
         content_disposition (str | Unset):
-        content_type (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -124,7 +123,6 @@ def sync_detailed(
         segment_id=segment_id,
         attachment_id=attachment_id,
         content_disposition=content_disposition,
-        content_type=content_type,
     )
 
     response = client.get_httpx_client().request(
@@ -141,7 +139,6 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     content_disposition: str | Unset = UNSET,
-    content_type: str | Unset = UNSET,
 ) -> (
     Any
     | AttachmentSchema
@@ -160,7 +157,6 @@ def sync(
         segment_id (str):
         attachment_id (str):
         content_disposition (str | Unset):
-        content_type (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,7 +172,6 @@ def sync(
         attachment_id=attachment_id,
         client=client,
         content_disposition=content_disposition,
-        content_type=content_type,
     ).parsed
 
 
@@ -187,7 +182,6 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     content_disposition: str | Unset = UNSET,
-    content_type: str | Unset = UNSET,
 ) -> Response[
     Any
     | AttachmentSchema
@@ -205,7 +199,6 @@ async def asyncio_detailed(
         segment_id (str):
         attachment_id (str):
         content_disposition (str | Unset):
-        content_type (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -220,7 +213,6 @@ async def asyncio_detailed(
         segment_id=segment_id,
         attachment_id=attachment_id,
         content_disposition=content_disposition,
-        content_type=content_type,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -235,7 +227,6 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     content_disposition: str | Unset = UNSET,
-    content_type: str | Unset = UNSET,
 ) -> (
     Any
     | AttachmentSchema
@@ -254,7 +245,6 @@ async def asyncio(
         segment_id (str):
         attachment_id (str):
         content_disposition (str | Unset):
-        content_type (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -271,6 +261,5 @@ async def asyncio(
             attachment_id=attachment_id,
             client=client,
             content_disposition=content_disposition,
-            content_type=content_type,
         )
     ).parsed

@@ -51,6 +51,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     response_default = PostCustomActionsByContextResponseDefault.from_dict(
         response.json()
     )
@@ -75,7 +79,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: CustomActionCreateSchema,
 ) -> Response[Any | CustomActionSchema | PostCustomActionsByContextResponseDefault]:
-    """Create an custom action
+    """Create a custom action
 
     Args:
         context (str):
@@ -107,7 +111,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: CustomActionCreateSchema,
 ) -> Any | CustomActionSchema | PostCustomActionsByContextResponseDefault | None:
-    """Create an custom action
+    """Create a custom action
 
     Args:
         context (str):
@@ -134,7 +138,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: CustomActionCreateSchema,
 ) -> Response[Any | CustomActionSchema | PostCustomActionsByContextResponseDefault]:
-    """Create an custom action
+    """Create a custom action
 
     Args:
         context (str):
@@ -164,7 +168,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: CustomActionCreateSchema,
 ) -> Any | CustomActionSchema | PostCustomActionsByContextResponseDefault | None:
-    """Create an custom action
+    """Create a custom action
 
     Args:
         context (str):

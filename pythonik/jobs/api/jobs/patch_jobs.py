@@ -22,7 +22,7 @@ def _get_kwargs(
     date_modified: str | Unset = UNSET,
     query: str | Unset = UNSET,
     ids: str | Unset = UNSET,
-    merge_metadata: str | Unset = UNSET,
+    merge_metadata: bool | Unset = UNSET,
     metadata_automation_id: str | Unset = UNSET,
     field_missing: str | Unset = UNSET,
     field_exists: str | Unset = UNSET,
@@ -118,7 +118,7 @@ def sync_detailed(
     date_modified: str | Unset = UNSET,
     query: str | Unset = UNSET,
     ids: str | Unset = UNSET,
-    merge_metadata: str | Unset = UNSET,
+    merge_metadata: bool | Unset = UNSET,
     metadata_automation_id: str | Unset = UNSET,
     field_missing: str | Unset = UNSET,
     field_exists: str | Unset = UNSET,
@@ -139,7 +139,7 @@ def sync_detailed(
         date_modified (str | Unset):
         query (str | Unset):
         ids (str | Unset):
-        merge_metadata (str | Unset):
+        merge_metadata (bool | Unset):
         metadata_automation_id (str | Unset):
         field_missing (str | Unset):
         field_exists (str | Unset):
@@ -190,7 +190,7 @@ def sync(
     date_modified: str | Unset = UNSET,
     query: str | Unset = UNSET,
     ids: str | Unset = UNSET,
-    merge_metadata: str | Unset = UNSET,
+    merge_metadata: bool | Unset = UNSET,
     metadata_automation_id: str | Unset = UNSET,
     field_missing: str | Unset = UNSET,
     field_exists: str | Unset = UNSET,
@@ -211,7 +211,7 @@ def sync(
         date_modified (str | Unset):
         query (str | Unset):
         ids (str | Unset):
-        merge_metadata (str | Unset):
+        merge_metadata (bool | Unset):
         metadata_automation_id (str | Unset):
         field_missing (str | Unset):
         field_exists (str | Unset):
@@ -257,7 +257,7 @@ async def asyncio_detailed(
     date_modified: str | Unset = UNSET,
     query: str | Unset = UNSET,
     ids: str | Unset = UNSET,
-    merge_metadata: str | Unset = UNSET,
+    merge_metadata: bool | Unset = UNSET,
     metadata_automation_id: str | Unset = UNSET,
     field_missing: str | Unset = UNSET,
     field_exists: str | Unset = UNSET,
@@ -278,7 +278,7 @@ async def asyncio_detailed(
         date_modified (str | Unset):
         query (str | Unset):
         ids (str | Unset):
-        merge_metadata (str | Unset):
+        merge_metadata (bool | Unset):
         metadata_automation_id (str | Unset):
         field_missing (str | Unset):
         field_exists (str | Unset):
@@ -327,7 +327,7 @@ async def asyncio(
     date_modified: str | Unset = UNSET,
     query: str | Unset = UNSET,
     ids: str | Unset = UNSET,
-    merge_metadata: str | Unset = UNSET,
+    merge_metadata: bool | Unset = UNSET,
     metadata_automation_id: str | Unset = UNSET,
     field_missing: str | Unset = UNSET,
     field_exists: str | Unset = UNSET,
@@ -348,7 +348,7 @@ async def asyncio(
         date_modified (str | Unset):
         query (str | Unset):
         ids (str | Unset):
-        merge_metadata (str | Unset):
+        merge_metadata (bool | Unset):
         metadata_automation_id (str | Unset):
         field_missing (str | Unset):
         field_exists (str | Unset):

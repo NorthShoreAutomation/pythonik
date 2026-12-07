@@ -4,7 +4,7 @@ from typing import Any, cast
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.destination_items_schema import DestinationItemsSchema
+from ...models.destination_account_items_schema import DestinationAccountItemsSchema
 from ...models.get_publications_destinations_accounts_response_default import (
     GetPublicationsDestinationsAccountsResponseDefault,
 )
@@ -23,9 +23,13 @@ def _get_kwargs() -> dict[str, Any]:
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | DestinationItemsSchema | GetPublicationsDestinationsAccountsResponseDefault:
+) -> (
+    Any
+    | DestinationAccountItemsSchema
+    | GetPublicationsDestinationsAccountsResponseDefault
+):
     if response.status_code == 200:
-        response_200 = DestinationItemsSchema.from_dict(response.json())
+        response_200 = DestinationAccountItemsSchema.from_dict(response.json())
 
         return response_200
 
@@ -59,7 +63,9 @@ def _parse_response(
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
-    Any | DestinationItemsSchema | GetPublicationsDestinationsAccountsResponseDefault
+    Any
+    | DestinationAccountItemsSchema
+    | GetPublicationsDestinationsAccountsResponseDefault
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -73,7 +79,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[
-    Any | DestinationItemsSchema | GetPublicationsDestinationsAccountsResponseDefault
+    Any
+    | DestinationAccountItemsSchema
+    | GetPublicationsDestinationsAccountsResponseDefault
 ]:
     """Returns the destination accounts the caller is allowed to publish to
 
@@ -86,7 +94,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | DestinationItemsSchema | GetPublicationsDestinationsAccountsResponseDefault]
+        Response[Any | DestinationAccountItemsSchema | GetPublicationsDestinationsAccountsResponseDefault]
     """
 
     kwargs = _get_kwargs()
@@ -103,7 +111,7 @@ def sync(
     client: AuthenticatedClient | Client,
 ) -> (
     Any
-    | DestinationItemsSchema
+    | DestinationAccountItemsSchema
     | GetPublicationsDestinationsAccountsResponseDefault
     | None
 ):
@@ -118,7 +126,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | DestinationItemsSchema | GetPublicationsDestinationsAccountsResponseDefault
+        Any | DestinationAccountItemsSchema | GetPublicationsDestinationsAccountsResponseDefault
     """
 
     return sync_detailed(
@@ -130,7 +138,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[
-    Any | DestinationItemsSchema | GetPublicationsDestinationsAccountsResponseDefault
+    Any
+    | DestinationAccountItemsSchema
+    | GetPublicationsDestinationsAccountsResponseDefault
 ]:
     """Returns the destination accounts the caller is allowed to publish to
 
@@ -143,7 +153,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | DestinationItemsSchema | GetPublicationsDestinationsAccountsResponseDefault]
+        Response[Any | DestinationAccountItemsSchema | GetPublicationsDestinationsAccountsResponseDefault]
     """
 
     kwargs = _get_kwargs()
@@ -158,7 +168,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 ) -> (
     Any
-    | DestinationItemsSchema
+    | DestinationAccountItemsSchema
     | GetPublicationsDestinationsAccountsResponseDefault
     | None
 ):
@@ -173,7 +183,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | DestinationItemsSchema | GetPublicationsDestinationsAccountsResponseDefault
+        Any | DestinationAccountItemsSchema | GetPublicationsDestinationsAccountsResponseDefault
     """
 
     return (

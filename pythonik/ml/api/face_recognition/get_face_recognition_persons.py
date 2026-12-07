@@ -22,6 +22,7 @@ def _get_kwargs(
     name: str | Unset = UNSET,
     status_in: str | Unset = UNSET,
     has_name: bool | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -43,6 +44,8 @@ def _get_kwargs(
     params["status_in"] = status_in
 
     params["has_name"] = has_name
+
+    params["ids"] = ids
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -70,6 +73,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if response.status_code == 404:
         response_404 = cast(Any, None)
@@ -105,6 +112,7 @@ def sync_detailed(
     name: str | Unset = UNSET,
     status_in: str | Unset = UNSET,
     has_name: bool | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Response[Any | GetFaceRecognitionPersonsResponseDefault | PersonListSchema]:
     """Get all persons
 
@@ -122,6 +130,7 @@ def sync_detailed(
         name (str | Unset):
         status_in (str | Unset):
         has_name (bool | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -141,6 +150,7 @@ def sync_detailed(
         name=name,
         status_in=status_in,
         has_name=has_name,
+        ids=ids,
     )
 
     response = client.get_httpx_client().request(
@@ -162,6 +172,7 @@ def sync(
     name: str | Unset = UNSET,
     status_in: str | Unset = UNSET,
     has_name: bool | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Any | GetFaceRecognitionPersonsResponseDefault | PersonListSchema | None:
     """Get all persons
 
@@ -179,6 +190,7 @@ def sync(
         name (str | Unset):
         status_in (str | Unset):
         has_name (bool | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -199,6 +211,7 @@ def sync(
         name=name,
         status_in=status_in,
         has_name=has_name,
+        ids=ids,
     ).parsed
 
 
@@ -214,6 +227,7 @@ async def asyncio_detailed(
     name: str | Unset = UNSET,
     status_in: str | Unset = UNSET,
     has_name: bool | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Response[Any | GetFaceRecognitionPersonsResponseDefault | PersonListSchema]:
     """Get all persons
 
@@ -231,6 +245,7 @@ async def asyncio_detailed(
         name (str | Unset):
         status_in (str | Unset):
         has_name (bool | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -250,6 +265,7 @@ async def asyncio_detailed(
         name=name,
         status_in=status_in,
         has_name=has_name,
+        ids=ids,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -269,6 +285,7 @@ async def asyncio(
     name: str | Unset = UNSET,
     status_in: str | Unset = UNSET,
     has_name: bool | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Any | GetFaceRecognitionPersonsResponseDefault | PersonListSchema | None:
     """Get all persons
 
@@ -286,6 +303,7 @@ async def asyncio(
         name (str | Unset):
         status_in (str | Unset):
         has_name (bool | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -307,5 +325,6 @@ async def asyncio(
             name=name,
             status_in=status_in,
             has_name=has_name,
+            ids=ids,
         )
     ).parsed

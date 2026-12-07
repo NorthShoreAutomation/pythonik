@@ -6,18 +6,26 @@ import httpx
 from ...client import AuthenticatedClient, Client
 from ...models.bulk_add_to_favorites_schema import BulkAddToFavoritesSchema
 from ...models.post_favorites_response_default import PostFavoritesResponseDefault
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: BulkAddToFavoritesSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/favorites/",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -44,6 +52,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
@@ -68,6 +80,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: BulkAddToFavoritesSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | BulkAddToFavoritesSchema | PostFavoritesResponseDefault]:
     """Adds multiple saved searches to a list of favorites
 
@@ -76,6 +89,7 @@ def sync_detailed(
      - can_write_favorites
 
     Args:
+        index_immediately (bool | Unset):
         body (BulkAddToFavoritesSchema):
 
     Raises:
@@ -88,6 +102,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -101,6 +116,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: BulkAddToFavoritesSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | BulkAddToFavoritesSchema | PostFavoritesResponseDefault | None:
     """Adds multiple saved searches to a list of favorites
 
@@ -109,6 +125,7 @@ def sync(
      - can_write_favorites
 
     Args:
+        index_immediately (bool | Unset):
         body (BulkAddToFavoritesSchema):
 
     Raises:
@@ -122,6 +139,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -129,6 +147,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: BulkAddToFavoritesSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | BulkAddToFavoritesSchema | PostFavoritesResponseDefault]:
     """Adds multiple saved searches to a list of favorites
 
@@ -137,6 +156,7 @@ async def asyncio_detailed(
      - can_write_favorites
 
     Args:
+        index_immediately (bool | Unset):
         body (BulkAddToFavoritesSchema):
 
     Raises:
@@ -149,6 +169,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -160,6 +181,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: BulkAddToFavoritesSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | BulkAddToFavoritesSchema | PostFavoritesResponseDefault | None:
     """Adds multiple saved searches to a list of favorites
 
@@ -168,6 +190,7 @@ async def asyncio(
      - can_write_favorites
 
     Args:
+        index_immediately (bool | Unset):
         body (BulkAddToFavoritesSchema):
 
     Raises:
@@ -182,5 +205,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            index_immediately=index_immediately,
         )
     ).parsed

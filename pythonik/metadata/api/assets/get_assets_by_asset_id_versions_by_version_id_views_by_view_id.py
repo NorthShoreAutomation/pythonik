@@ -99,7 +99,7 @@ def sync_detailed(
     | GetAssetsByAssetIdVersionsByVersionIdViewsByViewIdResponseDefault
     | MetadataValuesSchema
 ]:
-    """Get object metadata by object type, object ID, version ID and view ID
+    """Get asset metadata by asset ID, version ID and view ID
 
 
     Required roles:
@@ -146,7 +146,7 @@ def sync(
     | MetadataValuesSchema
     | None
 ):
-    """Get object metadata by object type, object ID, version ID and view ID
+    """Get asset metadata by asset ID, version ID and view ID
 
 
     Required roles:
@@ -187,7 +187,7 @@ async def asyncio_detailed(
     | GetAssetsByAssetIdVersionsByVersionIdViewsByViewIdResponseDefault
     | MetadataValuesSchema
 ]:
-    """Get object metadata by object type, object ID, version ID and view ID
+    """Get asset metadata by asset ID, version ID and view ID
 
 
     Required roles:
@@ -232,7 +232,7 @@ async def asyncio(
     | MetadataValuesSchema
     | None
 ):
-    """Get object metadata by object type, object ID, version ID and view ID
+    """Get asset metadata by asset ID, version ID and view ID
 
 
     Required roles:

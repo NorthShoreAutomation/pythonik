@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..models.interpretation_kind import InterpretationKind
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -17,22 +18,22 @@ T = TypeVar("T", bound="ResponseInterpretation")
 
 @_attrs_define
 class ResponseInterpretation:
-    """One way the query was read.
+    """One reading; those not ``answered`` are "did you mean" suggestions to replay.
 
-    Readings run best first until one finds something (``answered``); the
-    others are "did you mean ...?" suggestions a client runs by replaying their
-    ``filters`` as the request's ``replay``.
-
-        Attributes:
-            answered (bool | None | Unset):  Default: False.
-            confidence (float | None | Unset):  Default: 1.0.
-            filters (None | ResponseFilters | Unset):
-            why (None | str | Unset):  Default: ''.
+    Attributes:
+        answered (bool | None | Unset):  Default: False.
+        confidence (float | None | Unset):  Default: 1.0.
+        error (None | str | Unset):
+        filters (None | ResponseFilters | Unset):
+        kind (InterpretationKind | None | Unset):
+        why (None | str | Unset):  Default: ''.
     """
 
     answered: bool | None | Unset = False
     confidence: float | None | Unset = 1.0
+    error: None | str | Unset = UNSET
     filters: None | ResponseFilters | Unset = UNSET
+    kind: InterpretationKind | None | Unset = UNSET
     why: None | str | Unset = ""
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -51,6 +52,12 @@ class ResponseInterpretation:
         else:
             confidence = self.confidence
 
+        error: None | str | Unset
+        if isinstance(self.error, Unset):
+            error = UNSET
+        else:
+            error = self.error
+
         filters: dict[str, Any] | None | Unset
         if isinstance(self.filters, Unset):
             filters = UNSET
@@ -58,6 +65,14 @@ class ResponseInterpretation:
             filters = self.filters.to_dict()
         else:
             filters = self.filters
+
+        kind: None | str | Unset
+        if isinstance(self.kind, Unset):
+            kind = UNSET
+        elif isinstance(self.kind, InterpretationKind):
+            kind = self.kind.value
+        else:
+            kind = self.kind
 
         why: None | str | Unset
         if isinstance(self.why, Unset):
@@ -72,8 +87,12 @@ class ResponseInterpretation:
             field_dict["answered"] = answered
         if confidence is not UNSET:
             field_dict["confidence"] = confidence
+        if error is not UNSET:
+            field_dict["error"] = error
         if filters is not UNSET:
             field_dict["filters"] = filters
+        if kind is not UNSET:
+            field_dict["kind"] = kind
         if why is not UNSET:
             field_dict["why"] = why
 
@@ -103,6 +122,15 @@ class ResponseInterpretation:
 
         confidence = _parse_confidence(d.pop("confidence", UNSET))
 
+        def _parse_error(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        error = _parse_error(d.pop("error", UNSET))
+
         def _parse_filters(data: object) -> None | ResponseFilters | Unset:
             if data is None:
                 return data
@@ -120,6 +148,23 @@ class ResponseInterpretation:
 
         filters = _parse_filters(d.pop("filters", UNSET))
 
+        def _parse_kind(data: object) -> InterpretationKind | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                kind_type_1 = InterpretationKind(data)
+
+                return kind_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(InterpretationKind | None | Unset, data)
+
+        kind = _parse_kind(d.pop("kind", UNSET))
+
         def _parse_why(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -132,7 +177,9 @@ class ResponseInterpretation:
         response_interpretation = cls(
             answered=answered,
             confidence=confidence,
+            error=error,
             filters=filters,
+            kind=kind,
             why=why,
         )
 

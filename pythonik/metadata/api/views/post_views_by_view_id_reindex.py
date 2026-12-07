@@ -9,21 +9,32 @@ from ...models.post_views_by_view_id_reindex_response_default import (
     PostViewsByViewIdReindexResponseDefault,
 )
 from ...models.reindex_metadata_view_schema import ReindexMetadataViewSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     view_id: str,
     *,
     body: ReindexMetadataViewSchema,
+    low_priority_indexing: bool | Unset = UNSET,
+    dc_sync: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params["dc_sync"] = dc_sync
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/views/{view_id}/reindex/".format(
             view_id=quote(str(view_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -40,6 +51,10 @@ def _parse_response(
     if response.status_code == 201:
         response_201 = cast(Any, None)
         return response_201
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -72,6 +87,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexMetadataViewSchema,
+    low_priority_indexing: bool | Unset = UNSET,
+    dc_sync: bool | Unset = UNSET,
 ) -> Response[Any | PostViewsByViewIdReindexResponseDefault]:
     """Reindex metadata views
 
@@ -81,6 +98,8 @@ def sync_detailed(
 
     Args:
         view_id (str):
+        low_priority_indexing (bool | Unset):
+        dc_sync (bool | Unset):
         body (ReindexMetadataViewSchema):
 
     Raises:
@@ -94,6 +113,8 @@ def sync_detailed(
     kwargs = _get_kwargs(
         view_id=view_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
+        dc_sync=dc_sync,
     )
 
     response = client.get_httpx_client().request(
@@ -108,6 +129,8 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexMetadataViewSchema,
+    low_priority_indexing: bool | Unset = UNSET,
+    dc_sync: bool | Unset = UNSET,
 ) -> Any | PostViewsByViewIdReindexResponseDefault | None:
     """Reindex metadata views
 
@@ -117,6 +140,8 @@ def sync(
 
     Args:
         view_id (str):
+        low_priority_indexing (bool | Unset):
+        dc_sync (bool | Unset):
         body (ReindexMetadataViewSchema):
 
     Raises:
@@ -131,6 +156,8 @@ def sync(
         view_id=view_id,
         client=client,
         body=body,
+        low_priority_indexing=low_priority_indexing,
+        dc_sync=dc_sync,
     ).parsed
 
 
@@ -139,6 +166,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexMetadataViewSchema,
+    low_priority_indexing: bool | Unset = UNSET,
+    dc_sync: bool | Unset = UNSET,
 ) -> Response[Any | PostViewsByViewIdReindexResponseDefault]:
     """Reindex metadata views
 
@@ -148,6 +177,8 @@ async def asyncio_detailed(
 
     Args:
         view_id (str):
+        low_priority_indexing (bool | Unset):
+        dc_sync (bool | Unset):
         body (ReindexMetadataViewSchema):
 
     Raises:
@@ -161,6 +192,8 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         view_id=view_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
+        dc_sync=dc_sync,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -173,6 +206,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexMetadataViewSchema,
+    low_priority_indexing: bool | Unset = UNSET,
+    dc_sync: bool | Unset = UNSET,
 ) -> Any | PostViewsByViewIdReindexResponseDefault | None:
     """Reindex metadata views
 
@@ -182,6 +217,8 @@ async def asyncio(
 
     Args:
         view_id (str):
+        low_priority_indexing (bool | Unset):
+        dc_sync (bool | Unset):
         body (ReindexMetadataViewSchema):
 
     Raises:
@@ -197,5 +234,7 @@ async def asyncio(
             view_id=view_id,
             client=client,
             body=body,
+            low_priority_indexing=low_priority_indexing,
+            dc_sync=dc_sync,
         )
     ).parsed

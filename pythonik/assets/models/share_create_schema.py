@@ -9,6 +9,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.share_create_schema_drm import ShareCreateSchemaDrm
+from ..models.share_create_schema_schedule_status import ShareCreateSchemaScheduleStatus
 from ..models.share_create_schema_watermark import ShareCreateSchemaWatermark
 from ..types import UNSET, Unset
 
@@ -26,6 +27,7 @@ class ShareCreateSchema:
         emails (list[str]):
         allow_custom_actions (bool | None | Unset):
         allow_download_proxy (bool | None | Unset):
+        allow_extended_attachment_types (bool | None | Unset):
         allow_sync (bool | None | Unset):
         allow_upload (bool | None | Unset):
         allow_user_search_for_mentions (bool | None | Unset):
@@ -44,8 +46,10 @@ class ShareCreateSchema:
         password (None | str | Unset):
         project_id (None | Unset | UUID): Project ID if the share is created from a project
         review_experience_public_beta (bool | None | Unset):
+        schedule_status (None | ShareCreateSchemaScheduleStatus | Unset):
         show_existing_comments (bool | None | Unset):
         show_watermark (bool | None | Unset):
+        starts (datetime.datetime | None | Unset): Date and time the share is scheduled to start (the embargo date)
         system_domain_id (None | str | Unset):
         title (None | str | Unset):
         upload_storage_id (None | Unset | UUID):
@@ -59,6 +63,7 @@ class ShareCreateSchema:
     emails: list[str]
     allow_custom_actions: bool | None | Unset = UNSET
     allow_download_proxy: bool | None | Unset = UNSET
+    allow_extended_attachment_types: bool | None | Unset = UNSET
     allow_sync: bool | None | Unset = UNSET
     allow_upload: bool | None | Unset = UNSET
     allow_user_search_for_mentions: bool | None | Unset = UNSET
@@ -77,8 +82,10 @@ class ShareCreateSchema:
     password: None | str | Unset = UNSET
     project_id: None | Unset | UUID = UNSET
     review_experience_public_beta: bool | None | Unset = UNSET
+    schedule_status: None | ShareCreateSchemaScheduleStatus | Unset = UNSET
     show_existing_comments: bool | None | Unset = UNSET
     show_watermark: bool | None | Unset = UNSET
+    starts: datetime.datetime | None | Unset = UNSET
     system_domain_id: None | str | Unset = UNSET
     title: None | str | Unset = UNSET
     upload_storage_id: None | Unset | UUID = UNSET
@@ -107,6 +114,12 @@ class ShareCreateSchema:
             allow_download_proxy = UNSET
         else:
             allow_download_proxy = self.allow_download_proxy
+
+        allow_extended_attachment_types: bool | None | Unset
+        if isinstance(self.allow_extended_attachment_types, Unset):
+            allow_extended_attachment_types = UNSET
+        else:
+            allow_extended_attachment_types = self.allow_extended_attachment_types
 
         allow_sync: bool | None | Unset
         if isinstance(self.allow_sync, Unset):
@@ -225,6 +238,14 @@ class ShareCreateSchema:
         else:
             review_experience_public_beta = self.review_experience_public_beta
 
+        schedule_status: None | str | Unset
+        if isinstance(self.schedule_status, Unset):
+            schedule_status = UNSET
+        elif isinstance(self.schedule_status, ShareCreateSchemaScheduleStatus):
+            schedule_status = self.schedule_status.value
+        else:
+            schedule_status = self.schedule_status
+
         show_existing_comments: bool | None | Unset
         if isinstance(self.show_existing_comments, Unset):
             show_existing_comments = UNSET
@@ -236,6 +257,14 @@ class ShareCreateSchema:
             show_watermark = UNSET
         else:
             show_watermark = self.show_watermark
+
+        starts: None | str | Unset
+        if isinstance(self.starts, Unset):
+            starts = UNSET
+        elif isinstance(self.starts, datetime.datetime):
+            starts = self.starts.isoformat()
+        else:
+            starts = self.starts
 
         system_domain_id: None | str | Unset
         if isinstance(self.system_domain_id, Unset):
@@ -280,6 +309,10 @@ class ShareCreateSchema:
             field_dict["allow_custom_actions"] = allow_custom_actions
         if allow_download_proxy is not UNSET:
             field_dict["allow_download_proxy"] = allow_download_proxy
+        if allow_extended_attachment_types is not UNSET:
+            field_dict["allow_extended_attachment_types"] = (
+                allow_extended_attachment_types
+            )
         if allow_sync is not UNSET:
             field_dict["allow_sync"] = allow_sync
         if allow_upload is not UNSET:
@@ -318,10 +351,14 @@ class ShareCreateSchema:
             field_dict["project_id"] = project_id
         if review_experience_public_beta is not UNSET:
             field_dict["review_experience_public_beta"] = review_experience_public_beta
+        if schedule_status is not UNSET:
+            field_dict["schedule_status"] = schedule_status
         if show_existing_comments is not UNSET:
             field_dict["show_existing_comments"] = show_existing_comments
         if show_watermark is not UNSET:
             field_dict["show_watermark"] = show_watermark
+        if starts is not UNSET:
+            field_dict["starts"] = starts
         if system_domain_id is not UNSET:
             field_dict["system_domain_id"] = system_domain_id
         if title is not UNSET:
@@ -366,6 +403,17 @@ class ShareCreateSchema:
 
         allow_download_proxy = _parse_allow_download_proxy(
             d.pop("allow_download_proxy", UNSET)
+        )
+
+        def _parse_allow_extended_attachment_types(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        allow_extended_attachment_types = _parse_allow_extended_attachment_types(
+            d.pop("allow_extended_attachment_types", UNSET)
         )
 
         def _parse_allow_sync(data: object) -> bool | None | Unset:
@@ -572,6 +620,25 @@ class ShareCreateSchema:
             d.pop("review_experience_public_beta", UNSET)
         )
 
+        def _parse_schedule_status(
+            data: object,
+        ) -> None | ShareCreateSchemaScheduleStatus | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                schedule_status_type_1 = ShareCreateSchemaScheduleStatus(data)
+
+                return schedule_status_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ShareCreateSchemaScheduleStatus | Unset, data)
+
+        schedule_status = _parse_schedule_status(d.pop("schedule_status", UNSET))
+
         def _parse_show_existing_comments(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -591,6 +658,23 @@ class ShareCreateSchema:
             return cast(bool | None | Unset, data)
 
         show_watermark = _parse_show_watermark(d.pop("show_watermark", UNSET))
+
+        def _parse_starts(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                starts_type_0 = datetime.datetime.fromisoformat(data)
+
+                return starts_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        starts = _parse_starts(d.pop("starts", UNSET))
 
         def _parse_system_domain_id(data: object) -> None | str | Unset:
             if data is None:
@@ -652,6 +736,7 @@ class ShareCreateSchema:
             emails=emails,
             allow_custom_actions=allow_custom_actions,
             allow_download_proxy=allow_download_proxy,
+            allow_extended_attachment_types=allow_extended_attachment_types,
             allow_sync=allow_sync,
             allow_upload=allow_upload,
             allow_user_search_for_mentions=allow_user_search_for_mentions,
@@ -670,8 +755,10 @@ class ShareCreateSchema:
             password=password,
             project_id=project_id,
             review_experience_public_beta=review_experience_public_beta,
+            schedule_status=schedule_status,
             show_existing_comments=show_existing_comments,
             show_watermark=show_watermark,
+            starts=starts,
             system_domain_id=system_domain_id,
             title=title,
             upload_storage_id=upload_storage_id,

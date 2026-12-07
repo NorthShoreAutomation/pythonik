@@ -9,18 +9,26 @@ from ...models.post_auth_simple_login_response_default import (
 )
 from ...models.simple_login_schema import SimpleLoginSchema
 from ...models.token_multiplatform_login_schema import TokenMultiplatformLoginSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: SimpleLoginSchema,
+    grant_type: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["grant_type"] = grant_type
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/auth/simple/login/",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -43,6 +51,18 @@ def _parse_response(
         response_400 = cast(Any, None)
         return response_400
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
+    if response.status_code == 429:
+        response_429 = cast(Any, None)
+        return response_429
+
     response_default = PostAuthSimpleLoginResponseDefault.from_dict(response.json())
 
     return response_default
@@ -63,10 +83,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SimpleLoginSchema,
+    grant_type: str | Unset = UNSET,
 ) -> Response[Any | PostAuthSimpleLoginResponseDefault | TokenMultiplatformLoginSchema]:
     """Login by using email and password
 
     Args:
+        grant_type (str | Unset):
         body (SimpleLoginSchema):
 
     Raises:
@@ -79,6 +101,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        grant_type=grant_type,
     )
 
     response = client.get_httpx_client().request(
@@ -92,10 +115,12 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: SimpleLoginSchema,
+    grant_type: str | Unset = UNSET,
 ) -> Any | PostAuthSimpleLoginResponseDefault | TokenMultiplatformLoginSchema | None:
     """Login by using email and password
 
     Args:
+        grant_type (str | Unset):
         body (SimpleLoginSchema):
 
     Raises:
@@ -109,6 +134,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        grant_type=grant_type,
     ).parsed
 
 
@@ -116,10 +142,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SimpleLoginSchema,
+    grant_type: str | Unset = UNSET,
 ) -> Response[Any | PostAuthSimpleLoginResponseDefault | TokenMultiplatformLoginSchema]:
     """Login by using email and password
 
     Args:
+        grant_type (str | Unset):
         body (SimpleLoginSchema):
 
     Raises:
@@ -132,6 +160,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        grant_type=grant_type,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -143,10 +172,12 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: SimpleLoginSchema,
+    grant_type: str | Unset = UNSET,
 ) -> Any | PostAuthSimpleLoginResponseDefault | TokenMultiplatformLoginSchema | None:
     """Login by using email and password
 
     Args:
+        grant_type (str | Unset):
         body (SimpleLoginSchema):
 
     Raises:
@@ -161,5 +192,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            grant_type=grant_type,
         )
     ).parsed

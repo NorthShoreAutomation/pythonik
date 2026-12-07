@@ -32,6 +32,7 @@ class GoogleCloudStorageSettingsSchema:
         folder_name_tags_metadata_field_name (None | str | Unset):
         folder_name_tags_metadata_view_id (None | Unset | UUID):
         is_system (bool | None | Unset):
+        local_mount (bool | None | Unset):
         metadata_conversion_url (None | str | Unset):
         metadata_conversion_url_headers (None | str | Unset):
         metadata_view_id (None | Unset | UUID):
@@ -63,6 +64,7 @@ class GoogleCloudStorageSettingsSchema:
     folder_name_tags_metadata_field_name: None | str | Unset = UNSET
     folder_name_tags_metadata_view_id: None | Unset | UUID = UNSET
     is_system: bool | None | Unset = UNSET
+    local_mount: bool | None | Unset = UNSET
     metadata_conversion_url: None | str | Unset = UNSET
     metadata_conversion_url_headers: None | str | Unset = UNSET
     metadata_view_id: None | Unset | UUID = UNSET
@@ -173,6 +175,12 @@ class GoogleCloudStorageSettingsSchema:
             is_system = UNSET
         else:
             is_system = self.is_system
+
+        local_mount: bool | None | Unset
+        if isinstance(self.local_mount, Unset):
+            local_mount = UNSET
+        else:
+            local_mount = self.local_mount
 
         metadata_conversion_url: None | str | Unset
         if isinstance(self.metadata_conversion_url, Unset):
@@ -307,6 +315,8 @@ class GoogleCloudStorageSettingsSchema:
             )
         if is_system is not UNSET:
             field_dict["is_system"] = is_system
+        if local_mount is not UNSET:
+            field_dict["local_mount"] = local_mount
         if metadata_conversion_url is not UNSET:
             field_dict["metadata_conversion_url"] = metadata_conversion_url
         if metadata_conversion_url_headers is not UNSET:
@@ -513,6 +523,15 @@ class GoogleCloudStorageSettingsSchema:
 
         is_system = _parse_is_system(d.pop("is_system", UNSET))
 
+        def _parse_local_mount(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        local_mount = _parse_local_mount(d.pop("local_mount", UNSET))
+
         def _parse_metadata_conversion_url(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -697,6 +716,7 @@ class GoogleCloudStorageSettingsSchema:
             folder_name_tags_metadata_field_name=folder_name_tags_metadata_field_name,
             folder_name_tags_metadata_view_id=folder_name_tags_metadata_view_id,
             is_system=is_system,
+            local_mount=local_mount,
             metadata_conversion_url=metadata_conversion_url,
             metadata_conversion_url_headers=metadata_conversion_url_headers,
             metadata_view_id=metadata_view_id,

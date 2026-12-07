@@ -18,6 +18,7 @@ def _get_kwargs(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    page: int | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -31,6 +32,8 @@ def _get_kwargs(
     params["last_id"] = last_id
 
     params["sort"] = sort
+
+    params["page"] = page
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -51,9 +54,17 @@ def _parse_response(
 
         return response_200
 
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     response_default = GetExportLocationsResponseDefault.from_dict(response.json())
 
@@ -79,6 +90,7 @@ def sync_detailed(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    page: int | Unset = UNSET,
 ) -> Response[Any | ExportLocationsSchema | GetExportLocationsResponseDefault]:
     """Get all export_locations
 
@@ -92,6 +104,7 @@ def sync_detailed(
         per_page (int | Unset):
         last_id (str | Unset):
         sort (str | Unset):
+        page (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -107,6 +120,7 @@ def sync_detailed(
         per_page=per_page,
         last_id=last_id,
         sort=sort,
+        page=page,
     )
 
     response = client.get_httpx_client().request(
@@ -124,6 +138,7 @@ def sync(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    page: int | Unset = UNSET,
 ) -> Any | ExportLocationsSchema | GetExportLocationsResponseDefault | None:
     """Get all export_locations
 
@@ -137,6 +152,7 @@ def sync(
         per_page (int | Unset):
         last_id (str | Unset):
         sort (str | Unset):
+        page (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -153,6 +169,7 @@ def sync(
         per_page=per_page,
         last_id=last_id,
         sort=sort,
+        page=page,
     ).parsed
 
 
@@ -164,6 +181,7 @@ async def asyncio_detailed(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    page: int | Unset = UNSET,
 ) -> Response[Any | ExportLocationsSchema | GetExportLocationsResponseDefault]:
     """Get all export_locations
 
@@ -177,6 +195,7 @@ async def asyncio_detailed(
         per_page (int | Unset):
         last_id (str | Unset):
         sort (str | Unset):
+        page (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -192,6 +211,7 @@ async def asyncio_detailed(
         per_page=per_page,
         last_id=last_id,
         sort=sort,
+        page=page,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -207,6 +227,7 @@ async def asyncio(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    page: int | Unset = UNSET,
 ) -> Any | ExportLocationsSchema | GetExportLocationsResponseDefault | None:
     """Get all export_locations
 
@@ -220,6 +241,7 @@ async def asyncio(
         per_page (int | Unset):
         last_id (str | Unset):
         sort (str | Unset):
+        page (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -237,5 +259,6 @@ async def asyncio(
             per_page=per_page,
             last_id=last_id,
             sort=sort,
+            page=page,
         )
     ).parsed

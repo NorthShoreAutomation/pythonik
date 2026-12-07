@@ -9,7 +9,7 @@ from ...models.post_by_object_type_by_object_id_shares_by_share_id_reindex_respo
     PostByObjectTypeByObjectIdSharesByShareIdReindexResponseDefault,
 )
 from ...models.reindex_share_schema import ReindexShareSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
@@ -18,8 +18,15 @@ def _get_kwargs(
     share_id: str,
     *,
     body: ReindexShareSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -28,6 +35,7 @@ def _get_kwargs(
             object_id=quote(str(object_id), safe=""),
             share_id=quote(str(share_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -44,6 +52,10 @@ def _parse_response(
     if response.status_code == 201:
         response_201 = cast(Any, None)
         return response_201
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -80,6 +92,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexShareSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostByObjectTypeByObjectIdSharesByShareIdReindexResponseDefault]:
     """Reindex the share
 
@@ -91,6 +104,7 @@ def sync_detailed(
         object_type (str):
         object_id (str):
         share_id (str):
+        index_immediately (bool | Unset):
         body (ReindexShareSchema):
 
     Raises:
@@ -106,6 +120,7 @@ def sync_detailed(
         object_id=object_id,
         share_id=share_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -122,6 +137,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexShareSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostByObjectTypeByObjectIdSharesByShareIdReindexResponseDefault | None:
     """Reindex the share
 
@@ -133,6 +149,7 @@ def sync(
         object_type (str):
         object_id (str):
         share_id (str):
+        index_immediately (bool | Unset):
         body (ReindexShareSchema):
 
     Raises:
@@ -149,6 +166,7 @@ def sync(
         share_id=share_id,
         client=client,
         body=body,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -159,6 +177,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexShareSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostByObjectTypeByObjectIdSharesByShareIdReindexResponseDefault]:
     """Reindex the share
 
@@ -170,6 +189,7 @@ async def asyncio_detailed(
         object_type (str):
         object_id (str):
         share_id (str):
+        index_immediately (bool | Unset):
         body (ReindexShareSchema):
 
     Raises:
@@ -185,6 +205,7 @@ async def asyncio_detailed(
         object_id=object_id,
         share_id=share_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -199,6 +220,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexShareSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostByObjectTypeByObjectIdSharesByShareIdReindexResponseDefault | None:
     """Reindex the share
 
@@ -210,6 +232,7 @@ async def asyncio(
         object_type (str):
         object_id (str):
         share_id (str):
+        index_immediately (bool | Unset):
         body (ReindexShareSchema):
 
     Raises:
@@ -227,5 +250,6 @@ async def asyncio(
             share_id=share_id,
             client=client,
             body=body,
+            index_immediately=index_immediately,
         )
     ).parsed

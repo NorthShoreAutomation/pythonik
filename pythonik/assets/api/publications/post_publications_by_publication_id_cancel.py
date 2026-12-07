@@ -48,6 +48,10 @@ def _parse_response(
         response_422 = cast(Any, None)
         return response_422
 
+    if response.status_code == 502:
+        response_502 = cast(Any, None)
+        return response_502
+
     response_default = PostPublicationsByPublicationIdCancelResponseDefault.from_dict(
         response.json()
     )

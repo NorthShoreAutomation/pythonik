@@ -6,7 +6,6 @@ import httpx
 
 from ...client import AuthenticatedClient, Client
 from ...models.file_create_schema import FileCreateSchema
-from ...models.file_schema import FileSchema
 from ...models.post_assets_by_asset_id_files_response_default import (
     PostAssetsByAssetIdFilesResponseDefault,
 )
@@ -37,9 +36,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | FileSchema | PostAssetsByAssetIdFilesResponseDefault:
+) -> Any | FileCreateSchema | PostAssetsByAssetIdFilesResponseDefault:
     if response.status_code == 201:
-        response_201 = FileSchema.from_dict(response.json())
+        response_201 = FileCreateSchema.from_dict(response.json())
 
         return response_201
 
@@ -51,6 +50,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = PostAssetsByAssetIdFilesResponseDefault.from_dict(
         response.json()
     )
@@ -60,7 +63,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | FileSchema | PostAssetsByAssetIdFilesResponseDefault]:
+) -> Response[Any | FileCreateSchema | PostAssetsByAssetIdFilesResponseDefault]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -74,7 +77,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: FileCreateSchema,
-) -> Response[Any | FileSchema | PostAssetsByAssetIdFilesResponseDefault]:
+) -> Response[Any | FileCreateSchema | PostAssetsByAssetIdFilesResponseDefault]:
     """Create file and associate to asset
 
 
@@ -90,7 +93,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | FileSchema | PostAssetsByAssetIdFilesResponseDefault]
+        Response[Any | FileCreateSchema | PostAssetsByAssetIdFilesResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -110,7 +113,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: FileCreateSchema,
-) -> Any | FileSchema | PostAssetsByAssetIdFilesResponseDefault | None:
+) -> Any | FileCreateSchema | PostAssetsByAssetIdFilesResponseDefault | None:
     """Create file and associate to asset
 
 
@@ -126,7 +129,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | FileSchema | PostAssetsByAssetIdFilesResponseDefault
+        Any | FileCreateSchema | PostAssetsByAssetIdFilesResponseDefault
     """
 
     return sync_detailed(
@@ -141,7 +144,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: FileCreateSchema,
-) -> Response[Any | FileSchema | PostAssetsByAssetIdFilesResponseDefault]:
+) -> Response[Any | FileCreateSchema | PostAssetsByAssetIdFilesResponseDefault]:
     """Create file and associate to asset
 
 
@@ -157,7 +160,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | FileSchema | PostAssetsByAssetIdFilesResponseDefault]
+        Response[Any | FileCreateSchema | PostAssetsByAssetIdFilesResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -175,7 +178,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: FileCreateSchema,
-) -> Any | FileSchema | PostAssetsByAssetIdFilesResponseDefault | None:
+) -> Any | FileCreateSchema | PostAssetsByAssetIdFilesResponseDefault | None:
     """Create file and associate to asset
 
 
@@ -191,7 +194,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | FileSchema | PostAssetsByAssetIdFilesResponseDefault
+        Any | FileCreateSchema | PostAssetsByAssetIdFilesResponseDefault
     """
 
     return (

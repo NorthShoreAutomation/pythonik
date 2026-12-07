@@ -89,7 +89,7 @@ def sync_detailed(
     | ApprovalsBySchema
     | GetByObjectTypeByObjectIdVersionsByVersionIdApprovalsResponseDefault
 ]:
-    """Returns an objects approval request by version
+    """Returns a list of an object's approvals by version
 
 
     Required roles:
@@ -133,7 +133,7 @@ def sync(
     | GetByObjectTypeByObjectIdVersionsByVersionIdApprovalsResponseDefault
     | None
 ):
-    """Returns an objects approval request by version
+    """Returns a list of an object's approvals by version
 
 
     Required roles:
@@ -171,7 +171,7 @@ async def asyncio_detailed(
     | ApprovalsBySchema
     | GetByObjectTypeByObjectIdVersionsByVersionIdApprovalsResponseDefault
 ]:
-    """Returns an objects approval request by version
+    """Returns a list of an object's approvals by version
 
 
     Required roles:
@@ -213,7 +213,7 @@ async def asyncio(
     | GetByObjectTypeByObjectIdVersionsByVersionIdApprovalsResponseDefault
     | None
 ):
-    """Returns an objects approval request by version
+    """Returns a list of an object's approvals by version
 
 
     Required roles:

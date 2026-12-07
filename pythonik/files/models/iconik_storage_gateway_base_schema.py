@@ -11,6 +11,9 @@ from attrs import field as _attrs_field
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.iconik_storage_gateway_base_schema_settings_type_1_type_0 import (
+        IconikStorageGatewayBaseSchemaSettingsType1Type0,
+    )
     from ..models.isg_config_settings_schema import ISGConfigSettingsSchema
 
 
@@ -27,7 +30,8 @@ class IconikStorageGatewayBaseSchema:
         date_modified (datetime.datetime | None | Unset):
         description (None | str | Unset):
         id (None | Unset | UUID):
-        settings (ISGConfigSettingsSchema | None | Unset): Application configuration settings as key-value pairs
+        settings (IconikStorageGatewayBaseSchemaSettingsType1Type0 | ISGConfigSettingsSchema | None | Unset):
+            Application configuration settings as key-value pairs
     """
 
     enabled: bool
@@ -36,10 +40,18 @@ class IconikStorageGatewayBaseSchema:
     date_modified: datetime.datetime | None | Unset = UNSET
     description: None | str | Unset = UNSET
     id: None | Unset | UUID = UNSET
-    settings: ISGConfigSettingsSchema | None | Unset = UNSET
+    settings: (
+        IconikStorageGatewayBaseSchemaSettingsType1Type0
+        | ISGConfigSettingsSchema
+        | None
+        | Unset
+    ) = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.iconik_storage_gateway_base_schema_settings_type_1_type_0 import (
+            IconikStorageGatewayBaseSchemaSettingsType1Type0,
+        )
         from ..models.isg_config_settings_schema import ISGConfigSettingsSchema
 
         enabled = self.enabled
@@ -81,6 +93,10 @@ class IconikStorageGatewayBaseSchema:
             settings = UNSET
         elif isinstance(self.settings, ISGConfigSettingsSchema):
             settings = self.settings.to_dict()
+        elif isinstance(
+            self.settings, IconikStorageGatewayBaseSchemaSettingsType1Type0
+        ):
+            settings = self.settings.to_dict()
         else:
             settings = self.settings
 
@@ -107,6 +123,9 @@ class IconikStorageGatewayBaseSchema:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.iconik_storage_gateway_base_schema_settings_type_1_type_0 import (
+            IconikStorageGatewayBaseSchemaSettingsType1Type0,
+        )
         from ..models.isg_config_settings_schema import ISGConfigSettingsSchema
 
         d = dict(src_dict)
@@ -174,7 +193,14 @@ class IconikStorageGatewayBaseSchema:
 
         id = _parse_id(d.pop("id", UNSET))
 
-        def _parse_settings(data: object) -> ISGConfigSettingsSchema | None | Unset:
+        def _parse_settings(
+            data: object,
+        ) -> (
+            IconikStorageGatewayBaseSchemaSettingsType1Type0
+            | ISGConfigSettingsSchema
+            | None
+            | Unset
+        ):
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -182,12 +208,28 @@ class IconikStorageGatewayBaseSchema:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                settings_type_1 = ISGConfigSettingsSchema.from_dict(data)
+                settings_type_0 = ISGConfigSettingsSchema.from_dict(data)
 
-                return settings_type_1
+                return settings_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(ISGConfigSettingsSchema | None | Unset, data)
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                settings_type_1_type_0 = (
+                    IconikStorageGatewayBaseSchemaSettingsType1Type0.from_dict(data)
+                )
+
+                return settings_type_1_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                IconikStorageGatewayBaseSchemaSettingsType1Type0
+                | ISGConfigSettingsSchema
+                | None
+                | Unset,
+                data,
+            )
 
         settings = _parse_settings(d.pop("settings", UNSET))
 

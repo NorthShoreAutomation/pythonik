@@ -13,13 +13,12 @@ T = TypeVar("T", bound="ResponseSource")
 
 @_attrs_define
 class ResponseSource:
-    """One backend queried for these results, and how it fared (the public
-    half of :class:`SourceRoundState`, without the round).
+    """One backend queried for these results, and how it fared.
 
-        Attributes:
-            display_name (str):
-            ref (str):
-            state (SourceState): Per-source execution outcome (a slow/down source must not fail us).
+    Attributes:
+        display_name (str):
+        ref (str):
+        state (SourceState): Per-source execution outcome (a slow/down source must not fail us).
     """
 
     display_name: str

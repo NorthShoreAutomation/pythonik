@@ -8,18 +8,30 @@ from ...client import AuthenticatedClient, Client
 from ...models.get_auth_saml_sso_by_public_id_response_default import (
     GetAuthSamlSsoByPublicIdResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     public_id: str,
+    *,
+    grant_type: str | Unset = UNSET,
+    next_: str | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["grant_type"] = grant_type
+
+    params["next"] = next_
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/auth/saml/sso/{public_id}/".format(
             public_id=quote(str(public_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -58,11 +70,15 @@ def sync_detailed(
     public_id: str,
     *,
     client: AuthenticatedClient | Client,
+    grant_type: str | Unset = UNSET,
+    next_: str | Unset = UNSET,
 ) -> Response[Any | GetAuthSamlSsoByPublicIdResponseDefault]:
     """SAML Single sign-on Service
 
     Args:
         public_id (str):
+        grant_type (str | Unset):
+        next_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -74,6 +90,8 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         public_id=public_id,
+        grant_type=grant_type,
+        next_=next_,
     )
 
     response = client.get_httpx_client().request(
@@ -87,11 +105,15 @@ def sync(
     public_id: str,
     *,
     client: AuthenticatedClient | Client,
+    grant_type: str | Unset = UNSET,
+    next_: str | Unset = UNSET,
 ) -> Any | GetAuthSamlSsoByPublicIdResponseDefault | None:
     """SAML Single sign-on Service
 
     Args:
         public_id (str):
+        grant_type (str | Unset):
+        next_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -104,6 +126,8 @@ def sync(
     return sync_detailed(
         public_id=public_id,
         client=client,
+        grant_type=grant_type,
+        next_=next_,
     ).parsed
 
 
@@ -111,11 +135,15 @@ async def asyncio_detailed(
     public_id: str,
     *,
     client: AuthenticatedClient | Client,
+    grant_type: str | Unset = UNSET,
+    next_: str | Unset = UNSET,
 ) -> Response[Any | GetAuthSamlSsoByPublicIdResponseDefault]:
     """SAML Single sign-on Service
 
     Args:
         public_id (str):
+        grant_type (str | Unset):
+        next_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -127,6 +155,8 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         public_id=public_id,
+        grant_type=grant_type,
+        next_=next_,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -138,11 +168,15 @@ async def asyncio(
     public_id: str,
     *,
     client: AuthenticatedClient | Client,
+    grant_type: str | Unset = UNSET,
+    next_: str | Unset = UNSET,
 ) -> Any | GetAuthSamlSsoByPublicIdResponseDefault | None:
     """SAML Single sign-on Service
 
     Args:
         public_id (str):
+        grant_type (str | Unset):
+        next_ (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,5 +190,7 @@ async def asyncio(
         await asyncio_detailed(
             public_id=public_id,
             client=client,
+            grant_type=grant_type,
+            next_=next_,
         )
     ).parsed

@@ -9,6 +9,7 @@ from ...models.patch_playlists_by_playlist_id_keyframes_by_keyframe_id_response_
     PatchPlaylistsByPlaylistIdKeyframesByKeyframeIdResponseDefault,
 )
 from ...models.playlist_keyframe_schema import PlaylistKeyframeSchema
+from ...models.playlist_keyframe_update_schema import PlaylistKeyframeUpdateSchema
 from ...types import Response
 
 
@@ -16,7 +17,7 @@ def _get_kwargs(
     playlist_id: str,
     keyframe_id: str,
     *,
-    body: PlaylistKeyframeSchema,
+    body: PlaylistKeyframeUpdateSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -89,7 +90,7 @@ def sync_detailed(
     keyframe_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PlaylistKeyframeSchema,
+    body: PlaylistKeyframeUpdateSchema,
 ) -> Response[
     Any
     | PatchPlaylistsByPlaylistIdKeyframesByKeyframeIdResponseDefault
@@ -104,7 +105,7 @@ def sync_detailed(
     Args:
         playlist_id (str):
         keyframe_id (str):
-        body (PlaylistKeyframeSchema):
+        body (PlaylistKeyframeUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -132,7 +133,7 @@ def sync(
     keyframe_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PlaylistKeyframeSchema,
+    body: PlaylistKeyframeUpdateSchema,
 ) -> (
     Any
     | PatchPlaylistsByPlaylistIdKeyframesByKeyframeIdResponseDefault
@@ -148,7 +149,7 @@ def sync(
     Args:
         playlist_id (str):
         keyframe_id (str):
-        body (PlaylistKeyframeSchema):
+        body (PlaylistKeyframeUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -171,7 +172,7 @@ async def asyncio_detailed(
     keyframe_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PlaylistKeyframeSchema,
+    body: PlaylistKeyframeUpdateSchema,
 ) -> Response[
     Any
     | PatchPlaylistsByPlaylistIdKeyframesByKeyframeIdResponseDefault
@@ -186,7 +187,7 @@ async def asyncio_detailed(
     Args:
         playlist_id (str):
         keyframe_id (str):
-        body (PlaylistKeyframeSchema):
+        body (PlaylistKeyframeUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -212,7 +213,7 @@ async def asyncio(
     keyframe_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PlaylistKeyframeSchema,
+    body: PlaylistKeyframeUpdateSchema,
 ) -> (
     Any
     | PatchPlaylistsByPlaylistIdKeyframesByKeyframeIdResponseDefault
@@ -228,7 +229,7 @@ async def asyncio(
     Args:
         playlist_id (str):
         keyframe_id (str):
-        body (PlaylistKeyframeSchema):
+        body (PlaylistKeyframeUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

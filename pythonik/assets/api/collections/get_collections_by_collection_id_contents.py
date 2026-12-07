@@ -18,11 +18,13 @@ def _get_kwargs(
     object_types: str | Unset = UNSET,
     object_ids: str | Unset = UNSET,
     external_id: str | Unset = UNSET,
+    title: str | Unset = UNSET,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
     include_keyframes: bool | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -33,6 +35,8 @@ def _get_kwargs(
 
     params["external_id"] = external_id
 
+    params["title"] = title
+
     params["per_page"] = per_page
 
     params["page"] = page
@@ -42,6 +46,8 @@ def _get_kwargs(
     params["filter"] = filter_
 
     params["include_keyframes"] = include_keyframes
+
+    params["types"] = types
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -105,11 +111,13 @@ def sync_detailed(
     object_types: str | Unset = UNSET,
     object_ids: str | Unset = UNSET,
     external_id: str | Unset = UNSET,
+    title: str | Unset = UNSET,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
     include_keyframes: bool | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> Response[
     Any | CollectionContentsSchema | GetCollectionsByCollectionIdContentsResponseDefault
 ]:
@@ -124,11 +132,13 @@ def sync_detailed(
         object_types (str | Unset):
         object_ids (str | Unset):
         external_id (str | Unset):
+        title (str | Unset):
         per_page (int | Unset):
         page (int | Unset):
         sort (str | Unset):
         filter_ (str | Unset):
         include_keyframes (bool | Unset):
+        types (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,11 +153,13 @@ def sync_detailed(
         object_types=object_types,
         object_ids=object_ids,
         external_id=external_id,
+        title=title,
         per_page=per_page,
         page=page,
         sort=sort,
         filter_=filter_,
         include_keyframes=include_keyframes,
+        types=types,
     )
 
     response = client.get_httpx_client().request(
@@ -164,11 +176,13 @@ def sync(
     object_types: str | Unset = UNSET,
     object_ids: str | Unset = UNSET,
     external_id: str | Unset = UNSET,
+    title: str | Unset = UNSET,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
     include_keyframes: bool | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> (
     Any
     | CollectionContentsSchema
@@ -186,11 +200,13 @@ def sync(
         object_types (str | Unset):
         object_ids (str | Unset):
         external_id (str | Unset):
+        title (str | Unset):
         per_page (int | Unset):
         page (int | Unset):
         sort (str | Unset):
         filter_ (str | Unset):
         include_keyframes (bool | Unset):
+        types (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -206,11 +222,13 @@ def sync(
         object_types=object_types,
         object_ids=object_ids,
         external_id=external_id,
+        title=title,
         per_page=per_page,
         page=page,
         sort=sort,
         filter_=filter_,
         include_keyframes=include_keyframes,
+        types=types,
     ).parsed
 
 
@@ -221,11 +239,13 @@ async def asyncio_detailed(
     object_types: str | Unset = UNSET,
     object_ids: str | Unset = UNSET,
     external_id: str | Unset = UNSET,
+    title: str | Unset = UNSET,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
     include_keyframes: bool | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> Response[
     Any | CollectionContentsSchema | GetCollectionsByCollectionIdContentsResponseDefault
 ]:
@@ -240,11 +260,13 @@ async def asyncio_detailed(
         object_types (str | Unset):
         object_ids (str | Unset):
         external_id (str | Unset):
+        title (str | Unset):
         per_page (int | Unset):
         page (int | Unset):
         sort (str | Unset):
         filter_ (str | Unset):
         include_keyframes (bool | Unset):
+        types (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -259,11 +281,13 @@ async def asyncio_detailed(
         object_types=object_types,
         object_ids=object_ids,
         external_id=external_id,
+        title=title,
         per_page=per_page,
         page=page,
         sort=sort,
         filter_=filter_,
         include_keyframes=include_keyframes,
+        types=types,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -278,11 +302,13 @@ async def asyncio(
     object_types: str | Unset = UNSET,
     object_ids: str | Unset = UNSET,
     external_id: str | Unset = UNSET,
+    title: str | Unset = UNSET,
     per_page: int | Unset = UNSET,
     page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
     include_keyframes: bool | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> (
     Any
     | CollectionContentsSchema
@@ -300,11 +326,13 @@ async def asyncio(
         object_types (str | Unset):
         object_ids (str | Unset):
         external_id (str | Unset):
+        title (str | Unset):
         per_page (int | Unset):
         page (int | Unset):
         sort (str | Unset):
         filter_ (str | Unset):
         include_keyframes (bool | Unset):
+        types (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -321,10 +349,12 @@ async def asyncio(
             object_types=object_types,
             object_ids=object_ids,
             external_id=external_id,
+            title=title,
             per_page=per_page,
             page=page,
             sort=sort,
             filter_=filter_,
             include_keyframes=include_keyframes,
+            types=types,
         )
     ).parsed

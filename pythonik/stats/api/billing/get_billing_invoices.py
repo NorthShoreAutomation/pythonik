@@ -48,6 +48,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 408:
+        response_408 = cast(Any, None)
+        return response_408
+
     response_default = GetBillingInvoicesResponseDefault.from_dict(response.json())
 
     return response_default

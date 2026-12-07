@@ -26,6 +26,7 @@ class OAuth2AuthorizeDescribeSchema:
         scopes (list[str]):
         system_domain (OAuth2AuthorizeSystemDomain):
         user (OAuth2AuthorizeUser):
+        requires_admin_approval (bool | None | Unset):
         state (None | str | Unset):
     """
 
@@ -34,6 +35,7 @@ class OAuth2AuthorizeDescribeSchema:
     scopes: list[str]
     system_domain: OAuth2AuthorizeSystemDomain
     user: OAuth2AuthorizeUser
+    requires_admin_approval: bool | None | Unset = UNSET
     state: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -47,6 +49,12 @@ class OAuth2AuthorizeDescribeSchema:
         system_domain = self.system_domain.to_dict()
 
         user = self.user.to_dict()
+
+        requires_admin_approval: bool | None | Unset
+        if isinstance(self.requires_admin_approval, Unset):
+            requires_admin_approval = UNSET
+        else:
+            requires_admin_approval = self.requires_admin_approval
 
         state: None | str | Unset
         if isinstance(self.state, Unset):
@@ -65,6 +73,8 @@ class OAuth2AuthorizeDescribeSchema:
                 "user": user,
             }
         )
+        if requires_admin_approval is not UNSET:
+            field_dict["requires_admin_approval"] = requires_admin_approval
         if state is not UNSET:
             field_dict["state"] = state
 
@@ -91,6 +101,17 @@ class OAuth2AuthorizeDescribeSchema:
 
         user = OAuth2AuthorizeUser.from_dict(d.pop("user"))
 
+        def _parse_requires_admin_approval(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        requires_admin_approval = _parse_requires_admin_approval(
+            d.pop("requires_admin_approval", UNSET)
+        )
+
         def _parse_state(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -106,6 +127,7 @@ class OAuth2AuthorizeDescribeSchema:
             scopes=scopes,
             system_domain=system_domain,
             user=user,
+            requires_admin_approval=requires_admin_approval,
             state=state,
         )
 

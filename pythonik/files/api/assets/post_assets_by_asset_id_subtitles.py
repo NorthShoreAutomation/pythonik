@@ -74,7 +74,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: SubtitleSchema,
 ) -> Response[Any | PostAssetsByAssetIdSubtitlesResponseDefault | SubtitleSchema]:
-    """Create subtitle proxy and associate to asset
+    """Create subtitle and associate to asset
 
 
     Required roles:
@@ -110,7 +110,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: SubtitleSchema,
 ) -> Any | PostAssetsByAssetIdSubtitlesResponseDefault | SubtitleSchema | None:
-    """Create subtitle proxy and associate to asset
+    """Create subtitle and associate to asset
 
 
     Required roles:
@@ -141,7 +141,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: SubtitleSchema,
 ) -> Response[Any | PostAssetsByAssetIdSubtitlesResponseDefault | SubtitleSchema]:
-    """Create subtitle proxy and associate to asset
+    """Create subtitle and associate to asset
 
 
     Required roles:
@@ -175,7 +175,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: SubtitleSchema,
 ) -> Any | PostAssetsByAssetIdSubtitlesResponseDefault | SubtitleSchema | None:
-    """Create subtitle proxy and associate to asset
+    """Create subtitle and associate to asset
 
 
     Required roles:

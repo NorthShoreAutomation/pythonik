@@ -43,6 +43,10 @@ def _parse_response(
         response_201 = cast(Any, None)
         return response_201
 
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
@@ -71,7 +75,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: PostStoragesByStorageIdFilesReindexBody,
 ) -> Response[Any | PostStoragesByStorageIdFilesReindexResponseDefault]:
-    """Trigger reindexing of all files
+    """Trigger reindexing of all files on a storage
 
 
     Required roles:
@@ -107,7 +111,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: PostStoragesByStorageIdFilesReindexBody,
 ) -> Any | PostStoragesByStorageIdFilesReindexResponseDefault | None:
-    """Trigger reindexing of all files
+    """Trigger reindexing of all files on a storage
 
 
     Required roles:
@@ -138,7 +142,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: PostStoragesByStorageIdFilesReindexBody,
 ) -> Response[Any | PostStoragesByStorageIdFilesReindexResponseDefault]:
-    """Trigger reindexing of all files
+    """Trigger reindexing of all files on a storage
 
 
     Required roles:
@@ -172,7 +176,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: PostStoragesByStorageIdFilesReindexBody,
 ) -> Any | PostStoragesByStorageIdFilesReindexResponseDefault | None:
-    """Trigger reindexing of all files
+    """Trigger reindexing of all files on a storage
 
 
     Required roles:

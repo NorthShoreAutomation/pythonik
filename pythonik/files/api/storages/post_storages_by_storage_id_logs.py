@@ -5,8 +5,8 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.post_storages_by_storage_id_logs_response_200 import (
-    PostStoragesByStorageIdLogsResponse200,
+from ...models.post_storages_by_storage_id_logs_response_201 import (
+    PostStoragesByStorageIdLogsResponse201,
 )
 from ...models.post_storages_by_storage_id_logs_response_default import (
     PostStoragesByStorageIdLogsResponseDefault,
@@ -43,13 +43,13 @@ def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> (
     Any
-    | PostStoragesByStorageIdLogsResponse200
+    | PostStoragesByStorageIdLogsResponse201
     | PostStoragesByStorageIdLogsResponseDefault
 ):
-    if response.status_code == 200:
-        response_200 = PostStoragesByStorageIdLogsResponse200.from_dict(response.json())
+    if response.status_code == 201:
+        response_201 = PostStoragesByStorageIdLogsResponse201.from_dict(response.json())
 
-        return response_200
+        return response_201
 
     if response.status_code == 400:
         response_400 = cast(Any, None)
@@ -63,6 +63,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 503:
+        response_503 = cast(Any, None)
+        return response_503
+
     response_default = PostStoragesByStorageIdLogsResponseDefault.from_dict(
         response.json()
     )
@@ -74,7 +78,7 @@ def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
     Any
-    | PostStoragesByStorageIdLogsResponse200
+    | PostStoragesByStorageIdLogsResponse201
     | PostStoragesByStorageIdLogsResponseDefault
 ]:
     return Response(
@@ -92,7 +96,7 @@ def sync_detailed(
     body: UploadIconikStorageGatewayLogsSchema,
 ) -> Response[
     Any
-    | PostStoragesByStorageIdLogsResponse200
+    | PostStoragesByStorageIdLogsResponse201
     | PostStoragesByStorageIdLogsResponseDefault
 ]:
     """Upload storage logs
@@ -110,7 +114,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostStoragesByStorageIdLogsResponse200 | PostStoragesByStorageIdLogsResponseDefault]
+        Response[Any | PostStoragesByStorageIdLogsResponse201 | PostStoragesByStorageIdLogsResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -132,7 +136,7 @@ def sync(
     body: UploadIconikStorageGatewayLogsSchema,
 ) -> (
     Any
-    | PostStoragesByStorageIdLogsResponse200
+    | PostStoragesByStorageIdLogsResponse201
     | PostStoragesByStorageIdLogsResponseDefault
     | None
 ):
@@ -151,7 +155,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostStoragesByStorageIdLogsResponse200 | PostStoragesByStorageIdLogsResponseDefault
+        Any | PostStoragesByStorageIdLogsResponse201 | PostStoragesByStorageIdLogsResponseDefault
     """
 
     return sync_detailed(
@@ -168,7 +172,7 @@ async def asyncio_detailed(
     body: UploadIconikStorageGatewayLogsSchema,
 ) -> Response[
     Any
-    | PostStoragesByStorageIdLogsResponse200
+    | PostStoragesByStorageIdLogsResponse201
     | PostStoragesByStorageIdLogsResponseDefault
 ]:
     """Upload storage logs
@@ -186,7 +190,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostStoragesByStorageIdLogsResponse200 | PostStoragesByStorageIdLogsResponseDefault]
+        Response[Any | PostStoragesByStorageIdLogsResponse201 | PostStoragesByStorageIdLogsResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -206,7 +210,7 @@ async def asyncio(
     body: UploadIconikStorageGatewayLogsSchema,
 ) -> (
     Any
-    | PostStoragesByStorageIdLogsResponse200
+    | PostStoragesByStorageIdLogsResponse201
     | PostStoragesByStorageIdLogsResponseDefault
     | None
 ):
@@ -225,7 +229,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostStoragesByStorageIdLogsResponse200 | PostStoragesByStorageIdLogsResponseDefault
+        Any | PostStoragesByStorageIdLogsResponse201 | PostStoragesByStorageIdLogsResponseDefault
     """
 
     return (

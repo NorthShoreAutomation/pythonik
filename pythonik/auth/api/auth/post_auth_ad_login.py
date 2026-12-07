@@ -41,6 +41,10 @@ def _parse_response(
         response_400 = cast(Any, None)
         return response_400
 
+    if response.status_code == 501:
+        response_501 = cast(Any, None)
+        return response_501
+
     response_default = PostAuthAdLoginResponseDefault.from_dict(response.json())
 
     return response_default

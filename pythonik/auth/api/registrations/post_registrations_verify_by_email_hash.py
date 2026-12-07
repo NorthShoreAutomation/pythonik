@@ -9,18 +9,27 @@ from ...models.post_registrations_verify_by_email_hash_response_default import (
     PostRegistrationsVerifyByEmailHashResponseDefault,
 )
 from ...models.verification_response_schema import VerificationResponseSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     email_hash: str,
+    *,
+    app_name: str | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["app_name"] = app_name
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/registrations/verify/{email_hash}/".format(
             email_hash=quote(str(email_hash), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -43,6 +52,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 425:
+        response_425 = cast(Any, None)
+        return response_425
 
     response_default = PostRegistrationsVerifyByEmailHashResponseDefault.from_dict(
         response.json()
@@ -68,6 +81,7 @@ def sync_detailed(
     email_hash: str,
     *,
     client: AuthenticatedClient | Client,
+    app_name: str | Unset = UNSET,
 ) -> Response[
     Any | PostRegistrationsVerifyByEmailHashResponseDefault | VerificationResponseSchema
 ]:
@@ -75,6 +89,7 @@ def sync_detailed(
 
     Args:
         email_hash (str):
+        app_name (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -86,6 +101,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         email_hash=email_hash,
+        app_name=app_name,
     )
 
     response = client.get_httpx_client().request(
@@ -99,6 +115,7 @@ def sync(
     email_hash: str,
     *,
     client: AuthenticatedClient | Client,
+    app_name: str | Unset = UNSET,
 ) -> (
     Any
     | PostRegistrationsVerifyByEmailHashResponseDefault
@@ -109,6 +126,7 @@ def sync(
 
     Args:
         email_hash (str):
+        app_name (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -121,6 +139,7 @@ def sync(
     return sync_detailed(
         email_hash=email_hash,
         client=client,
+        app_name=app_name,
     ).parsed
 
 
@@ -128,6 +147,7 @@ async def asyncio_detailed(
     email_hash: str,
     *,
     client: AuthenticatedClient | Client,
+    app_name: str | Unset = UNSET,
 ) -> Response[
     Any | PostRegistrationsVerifyByEmailHashResponseDefault | VerificationResponseSchema
 ]:
@@ -135,6 +155,7 @@ async def asyncio_detailed(
 
     Args:
         email_hash (str):
+        app_name (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -146,6 +167,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         email_hash=email_hash,
+        app_name=app_name,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -157,6 +179,7 @@ async def asyncio(
     email_hash: str,
     *,
     client: AuthenticatedClient | Client,
+    app_name: str | Unset = UNSET,
 ) -> (
     Any
     | PostRegistrationsVerifyByEmailHashResponseDefault
@@ -167,6 +190,7 @@ async def asyncio(
 
     Args:
         email_hash (str):
+        app_name (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -180,5 +204,6 @@ async def asyncio(
         await asyncio_detailed(
             email_hash=email_hash,
             client=client,
+            app_name=app_name,
         )
     ).parsed

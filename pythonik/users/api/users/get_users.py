@@ -23,6 +23,8 @@ def _get_kwargs(
     hide_email: str | Unset = UNSET,
     hide_phone: str | Unset = UNSET,
     is_admin: str | Unset = UNSET,
+    is_super_admin: str | Unset = UNSET,
+    is_super_admin_light: str | Unset = UNSET,
     password_changed: str | Unset = UNSET,
     phone: str | Unset = UNSET,
     photo: str | Unset = UNSET,
@@ -56,6 +58,10 @@ def _get_kwargs(
     params["hide_phone"] = hide_phone
 
     params["is_admin"] = is_admin
+
+    params["is_super_admin"] = is_super_admin
+
+    params["is_super_admin_light"] = is_super_admin_light
 
     params["password_changed"] = password_changed
 
@@ -96,6 +102,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
@@ -131,6 +141,8 @@ def sync_detailed(
     hide_email: str | Unset = UNSET,
     hide_phone: str | Unset = UNSET,
     is_admin: str | Unset = UNSET,
+    is_super_admin: str | Unset = UNSET,
+    is_super_admin_light: str | Unset = UNSET,
     password_changed: str | Unset = UNSET,
     phone: str | Unset = UNSET,
     photo: str | Unset = UNSET,
@@ -157,6 +169,8 @@ def sync_detailed(
         hide_email (str | Unset):
         hide_phone (str | Unset):
         is_admin (str | Unset):
+        is_super_admin (str | Unset):
+        is_super_admin_light (str | Unset):
         password_changed (str | Unset):
         phone (str | Unset):
         photo (str | Unset):
@@ -185,6 +199,8 @@ def sync_detailed(
         hide_email=hide_email,
         hide_phone=hide_phone,
         is_admin=is_admin,
+        is_super_admin=is_super_admin,
+        is_super_admin_light=is_super_admin_light,
         password_changed=password_changed,
         phone=phone,
         photo=photo,
@@ -215,6 +231,8 @@ def sync(
     hide_email: str | Unset = UNSET,
     hide_phone: str | Unset = UNSET,
     is_admin: str | Unset = UNSET,
+    is_super_admin: str | Unset = UNSET,
+    is_super_admin_light: str | Unset = UNSET,
     password_changed: str | Unset = UNSET,
     phone: str | Unset = UNSET,
     photo: str | Unset = UNSET,
@@ -241,6 +259,8 @@ def sync(
         hide_email (str | Unset):
         hide_phone (str | Unset):
         is_admin (str | Unset):
+        is_super_admin (str | Unset):
+        is_super_admin_light (str | Unset):
         password_changed (str | Unset):
         phone (str | Unset):
         photo (str | Unset):
@@ -270,6 +290,8 @@ def sync(
         hide_email=hide_email,
         hide_phone=hide_phone,
         is_admin=is_admin,
+        is_super_admin=is_super_admin,
+        is_super_admin_light=is_super_admin_light,
         password_changed=password_changed,
         phone=phone,
         photo=photo,
@@ -294,6 +316,8 @@ async def asyncio_detailed(
     hide_email: str | Unset = UNSET,
     hide_phone: str | Unset = UNSET,
     is_admin: str | Unset = UNSET,
+    is_super_admin: str | Unset = UNSET,
+    is_super_admin_light: str | Unset = UNSET,
     password_changed: str | Unset = UNSET,
     phone: str | Unset = UNSET,
     photo: str | Unset = UNSET,
@@ -320,6 +344,8 @@ async def asyncio_detailed(
         hide_email (str | Unset):
         hide_phone (str | Unset):
         is_admin (str | Unset):
+        is_super_admin (str | Unset):
+        is_super_admin_light (str | Unset):
         password_changed (str | Unset):
         phone (str | Unset):
         photo (str | Unset):
@@ -348,6 +374,8 @@ async def asyncio_detailed(
         hide_email=hide_email,
         hide_phone=hide_phone,
         is_admin=is_admin,
+        is_super_admin=is_super_admin,
+        is_super_admin_light=is_super_admin_light,
         password_changed=password_changed,
         phone=phone,
         photo=photo,
@@ -376,6 +404,8 @@ async def asyncio(
     hide_email: str | Unset = UNSET,
     hide_phone: str | Unset = UNSET,
     is_admin: str | Unset = UNSET,
+    is_super_admin: str | Unset = UNSET,
+    is_super_admin_light: str | Unset = UNSET,
     password_changed: str | Unset = UNSET,
     phone: str | Unset = UNSET,
     photo: str | Unset = UNSET,
@@ -402,6 +432,8 @@ async def asyncio(
         hide_email (str | Unset):
         hide_phone (str | Unset):
         is_admin (str | Unset):
+        is_super_admin (str | Unset):
+        is_super_admin_light (str | Unset):
         password_changed (str | Unset):
         phone (str | Unset):
         photo (str | Unset):
@@ -432,6 +464,8 @@ async def asyncio(
             hide_email=hide_email,
             hide_phone=hide_phone,
             is_admin=is_admin,
+            is_super_admin=is_super_admin,
+            is_super_admin_light=is_super_admin_light,
             password_changed=password_changed,
             phone=phone,
             photo=photo,

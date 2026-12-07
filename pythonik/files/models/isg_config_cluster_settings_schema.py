@@ -18,6 +18,7 @@ class ISGConfigClusterSettingsSchema:
         checksum_max_workers (int | None | Unset):
         file_download_parallel_downloads_num (int | None | Unset):
         file_upload_parallel_uploads_num (int | None | Unset):
+        ingest_concurrency_value (int | None | Unset):
         max_transcoding_jobs (int | None | Unset):
         scanner_concurrency_value (int | None | Unset):
     """
@@ -25,6 +26,7 @@ class ISGConfigClusterSettingsSchema:
     checksum_max_workers: int | None | Unset = UNSET
     file_download_parallel_downloads_num: int | None | Unset = UNSET
     file_upload_parallel_uploads_num: int | None | Unset = UNSET
+    ingest_concurrency_value: int | None | Unset = UNSET
     max_transcoding_jobs: int | None | Unset = UNSET
     scanner_concurrency_value: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -49,6 +51,12 @@ class ISGConfigClusterSettingsSchema:
             file_upload_parallel_uploads_num = UNSET
         else:
             file_upload_parallel_uploads_num = self.file_upload_parallel_uploads_num
+
+        ingest_concurrency_value: int | None | Unset
+        if isinstance(self.ingest_concurrency_value, Unset):
+            ingest_concurrency_value = UNSET
+        else:
+            ingest_concurrency_value = self.ingest_concurrency_value
 
         max_transcoding_jobs: int | None | Unset
         if isinstance(self.max_transcoding_jobs, Unset):
@@ -75,6 +83,8 @@ class ISGConfigClusterSettingsSchema:
             field_dict["file_upload_parallel_uploads_num"] = (
                 file_upload_parallel_uploads_num
             )
+        if ingest_concurrency_value is not UNSET:
+            field_dict["ingest_concurrency_value"] = ingest_concurrency_value
         if max_transcoding_jobs is not UNSET:
             field_dict["max_transcoding_jobs"] = max_transcoding_jobs
         if scanner_concurrency_value is not UNSET:
@@ -123,6 +133,17 @@ class ISGConfigClusterSettingsSchema:
             d.pop("file_upload_parallel_uploads_num", UNSET)
         )
 
+        def _parse_ingest_concurrency_value(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        ingest_concurrency_value = _parse_ingest_concurrency_value(
+            d.pop("ingest_concurrency_value", UNSET)
+        )
+
         def _parse_max_transcoding_jobs(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -149,6 +170,7 @@ class ISGConfigClusterSettingsSchema:
             checksum_max_workers=checksum_max_workers,
             file_download_parallel_downloads_num=file_download_parallel_downloads_num,
             file_upload_parallel_uploads_num=file_upload_parallel_uploads_num,
+            ingest_concurrency_value=ingest_concurrency_value,
             max_transcoding_jobs=max_transcoding_jobs,
             scanner_concurrency_value=scanner_concurrency_value,
         )

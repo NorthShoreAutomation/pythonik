@@ -73,7 +73,7 @@ def sync_detailed(
 ) -> Response[
     Any | EdgeTranscodeWorkerSchema | GetEdgeTranscodeWorkersByWorkerIdResponseDefault
 ]:
-    """Get a edge transcode worker
+    """Get an edge transcode worker
 
 
     Required roles:
@@ -112,7 +112,7 @@ def sync(
     | GetEdgeTranscodeWorkersByWorkerIdResponseDefault
     | None
 ):
-    """Get a edge transcode worker
+    """Get an edge transcode worker
 
 
     Required roles:
@@ -143,7 +143,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | EdgeTranscodeWorkerSchema | GetEdgeTranscodeWorkersByWorkerIdResponseDefault
 ]:
-    """Get a edge transcode worker
+    """Get an edge transcode worker
 
 
     Required roles:
@@ -180,7 +180,7 @@ async def asyncio(
     | GetEdgeTranscodeWorkersByWorkerIdResponseDefault
     | None
 ):
-    """Get a edge transcode worker
+    """Get an edge transcode worker
 
 
     Required roles:

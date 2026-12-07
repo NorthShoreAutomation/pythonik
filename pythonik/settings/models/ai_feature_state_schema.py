@@ -20,8 +20,9 @@ T = TypeVar("T", bound="AIFeatureStateSchema")
 class AIFeatureStateSchema:
     """
     Attributes:
-        billing_tiers (list[str] | None | Unset): Billing tiers that grant this feature, as an alternative to its
-            feature flag. Empty when no tier does: the feature is then gated on the flag alone.
+        billing_tiers (list[str] | None | Unset): Billing tiers that grant this feature, as an alternative to enabling
+            it for the domain. Empty when no tier does: the feature is then gated on its availability for the domain and on
+            consent.
         consent_enforced (bool | None | Unset): False while the interface for accepting this feature's terms is still
             being built: `documents_to_accept` is reported as usual, but it neither blocks enabling the feature nor masks it
             off.

@@ -9,18 +9,27 @@ from ...models.get_portals_by_portal_id_response_default import (
     GetPortalsByPortalIdResponseDefault,
 )
 from ...models.portal_schema import PortalSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     portal_id: str,
+    *,
+    include_users: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["include_users"] = include_users
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/portals/{portal_id}/".format(
             portal_id=quote(str(portal_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -42,6 +51,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = GetPortalsByPortalIdResponseDefault.from_dict(response.json())
 
     return response_default
@@ -62,6 +75,7 @@ def sync_detailed(
     portal_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_users: bool | Unset = UNSET,
 ) -> Response[Any | GetPortalsByPortalIdResponseDefault | PortalSchema]:
     """Returns a particular portal by id
 
@@ -71,6 +85,7 @@ def sync_detailed(
 
     Args:
         portal_id (str):
+        include_users (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -82,6 +97,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         portal_id=portal_id,
+        include_users=include_users,
     )
 
     response = client.get_httpx_client().request(
@@ -95,6 +111,7 @@ def sync(
     portal_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_users: bool | Unset = UNSET,
 ) -> Any | GetPortalsByPortalIdResponseDefault | PortalSchema | None:
     """Returns a particular portal by id
 
@@ -104,6 +121,7 @@ def sync(
 
     Args:
         portal_id (str):
+        include_users (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -116,6 +134,7 @@ def sync(
     return sync_detailed(
         portal_id=portal_id,
         client=client,
+        include_users=include_users,
     ).parsed
 
 
@@ -123,6 +142,7 @@ async def asyncio_detailed(
     portal_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_users: bool | Unset = UNSET,
 ) -> Response[Any | GetPortalsByPortalIdResponseDefault | PortalSchema]:
     """Returns a particular portal by id
 
@@ -132,6 +152,7 @@ async def asyncio_detailed(
 
     Args:
         portal_id (str):
+        include_users (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,6 +164,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         portal_id=portal_id,
+        include_users=include_users,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -154,6 +176,7 @@ async def asyncio(
     portal_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_users: bool | Unset = UNSET,
 ) -> Any | GetPortalsByPortalIdResponseDefault | PortalSchema | None:
     """Returns a particular portal by id
 
@@ -163,6 +186,7 @@ async def asyncio(
 
     Args:
         portal_id (str):
+        include_users (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,5 +200,6 @@ async def asyncio(
         await asyncio_detailed(
             portal_id=portal_id,
             client=client,
+            include_users=include_users,
         )
     ).parsed

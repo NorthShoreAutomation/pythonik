@@ -15,15 +15,23 @@ T = TypeVar("T", bound="ExternalSourceFieldOptionsSchema")
 class ExternalSourceFieldOptionsSchema:
     """
     Attributes:
+        color (None | str | Unset):
         label (None | str | Unset):
         value (None | str | Unset):
     """
 
+    color: None | str | Unset = UNSET
     label: None | str | Unset = UNSET
     value: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        color: None | str | Unset
+        if isinstance(self.color, Unset):
+            color = UNSET
+        else:
+            color = self.color
+
         label: None | str | Unset
         if isinstance(self.label, Unset):
             label = UNSET
@@ -39,6 +47,8 @@ class ExternalSourceFieldOptionsSchema:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if color is not UNSET:
+            field_dict["color"] = color
         if label is not UNSET:
             field_dict["label"] = label
         if value is not UNSET:
@@ -49,6 +59,15 @@ class ExternalSourceFieldOptionsSchema:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+
+        def _parse_color(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        color = _parse_color(d.pop("color", UNSET))
 
         def _parse_label(data: object) -> None | str | Unset:
             if data is None:
@@ -69,6 +88,7 @@ class ExternalSourceFieldOptionsSchema:
         value = _parse_value(d.pop("value", UNSET))
 
         external_source_field_options_schema = cls(
+            color=color,
             label=label,
             value=value,
         )

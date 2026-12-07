@@ -19,6 +19,7 @@ def _get_kwargs(
     *,
     view_nodes: bool | Unset = UNSET,
     view_stats: bool | Unset = UNSET,
+    get_connection_uri: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -26,6 +27,8 @@ def _get_kwargs(
     params["view_nodes"] = view_nodes
 
     params["view_stats"] = view_stats
+
+    params["get_connection_uri"] = get_connection_uri
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -55,6 +58,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if response.status_code == 404:
         response_404 = cast(Any, None)
@@ -88,6 +95,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     view_nodes: bool | Unset = UNSET,
     view_stats: bool | Unset = UNSET,
+    get_connection_uri: bool | Unset = UNSET,
 ) -> Response[
     Any
     | GetStorageGatewayClustersByClusterIdResponseDefault
@@ -99,6 +107,7 @@ def sync_detailed(
         cluster_id (str):
         view_nodes (bool | Unset):
         view_stats (bool | Unset):
+        get_connection_uri (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -112,6 +121,7 @@ def sync_detailed(
         cluster_id=cluster_id,
         view_nodes=view_nodes,
         view_stats=view_stats,
+        get_connection_uri=get_connection_uri,
     )
 
     response = client.get_httpx_client().request(
@@ -127,6 +137,7 @@ def sync(
     client: AuthenticatedClient | Client,
     view_nodes: bool | Unset = UNSET,
     view_stats: bool | Unset = UNSET,
+    get_connection_uri: bool | Unset = UNSET,
 ) -> (
     Any
     | GetStorageGatewayClustersByClusterIdResponseDefault
@@ -139,6 +150,7 @@ def sync(
         cluster_id (str):
         view_nodes (bool | Unset):
         view_stats (bool | Unset):
+        get_connection_uri (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -153,6 +165,7 @@ def sync(
         client=client,
         view_nodes=view_nodes,
         view_stats=view_stats,
+        get_connection_uri=get_connection_uri,
     ).parsed
 
 
@@ -162,6 +175,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     view_nodes: bool | Unset = UNSET,
     view_stats: bool | Unset = UNSET,
+    get_connection_uri: bool | Unset = UNSET,
 ) -> Response[
     Any
     | GetStorageGatewayClustersByClusterIdResponseDefault
@@ -173,6 +187,7 @@ async def asyncio_detailed(
         cluster_id (str):
         view_nodes (bool | Unset):
         view_stats (bool | Unset):
+        get_connection_uri (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -186,6 +201,7 @@ async def asyncio_detailed(
         cluster_id=cluster_id,
         view_nodes=view_nodes,
         view_stats=view_stats,
+        get_connection_uri=get_connection_uri,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -199,6 +215,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     view_nodes: bool | Unset = UNSET,
     view_stats: bool | Unset = UNSET,
+    get_connection_uri: bool | Unset = UNSET,
 ) -> (
     Any
     | GetStorageGatewayClustersByClusterIdResponseDefault
@@ -211,6 +228,7 @@ async def asyncio(
         cluster_id (str):
         view_nodes (bool | Unset):
         view_stats (bool | Unset):
+        get_connection_uri (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -226,5 +244,6 @@ async def asyncio(
             client=client,
             view_nodes=view_nodes,
             view_stats=view_stats,
+            get_connection_uri=get_connection_uri,
         )
     ).parsed

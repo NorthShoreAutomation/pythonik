@@ -4,6 +4,9 @@ from typing import Any, cast
 import httpx
 
 from ...client import AuthenticatedClient, Client
+from ...models.billing_customer_card_response_schema import (
+    BillingCustomerCardResponseSchema,
+)
 from ...models.billing_customer_card_schema import BillingCustomerCardSchema
 from ...models.post_billing_customer_card_response_default import (
     PostBillingCustomerCardResponseDefault,
@@ -32,11 +35,11 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | BillingCustomerCardSchema | PostBillingCustomerCardResponseDefault:
-    if response.status_code == 201:
-        response_201 = BillingCustomerCardSchema.from_dict(response.json())
+) -> Any | BillingCustomerCardResponseSchema | PostBillingCustomerCardResponseDefault:
+    if response.status_code == 200:
+        response_200 = BillingCustomerCardResponseSchema.from_dict(response.json())
 
-        return response_201
+        return response_200
 
     if response.status_code == 400:
         response_400 = cast(Any, None)
@@ -57,7 +60,9 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | BillingCustomerCardSchema | PostBillingCustomerCardResponseDefault]:
+) -> Response[
+    Any | BillingCustomerCardResponseSchema | PostBillingCustomerCardResponseDefault
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -70,7 +75,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: BillingCustomerCardSchema,
-) -> Response[Any | BillingCustomerCardSchema | PostBillingCustomerCardResponseDefault]:
+) -> Response[
+    Any | BillingCustomerCardResponseSchema | PostBillingCustomerCardResponseDefault
+]:
     """Creates billing customer card
 
 
@@ -85,7 +92,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | BillingCustomerCardSchema | PostBillingCustomerCardResponseDefault]
+        Response[Any | BillingCustomerCardResponseSchema | PostBillingCustomerCardResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -103,7 +110,12 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: BillingCustomerCardSchema,
-) -> Any | BillingCustomerCardSchema | PostBillingCustomerCardResponseDefault | None:
+) -> (
+    Any
+    | BillingCustomerCardResponseSchema
+    | PostBillingCustomerCardResponseDefault
+    | None
+):
     """Creates billing customer card
 
 
@@ -118,7 +130,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | BillingCustomerCardSchema | PostBillingCustomerCardResponseDefault
+        Any | BillingCustomerCardResponseSchema | PostBillingCustomerCardResponseDefault
     """
 
     return sync_detailed(
@@ -131,7 +143,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: BillingCustomerCardSchema,
-) -> Response[Any | BillingCustomerCardSchema | PostBillingCustomerCardResponseDefault]:
+) -> Response[
+    Any | BillingCustomerCardResponseSchema | PostBillingCustomerCardResponseDefault
+]:
     """Creates billing customer card
 
 
@@ -146,7 +160,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | BillingCustomerCardSchema | PostBillingCustomerCardResponseDefault]
+        Response[Any | BillingCustomerCardResponseSchema | PostBillingCustomerCardResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -162,7 +176,12 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: BillingCustomerCardSchema,
-) -> Any | BillingCustomerCardSchema | PostBillingCustomerCardResponseDefault | None:
+) -> (
+    Any
+    | BillingCustomerCardResponseSchema
+    | PostBillingCustomerCardResponseDefault
+    | None
+):
     """Creates billing customer card
 
 
@@ -177,7 +196,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | BillingCustomerCardSchema | PostBillingCustomerCardResponseDefault
+        Any | BillingCustomerCardResponseSchema | PostBillingCustomerCardResponseDefault
     """
 
     return (

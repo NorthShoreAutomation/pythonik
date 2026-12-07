@@ -9,24 +9,13 @@ from ...models.get_assets_by_asset_id_segments_by_segment_id_response_default im
     GetAssetsByAssetIdSegmentsBySegmentIdResponseDefault,
 )
 from ...models.segment_schema import SegmentSchema
-from ...types import UNSET, Response, Unset
+from ...types import Response
 
 
 def _get_kwargs(
     asset_id: str,
     segment_id: str,
-    *,
-    scroll: bool | Unset = UNSET,
-    scroll_id: str | Unset = UNSET,
 ) -> dict[str, Any]:
-
-    params: dict[str, Any] = {}
-
-    params["scroll"] = scroll
-
-    params["scroll_id"] = scroll_id
-
-    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -34,7 +23,6 @@ def _get_kwargs(
             asset_id=quote(str(asset_id), safe=""),
             segment_id=quote(str(segment_id), safe=""),
         ),
-        "params": params,
     }
 
     return _kwargs
@@ -85,8 +73,6 @@ def sync_detailed(
     segment_id: str,
     *,
     client: AuthenticatedClient | Client,
-    scroll: bool | Unset = UNSET,
-    scroll_id: str | Unset = UNSET,
 ) -> Response[
     Any | GetAssetsByAssetIdSegmentsBySegmentIdResponseDefault | SegmentSchema
 ]:
@@ -99,8 +85,6 @@ def sync_detailed(
     Args:
         asset_id (str):
         segment_id (str):
-        scroll (bool | Unset):
-        scroll_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -113,8 +97,6 @@ def sync_detailed(
     kwargs = _get_kwargs(
         asset_id=asset_id,
         segment_id=segment_id,
-        scroll=scroll,
-        scroll_id=scroll_id,
     )
 
     response = client.get_httpx_client().request(
@@ -129,8 +111,6 @@ def sync(
     segment_id: str,
     *,
     client: AuthenticatedClient | Client,
-    scroll: bool | Unset = UNSET,
-    scroll_id: str | Unset = UNSET,
 ) -> Any | GetAssetsByAssetIdSegmentsBySegmentIdResponseDefault | SegmentSchema | None:
     """Get a segment by ID
 
@@ -141,8 +121,6 @@ def sync(
     Args:
         asset_id (str):
         segment_id (str):
-        scroll (bool | Unset):
-        scroll_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,8 +134,6 @@ def sync(
         asset_id=asset_id,
         segment_id=segment_id,
         client=client,
-        scroll=scroll,
-        scroll_id=scroll_id,
     ).parsed
 
 
@@ -166,8 +142,6 @@ async def asyncio_detailed(
     segment_id: str,
     *,
     client: AuthenticatedClient | Client,
-    scroll: bool | Unset = UNSET,
-    scroll_id: str | Unset = UNSET,
 ) -> Response[
     Any | GetAssetsByAssetIdSegmentsBySegmentIdResponseDefault | SegmentSchema
 ]:
@@ -180,8 +154,6 @@ async def asyncio_detailed(
     Args:
         asset_id (str):
         segment_id (str):
-        scroll (bool | Unset):
-        scroll_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,8 +166,6 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         asset_id=asset_id,
         segment_id=segment_id,
-        scroll=scroll,
-        scroll_id=scroll_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -208,8 +178,6 @@ async def asyncio(
     segment_id: str,
     *,
     client: AuthenticatedClient | Client,
-    scroll: bool | Unset = UNSET,
-    scroll_id: str | Unset = UNSET,
 ) -> Any | GetAssetsByAssetIdSegmentsBySegmentIdResponseDefault | SegmentSchema | None:
     """Get a segment by ID
 
@@ -220,8 +188,6 @@ async def asyncio(
     Args:
         asset_id (str):
         segment_id (str):
-        scroll (bool | Unset):
-        scroll_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -236,7 +202,5 @@ async def asyncio(
             asset_id=asset_id,
             segment_id=segment_id,
             client=client,
-            scroll=scroll,
-            scroll_id=scroll_id,
         )
     ).parsed

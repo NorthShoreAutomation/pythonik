@@ -36,6 +36,10 @@ def _parse_response(
 
         return response_200
 
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
@@ -72,7 +76,7 @@ def sync_detailed(
 ) -> Response[
     Any | GetAssetsByAssetIdSubtitlesBySubtitleIdResponseDefault | SubtitleSchema
 ]:
-    """Get asset's subtitle for a language
+    """Get asset's subtitle
 
 
     Required roles:
@@ -110,7 +114,7 @@ def sync(
 ) -> (
     Any | GetAssetsByAssetIdSubtitlesBySubtitleIdResponseDefault | SubtitleSchema | None
 ):
-    """Get asset's subtitle for a language
+    """Get asset's subtitle
 
 
     Required roles:
@@ -143,7 +147,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | GetAssetsByAssetIdSubtitlesBySubtitleIdResponseDefault | SubtitleSchema
 ]:
-    """Get asset's subtitle for a language
+    """Get asset's subtitle
 
 
     Required roles:
@@ -179,7 +183,7 @@ async def asyncio(
 ) -> (
     Any | GetAssetsByAssetIdSubtitlesBySubtitleIdResponseDefault | SubtitleSchema | None
 ):
-    """Get asset's subtitle for a language
+    """Get asset's subtitle
 
 
     Required roles:

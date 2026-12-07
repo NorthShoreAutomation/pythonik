@@ -7,8 +7,8 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.collection_export_schema_metadata_format import (
-    CollectionExportSchemaMetadataFormat,
+from ..models.collection_export_schema_metadata_format_type_1 import (
+    CollectionExportSchemaMetadataFormatType1,
 )
 from ..types import UNSET, Unset
 
@@ -23,7 +23,7 @@ class CollectionExportSchema:
         export_metadata (bool | None | Unset):
         export_to_asset_folder (bool | None | Unset):
         keep_collection_structure (bool | None | Unset):
-        metadata_format (CollectionExportSchemaMetadataFormat | None | Unset):
+        metadata_format (CollectionExportSchemaMetadataFormatType1 | None | Unset):
         metadata_view (None | Unset | UUID):
         overwrite (bool | None | Unset):
         preferred_original_storage_id (None | Unset | UUID):
@@ -33,7 +33,7 @@ class CollectionExportSchema:
     export_metadata: bool | None | Unset = UNSET
     export_to_asset_folder: bool | None | Unset = UNSET
     keep_collection_structure: bool | None | Unset = UNSET
-    metadata_format: CollectionExportSchemaMetadataFormat | None | Unset = UNSET
+    metadata_format: CollectionExportSchemaMetadataFormatType1 | None | Unset = UNSET
     metadata_view: None | Unset | UUID = UNSET
     overwrite: bool | None | Unset = UNSET
     preferred_original_storage_id: None | Unset | UUID = UNSET
@@ -67,7 +67,9 @@ class CollectionExportSchema:
         metadata_format: None | str | Unset
         if isinstance(self.metadata_format, Unset):
             metadata_format = UNSET
-        elif isinstance(self.metadata_format, CollectionExportSchemaMetadataFormat):
+        elif isinstance(
+            self.metadata_format, CollectionExportSchemaMetadataFormatType1
+        ):
             metadata_format = self.metadata_format.value
         else:
             metadata_format = self.metadata_format
@@ -162,7 +164,7 @@ class CollectionExportSchema:
 
         def _parse_metadata_format(
             data: object,
-        ) -> CollectionExportSchemaMetadataFormat | None | Unset:
+        ) -> CollectionExportSchemaMetadataFormatType1 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -170,12 +172,14 @@ class CollectionExportSchema:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                metadata_format_type_1 = CollectionExportSchemaMetadataFormat(data)
+                componentsschemas_collection_export_schema_metadata_format_type_1 = (
+                    CollectionExportSchemaMetadataFormatType1(data)
+                )
 
-                return metadata_format_type_1
+                return componentsschemas_collection_export_schema_metadata_format_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(CollectionExportSchemaMetadataFormat | None | Unset, data)
+            return cast(CollectionExportSchemaMetadataFormatType1 | None | Unset, data)
 
         metadata_format = _parse_metadata_format(d.pop("metadata_format", UNSET))
 

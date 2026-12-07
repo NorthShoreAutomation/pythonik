@@ -4,7 +4,6 @@ from typing import Any, cast
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.billing_schema import BillingSchema
 from ...models.get_billing_customer_response_default import (
     GetBillingCustomerResponseDefault,
 )
@@ -23,10 +22,9 @@ def _get_kwargs() -> dict[str, Any]:
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | BillingSchema | GetBillingCustomerResponseDefault:
+) -> Any | GetBillingCustomerResponseDefault:
     if response.status_code == 200:
-        response_200 = BillingSchema.from_dict(response.json())
-
+        response_200 = cast(Any, None)
         return response_200
 
     if response.status_code == 400:
@@ -48,7 +46,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | BillingSchema | GetBillingCustomerResponseDefault]:
+) -> Response[Any | GetBillingCustomerResponseDefault]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,7 +58,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Any | BillingSchema | GetBillingCustomerResponseDefault]:
+) -> Response[Any | GetBillingCustomerResponseDefault]:
     """Returns billing customer
 
 
@@ -72,7 +70,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | BillingSchema | GetBillingCustomerResponseDefault]
+        Response[Any | GetBillingCustomerResponseDefault]
     """
 
     kwargs = _get_kwargs()
@@ -87,7 +85,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-) -> Any | BillingSchema | GetBillingCustomerResponseDefault | None:
+) -> Any | GetBillingCustomerResponseDefault | None:
     """Returns billing customer
 
 
@@ -99,7 +97,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | BillingSchema | GetBillingCustomerResponseDefault
+        Any | GetBillingCustomerResponseDefault
     """
 
     return sync_detailed(
@@ -110,7 +108,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Any | BillingSchema | GetBillingCustomerResponseDefault]:
+) -> Response[Any | GetBillingCustomerResponseDefault]:
     """Returns billing customer
 
 
@@ -122,7 +120,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | BillingSchema | GetBillingCustomerResponseDefault]
+        Response[Any | GetBillingCustomerResponseDefault]
     """
 
     kwargs = _get_kwargs()
@@ -135,7 +133,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-) -> Any | BillingSchema | GetBillingCustomerResponseDefault | None:
+) -> Any | GetBillingCustomerResponseDefault | None:
     """Returns billing customer
 
 
@@ -147,7 +145,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | BillingSchema | GetBillingCustomerResponseDefault
+        Any | GetBillingCustomerResponseDefault
     """
 
     return (

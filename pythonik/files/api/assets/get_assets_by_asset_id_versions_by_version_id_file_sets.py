@@ -19,6 +19,7 @@ def _get_kwargs(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
     file_count: bool | Unset = UNSET,
+    skip_archived: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -28,6 +29,8 @@ def _get_kwargs(
     params["last_id"] = last_id
 
     params["file_count"] = file_count
+
+    params["skip_archived"] = skip_archived
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -52,6 +55,10 @@ def _parse_response(
         response_200 = FileSetsSchema.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -91,6 +98,7 @@ def sync_detailed(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
     file_count: bool | Unset = UNSET,
+    skip_archived: bool | Unset = UNSET,
 ) -> Response[
     Any | FileSetsSchema | GetAssetsByAssetIdVersionsByVersionIdFileSetsResponseDefault
 ]:
@@ -106,6 +114,7 @@ def sync_detailed(
         per_page (int | Unset):
         last_id (str | Unset):
         file_count (bool | Unset):
+        skip_archived (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -121,6 +130,7 @@ def sync_detailed(
         per_page=per_page,
         last_id=last_id,
         file_count=file_count,
+        skip_archived=skip_archived,
     )
 
     response = client.get_httpx_client().request(
@@ -138,6 +148,7 @@ def sync(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
     file_count: bool | Unset = UNSET,
+    skip_archived: bool | Unset = UNSET,
 ) -> (
     Any
     | FileSetsSchema
@@ -156,6 +167,7 @@ def sync(
         per_page (int | Unset):
         last_id (str | Unset):
         file_count (bool | Unset):
+        skip_archived (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -172,6 +184,7 @@ def sync(
         per_page=per_page,
         last_id=last_id,
         file_count=file_count,
+        skip_archived=skip_archived,
     ).parsed
 
 
@@ -183,6 +196,7 @@ async def asyncio_detailed(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
     file_count: bool | Unset = UNSET,
+    skip_archived: bool | Unset = UNSET,
 ) -> Response[
     Any | FileSetsSchema | GetAssetsByAssetIdVersionsByVersionIdFileSetsResponseDefault
 ]:
@@ -198,6 +212,7 @@ async def asyncio_detailed(
         per_page (int | Unset):
         last_id (str | Unset):
         file_count (bool | Unset):
+        skip_archived (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -213,6 +228,7 @@ async def asyncio_detailed(
         per_page=per_page,
         last_id=last_id,
         file_count=file_count,
+        skip_archived=skip_archived,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -228,6 +244,7 @@ async def asyncio(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
     file_count: bool | Unset = UNSET,
+    skip_archived: bool | Unset = UNSET,
 ) -> (
     Any
     | FileSetsSchema
@@ -246,6 +263,7 @@ async def asyncio(
         per_page (int | Unset):
         last_id (str | Unset):
         file_count (bool | Unset):
+        skip_archived (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -263,5 +281,6 @@ async def asyncio(
             per_page=per_page,
             last_id=last_id,
             file_count=file_count,
+            skip_archived=skip_archived,
         )
     ).parsed

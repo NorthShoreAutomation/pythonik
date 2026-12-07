@@ -5,19 +5,17 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.post_storages_by_storage_id_reindex_body import (
-    PostStoragesByStorageIdReindexBody,
-)
 from ...models.post_storages_by_storage_id_reindex_response_default import (
     PostStoragesByStorageIdReindexResponseDefault,
 )
+from ...models.reindex_storage_schema import ReindexStorageSchema
 from ...types import Response
 
 
 def _get_kwargs(
     storage_id: str,
     *,
-    body: PostStoragesByStorageIdReindexBody,
+    body: ReindexStorageSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -43,9 +41,17 @@ def _parse_response(
         response_201 = cast(Any, None)
         return response_201
 
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     response_default = PostStoragesByStorageIdReindexResponseDefault.from_dict(
         response.json()
@@ -69,7 +75,7 @@ def sync_detailed(
     storage_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostStoragesByStorageIdReindexBody,
+    body: ReindexStorageSchema,
 ) -> Response[Any | PostStoragesByStorageIdReindexResponseDefault]:
     """Trigger reindexing of a storage
 
@@ -79,7 +85,7 @@ def sync_detailed(
 
     Args:
         storage_id (str):
-        body (PostStoragesByStorageIdReindexBody):
+        body (ReindexStorageSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -105,7 +111,7 @@ def sync(
     storage_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostStoragesByStorageIdReindexBody,
+    body: ReindexStorageSchema,
 ) -> Any | PostStoragesByStorageIdReindexResponseDefault | None:
     """Trigger reindexing of a storage
 
@@ -115,7 +121,7 @@ def sync(
 
     Args:
         storage_id (str):
-        body (PostStoragesByStorageIdReindexBody):
+        body (ReindexStorageSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -136,7 +142,7 @@ async def asyncio_detailed(
     storage_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostStoragesByStorageIdReindexBody,
+    body: ReindexStorageSchema,
 ) -> Response[Any | PostStoragesByStorageIdReindexResponseDefault]:
     """Trigger reindexing of a storage
 
@@ -146,7 +152,7 @@ async def asyncio_detailed(
 
     Args:
         storage_id (str):
-        body (PostStoragesByStorageIdReindexBody):
+        body (ReindexStorageSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,7 +176,7 @@ async def asyncio(
     storage_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostStoragesByStorageIdReindexBody,
+    body: ReindexStorageSchema,
 ) -> Any | PostStoragesByStorageIdReindexResponseDefault | None:
     """Trigger reindexing of a storage
 
@@ -180,7 +186,7 @@ async def asyncio(
 
     Args:
         storage_id (str):
-        body (PostStoragesByStorageIdReindexBody):
+        body (ReindexStorageSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

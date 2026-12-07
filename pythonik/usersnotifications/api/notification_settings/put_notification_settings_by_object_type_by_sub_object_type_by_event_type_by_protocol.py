@@ -95,7 +95,7 @@ def sync_detailed(
     | NotificationSettingSchema
     | PutNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocolResponseDefault
 ]:
-    """Create a new notification_setting
+    """Create or update a notification_setting
 
     Args:
         object_type (str):
@@ -141,7 +141,7 @@ def sync(
     | PutNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocolResponseDefault
     | None
 ):
-    """Create a new notification_setting
+    """Create or update a notification_setting
 
     Args:
         object_type (str):
@@ -181,7 +181,7 @@ async def asyncio_detailed(
     | NotificationSettingSchema
     | PutNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocolResponseDefault
 ]:
-    """Create a new notification_setting
+    """Create or update a notification_setting
 
     Args:
         object_type (str):
@@ -225,7 +225,7 @@ async def asyncio(
     | PutNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocolResponseDefault
     | None
 ):
-    """Create a new notification_setting
+    """Create or update a notification_setting
 
     Args:
         object_type (str):

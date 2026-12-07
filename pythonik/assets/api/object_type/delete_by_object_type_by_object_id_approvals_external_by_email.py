@@ -44,6 +44,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
@@ -79,7 +83,7 @@ def sync_detailed(
 ) -> Response[
     Any | DeleteByObjectTypeByObjectIdApprovalsExternalByEmailResponseDefault
 ]:
-    """Deletes an objects approval status by user_id
+    """Deletes an object's approval status by email
 
 
     Required roles:
@@ -118,7 +122,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteByObjectTypeByObjectIdApprovalsExternalByEmailResponseDefault | None:
-    """Deletes an objects approval status by user_id
+    """Deletes an object's approval status by email
 
 
     Required roles:
@@ -154,7 +158,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | DeleteByObjectTypeByObjectIdApprovalsExternalByEmailResponseDefault
 ]:
-    """Deletes an objects approval status by user_id
+    """Deletes an object's approval status by email
 
 
     Required roles:
@@ -191,7 +195,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteByObjectTypeByObjectIdApprovalsExternalByEmailResponseDefault | None:
-    """Deletes an objects approval status by user_id
+    """Deletes an object's approval status by email
 
 
     Required roles:

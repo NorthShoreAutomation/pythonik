@@ -33,10 +33,6 @@ def _get_kwargs(
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Any | DeleteDeleteQueueCollectionsResponseDefault:
-    if response.status_code == 201:
-        response_201 = cast(Any, None)
-        return response_201
-
     if response.status_code == 204:
         response_204 = cast(Any, None)
         return response_204

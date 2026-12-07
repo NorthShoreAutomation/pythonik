@@ -5,7 +5,6 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.approval_schema import ApprovalSchema
 from ...models.delete_by_object_type_by_object_id_approvals_request_response_default import (
     DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault,
 )
@@ -30,12 +29,7 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | ApprovalSchema | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault:
-    if response.status_code == 200:
-        response_200 = ApprovalSchema.from_dict(response.json())
-
-        return response_200
-
+) -> Any | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault:
     if response.status_code == 204:
         response_204 = cast(Any, None)
         return response_204
@@ -63,9 +57,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    Any | ApprovalSchema | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault
-]:
+) -> Response[Any | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -79,10 +71,8 @@ def sync_detailed(
     object_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[
-    Any | ApprovalSchema | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault
-]:
-    """Deletes an objects approval request
+) -> Response[Any | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault]:
+    """Deletes an object's approval request
 
 
     Required roles:
@@ -97,7 +87,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ApprovalSchema | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault]
+        Response[Any | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -117,13 +107,8 @@ def sync(
     object_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> (
-    Any
-    | ApprovalSchema
-    | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault
-    | None
-):
-    """Deletes an objects approval request
+) -> Any | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault | None:
+    """Deletes an object's approval request
 
 
     Required roles:
@@ -138,7 +123,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ApprovalSchema | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault
+        Any | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault
     """
 
     return sync_detailed(
@@ -153,10 +138,8 @@ async def asyncio_detailed(
     object_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[
-    Any | ApprovalSchema | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault
-]:
-    """Deletes an objects approval request
+) -> Response[Any | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault]:
+    """Deletes an object's approval request
 
 
     Required roles:
@@ -171,7 +154,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ApprovalSchema | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault]
+        Response[Any | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -189,13 +172,8 @@ async def asyncio(
     object_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> (
-    Any
-    | ApprovalSchema
-    | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault
-    | None
-):
-    """Deletes an objects approval request
+) -> Any | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault | None:
+    """Deletes an object's approval request
 
 
     Required roles:
@@ -210,7 +188,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | ApprovalSchema | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault
+        Any | DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault
     """
 
     return (

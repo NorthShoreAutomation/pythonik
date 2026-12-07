@@ -25,6 +25,9 @@ from ..models.asset_post_edit_schema_type import AssetPostEditSchemaType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.asset_post_edit_schema_publication_metadata_type_0 import (
+        AssetPostEditSchemaPublicationMetadataType0,
+    )
     from ..models.user import User
 
 
@@ -74,6 +77,7 @@ class AssetPostEditSchema:
         original_version_id (None | Unset | UUID):
         person_ids (list[UUID] | None | Unset):
         publication_id (int | None | Unset):
+        publication_metadata (AssetPostEditSchemaPublicationMetadataType0 | None | Unset):
         publication_status (AssetPostEditSchemaPublicationStatus | None | Unset):
         site_name (None | str | Unset):
         status (AssetPostEditSchemaStatus | None | Unset):
@@ -128,6 +132,9 @@ class AssetPostEditSchema:
     original_version_id: None | Unset | UUID = UNSET
     person_ids: list[UUID] | None | Unset = UNSET
     publication_id: int | None | Unset = UNSET
+    publication_metadata: AssetPostEditSchemaPublicationMetadataType0 | None | Unset = (
+        UNSET
+    )
     publication_status: AssetPostEditSchemaPublicationStatus | None | Unset = UNSET
     site_name: None | str | Unset = UNSET
     status: AssetPostEditSchemaStatus | None | Unset = UNSET
@@ -142,6 +149,9 @@ class AssetPostEditSchema:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.asset_post_edit_schema_publication_metadata_type_0 import (
+            AssetPostEditSchemaPublicationMetadataType0,
+        )
         from ..models.user import User
 
         id = str(self.id)
@@ -430,6 +440,16 @@ class AssetPostEditSchema:
         else:
             publication_id = self.publication_id
 
+        publication_metadata: dict[str, Any] | None | Unset
+        if isinstance(self.publication_metadata, Unset):
+            publication_metadata = UNSET
+        elif isinstance(
+            self.publication_metadata, AssetPostEditSchemaPublicationMetadataType0
+        ):
+            publication_metadata = self.publication_metadata.to_dict()
+        else:
+            publication_metadata = self.publication_metadata
+
         publication_status: None | str | Unset
         if isinstance(self.publication_status, Unset):
             publication_status = UNSET
@@ -589,6 +609,8 @@ class AssetPostEditSchema:
             field_dict["person_ids"] = person_ids
         if publication_id is not UNSET:
             field_dict["publication_id"] = publication_id
+        if publication_metadata is not UNSET:
+            field_dict["publication_metadata"] = publication_metadata
         if publication_status is not UNSET:
             field_dict["publication_status"] = publication_status
         if site_name is not UNSET:
@@ -616,6 +638,9 @@ class AssetPostEditSchema:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.asset_post_edit_schema_publication_metadata_type_0 import (
+            AssetPostEditSchemaPublicationMetadataType0,
+        )
         from ..models.user import User
 
         d = dict(src_dict)
@@ -1175,6 +1200,31 @@ class AssetPostEditSchema:
 
         publication_id = _parse_publication_id(d.pop("publication_id", UNSET))
 
+        def _parse_publication_metadata(
+            data: object,
+        ) -> AssetPostEditSchemaPublicationMetadataType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                publication_metadata_type_0 = (
+                    AssetPostEditSchemaPublicationMetadataType0.from_dict(data)
+                )
+
+                return publication_metadata_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                AssetPostEditSchemaPublicationMetadataType0 | None | Unset, data
+            )
+
+        publication_metadata = _parse_publication_metadata(
+            d.pop("publication_metadata", UNSET)
+        )
+
         def _parse_publication_status(
             data: object,
         ) -> AssetPostEditSchemaPublicationStatus | None | Unset:
@@ -1364,6 +1414,7 @@ class AssetPostEditSchema:
             original_version_id=original_version_id,
             person_ids=person_ids,
             publication_id=publication_id,
+            publication_metadata=publication_metadata,
             publication_status=publication_status,
             site_name=site_name,
             status=status,

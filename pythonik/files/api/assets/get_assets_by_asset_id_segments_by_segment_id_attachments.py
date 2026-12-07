@@ -20,6 +20,7 @@ def _get_kwargs(
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -31,6 +32,8 @@ def _get_kwargs(
     params["content_disposition"] = content_disposition
 
     params["last_id"] = last_id
+
+    params["fields"] = fields
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -103,6 +106,7 @@ def sync_detailed(
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Response[
     Any
     | AttachmentsSchema
@@ -122,6 +126,7 @@ def sync_detailed(
         generate_signed_url (bool | Unset):
         content_disposition (str | Unset):
         last_id (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -138,6 +143,7 @@ def sync_detailed(
         generate_signed_url=generate_signed_url,
         content_disposition=content_disposition,
         last_id=last_id,
+        fields=fields,
     )
 
     response = client.get_httpx_client().request(
@@ -156,6 +162,7 @@ def sync(
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> (
     Any
     | AttachmentsSchema
@@ -176,6 +183,7 @@ def sync(
         generate_signed_url (bool | Unset):
         content_disposition (str | Unset):
         last_id (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -193,6 +201,7 @@ def sync(
         generate_signed_url=generate_signed_url,
         content_disposition=content_disposition,
         last_id=last_id,
+        fields=fields,
     ).parsed
 
 
@@ -205,6 +214,7 @@ async def asyncio_detailed(
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Response[
     Any
     | AttachmentsSchema
@@ -224,6 +234,7 @@ async def asyncio_detailed(
         generate_signed_url (bool | Unset):
         content_disposition (str | Unset):
         last_id (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -240,6 +251,7 @@ async def asyncio_detailed(
         generate_signed_url=generate_signed_url,
         content_disposition=content_disposition,
         last_id=last_id,
+        fields=fields,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -256,6 +268,7 @@ async def asyncio(
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> (
     Any
     | AttachmentsSchema
@@ -276,6 +289,7 @@ async def asyncio(
         generate_signed_url (bool | Unset):
         content_disposition (str | Unset):
         last_id (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -294,5 +308,6 @@ async def asyncio(
             generate_signed_url=generate_signed_url,
             content_disposition=content_disposition,
             last_id=last_id,
+            fields=fields,
         )
     ).parsed

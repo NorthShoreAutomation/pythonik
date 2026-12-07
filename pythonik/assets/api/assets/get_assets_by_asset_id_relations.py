@@ -95,7 +95,7 @@ def sync_detailed(
     sort: str | Unset = UNSET,
     search_after: str | Unset = UNSET,
 ) -> Response[Any | AssetsSchema | GetAssetsByAssetIdRelationsResponseDefault]:
-    """Returns an assets relations
+    """Returns an asset's relations
 
 
     Required roles:
@@ -143,7 +143,7 @@ def sync(
     sort: str | Unset = UNSET,
     search_after: str | Unset = UNSET,
 ) -> Any | AssetsSchema | GetAssetsByAssetIdRelationsResponseDefault | None:
-    """Returns an assets relations
+    """Returns an asset's relations
 
 
     Required roles:
@@ -186,7 +186,7 @@ async def asyncio_detailed(
     sort: str | Unset = UNSET,
     search_after: str | Unset = UNSET,
 ) -> Response[Any | AssetsSchema | GetAssetsByAssetIdRelationsResponseDefault]:
-    """Returns an assets relations
+    """Returns an asset's relations
 
 
     Required roles:
@@ -232,7 +232,7 @@ async def asyncio(
     sort: str | Unset = UNSET,
     search_after: str | Unset = UNSET,
 ) -> Any | AssetsSchema | GetAssetsByAssetIdRelationsResponseDefault | None:
-    """Returns an assets relations
+    """Returns an asset's relations
 
 
     Required roles:

@@ -7,13 +7,14 @@ from ...client import AuthenticatedClient, Client
 from ...models.patch_users_current_response_default import (
     PatchUsersCurrentResponseDefault,
 )
+from ...models.user_edit_schema import UserEditSchema
 from ...models.user_schema import UserSchema
 from ...types import Response
 
 
 def _get_kwargs(
     *,
-    body: UserSchema,
+    body: UserEditSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -46,6 +47,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
@@ -69,12 +74,12 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: UserSchema,
+    body: UserEditSchema,
 ) -> Response[Any | PatchUsersCurrentResponseDefault | UserSchema]:
     """Update user
 
     Args:
-        body (UserSchema):
+        body (UserEditSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -98,12 +103,12 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: UserSchema,
+    body: UserEditSchema,
 ) -> Any | PatchUsersCurrentResponseDefault | UserSchema | None:
     """Update user
 
     Args:
-        body (UserSchema):
+        body (UserEditSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -122,12 +127,12 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: UserSchema,
+    body: UserEditSchema,
 ) -> Response[Any | PatchUsersCurrentResponseDefault | UserSchema]:
     """Update user
 
     Args:
-        body (UserSchema):
+        body (UserEditSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -149,12 +154,12 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: UserSchema,
+    body: UserEditSchema,
 ) -> Any | PatchUsersCurrentResponseDefault | UserSchema | None:
     """Update user
 
     Args:
-        body (UserSchema):
+        body (UserEditSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

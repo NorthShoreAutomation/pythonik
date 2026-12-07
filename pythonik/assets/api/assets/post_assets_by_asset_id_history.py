@@ -9,21 +9,29 @@ from ...models.asset_history_schema import AssetHistorySchema
 from ...models.post_assets_by_asset_id_history_response_default import (
     PostAssetsByAssetIdHistoryResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     asset_id: str,
     *,
     body: AssetHistorySchema,
+    update_asset_date_modified: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["update_asset_date_modified"] = update_asset_date_modified
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/assets/{asset_id}/history/".format(
             asset_id=quote(str(asset_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -77,6 +85,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: AssetHistorySchema,
+    update_asset_date_modified: bool | Unset = UNSET,
 ) -> Response[Any | AssetHistorySchema | PostAssetsByAssetIdHistoryResponseDefault]:
     """Create an asset history entity
 
@@ -86,6 +95,7 @@ def sync_detailed(
 
     Args:
         asset_id (str):
+        update_asset_date_modified (bool | Unset):
         body (AssetHistorySchema):
 
     Raises:
@@ -99,6 +109,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         asset_id=asset_id,
         body=body,
+        update_asset_date_modified=update_asset_date_modified,
     )
 
     response = client.get_httpx_client().request(
@@ -113,6 +124,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: AssetHistorySchema,
+    update_asset_date_modified: bool | Unset = UNSET,
 ) -> Any | AssetHistorySchema | PostAssetsByAssetIdHistoryResponseDefault | None:
     """Create an asset history entity
 
@@ -122,6 +134,7 @@ def sync(
 
     Args:
         asset_id (str):
+        update_asset_date_modified (bool | Unset):
         body (AssetHistorySchema):
 
     Raises:
@@ -136,6 +149,7 @@ def sync(
         asset_id=asset_id,
         client=client,
         body=body,
+        update_asset_date_modified=update_asset_date_modified,
     ).parsed
 
 
@@ -144,6 +158,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: AssetHistorySchema,
+    update_asset_date_modified: bool | Unset = UNSET,
 ) -> Response[Any | AssetHistorySchema | PostAssetsByAssetIdHistoryResponseDefault]:
     """Create an asset history entity
 
@@ -153,6 +168,7 @@ async def asyncio_detailed(
 
     Args:
         asset_id (str):
+        update_asset_date_modified (bool | Unset):
         body (AssetHistorySchema):
 
     Raises:
@@ -166,6 +182,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         asset_id=asset_id,
         body=body,
+        update_asset_date_modified=update_asset_date_modified,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -178,6 +195,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: AssetHistorySchema,
+    update_asset_date_modified: bool | Unset = UNSET,
 ) -> Any | AssetHistorySchema | PostAssetsByAssetIdHistoryResponseDefault | None:
     """Create an asset history entity
 
@@ -187,6 +205,7 @@ async def asyncio(
 
     Args:
         asset_id (str):
+        update_asset_date_modified (bool | Unset):
         body (AssetHistorySchema):
 
     Raises:
@@ -202,5 +221,6 @@ async def asyncio(
             asset_id=asset_id,
             client=client,
             body=body,
+            update_asset_date_modified=update_asset_date_modified,
         )
     ).parsed

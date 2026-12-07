@@ -6,6 +6,8 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
+from ..types import UNSET, Unset
+
 if TYPE_CHECKING:
     from ..models.wildmoka_protect_transcode_callback_headers import (
         WildmokaProtectTranscodeCallbackHeaders,
@@ -49,6 +51,7 @@ class WildmokaProtectTranscode:
         watermark_strength (int):
         watermark_super_pixel_density (int):
         width (int):
+        duration_seconds (float | None | Unset):
     """
 
     asset_id: str
@@ -78,6 +81,7 @@ class WildmokaProtectTranscode:
     watermark_strength: int
     watermark_super_pixel_density: int
     width: int
+    duration_seconds: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -136,6 +140,12 @@ class WildmokaProtectTranscode:
 
         width = self.width
 
+        duration_seconds: float | None | Unset
+        if isinstance(self.duration_seconds, Unset):
+            duration_seconds = UNSET
+        else:
+            duration_seconds = self.duration_seconds
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -169,6 +179,8 @@ class WildmokaProtectTranscode:
                 "width": width,
             }
         )
+        if duration_seconds is not UNSET:
+            field_dict["duration_seconds"] = duration_seconds
 
         return field_dict
 
@@ -247,6 +259,15 @@ class WildmokaProtectTranscode:
 
         width = d.pop("width")
 
+        def _parse_duration_seconds(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        duration_seconds = _parse_duration_seconds(d.pop("duration_seconds", UNSET))
+
         wildmoka_protect_transcode = cls(
             asset_id=asset_id,
             callback_headers=callback_headers,
@@ -275,6 +296,7 @@ class WildmokaProtectTranscode:
             watermark_strength=watermark_strength,
             watermark_super_pixel_density=watermark_super_pixel_density,
             width=width,
+            duration_seconds=duration_seconds,
         )
 
         wildmoka_protect_transcode.additional_properties = d

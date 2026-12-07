@@ -22,6 +22,7 @@ def _get_kwargs(
     generate_signed_proxy_url: bool | Unset = UNSET,
     save_search_history: bool | Unset = UNSET,
     types: str | Unset = UNSET,
+    include_users: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -44,6 +45,8 @@ def _get_kwargs(
     params["save_search_history"] = save_search_history
 
     params["types"] = types
+
+    params["include_users"] = include_users
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -81,6 +84,14 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
+    if response.status_code == 504:
+        response_504 = cast(Any, None)
+        return response_504
+
     response_default = PostSearchResponseDefault.from_dict(response.json())
 
     return response_default
@@ -110,6 +121,7 @@ def sync_detailed(
     generate_signed_proxy_url: bool | Unset = UNSET,
     save_search_history: bool | Unset = UNSET,
     types: str | Unset = UNSET,
+    include_users: bool | Unset = UNSET,
 ) -> Response[Any | PostSearchResponseDefault | SearchDocumentsSchema]:
     """Search
 
@@ -127,6 +139,7 @@ def sync_detailed(
         generate_signed_proxy_url (bool | Unset):
         save_search_history (bool | Unset):
         types (str | Unset):
+        include_users (bool | Unset):
         body (SearchCriteriaSchema):
 
     Raises:
@@ -148,6 +161,7 @@ def sync_detailed(
         generate_signed_proxy_url=generate_signed_proxy_url,
         save_search_history=save_search_history,
         types=types,
+        include_users=include_users,
     )
 
     response = client.get_httpx_client().request(
@@ -170,6 +184,7 @@ def sync(
     generate_signed_proxy_url: bool | Unset = UNSET,
     save_search_history: bool | Unset = UNSET,
     types: str | Unset = UNSET,
+    include_users: bool | Unset = UNSET,
 ) -> Any | PostSearchResponseDefault | SearchDocumentsSchema | None:
     """Search
 
@@ -187,6 +202,7 @@ def sync(
         generate_signed_proxy_url (bool | Unset):
         save_search_history (bool | Unset):
         types (str | Unset):
+        include_users (bool | Unset):
         body (SearchCriteriaSchema):
 
     Raises:
@@ -209,6 +225,7 @@ def sync(
         generate_signed_proxy_url=generate_signed_proxy_url,
         save_search_history=save_search_history,
         types=types,
+        include_users=include_users,
     ).parsed
 
 
@@ -225,6 +242,7 @@ async def asyncio_detailed(
     generate_signed_proxy_url: bool | Unset = UNSET,
     save_search_history: bool | Unset = UNSET,
     types: str | Unset = UNSET,
+    include_users: bool | Unset = UNSET,
 ) -> Response[Any | PostSearchResponseDefault | SearchDocumentsSchema]:
     """Search
 
@@ -242,6 +260,7 @@ async def asyncio_detailed(
         generate_signed_proxy_url (bool | Unset):
         save_search_history (bool | Unset):
         types (str | Unset):
+        include_users (bool | Unset):
         body (SearchCriteriaSchema):
 
     Raises:
@@ -263,6 +282,7 @@ async def asyncio_detailed(
         generate_signed_proxy_url=generate_signed_proxy_url,
         save_search_history=save_search_history,
         types=types,
+        include_users=include_users,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -283,6 +303,7 @@ async def asyncio(
     generate_signed_proxy_url: bool | Unset = UNSET,
     save_search_history: bool | Unset = UNSET,
     types: str | Unset = UNSET,
+    include_users: bool | Unset = UNSET,
 ) -> Any | PostSearchResponseDefault | SearchDocumentsSchema | None:
     """Search
 
@@ -300,6 +321,7 @@ async def asyncio(
         generate_signed_proxy_url (bool | Unset):
         save_search_history (bool | Unset):
         types (str | Unset):
+        include_users (bool | Unset):
         body (SearchCriteriaSchema):
 
     Raises:
@@ -323,5 +345,6 @@ async def asyncio(
             generate_signed_proxy_url=generate_signed_proxy_url,
             save_search_history=save_search_history,
             types=types,
+            include_users=include_users,
         )
     ).parsed

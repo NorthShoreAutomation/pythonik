@@ -10,18 +10,27 @@ from ...models.asset_schema import AssetSchema
 from ...models.post_assets_by_asset_id_views_response_default import (
     PostAssetsByAssetIdViewsResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     asset_id: str,
+    *,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/assets/{asset_id}/views/".format(
             asset_id=quote(str(asset_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -91,6 +100,7 @@ def sync_detailed(
     asset_id: str,
     *,
     client: AuthenticatedClient | Client,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[
     Any | AssetPostSchema | AssetSchema | PostAssetsByAssetIdViewsResponseDefault
 ]:
@@ -102,6 +112,7 @@ def sync_detailed(
 
     Args:
         asset_id (str):
+        low_priority_indexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -113,6 +124,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         asset_id=asset_id,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -126,6 +138,7 @@ def sync(
     asset_id: str,
     *,
     client: AuthenticatedClient | Client,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> (
     Any | AssetPostSchema | AssetSchema | PostAssetsByAssetIdViewsResponseDefault | None
 ):
@@ -137,6 +150,7 @@ def sync(
 
     Args:
         asset_id (str):
+        low_priority_indexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -149,6 +163,7 @@ def sync(
     return sync_detailed(
         asset_id=asset_id,
         client=client,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -156,6 +171,7 @@ async def asyncio_detailed(
     asset_id: str,
     *,
     client: AuthenticatedClient | Client,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[
     Any | AssetPostSchema | AssetSchema | PostAssetsByAssetIdViewsResponseDefault
 ]:
@@ -167,6 +183,7 @@ async def asyncio_detailed(
 
     Args:
         asset_id (str):
+        low_priority_indexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -178,6 +195,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         asset_id=asset_id,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -189,6 +207,7 @@ async def asyncio(
     asset_id: str,
     *,
     client: AuthenticatedClient | Client,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> (
     Any | AssetPostSchema | AssetSchema | PostAssetsByAssetIdViewsResponseDefault | None
 ):
@@ -200,6 +219,7 @@ async def asyncio(
 
     Args:
         asset_id (str):
+        low_priority_indexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -213,5 +233,6 @@ async def asyncio(
         await asyncio_detailed(
             asset_id=asset_id,
             client=client,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

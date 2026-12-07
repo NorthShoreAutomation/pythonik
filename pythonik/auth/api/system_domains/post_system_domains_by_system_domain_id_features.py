@@ -38,14 +38,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    Any
-    | EnableSystemDomainFeatureSchema
-    | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault
-):
+) -> Any | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault:
     if response.status_code == 200:
-        response_200 = EnableSystemDomainFeatureSchema.from_dict(response.json())
-
+        response_200 = cast(Any, None)
         return response_200
 
     if response.status_code == 400:
@@ -55,6 +50,18 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
 
     response_default = (
         PostSystemDomainsBySystemDomainIdFeaturesResponseDefault.from_dict(
@@ -67,11 +74,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    Any
-    | EnableSystemDomainFeatureSchema
-    | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault
-]:
+) -> Response[Any | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -85,11 +88,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: EnableSystemDomainFeatureSchema,
-) -> Response[
-    Any
-    | EnableSystemDomainFeatureSchema
-    | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault
-]:
+) -> Response[Any | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault]:
     """Enable specified feature on a system domain
 
     Args:
@@ -101,7 +100,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | EnableSystemDomainFeatureSchema | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault]
+        Response[Any | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -121,12 +120,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: EnableSystemDomainFeatureSchema,
-) -> (
-    Any
-    | EnableSystemDomainFeatureSchema
-    | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault
-    | None
-):
+) -> Any | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault | None:
     """Enable specified feature on a system domain
 
     Args:
@@ -138,7 +132,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | EnableSystemDomainFeatureSchema | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault
+        Any | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault
     """
 
     return sync_detailed(
@@ -153,11 +147,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: EnableSystemDomainFeatureSchema,
-) -> Response[
-    Any
-    | EnableSystemDomainFeatureSchema
-    | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault
-]:
+) -> Response[Any | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault]:
     """Enable specified feature on a system domain
 
     Args:
@@ -169,7 +159,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | EnableSystemDomainFeatureSchema | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault]
+        Response[Any | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -187,12 +177,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: EnableSystemDomainFeatureSchema,
-) -> (
-    Any
-    | EnableSystemDomainFeatureSchema
-    | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault
-    | None
-):
+) -> Any | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault | None:
     """Enable specified feature on a system domain
 
     Args:
@@ -204,7 +189,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | EnableSystemDomainFeatureSchema | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault
+        Any | PostSystemDomainsBySystemDomainIdFeaturesResponseDefault
     """
 
     return (

@@ -10,21 +10,29 @@ from ...models.invitation_response_schema import InvitationResponseSchema
 from ...models.put_invitation_complete_by_reset_hash_response_default import (
     PutInvitationCompleteByResetHashResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     reset_hash: str,
     *,
     body: CompleteInvitationSchema,
+    app_name: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["app_name"] = app_name
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/v1/invitation/complete/{reset_hash}/".format(
             reset_hash=quote(str(reset_hash), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -76,6 +84,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CompleteInvitationSchema,
+    app_name: str | Unset = UNSET,
 ) -> Response[
     Any | InvitationResponseSchema | PutInvitationCompleteByResetHashResponseDefault
 ]:
@@ -83,6 +92,7 @@ def sync_detailed(
 
     Args:
         reset_hash (str):
+        app_name (str | Unset):
         body (CompleteInvitationSchema):
 
     Raises:
@@ -96,6 +106,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         reset_hash=reset_hash,
         body=body,
+        app_name=app_name,
     )
 
     response = client.get_httpx_client().request(
@@ -110,6 +121,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: CompleteInvitationSchema,
+    app_name: str | Unset = UNSET,
 ) -> (
     Any
     | InvitationResponseSchema
@@ -120,6 +132,7 @@ def sync(
 
     Args:
         reset_hash (str):
+        app_name (str | Unset):
         body (CompleteInvitationSchema):
 
     Raises:
@@ -134,6 +147,7 @@ def sync(
         reset_hash=reset_hash,
         client=client,
         body=body,
+        app_name=app_name,
     ).parsed
 
 
@@ -142,6 +156,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CompleteInvitationSchema,
+    app_name: str | Unset = UNSET,
 ) -> Response[
     Any | InvitationResponseSchema | PutInvitationCompleteByResetHashResponseDefault
 ]:
@@ -149,6 +164,7 @@ async def asyncio_detailed(
 
     Args:
         reset_hash (str):
+        app_name (str | Unset):
         body (CompleteInvitationSchema):
 
     Raises:
@@ -162,6 +178,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         reset_hash=reset_hash,
         body=body,
+        app_name=app_name,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -174,6 +191,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: CompleteInvitationSchema,
+    app_name: str | Unset = UNSET,
 ) -> (
     Any
     | InvitationResponseSchema
@@ -184,6 +202,7 @@ async def asyncio(
 
     Args:
         reset_hash (str):
+        app_name (str | Unset):
         body (CompleteInvitationSchema):
 
     Raises:
@@ -199,5 +218,6 @@ async def asyncio(
             reset_hash=reset_hash,
             client=client,
             body=body,
+            app_name=app_name,
         )
     ).parsed

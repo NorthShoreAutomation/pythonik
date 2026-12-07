@@ -19,6 +19,7 @@ def _get_kwargs(
     field_name: str | Unset = UNSET,
     favoured_by: str | Unset = UNSET,
     types: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -38,6 +39,8 @@ def _get_kwargs(
     params["favoured_by"] = favoured_by
 
     params["types"] = types
+
+    params["ids"] = ids
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -65,6 +68,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if response.status_code == 404:
         response_404 = cast(Any, None)
@@ -97,6 +104,7 @@ def sync_detailed(
     field_name: str | Unset = UNSET,
     favoured_by: str | Unset = UNSET,
     types: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Response[Any | AssetsSchema | GetAssetsResponseDefault]:
     """Get list of assets
 
@@ -113,6 +121,7 @@ def sync_detailed(
         field_name (str | Unset):
         favoured_by (str | Unset):
         types (str | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -131,6 +140,7 @@ def sync_detailed(
         field_name=field_name,
         favoured_by=favoured_by,
         types=types,
+        ids=ids,
     )
 
     response = client.get_httpx_client().request(
@@ -151,6 +161,7 @@ def sync(
     field_name: str | Unset = UNSET,
     favoured_by: str | Unset = UNSET,
     types: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Any | AssetsSchema | GetAssetsResponseDefault | None:
     """Get list of assets
 
@@ -167,6 +178,7 @@ def sync(
         field_name (str | Unset):
         favoured_by (str | Unset):
         types (str | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -186,6 +198,7 @@ def sync(
         field_name=field_name,
         favoured_by=favoured_by,
         types=types,
+        ids=ids,
     ).parsed
 
 
@@ -200,6 +213,7 @@ async def asyncio_detailed(
     field_name: str | Unset = UNSET,
     favoured_by: str | Unset = UNSET,
     types: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Response[Any | AssetsSchema | GetAssetsResponseDefault]:
     """Get list of assets
 
@@ -216,6 +230,7 @@ async def asyncio_detailed(
         field_name (str | Unset):
         favoured_by (str | Unset):
         types (str | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -234,6 +249,7 @@ async def asyncio_detailed(
         field_name=field_name,
         favoured_by=favoured_by,
         types=types,
+        ids=ids,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -252,6 +268,7 @@ async def asyncio(
     field_name: str | Unset = UNSET,
     favoured_by: str | Unset = UNSET,
     types: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Any | AssetsSchema | GetAssetsResponseDefault | None:
     """Get list of assets
 
@@ -268,6 +285,7 @@ async def asyncio(
         field_name (str | Unset):
         favoured_by (str | Unset):
         types (str | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -288,5 +306,6 @@ async def asyncio(
             field_name=field_name,
             favoured_by=favoured_by,
             types=types,
+            ids=ids,
         )
     ).parsed

@@ -5,8 +5,10 @@ from typing import Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
-from attrs import field as _attrs_field
 
+from ..models.restore_collection_to_storage_request_schema_restore_priority_type_1 import (
+    RestoreCollectionToStorageRequestSchemaRestorePriorityType1,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="RestoreCollectionToStorageRequestSchema")
@@ -26,7 +28,7 @@ class RestoreCollectionToStorageRequestSchema:
         keep_parent_collection_structure (bool | None | Unset): Whether to keep the parent collection structure when
             transferring collections. Default: False.
         preferred_original_storage_id (None | Unset | UUID):
-        restore_priority (Any | Unset): The restore tier to use when retrieving from cold storage one of LOW, MID, HIGH.
+        restore_priority (None | RestoreCollectionToStorageRequestSchemaRestorePriorityType1 | Unset):
         version_ids (list[UUID] | None | Unset): List of version IDs to transfer.
     """
 
@@ -37,9 +39,10 @@ class RestoreCollectionToStorageRequestSchema:
     keep_collection_structure: bool | None | Unset = False
     keep_parent_collection_structure: bool | None | Unset = False
     preferred_original_storage_id: None | Unset | UUID = UNSET
-    restore_priority: Any | Unset = UNSET
+    restore_priority: (
+        None | RestoreCollectionToStorageRequestSchemaRestorePriorityType1 | Unset
+    ) = UNSET
     version_ids: list[UUID] | None | Unset = UNSET
-    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         id = str(self.id)
@@ -85,7 +88,16 @@ class RestoreCollectionToStorageRequestSchema:
         else:
             preferred_original_storage_id = self.preferred_original_storage_id
 
-        restore_priority = self.restore_priority
+        restore_priority: None | str | Unset
+        if isinstance(self.restore_priority, Unset):
+            restore_priority = UNSET
+        elif isinstance(
+            self.restore_priority,
+            RestoreCollectionToStorageRequestSchemaRestorePriorityType1,
+        ):
+            restore_priority = self.restore_priority.value
+        else:
+            restore_priority = self.restore_priority
 
         version_ids: list[str] | None | Unset
         if isinstance(self.version_ids, Unset):
@@ -100,7 +112,7 @@ class RestoreCollectionToStorageRequestSchema:
             version_ids = self.version_ids
 
         field_dict: dict[str, Any] = {}
-        field_dict.update(self.additional_properties)
+
         field_dict.update(
             {
                 "id": id,
@@ -212,7 +224,31 @@ class RestoreCollectionToStorageRequestSchema:
             d.pop("preferred_original_storage_id", UNSET)
         )
 
-        restore_priority = d.pop("restore_priority", UNSET)
+        def _parse_restore_priority(
+            data: object,
+        ) -> None | RestoreCollectionToStorageRequestSchemaRestorePriorityType1 | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                componentsschemas_restore_collection_to_storage_request_schema_restore_priority_type_1 = RestoreCollectionToStorageRequestSchemaRestorePriorityType1(
+                    data
+                )
+
+                return componentsschemas_restore_collection_to_storage_request_schema_restore_priority_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None
+                | RestoreCollectionToStorageRequestSchemaRestorePriorityType1
+                | Unset,
+                data,
+            )
+
+        restore_priority = _parse_restore_priority(d.pop("restore_priority", UNSET))
 
         def _parse_version_ids(data: object) -> list[UUID] | None | Unset:
             if data is None:
@@ -248,21 +284,4 @@ class RestoreCollectionToStorageRequestSchema:
             version_ids=version_ids,
         )
 
-        restore_collection_to_storage_request_schema.additional_properties = d
         return restore_collection_to_storage_request_schema
-
-    @property
-    def additional_keys(self) -> list[str]:
-        return list(self.additional_properties.keys())
-
-    def __getitem__(self, key: str) -> Any:
-        return self.additional_properties[key]
-
-    def __setitem__(self, key: str, value: Any) -> None:
-        self.additional_properties[key] = value
-
-    def __delitem__(self, key: str) -> None:
-        del self.additional_properties[key]
-
-    def __contains__(self, key: str) -> bool:
-        return key in self.additional_properties

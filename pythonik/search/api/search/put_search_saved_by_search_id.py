@@ -9,7 +9,6 @@ from ...models.put_search_saved_by_search_id_response_default import (
     PutSearchSavedBySearchIdResponseDefault,
 )
 from ...models.saved_search_schema import SavedSearchSchema
-from ...models.search_documents_schema import SearchDocumentsSchema
 from ...types import Response
 
 
@@ -37,9 +36,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | PutSearchSavedBySearchIdResponseDefault | SearchDocumentsSchema:
+) -> Any | PutSearchSavedBySearchIdResponseDefault | SavedSearchSchema:
     if response.status_code == 200:
-        response_200 = SearchDocumentsSchema.from_dict(response.json())
+        response_200 = SavedSearchSchema.from_dict(response.json())
 
         return response_200
 
@@ -64,7 +63,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | PutSearchSavedBySearchIdResponseDefault | SearchDocumentsSchema]:
+) -> Response[Any | PutSearchSavedBySearchIdResponseDefault | SavedSearchSchema]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -78,7 +77,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SavedSearchSchema,
-) -> Response[Any | PutSearchSavedBySearchIdResponseDefault | SearchDocumentsSchema]:
+) -> Response[Any | PutSearchSavedBySearchIdResponseDefault | SavedSearchSchema]:
     """Search and save this search
 
 
@@ -94,7 +93,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PutSearchSavedBySearchIdResponseDefault | SearchDocumentsSchema]
+        Response[Any | PutSearchSavedBySearchIdResponseDefault | SavedSearchSchema]
     """
 
     kwargs = _get_kwargs(
@@ -114,7 +113,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: SavedSearchSchema,
-) -> Any | PutSearchSavedBySearchIdResponseDefault | SearchDocumentsSchema | None:
+) -> Any | PutSearchSavedBySearchIdResponseDefault | SavedSearchSchema | None:
     """Search and save this search
 
 
@@ -130,7 +129,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PutSearchSavedBySearchIdResponseDefault | SearchDocumentsSchema
+        Any | PutSearchSavedBySearchIdResponseDefault | SavedSearchSchema
     """
 
     return sync_detailed(
@@ -145,7 +144,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SavedSearchSchema,
-) -> Response[Any | PutSearchSavedBySearchIdResponseDefault | SearchDocumentsSchema]:
+) -> Response[Any | PutSearchSavedBySearchIdResponseDefault | SavedSearchSchema]:
     """Search and save this search
 
 
@@ -161,7 +160,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PutSearchSavedBySearchIdResponseDefault | SearchDocumentsSchema]
+        Response[Any | PutSearchSavedBySearchIdResponseDefault | SavedSearchSchema]
     """
 
     kwargs = _get_kwargs(
@@ -179,7 +178,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: SavedSearchSchema,
-) -> Any | PutSearchSavedBySearchIdResponseDefault | SearchDocumentsSchema | None:
+) -> Any | PutSearchSavedBySearchIdResponseDefault | SavedSearchSchema | None:
     """Search and save this search
 
 
@@ -195,7 +194,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PutSearchSavedBySearchIdResponseDefault | SearchDocumentsSchema
+        Any | PutSearchSavedBySearchIdResponseDefault | SavedSearchSchema
     """
 
     return (

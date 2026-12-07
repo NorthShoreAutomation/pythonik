@@ -7,18 +7,32 @@ from ...client import AuthenticatedClient, Client
 from ...models.portal_create_schema import PortalCreateSchema
 from ...models.portal_schema import PortalSchema
 from ...models.post_portals_response_default import PostPortalsResponseDefault
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: PortalCreateSchema,
+    apply_default_acls: bool | Unset = UNSET,
+    index_immediately: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["apply_default_acls"] = apply_default_acls
+
+    params["index_immediately"] = index_immediately
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/portals/",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -45,6 +59,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 402:
+        response_402 = cast(Any, None)
+        return response_402
+
     response_default = PostPortalsResponseDefault.from_dict(response.json())
 
     return response_default
@@ -65,6 +83,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PortalCreateSchema,
+    apply_default_acls: bool | Unset = UNSET,
+    index_immediately: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PortalSchema | PostPortalsResponseDefault]:
     """Create a new portal
 
@@ -73,6 +94,9 @@ def sync_detailed(
      - can_create_portals
 
     Args:
+        apply_default_acls (bool | Unset):
+        index_immediately (bool | Unset):
+        low_priority_indexing (bool | Unset):
         body (PortalCreateSchema):
 
     Raises:
@@ -85,6 +109,9 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        apply_default_acls=apply_default_acls,
+        index_immediately=index_immediately,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -98,6 +125,9 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: PortalCreateSchema,
+    apply_default_acls: bool | Unset = UNSET,
+    index_immediately: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PortalSchema | PostPortalsResponseDefault | None:
     """Create a new portal
 
@@ -106,6 +136,9 @@ def sync(
      - can_create_portals
 
     Args:
+        apply_default_acls (bool | Unset):
+        index_immediately (bool | Unset):
+        low_priority_indexing (bool | Unset):
         body (PortalCreateSchema):
 
     Raises:
@@ -119,6 +152,9 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        apply_default_acls=apply_default_acls,
+        index_immediately=index_immediately,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -126,6 +162,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PortalCreateSchema,
+    apply_default_acls: bool | Unset = UNSET,
+    index_immediately: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PortalSchema | PostPortalsResponseDefault]:
     """Create a new portal
 
@@ -134,6 +173,9 @@ async def asyncio_detailed(
      - can_create_portals
 
     Args:
+        apply_default_acls (bool | Unset):
+        index_immediately (bool | Unset):
+        low_priority_indexing (bool | Unset):
         body (PortalCreateSchema):
 
     Raises:
@@ -146,6 +188,9 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        apply_default_acls=apply_default_acls,
+        index_immediately=index_immediately,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -157,6 +202,9 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: PortalCreateSchema,
+    apply_default_acls: bool | Unset = UNSET,
+    index_immediately: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PortalSchema | PostPortalsResponseDefault | None:
     """Create a new portal
 
@@ -165,6 +213,9 @@ async def asyncio(
      - can_create_portals
 
     Args:
+        apply_default_acls (bool | Unset):
+        index_immediately (bool | Unset):
+        low_priority_indexing (bool | Unset):
         body (PortalCreateSchema):
 
     Raises:
@@ -179,5 +230,8 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            apply_default_acls=apply_default_acls,
+            index_immediately=index_immediately,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

@@ -93,7 +93,7 @@ def sync_detailed(
     | CollectionCopyKeyframesResponseSchema
     | PostCollectionsByCollectionIdKeyframesCopyResponseDefault
 ]:
-    """Copy collection keyframe to another collection
+    """Copy keyframes from another collection to this collection
 
 
     Required roles:
@@ -134,7 +134,7 @@ def sync(
     | PostCollectionsByCollectionIdKeyframesCopyResponseDefault
     | None
 ):
-    """Copy collection keyframe to another collection
+    """Copy keyframes from another collection to this collection
 
 
     Required roles:
@@ -169,7 +169,7 @@ async def asyncio_detailed(
     | CollectionCopyKeyframesResponseSchema
     | PostCollectionsByCollectionIdKeyframesCopyResponseDefault
 ]:
-    """Copy collection keyframe to another collection
+    """Copy keyframes from another collection to this collection
 
 
     Required roles:
@@ -208,7 +208,7 @@ async def asyncio(
     | PostCollectionsByCollectionIdKeyframesCopyResponseDefault
     | None
 ):
-    """Copy collection keyframe to another collection
+    """Copy keyframes from another collection to this collection
 
 
     Required roles:

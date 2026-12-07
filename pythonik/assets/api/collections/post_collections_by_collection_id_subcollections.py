@@ -17,8 +17,8 @@ def _get_kwargs(
     collection_id: str,
     *,
     body: CollectionContentSchema,
-    copy_acl: str | Unset = UNSET,
-    copy_keyframes: str | Unset = UNSET,
+    copy_acl: bool | Unset = UNSET,
+    copy_keyframes: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -64,6 +64,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
@@ -95,12 +99,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CollectionContentSchema,
-    copy_acl: str | Unset = UNSET,
-    copy_keyframes: str | Unset = UNSET,
+    copy_acl: bool | Unset = UNSET,
+    copy_keyframes: bool | Unset = UNSET,
 ) -> Response[
     Any | CollectionSchema | PostCollectionsByCollectionIdSubcollectionsResponseDefault
 ]:
-    """Copy a collection (recursively) in to another collection
+    """Copy a collection (recursively) into another collection
 
 
     Required roles:
@@ -108,8 +112,8 @@ def sync_detailed(
 
     Args:
         collection_id (str):
-        copy_acl (str | Unset):
-        copy_keyframes (str | Unset):
+        copy_acl (bool | Unset):
+        copy_keyframes (bool | Unset):
         body (CollectionContentSchema):
 
     Raises:
@@ -139,15 +143,15 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: CollectionContentSchema,
-    copy_acl: str | Unset = UNSET,
-    copy_keyframes: str | Unset = UNSET,
+    copy_acl: bool | Unset = UNSET,
+    copy_keyframes: bool | Unset = UNSET,
 ) -> (
     Any
     | CollectionSchema
     | PostCollectionsByCollectionIdSubcollectionsResponseDefault
     | None
 ):
-    """Copy a collection (recursively) in to another collection
+    """Copy a collection (recursively) into another collection
 
 
     Required roles:
@@ -155,8 +159,8 @@ def sync(
 
     Args:
         collection_id (str):
-        copy_acl (str | Unset):
-        copy_keyframes (str | Unset):
+        copy_acl (bool | Unset):
+        copy_keyframes (bool | Unset):
         body (CollectionContentSchema):
 
     Raises:
@@ -181,12 +185,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CollectionContentSchema,
-    copy_acl: str | Unset = UNSET,
-    copy_keyframes: str | Unset = UNSET,
+    copy_acl: bool | Unset = UNSET,
+    copy_keyframes: bool | Unset = UNSET,
 ) -> Response[
     Any | CollectionSchema | PostCollectionsByCollectionIdSubcollectionsResponseDefault
 ]:
-    """Copy a collection (recursively) in to another collection
+    """Copy a collection (recursively) into another collection
 
 
     Required roles:
@@ -194,8 +198,8 @@ async def asyncio_detailed(
 
     Args:
         collection_id (str):
-        copy_acl (str | Unset):
-        copy_keyframes (str | Unset):
+        copy_acl (bool | Unset):
+        copy_keyframes (bool | Unset):
         body (CollectionContentSchema):
 
     Raises:
@@ -223,15 +227,15 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: CollectionContentSchema,
-    copy_acl: str | Unset = UNSET,
-    copy_keyframes: str | Unset = UNSET,
+    copy_acl: bool | Unset = UNSET,
+    copy_keyframes: bool | Unset = UNSET,
 ) -> (
     Any
     | CollectionSchema
     | PostCollectionsByCollectionIdSubcollectionsResponseDefault
     | None
 ):
-    """Copy a collection (recursively) in to another collection
+    """Copy a collection (recursively) into another collection
 
 
     Required roles:
@@ -239,8 +243,8 @@ async def asyncio(
 
     Args:
         collection_id (str):
-        copy_acl (str | Unset):
-        copy_keyframes (str | Unset):
+        copy_acl (bool | Unset):
+        copy_keyframes (bool | Unset):
         body (CollectionContentSchema):
 
     Raises:

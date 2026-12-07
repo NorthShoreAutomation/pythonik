@@ -138,15 +138,11 @@ from .patch_teams_by_team_id_response_default import PatchTeamsByTeamIdResponseD
 from .patch_users_by_user_id_response_default import PatchUsersByUserIdResponseDefault
 from .patch_users_current_response_default import PatchUsersCurrentResponseDefault
 from .post_groups_by_group_id_logo_body import PostGroupsByGroupIdLogoBody
-from .post_groups_by_group_id_logo_response_200 import (
-    PostGroupsByGroupIdLogoResponse200,
+from .post_groups_by_group_id_logo_response_201 import (
+    PostGroupsByGroupIdLogoResponse201,
 )
 from .post_groups_by_group_id_logo_response_default import (
     PostGroupsByGroupIdLogoResponseDefault,
-)
-from .post_groups_by_group_id_reindex_body import PostGroupsByGroupIdReindexBody
-from .post_groups_by_group_id_reindex_response_201 import (
-    PostGroupsByGroupIdReindexResponse201,
 )
 from .post_groups_by_group_id_reindex_response_default import (
     PostGroupsByGroupIdReindexResponseDefault,
@@ -161,7 +157,7 @@ from .post_role_groups_by_group_id_users_by_user_id_response_default import (
 )
 from .post_role_groups_response_default import PostRoleGroupsResponseDefault
 from .post_teams_by_team_id_logo_body import PostTeamsByTeamIdLogoBody
-from .post_teams_by_team_id_logo_response_200 import PostTeamsByTeamIdLogoResponse200
+from .post_teams_by_team_id_logo_response_201 import PostTeamsByTeamIdLogoResponse201
 from .post_teams_by_team_id_logo_response_default import (
     PostTeamsByTeamIdLogoResponseDefault,
 )
@@ -174,10 +170,6 @@ from .post_users_by_user_id_photo_response_201 import PostUsersByUserIdPhotoResp
 from .post_users_by_user_id_photo_response_default import (
     PostUsersByUserIdPhotoResponseDefault,
 )
-from .post_users_by_user_id_reindex_body import PostUsersByUserIdReindexBody
-from .post_users_by_user_id_reindex_response_201 import (
-    PostUsersByUserIdReindexResponse201,
-)
 from .post_users_by_user_id_reindex_response_default import (
     PostUsersByUserIdReindexResponseDefault,
 )
@@ -189,8 +181,8 @@ from .post_users_current_photo_response_201 import PostUsersCurrentPhotoResponse
 from .post_users_current_photo_response_default import (
     PostUsersCurrentPhotoResponseDefault,
 )
-from .post_users_current_totp_configure_response_201 import (
-    PostUsersCurrentTotpConfigureResponse201,
+from .post_users_current_totp_configure_response_200 import (
+    PostUsersCurrentTotpConfigureResponse200,
 )
 from .post_users_current_totp_configure_response_default import (
     PostUsersCurrentTotpConfigureResponseDefault,
@@ -229,6 +221,7 @@ from .put_users_current_otp_configure_response_default import (
 )
 from .put_users_current_response_default import PutUsersCurrentResponseDefault
 from .reindex_group_schema import ReindexGroupSchema
+from .reindex_job_schema import ReindexJobSchema
 from .reindex_user_schema import ReindexUserSchema
 from .role_categories import RoleCategories
 from .role_categories_schema import RoleCategoriesSchema
@@ -392,10 +385,8 @@ __all__ = (
     "PatchUsersByUserIdResponseDefault",
     "PatchUsersCurrentResponseDefault",
     "PostGroupsByGroupIdLogoBody",
-    "PostGroupsByGroupIdLogoResponse200",
+    "PostGroupsByGroupIdLogoResponse201",
     "PostGroupsByGroupIdLogoResponseDefault",
-    "PostGroupsByGroupIdReindexBody",
-    "PostGroupsByGroupIdReindexResponse201",
     "PostGroupsByGroupIdReindexResponseDefault",
     "PostGroupsByGroupIdUsersByUserIdResponseDefault",
     "PostGroupsMappingsResponseDefault",
@@ -403,21 +394,19 @@ __all__ = (
     "PostRoleGroupsByGroupIdUsersByUserIdResponseDefault",
     "PostRoleGroupsResponseDefault",
     "PostTeamsByTeamIdLogoBody",
-    "PostTeamsByTeamIdLogoResponse200",
+    "PostTeamsByTeamIdLogoResponse201",
     "PostTeamsByTeamIdLogoResponseDefault",
     "PostTeamsByTeamIdUsersByUserIdResponseDefault",
     "PostTeamsResponseDefault",
     "PostUsersByUserIdPhotoBody",
     "PostUsersByUserIdPhotoResponse201",
     "PostUsersByUserIdPhotoResponseDefault",
-    "PostUsersByUserIdReindexBody",
-    "PostUsersByUserIdReindexResponse201",
     "PostUsersByUserIdReindexResponseDefault",
     "PostUsersCurrentOtpConfigureResponseDefault",
     "PostUsersCurrentPhotoBody",
     "PostUsersCurrentPhotoResponse201",
     "PostUsersCurrentPhotoResponseDefault",
-    "PostUsersCurrentTotpConfigureResponse201",
+    "PostUsersCurrentTotpConfigureResponse200",
     "PostUsersCurrentTotpConfigureResponseDefault",
     "PostUsersCurrentTotpValidateConfigurationResponseDefault",
     "PostUsersInviteRegisterResponseDefault",
@@ -435,6 +424,7 @@ __all__ = (
     "PutUsersCurrentOtpConfigureResponseDefault",
     "PutUsersCurrentResponseDefault",
     "ReindexGroupSchema",
+    "ReindexJobSchema",
     "ReindexUserSchema",
     "RoleCategories",
     "RoleCategoriesSchema",

@@ -21,20 +21,15 @@ T = TypeVar("T", bound="PublicLexicalPredicateOutput")
 
 @_attrs_define
 class PublicLexicalPredicateOutput:
-    """A lexical clause as the API states it: without ``tier``.
+    """A lexical clause as the API states it: its outcome is :class:`FilterRole`, not ``tier``.
 
-    ``tier`` is compilation mechanics; the API exposes its outcome as
-    :class:`FilterRole` instead (the two can disagree, e.g. a gate-lifted round
-    runs ``require`` words that only rank). A replay reconstructs the tier from
-    the role.
-
-        Attributes:
-            any_of (list[str] | None | Unset):
-            fuzziness (None | str | Unset):
-            kind (Literal['lexical'] | Unset):  Default: 'lexical'.
-            operator (None | PublicLexicalPredicateOutputOperator | Unset):
-            sub_field (None | str | Unset):
-            terms (None | str | Unset):  Default: ''.
+    Attributes:
+        any_of (list[str] | None | Unset):
+        fuzziness (None | str | Unset):
+        kind (Literal['lexical'] | Unset):  Default: 'lexical'.
+        operator (None | PublicLexicalPredicateOutputOperator | Unset):
+        sub_field (None | str | Unset):
+        terms (None | str | Unset):  Default: ''.
     """
 
     any_of: list[str] | None | Unset = UNSET

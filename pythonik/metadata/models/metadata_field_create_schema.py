@@ -23,9 +23,12 @@ class MetadataFieldCreateSchema:
         field_type (str):
         label (str):
         name (str):
+        ai_generation_excluded (bool | None | Unset): When true, AI metadata generation (AiME) never fills this field.
+            Its saved value may still be used as context when generating other fields.
         ai_prompt_description (None | str | Unset): LLM prompt override used when generating values for this field. If
             unset, the LLM prompt falls back to `description`.
         auto_set (bool | None | Unset):
+        color (None | str | Unset):
         date_created (datetime.datetime | None | Unset):
         date_modified (datetime.datetime | None | Unset):
         description (None | str | Unset):
@@ -57,8 +60,10 @@ class MetadataFieldCreateSchema:
     field_type: str
     label: str
     name: str
+    ai_generation_excluded: bool | None | Unset = UNSET
     ai_prompt_description: None | str | Unset = UNSET
     auto_set: bool | None | Unset = UNSET
+    color: None | str | Unset = UNSET
     date_created: datetime.datetime | None | Unset = UNSET
     date_modified: datetime.datetime | None | Unset = UNSET
     description: None | str | Unset = UNSET
@@ -86,6 +91,12 @@ class MetadataFieldCreateSchema:
 
         name = self.name
 
+        ai_generation_excluded: bool | None | Unset
+        if isinstance(self.ai_generation_excluded, Unset):
+            ai_generation_excluded = UNSET
+        else:
+            ai_generation_excluded = self.ai_generation_excluded
+
         ai_prompt_description: None | str | Unset
         if isinstance(self.ai_prompt_description, Unset):
             ai_prompt_description = UNSET
@@ -97,6 +108,12 @@ class MetadataFieldCreateSchema:
             auto_set = UNSET
         else:
             auto_set = self.auto_set
+
+        color: None | str | Unset
+        if isinstance(self.color, Unset):
+            color = UNSET
+        else:
+            color = self.color
 
         date_created: None | str | Unset
         if isinstance(self.date_created, Unset):
@@ -225,10 +242,14 @@ class MetadataFieldCreateSchema:
                 "name": name,
             }
         )
+        if ai_generation_excluded is not UNSET:
+            field_dict["ai_generation_excluded"] = ai_generation_excluded
         if ai_prompt_description is not UNSET:
             field_dict["ai_prompt_description"] = ai_prompt_description
         if auto_set is not UNSET:
             field_dict["auto_set"] = auto_set
+        if color is not UNSET:
+            field_dict["color"] = color
         if date_created is not UNSET:
             field_dict["date_created"] = date_created
         if date_modified is not UNSET:
@@ -279,6 +300,17 @@ class MetadataFieldCreateSchema:
 
         name = d.pop("name")
 
+        def _parse_ai_generation_excluded(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        ai_generation_excluded = _parse_ai_generation_excluded(
+            d.pop("ai_generation_excluded", UNSET)
+        )
+
         def _parse_ai_prompt_description(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -298,6 +330,15 @@ class MetadataFieldCreateSchema:
             return cast(bool | None | Unset, data)
 
         auto_set = _parse_auto_set(d.pop("auto_set", UNSET))
+
+        def _parse_color(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        color = _parse_color(d.pop("color", UNSET))
 
         def _parse_date_created(data: object) -> datetime.datetime | None | Unset:
             if data is None:
@@ -496,8 +537,10 @@ class MetadataFieldCreateSchema:
             field_type=field_type,
             label=label,
             name=name,
+            ai_generation_excluded=ai_generation_excluded,
             ai_prompt_description=ai_prompt_description,
             auto_set=auto_set,
+            color=color,
             date_created=date_created,
             date_modified=date_modified,
             description=description,

@@ -5,20 +5,18 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.post_users_by_user_id_reindex_body import PostUsersByUserIdReindexBody
-from ...models.post_users_by_user_id_reindex_response_201 import (
-    PostUsersByUserIdReindexResponse201,
-)
 from ...models.post_users_by_user_id_reindex_response_default import (
     PostUsersByUserIdReindexResponseDefault,
 )
+from ...models.reindex_job_schema import ReindexJobSchema
+from ...models.reindex_user_schema import ReindexUserSchema
 from ...types import Response
 
 
 def _get_kwargs(
     user_id: str,
     *,
-    body: PostUsersByUserIdReindexBody,
+    body: ReindexUserSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -39,11 +37,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    Any | PostUsersByUserIdReindexResponse201 | PostUsersByUserIdReindexResponseDefault
-):
+) -> Any | PostUsersByUserIdReindexResponseDefault | ReindexJobSchema:
     if response.status_code == 201:
-        response_201 = PostUsersByUserIdReindexResponse201.from_dict(response.json())
+        response_201 = ReindexJobSchema.from_dict(response.json())
 
         return response_201
 
@@ -68,9 +64,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    Any | PostUsersByUserIdReindexResponse201 | PostUsersByUserIdReindexResponseDefault
-]:
+) -> Response[Any | PostUsersByUserIdReindexResponseDefault | ReindexJobSchema]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -83,10 +77,8 @@ def sync_detailed(
     user_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostUsersByUserIdReindexBody,
-) -> Response[
-    Any | PostUsersByUserIdReindexResponse201 | PostUsersByUserIdReindexResponseDefault
-]:
+    body: ReindexUserSchema,
+) -> Response[Any | PostUsersByUserIdReindexResponseDefault | ReindexJobSchema]:
     """Reindex a particular user by id
 
 
@@ -95,14 +87,14 @@ def sync_detailed(
 
     Args:
         user_id (str):
-        body (PostUsersByUserIdReindexBody):
+        body (ReindexUserSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostUsersByUserIdReindexResponse201 | PostUsersByUserIdReindexResponseDefault]
+        Response[Any | PostUsersByUserIdReindexResponseDefault | ReindexJobSchema]
     """
 
     kwargs = _get_kwargs(
@@ -121,13 +113,8 @@ def sync(
     user_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostUsersByUserIdReindexBody,
-) -> (
-    Any
-    | PostUsersByUserIdReindexResponse201
-    | PostUsersByUserIdReindexResponseDefault
-    | None
-):
+    body: ReindexUserSchema,
+) -> Any | PostUsersByUserIdReindexResponseDefault | ReindexJobSchema | None:
     """Reindex a particular user by id
 
 
@@ -136,14 +123,14 @@ def sync(
 
     Args:
         user_id (str):
-        body (PostUsersByUserIdReindexBody):
+        body (ReindexUserSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostUsersByUserIdReindexResponse201 | PostUsersByUserIdReindexResponseDefault
+        Any | PostUsersByUserIdReindexResponseDefault | ReindexJobSchema
     """
 
     return sync_detailed(
@@ -157,10 +144,8 @@ async def asyncio_detailed(
     user_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostUsersByUserIdReindexBody,
-) -> Response[
-    Any | PostUsersByUserIdReindexResponse201 | PostUsersByUserIdReindexResponseDefault
-]:
+    body: ReindexUserSchema,
+) -> Response[Any | PostUsersByUserIdReindexResponseDefault | ReindexJobSchema]:
     """Reindex a particular user by id
 
 
@@ -169,14 +154,14 @@ async def asyncio_detailed(
 
     Args:
         user_id (str):
-        body (PostUsersByUserIdReindexBody):
+        body (ReindexUserSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostUsersByUserIdReindexResponse201 | PostUsersByUserIdReindexResponseDefault]
+        Response[Any | PostUsersByUserIdReindexResponseDefault | ReindexJobSchema]
     """
 
     kwargs = _get_kwargs(
@@ -193,13 +178,8 @@ async def asyncio(
     user_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostUsersByUserIdReindexBody,
-) -> (
-    Any
-    | PostUsersByUserIdReindexResponse201
-    | PostUsersByUserIdReindexResponseDefault
-    | None
-):
+    body: ReindexUserSchema,
+) -> Any | PostUsersByUserIdReindexResponseDefault | ReindexJobSchema | None:
     """Reindex a particular user by id
 
 
@@ -208,14 +188,14 @@ async def asyncio(
 
     Args:
         user_id (str):
-        body (PostUsersByUserIdReindexBody):
+        body (ReindexUserSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostUsersByUserIdReindexResponse201 | PostUsersByUserIdReindexResponseDefault
+        Any | PostUsersByUserIdReindexResponseDefault | ReindexJobSchema
     """
 
     return (

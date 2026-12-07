@@ -63,7 +63,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | GetAuthSamlMetadataByPublicIdResponseDefault]:
-    """SAML Single Logout Service
+    """SAML Service Provider metadata
 
     Args:
         public_id (str):
@@ -92,7 +92,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | GetAuthSamlMetadataByPublicIdResponseDefault | None:
-    """SAML Single Logout Service
+    """SAML Service Provider metadata
 
     Args:
         public_id (str):
@@ -116,7 +116,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | GetAuthSamlMetadataByPublicIdResponseDefault]:
-    """SAML Single Logout Service
+    """SAML Service Provider metadata
 
     Args:
         public_id (str):
@@ -143,7 +143,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | GetAuthSamlMetadataByPublicIdResponseDefault | None:
-    """SAML Single Logout Service
+    """SAML Service Provider metadata
 
     Args:
         public_id (str):

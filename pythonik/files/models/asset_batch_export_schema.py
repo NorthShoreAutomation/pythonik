@@ -7,8 +7,8 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.asset_batch_export_schema_metadata_format import (
-    AssetBatchExportSchemaMetadataFormat,
+from ..models.asset_batch_export_schema_metadata_format_type_1 import (
+    AssetBatchExportSchemaMetadataFormatType1,
 )
 from ..types import UNSET, Unset
 
@@ -26,7 +26,7 @@ class AssetBatchExportSchema:
         assets (list[AssetBatchExportItemSchema]):
         export_metadata (bool | None | Unset):
         export_to_asset_folder (bool | None | Unset):
-        metadata_format (AssetBatchExportSchemaMetadataFormat | None | Unset):
+        metadata_format (AssetBatchExportSchemaMetadataFormatType1 | None | Unset):
         metadata_view (None | Unset | UUID):
         overwrite (bool | None | Unset):
         preferred_original_storage_id (None | Unset | UUID):
@@ -36,7 +36,7 @@ class AssetBatchExportSchema:
     assets: list[AssetBatchExportItemSchema]
     export_metadata: bool | None | Unset = UNSET
     export_to_asset_folder: bool | None | Unset = UNSET
-    metadata_format: AssetBatchExportSchemaMetadataFormat | None | Unset = UNSET
+    metadata_format: AssetBatchExportSchemaMetadataFormatType1 | None | Unset = UNSET
     metadata_view: None | Unset | UUID = UNSET
     overwrite: bool | None | Unset = UNSET
     preferred_original_storage_id: None | Unset | UUID = UNSET
@@ -64,7 +64,9 @@ class AssetBatchExportSchema:
         metadata_format: None | str | Unset
         if isinstance(self.metadata_format, Unset):
             metadata_format = UNSET
-        elif isinstance(self.metadata_format, AssetBatchExportSchemaMetadataFormat):
+        elif isinstance(
+            self.metadata_format, AssetBatchExportSchemaMetadataFormatType1
+        ):
             metadata_format = self.metadata_format.value
         else:
             metadata_format = self.metadata_format
@@ -163,7 +165,7 @@ class AssetBatchExportSchema:
 
         def _parse_metadata_format(
             data: object,
-        ) -> AssetBatchExportSchemaMetadataFormat | None | Unset:
+        ) -> AssetBatchExportSchemaMetadataFormatType1 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -171,12 +173,16 @@ class AssetBatchExportSchema:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                metadata_format_type_1 = AssetBatchExportSchemaMetadataFormat(data)
+                componentsschemas_asset_batch_export_schema_metadata_format_type_1 = (
+                    AssetBatchExportSchemaMetadataFormatType1(data)
+                )
 
-                return metadata_format_type_1
+                return (
+                    componentsschemas_asset_batch_export_schema_metadata_format_type_1
+                )
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(AssetBatchExportSchemaMetadataFormat | None | Unset, data)
+            return cast(AssetBatchExportSchemaMetadataFormatType1 | None | Unset, data)
 
         metadata_format = _parse_metadata_format(d.pop("metadata_format", UNSET))
 

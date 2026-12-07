@@ -9,7 +9,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.file_create_schema_status import FileCreateSchemaStatus
-from ..models.file_create_schema_template_engine import FileCreateSchemaTemplateEngine
+from ..models.file_create_schema_template_engine_type_1 import (
+    FileCreateSchemaTemplateEngineType1,
+)
 from ..models.file_create_schema_type import FileCreateSchemaType
 from ..types import UNSET, Unset
 
@@ -30,6 +32,7 @@ class FileCreateSchema:
     """
     Attributes:
         directory_path (str):
+        file_set_id (UUID):
         original_name (str):
         type_ (FileCreateSchemaType):
         asset_id (None | Unset | UUID):
@@ -39,7 +42,6 @@ class FileCreateSchema:
         date_modified (datetime.datetime | None | Unset):
         file_date_created (datetime.datetime | None | Unset):
         file_date_modified (datetime.datetime | None | Unset):
-        file_set_id (None | Unset | UUID):
         format_id (None | Unset | UUID):
         id (None | Unset | UUID):
         multipart_upload_url (None | str | Unset):
@@ -50,7 +52,7 @@ class FileCreateSchema:
         storage_id (None | Unset | UUID):
         storage_method (None | str | Unset):
         template (None | str | Unset):
-        template_engine (FileCreateSchemaTemplateEngine | None | Unset):
+        template_engine (FileCreateSchemaTemplateEngineType1 | None | Unset):
         upload_credentials (FileCreateSchemaUploadCredentialsType0 | None | Unset):
         upload_filename (None | str | Unset):
         upload_headers (FileCreateSchemaUploadHeadersType0 | None | Unset):
@@ -61,6 +63,7 @@ class FileCreateSchema:
     """
 
     directory_path: str
+    file_set_id: UUID
     original_name: str
     type_: FileCreateSchemaType
     asset_id: None | Unset | UUID = UNSET
@@ -70,7 +73,6 @@ class FileCreateSchema:
     date_modified: datetime.datetime | None | Unset = UNSET
     file_date_created: datetime.datetime | None | Unset = UNSET
     file_date_modified: datetime.datetime | None | Unset = UNSET
-    file_set_id: None | Unset | UUID = UNSET
     format_id: None | Unset | UUID = UNSET
     id: None | Unset | UUID = UNSET
     multipart_upload_url: None | str | Unset = UNSET
@@ -81,7 +83,7 @@ class FileCreateSchema:
     storage_id: None | Unset | UUID = UNSET
     storage_method: None | str | Unset = UNSET
     template: None | str | Unset = UNSET
-    template_engine: FileCreateSchemaTemplateEngine | None | Unset = UNSET
+    template_engine: FileCreateSchemaTemplateEngineType1 | None | Unset = UNSET
     upload_credentials: FileCreateSchemaUploadCredentialsType0 | None | Unset = UNSET
     upload_filename: None | str | Unset = UNSET
     upload_headers: FileCreateSchemaUploadHeadersType0 | None | Unset = UNSET
@@ -100,6 +102,8 @@ class FileCreateSchema:
         )
 
         directory_path = self.directory_path
+
+        file_set_id = str(self.file_set_id)
 
         original_name = self.original_name
 
@@ -156,14 +160,6 @@ class FileCreateSchema:
             file_date_modified = self.file_date_modified.isoformat()
         else:
             file_date_modified = self.file_date_modified
-
-        file_set_id: None | str | Unset
-        if isinstance(self.file_set_id, Unset):
-            file_set_id = UNSET
-        elif isinstance(self.file_set_id, UUID):
-            file_set_id = str(self.file_set_id)
-        else:
-            file_set_id = self.file_set_id
 
         format_id: None | str | Unset
         if isinstance(self.format_id, Unset):
@@ -238,7 +234,7 @@ class FileCreateSchema:
         template_engine: None | str | Unset
         if isinstance(self.template_engine, Unset):
             template_engine = UNSET
-        elif isinstance(self.template_engine, FileCreateSchemaTemplateEngine):
+        elif isinstance(self.template_engine, FileCreateSchemaTemplateEngineType1):
             template_engine = self.template_engine.value
         else:
             template_engine = self.template_engine
@@ -300,6 +296,7 @@ class FileCreateSchema:
         field_dict.update(
             {
                 "directory_path": directory_path,
+                "file_set_id": file_set_id,
                 "original_name": original_name,
                 "type": type_,
             }
@@ -318,8 +315,6 @@ class FileCreateSchema:
             field_dict["file_date_created"] = file_date_created
         if file_date_modified is not UNSET:
             field_dict["file_date_modified"] = file_date_modified
-        if file_set_id is not UNSET:
-            field_dict["file_set_id"] = file_set_id
         if format_id is not UNSET:
             field_dict["format_id"] = format_id
         if id is not UNSET:
@@ -370,6 +365,8 @@ class FileCreateSchema:
 
         d = dict(src_dict)
         directory_path = d.pop("directory_path")
+
+        file_set_id = UUID(d.pop("file_set_id"))
 
         original_name = d.pop("original_name")
 
@@ -479,23 +476,6 @@ class FileCreateSchema:
         file_date_modified = _parse_file_date_modified(
             d.pop("file_date_modified", UNSET)
         )
-
-        def _parse_file_set_id(data: object) -> None | Unset | UUID:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                file_set_id_type_0 = UUID(data)
-
-                return file_set_id_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | Unset | UUID, data)
-
-        file_set_id = _parse_file_set_id(d.pop("file_set_id", UNSET))
 
         def _parse_format_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -631,7 +611,7 @@ class FileCreateSchema:
 
         def _parse_template_engine(
             data: object,
-        ) -> FileCreateSchemaTemplateEngine | None | Unset:
+        ) -> FileCreateSchemaTemplateEngineType1 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -639,12 +619,14 @@ class FileCreateSchema:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                template_engine_type_1 = FileCreateSchemaTemplateEngine(data)
+                componentsschemas_file_create_schema_template_engine_type_1 = (
+                    FileCreateSchemaTemplateEngineType1(data)
+                )
 
-                return template_engine_type_1
+                return componentsschemas_file_create_schema_template_engine_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(FileCreateSchemaTemplateEngine | None | Unset, data)
+            return cast(FileCreateSchemaTemplateEngineType1 | None | Unset, data)
 
         template_engine = _parse_template_engine(d.pop("template_engine", UNSET))
 
@@ -755,6 +737,7 @@ class FileCreateSchema:
 
         file_create_schema = cls(
             directory_path=directory_path,
+            file_set_id=file_set_id,
             original_name=original_name,
             type_=type_,
             asset_id=asset_id,
@@ -764,7 +747,6 @@ class FileCreateSchema:
             date_modified=date_modified,
             file_date_created=file_date_created,
             file_date_modified=file_date_modified,
-            file_set_id=file_set_id,
             format_id=format_id,
             id=id,
             multipart_upload_url=multipart_upload_url,

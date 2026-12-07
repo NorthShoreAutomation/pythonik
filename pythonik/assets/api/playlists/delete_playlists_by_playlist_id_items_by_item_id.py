@@ -8,13 +8,21 @@ from ...client import AuthenticatedClient, Client
 from ...models.delete_playlists_by_playlist_id_items_by_item_id_response_default import (
     DeletePlaylistsByPlaylistIdItemsByItemIdResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     playlist_id: str,
     item_id: str,
+    *,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
@@ -22,6 +30,7 @@ def _get_kwargs(
             playlist_id=quote(str(playlist_id), safe=""),
             item_id=quote(str(item_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -71,6 +80,7 @@ def sync_detailed(
     item_id: str,
     *,
     client: AuthenticatedClient | Client,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | DeletePlaylistsByPlaylistIdItemsByItemIdResponseDefault]:
     """Delete a particular playlist item by id
 
@@ -81,6 +91,7 @@ def sync_detailed(
     Args:
         playlist_id (str):
         item_id (str):
+        index_immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -93,6 +104,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         playlist_id=playlist_id,
         item_id=item_id,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -107,6 +119,7 @@ def sync(
     item_id: str,
     *,
     client: AuthenticatedClient | Client,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | DeletePlaylistsByPlaylistIdItemsByItemIdResponseDefault | None:
     """Delete a particular playlist item by id
 
@@ -117,6 +130,7 @@ def sync(
     Args:
         playlist_id (str):
         item_id (str):
+        index_immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -130,6 +144,7 @@ def sync(
         playlist_id=playlist_id,
         item_id=item_id,
         client=client,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -138,6 +153,7 @@ async def asyncio_detailed(
     item_id: str,
     *,
     client: AuthenticatedClient | Client,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | DeletePlaylistsByPlaylistIdItemsByItemIdResponseDefault]:
     """Delete a particular playlist item by id
 
@@ -148,6 +164,7 @@ async def asyncio_detailed(
     Args:
         playlist_id (str):
         item_id (str):
+        index_immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -160,6 +177,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         playlist_id=playlist_id,
         item_id=item_id,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -172,6 +190,7 @@ async def asyncio(
     item_id: str,
     *,
     client: AuthenticatedClient | Client,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | DeletePlaylistsByPlaylistIdItemsByItemIdResponseDefault | None:
     """Delete a particular playlist item by id
 
@@ -182,6 +201,7 @@ async def asyncio(
     Args:
         playlist_id (str):
         item_id (str):
+        index_immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -196,5 +216,6 @@ async def asyncio(
             playlist_id=playlist_id,
             item_id=item_id,
             client=client,
+            index_immediately=index_immediately,
         )
     ).parsed

@@ -5,10 +5,10 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.file_schema import FileSchema
 from ...models.get_assets_by_asset_id_keyframes_by_keyframe_id_response_default import (
     GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault,
 )
+from ...models.keyframe_schema import KeyframeSchema
 from ...types import UNSET, Response, Unset
 
 
@@ -18,6 +18,7 @@ def _get_kwargs(
     *,
     content_disposition: str | Unset = UNSET,
     content_type: str | Unset = UNSET,
+    generate_signed_post_url: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -25,6 +26,8 @@ def _get_kwargs(
     params["content_disposition"] = content_disposition
 
     params["content_type"] = content_type
+
+    params["generate_signed_post_url"] = generate_signed_post_url
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -42,11 +45,15 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | FileSchema | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault:
+) -> Any | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | KeyframeSchema:
     if response.status_code == 200:
-        response_200 = FileSchema.from_dict(response.json())
+        response_200 = KeyframeSchema.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -66,7 +73,7 @@ def _parse_response(
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
-    Any | FileSchema | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault
+    Any | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | KeyframeSchema
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -83,10 +90,11 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     content_disposition: str | Unset = UNSET,
     content_type: str | Unset = UNSET,
+    generate_signed_post_url: bool | Unset = UNSET,
 ) -> Response[
-    Any | FileSchema | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault
+    Any | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | KeyframeSchema
 ]:
-    """Get asset's proxy
+    """Get asset's keyframe by ID
 
 
     Required roles:
@@ -97,13 +105,14 @@ def sync_detailed(
         keyframe_id (str):
         content_disposition (str | Unset):
         content_type (str | Unset):
+        generate_signed_post_url (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | FileSchema | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault]
+        Response[Any | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | KeyframeSchema]
     """
 
     kwargs = _get_kwargs(
@@ -111,6 +120,7 @@ def sync_detailed(
         keyframe_id=keyframe_id,
         content_disposition=content_disposition,
         content_type=content_type,
+        generate_signed_post_url=generate_signed_post_url,
     )
 
     response = client.get_httpx_client().request(
@@ -127,8 +137,11 @@ def sync(
     client: AuthenticatedClient | Client,
     content_disposition: str | Unset = UNSET,
     content_type: str | Unset = UNSET,
-) -> Any | FileSchema | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | None:
-    """Get asset's proxy
+    generate_signed_post_url: bool | Unset = UNSET,
+) -> (
+    Any | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | KeyframeSchema | None
+):
+    """Get asset's keyframe by ID
 
 
     Required roles:
@@ -139,13 +152,14 @@ def sync(
         keyframe_id (str):
         content_disposition (str | Unset):
         content_type (str | Unset):
+        generate_signed_post_url (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | FileSchema | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault
+        Any | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | KeyframeSchema
     """
 
     return sync_detailed(
@@ -154,6 +168,7 @@ def sync(
         client=client,
         content_disposition=content_disposition,
         content_type=content_type,
+        generate_signed_post_url=generate_signed_post_url,
     ).parsed
 
 
@@ -164,10 +179,11 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     content_disposition: str | Unset = UNSET,
     content_type: str | Unset = UNSET,
+    generate_signed_post_url: bool | Unset = UNSET,
 ) -> Response[
-    Any | FileSchema | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault
+    Any | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | KeyframeSchema
 ]:
-    """Get asset's proxy
+    """Get asset's keyframe by ID
 
 
     Required roles:
@@ -178,13 +194,14 @@ async def asyncio_detailed(
         keyframe_id (str):
         content_disposition (str | Unset):
         content_type (str | Unset):
+        generate_signed_post_url (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | FileSchema | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault]
+        Response[Any | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | KeyframeSchema]
     """
 
     kwargs = _get_kwargs(
@@ -192,6 +209,7 @@ async def asyncio_detailed(
         keyframe_id=keyframe_id,
         content_disposition=content_disposition,
         content_type=content_type,
+        generate_signed_post_url=generate_signed_post_url,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -206,8 +224,11 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     content_disposition: str | Unset = UNSET,
     content_type: str | Unset = UNSET,
-) -> Any | FileSchema | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | None:
-    """Get asset's proxy
+    generate_signed_post_url: bool | Unset = UNSET,
+) -> (
+    Any | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | KeyframeSchema | None
+):
+    """Get asset's keyframe by ID
 
 
     Required roles:
@@ -218,13 +239,14 @@ async def asyncio(
         keyframe_id (str):
         content_disposition (str | Unset):
         content_type (str | Unset):
+        generate_signed_post_url (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | FileSchema | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault
+        Any | GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | KeyframeSchema
     """
 
     return (
@@ -234,5 +256,6 @@ async def asyncio(
             client=client,
             content_disposition=content_disposition,
             content_type=content_type,
+            generate_signed_post_url=generate_signed_post_url,
         )
     ).parsed

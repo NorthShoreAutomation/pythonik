@@ -9,21 +9,29 @@ from ...models.put_sequences_by_sequence_id_response_default import (
     PutSequencesBySequenceIdResponseDefault,
 )
 from ...models.sequence_schema import SequenceSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     sequence_id: str,
     *,
     body: SequenceSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/v1/sequences/{sequence_id}/".format(
             sequence_id=quote(str(sequence_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -77,6 +85,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SequenceSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PutSequencesBySequenceIdResponseDefault | SequenceSchema]:
     """Update a sequence
 
@@ -86,6 +95,7 @@ def sync_detailed(
 
     Args:
         sequence_id (str):
+        low_priority_indexing (bool | Unset):
         body (SequenceSchema):
 
     Raises:
@@ -99,6 +109,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         sequence_id=sequence_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -113,6 +124,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: SequenceSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PutSequencesBySequenceIdResponseDefault | SequenceSchema | None:
     """Update a sequence
 
@@ -122,6 +134,7 @@ def sync(
 
     Args:
         sequence_id (str):
+        low_priority_indexing (bool | Unset):
         body (SequenceSchema):
 
     Raises:
@@ -136,6 +149,7 @@ def sync(
         sequence_id=sequence_id,
         client=client,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -144,6 +158,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SequenceSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PutSequencesBySequenceIdResponseDefault | SequenceSchema]:
     """Update a sequence
 
@@ -153,6 +168,7 @@ async def asyncio_detailed(
 
     Args:
         sequence_id (str):
+        low_priority_indexing (bool | Unset):
         body (SequenceSchema):
 
     Raises:
@@ -166,6 +182,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         sequence_id=sequence_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -178,6 +195,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: SequenceSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PutSequencesBySequenceIdResponseDefault | SequenceSchema | None:
     """Update a sequence
 
@@ -187,6 +205,7 @@ async def asyncio(
 
     Args:
         sequence_id (str):
+        low_priority_indexing (bool | Unset):
         body (SequenceSchema):
 
     Raises:
@@ -202,5 +221,6 @@ async def asyncio(
             sequence_id=sequence_id,
             client=client,
             body=body,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

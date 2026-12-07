@@ -16,7 +16,10 @@ def _get_kwargs(
     asset_id: str,
     format_id: str,
     component_id: str,
+    *,
+    body: ComponentSchema,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
 
     _kwargs: dict[str, Any] = {
         "method": "put",
@@ -27,6 +30,11 @@ def _get_kwargs(
         ),
     }
 
+    _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -82,6 +90,7 @@ def sync_detailed(
     component_id: str,
     *,
     client: AuthenticatedClient | Client,
+    body: ComponentSchema,
 ) -> Response[
     Any
     | ComponentSchema
@@ -97,6 +106,7 @@ def sync_detailed(
         asset_id (str):
         format_id (str):
         component_id (str):
+        body (ComponentSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -110,6 +120,7 @@ def sync_detailed(
         asset_id=asset_id,
         format_id=format_id,
         component_id=component_id,
+        body=body,
     )
 
     response = client.get_httpx_client().request(
@@ -125,6 +136,7 @@ def sync(
     component_id: str,
     *,
     client: AuthenticatedClient | Client,
+    body: ComponentSchema,
 ) -> (
     Any
     | ComponentSchema
@@ -141,6 +153,7 @@ def sync(
         asset_id (str):
         format_id (str):
         component_id (str):
+        body (ComponentSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -155,6 +168,7 @@ def sync(
         format_id=format_id,
         component_id=component_id,
         client=client,
+        body=body,
     ).parsed
 
 
@@ -164,6 +178,7 @@ async def asyncio_detailed(
     component_id: str,
     *,
     client: AuthenticatedClient | Client,
+    body: ComponentSchema,
 ) -> Response[
     Any
     | ComponentSchema
@@ -179,6 +194,7 @@ async def asyncio_detailed(
         asset_id (str):
         format_id (str):
         component_id (str):
+        body (ComponentSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -192,6 +208,7 @@ async def asyncio_detailed(
         asset_id=asset_id,
         format_id=format_id,
         component_id=component_id,
+        body=body,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -205,6 +222,7 @@ async def asyncio(
     component_id: str,
     *,
     client: AuthenticatedClient | Client,
+    body: ComponentSchema,
 ) -> (
     Any
     | ComponentSchema
@@ -221,6 +239,7 @@ async def asyncio(
         asset_id (str):
         format_id (str):
         component_id (str):
+        body (ComponentSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -236,5 +255,6 @@ async def asyncio(
             format_id=format_id,
             component_id=component_id,
             client=client,
+            body=body,
         )
     ).parsed

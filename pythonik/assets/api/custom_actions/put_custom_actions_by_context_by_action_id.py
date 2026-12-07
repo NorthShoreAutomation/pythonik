@@ -52,6 +52,14 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = PutCustomActionsByContextByActionIdResponseDefault.from_dict(
         response.json()
     )
@@ -81,7 +89,7 @@ def sync_detailed(
 ) -> Response[
     Any | CustomActionSchema | PutCustomActionsByContextByActionIdResponseDefault
 ]:
-    """Update an custom action
+    """Update a custom action
 
     Args:
         context (str):
@@ -118,7 +126,7 @@ def sync(
 ) -> (
     Any | CustomActionSchema | PutCustomActionsByContextByActionIdResponseDefault | None
 ):
-    """Update an custom action
+    """Update a custom action
 
     Args:
         context (str):
@@ -150,7 +158,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | CustomActionSchema | PutCustomActionsByContextByActionIdResponseDefault
 ]:
-    """Update an custom action
+    """Update a custom action
 
     Args:
         context (str):
@@ -185,7 +193,7 @@ async def asyncio(
 ) -> (
     Any | CustomActionSchema | PutCustomActionsByContextByActionIdResponseDefault | None
 ):
-    """Update an custom action
+    """Update a custom action
 
     Args:
         context (str):

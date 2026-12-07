@@ -9,7 +9,7 @@ from ...models.collection_content_ordering_schema import CollectionContentOrderi
 from ...models.put_collections_by_collection_id_contents_by_object_type_by_object_id_response_default import (
     PutCollectionsByCollectionIdContentsByObjectTypeByObjectIdResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
@@ -18,8 +18,15 @@ def _get_kwargs(
     object_id: str,
     *,
     body: CollectionContentOrderingSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "put",
@@ -28,6 +35,7 @@ def _get_kwargs(
             object_type=quote(str(object_type), safe=""),
             object_id=quote(str(object_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -84,6 +92,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CollectionContentOrderingSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[
     Any | PutCollectionsByCollectionIdContentsByObjectTypeByObjectIdResponseDefault
 ]:
@@ -97,6 +106,7 @@ def sync_detailed(
         collection_id (str):
         object_type (str):
         object_id (str):
+        low_priority_indexing (bool | Unset):
         body (CollectionContentOrderingSchema):
 
     Raises:
@@ -112,6 +122,7 @@ def sync_detailed(
         object_type=object_type,
         object_id=object_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -128,6 +139,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: CollectionContentOrderingSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> (
     Any
     | PutCollectionsByCollectionIdContentsByObjectTypeByObjectIdResponseDefault
@@ -143,6 +155,7 @@ def sync(
         collection_id (str):
         object_type (str):
         object_id (str):
+        low_priority_indexing (bool | Unset):
         body (CollectionContentOrderingSchema):
 
     Raises:
@@ -159,6 +172,7 @@ def sync(
         object_id=object_id,
         client=client,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -169,6 +183,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CollectionContentOrderingSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[
     Any | PutCollectionsByCollectionIdContentsByObjectTypeByObjectIdResponseDefault
 ]:
@@ -182,6 +197,7 @@ async def asyncio_detailed(
         collection_id (str):
         object_type (str):
         object_id (str):
+        low_priority_indexing (bool | Unset):
         body (CollectionContentOrderingSchema):
 
     Raises:
@@ -197,6 +213,7 @@ async def asyncio_detailed(
         object_type=object_type,
         object_id=object_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -211,6 +228,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: CollectionContentOrderingSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> (
     Any
     | PutCollectionsByCollectionIdContentsByObjectTypeByObjectIdResponseDefault
@@ -226,6 +244,7 @@ async def asyncio(
         collection_id (str):
         object_type (str):
         object_id (str):
+        low_priority_indexing (bool | Unset):
         body (CollectionContentOrderingSchema):
 
     Raises:
@@ -243,5 +262,6 @@ async def asyncio(
             object_id=object_id,
             client=client,
             body=body,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

@@ -78,7 +78,7 @@ def sync_detailed(
 ) -> Response[
     Any | ApprovalSchema | GetByObjectTypeByObjectIdApprovalsRequestResponseDefault
 ]:
-    """Returns an objects approval request
+    """Returns an object's approval request
 
 
     Required roles:
@@ -119,7 +119,7 @@ def sync(
     | GetByObjectTypeByObjectIdApprovalsRequestResponseDefault
     | None
 ):
-    """Returns an objects approval request
+    """Returns an object's approval request
 
 
     Required roles:
@@ -152,7 +152,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | ApprovalSchema | GetByObjectTypeByObjectIdApprovalsRequestResponseDefault
 ]:
-    """Returns an objects approval request
+    """Returns an object's approval request
 
 
     Required roles:
@@ -191,7 +191,7 @@ async def asyncio(
     | GetByObjectTypeByObjectIdApprovalsRequestResponseDefault
     | None
 ):
-    """Returns an objects approval request
+    """Returns an object's approval request
 
 
     Required roles:

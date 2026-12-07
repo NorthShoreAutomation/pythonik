@@ -18,6 +18,7 @@ if TYPE_CHECKING:
         CreatePublicationJobThumbnailKeyframe,
     )
     from ..models.create_publication_template import CreatePublicationTemplate
+    from ..models.request_analytics import RequestAnalytics
     from ..models.video_source import VideoSource
 
 
@@ -33,6 +34,7 @@ class CreatePublicationJobSchema:
         metadata_overrides (CreatePublicationJobSchemaMetadataOverridesType0 | None | Unset):
         publish_at_time (datetime.datetime | None | Unset): Schedule publishing at this date/time instead of
             immediately. Naive values are interpreted as UTC.
+        request_analytics (None | RequestAnalytics | Unset):
         save_clip_as_draft (bool | None | Unset): Whether to immediately create a draft clip for this asset without
             waiting for ingestion. The clip is created right away and appears in clip management like any other clip, while
             the media is ingested in the background. This lets the asset be opened/edited before the media is available.
@@ -50,6 +52,7 @@ class CreatePublicationJobSchema:
         CreatePublicationJobSchemaMetadataOverridesType0 | None | Unset
     ) = UNSET
     publish_at_time: datetime.datetime | None | Unset = UNSET
+    request_analytics: None | RequestAnalytics | Unset = UNSET
     save_clip_as_draft: bool | None | Unset = False
     storage_id: None | Unset | UUID = UNSET
     template: CreatePublicationTemplate | None | Unset = UNSET
@@ -66,6 +69,7 @@ class CreatePublicationJobSchema:
             CreatePublicationJobThumbnailKeyframe,
         )
         from ..models.create_publication_template import CreatePublicationTemplate
+        from ..models.request_analytics import RequestAnalytics
         from ..models.video_source import VideoSource
 
         asset_id = str(self.asset_id)
@@ -93,6 +97,14 @@ class CreatePublicationJobSchema:
             publish_at_time = self.publish_at_time.isoformat()
         else:
             publish_at_time = self.publish_at_time
+
+        request_analytics: dict[str, Any] | None | Unset
+        if isinstance(self.request_analytics, Unset):
+            request_analytics = UNSET
+        elif isinstance(self.request_analytics, RequestAnalytics):
+            request_analytics = self.request_analytics.to_dict()
+        else:
+            request_analytics = self.request_analytics
 
         save_clip_as_draft: bool | None | Unset
         if isinstance(self.save_clip_as_draft, Unset):
@@ -151,6 +163,8 @@ class CreatePublicationJobSchema:
             field_dict["metadata_overrides"] = metadata_overrides
         if publish_at_time is not UNSET:
             field_dict["publish_at_time"] = publish_at_time
+        if request_analytics is not UNSET:
+            field_dict["request_analytics"] = request_analytics
         if save_clip_as_draft is not UNSET:
             field_dict["save_clip_as_draft"] = save_clip_as_draft
         if storage_id is not UNSET:
@@ -175,6 +189,7 @@ class CreatePublicationJobSchema:
             CreatePublicationJobThumbnailKeyframe,
         )
         from ..models.create_publication_template import CreatePublicationTemplate
+        from ..models.request_analytics import RequestAnalytics
         from ..models.video_source import VideoSource
 
         d = dict(src_dict)
@@ -230,6 +245,23 @@ class CreatePublicationJobSchema:
             return cast(datetime.datetime | None | Unset, data)
 
         publish_at_time = _parse_publish_at_time(d.pop("publish_at_time", UNSET))
+
+        def _parse_request_analytics(data: object) -> None | RequestAnalytics | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                request_analytics_type_1 = RequestAnalytics.from_dict(data)
+
+                return request_analytics_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RequestAnalytics | Unset, data)
+
+        request_analytics = _parse_request_analytics(d.pop("request_analytics", UNSET))
 
         def _parse_save_clip_as_draft(data: object) -> bool | None | Unset:
             if data is None:
@@ -326,6 +358,7 @@ class CreatePublicationJobSchema:
             allow_transfer=allow_transfer,
             metadata_overrides=metadata_overrides,
             publish_at_time=publish_at_time,
+            request_analytics=request_analytics,
             save_clip_as_draft=save_clip_as_draft,
             storage_id=storage_id,
             template=template,

@@ -19,6 +19,8 @@ def _get_kwargs(
     page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
+    query: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -30,6 +32,10 @@ def _get_kwargs(
     params["sort"] = sort
 
     params["filter"] = filter_
+
+    params["query"] = query
+
+    params["ids"] = ids
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -92,6 +98,8 @@ def sync_detailed(
     page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
+    query: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Response[
     Any | AssetHistoryEntitiesSchema | GetAssetsByAssetIdHistoryResponseDefault
 ]:
@@ -107,6 +115,8 @@ def sync_detailed(
         page (int | Unset):
         sort (str | Unset):
         filter_ (str | Unset):
+        query (str | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -122,6 +132,8 @@ def sync_detailed(
         page=page,
         sort=sort,
         filter_=filter_,
+        query=query,
+        ids=ids,
     )
 
     response = client.get_httpx_client().request(
@@ -139,6 +151,8 @@ def sync(
     page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
+    query: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Any | AssetHistoryEntitiesSchema | GetAssetsByAssetIdHistoryResponseDefault | None:
     """Get list of history entities for asset
 
@@ -152,6 +166,8 @@ def sync(
         page (int | Unset):
         sort (str | Unset):
         filter_ (str | Unset):
+        query (str | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -168,6 +184,8 @@ def sync(
         page=page,
         sort=sort,
         filter_=filter_,
+        query=query,
+        ids=ids,
     ).parsed
 
 
@@ -179,6 +197,8 @@ async def asyncio_detailed(
     page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
+    query: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Response[
     Any | AssetHistoryEntitiesSchema | GetAssetsByAssetIdHistoryResponseDefault
 ]:
@@ -194,6 +214,8 @@ async def asyncio_detailed(
         page (int | Unset):
         sort (str | Unset):
         filter_ (str | Unset):
+        query (str | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -209,6 +231,8 @@ async def asyncio_detailed(
         page=page,
         sort=sort,
         filter_=filter_,
+        query=query,
+        ids=ids,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -224,6 +248,8 @@ async def asyncio(
     page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
     filter_: str | Unset = UNSET,
+    query: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Any | AssetHistoryEntitiesSchema | GetAssetsByAssetIdHistoryResponseDefault | None:
     """Get list of history entities for asset
 
@@ -237,6 +263,8 @@ async def asyncio(
         page (int | Unset):
         sort (str | Unset):
         filter_ (str | Unset):
+        query (str | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -254,5 +282,7 @@ async def asyncio(
             page=page,
             sort=sort,
             filter_=filter_,
+            query=query,
+            ids=ids,
         )
     ).parsed

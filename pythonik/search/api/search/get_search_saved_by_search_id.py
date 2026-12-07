@@ -26,6 +26,7 @@ def _get_kwargs(
     scroll: bool | Unset = UNSET,
     scroll_id: None | str | Unset = UNSET,
     search_after: GetSearchSavedBySearchIdSearchAfterType0 | None | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -57,6 +58,8 @@ def _get_kwargs(
     else:
         json_search_after = search_after
     params["search_after"] = json_search_after
+
+    params["types"] = types
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -91,6 +94,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     response_default = GetSearchSavedBySearchIdResponseDefault.from_dict(
         response.json()
     )
@@ -121,6 +128,7 @@ def sync_detailed(
     scroll: bool | Unset = UNSET,
     scroll_id: None | str | Unset = UNSET,
     search_after: GetSearchSavedBySearchIdSearchAfterType0 | None | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> Response[Any | GetSearchSavedBySearchIdResponseDefault | SavedSearchResultsSchema]:
     """Returns results of saved search
 
@@ -138,6 +146,7 @@ def sync_detailed(
         scroll (bool | Unset):
         scroll_id (None | str | Unset):
         search_after (GetSearchSavedBySearchIdSearchAfterType0 | None | Unset):
+        types (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -157,6 +166,7 @@ def sync_detailed(
         scroll=scroll,
         scroll_id=scroll_id,
         search_after=search_after,
+        types=types,
     )
 
     response = client.get_httpx_client().request(
@@ -178,6 +188,7 @@ def sync(
     scroll: bool | Unset = UNSET,
     scroll_id: None | str | Unset = UNSET,
     search_after: GetSearchSavedBySearchIdSearchAfterType0 | None | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> Any | GetSearchSavedBySearchIdResponseDefault | SavedSearchResultsSchema | None:
     """Returns results of saved search
 
@@ -195,6 +206,7 @@ def sync(
         scroll (bool | Unset):
         scroll_id (None | str | Unset):
         search_after (GetSearchSavedBySearchIdSearchAfterType0 | None | Unset):
+        types (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -215,6 +227,7 @@ def sync(
         scroll=scroll,
         scroll_id=scroll_id,
         search_after=search_after,
+        types=types,
     ).parsed
 
 
@@ -230,6 +243,7 @@ async def asyncio_detailed(
     scroll: bool | Unset = UNSET,
     scroll_id: None | str | Unset = UNSET,
     search_after: GetSearchSavedBySearchIdSearchAfterType0 | None | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> Response[Any | GetSearchSavedBySearchIdResponseDefault | SavedSearchResultsSchema]:
     """Returns results of saved search
 
@@ -247,6 +261,7 @@ async def asyncio_detailed(
         scroll (bool | Unset):
         scroll_id (None | str | Unset):
         search_after (GetSearchSavedBySearchIdSearchAfterType0 | None | Unset):
+        types (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -266,6 +281,7 @@ async def asyncio_detailed(
         scroll=scroll,
         scroll_id=scroll_id,
         search_after=search_after,
+        types=types,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -285,6 +301,7 @@ async def asyncio(
     scroll: bool | Unset = UNSET,
     scroll_id: None | str | Unset = UNSET,
     search_after: GetSearchSavedBySearchIdSearchAfterType0 | None | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> Any | GetSearchSavedBySearchIdResponseDefault | SavedSearchResultsSchema | None:
     """Returns results of saved search
 
@@ -302,6 +319,7 @@ async def asyncio(
         scroll (bool | Unset):
         scroll_id (None | str | Unset):
         search_after (GetSearchSavedBySearchIdSearchAfterType0 | None | Unset):
+        types (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -323,5 +341,6 @@ async def asyncio(
             scroll=scroll,
             scroll_id=scroll_id,
             search_after=search_after,
+            types=types,
         )
     ).parsed

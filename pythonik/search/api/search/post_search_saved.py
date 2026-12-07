@@ -6,18 +6,26 @@ import httpx
 from ...client import AuthenticatedClient, Client
 from ...models.post_search_saved_response_default import PostSearchSavedResponseDefault
 from ...models.saved_search_schema import SavedSearchSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: SavedSearchSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/search/saved/",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -64,6 +72,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SavedSearchSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostSearchSavedResponseDefault | SavedSearchSchema]:
     """Search, save and return result of this search
 
@@ -72,6 +81,7 @@ def sync_detailed(
      - can_write_saved_searches
 
     Args:
+        index_immediately (bool | Unset):
         body (SavedSearchSchema):
 
     Raises:
@@ -84,6 +94,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -97,6 +108,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: SavedSearchSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostSearchSavedResponseDefault | SavedSearchSchema | None:
     """Search, save and return result of this search
 
@@ -105,6 +117,7 @@ def sync(
      - can_write_saved_searches
 
     Args:
+        index_immediately (bool | Unset):
         body (SavedSearchSchema):
 
     Raises:
@@ -118,6 +131,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -125,6 +139,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SavedSearchSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostSearchSavedResponseDefault | SavedSearchSchema]:
     """Search, save and return result of this search
 
@@ -133,6 +148,7 @@ async def asyncio_detailed(
      - can_write_saved_searches
 
     Args:
+        index_immediately (bool | Unset):
         body (SavedSearchSchema):
 
     Raises:
@@ -145,6 +161,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -156,6 +173,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: SavedSearchSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostSearchSavedResponseDefault | SavedSearchSchema | None:
     """Search, save and return result of this search
 
@@ -164,6 +182,7 @@ async def asyncio(
      - can_write_saved_searches
 
     Args:
+        index_immediately (bool | Unset):
         body (SavedSearchSchema):
 
     Raises:
@@ -178,5 +197,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            index_immediately=index_immediately,
         )
     ).parsed

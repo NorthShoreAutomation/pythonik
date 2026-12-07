@@ -18,14 +18,14 @@ class BulkSavedSearchReindexSchema:
     Attributes:
         job_id (UUID):
         search_ids (list[UUID]):
-        include_assets (bool | None | Unset):
-        include_collections (bool | None | Unset):
+        include_assets (bool | None | Unset):  Default: True.
+        include_collections (bool | None | Unset):  Default: False.
     """
 
     job_id: UUID
     search_ids: list[UUID]
-    include_assets: bool | None | Unset = UNSET
-    include_collections: bool | None | Unset = UNSET
+    include_assets: bool | None | Unset = True
+    include_collections: bool | None | Unset = False
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

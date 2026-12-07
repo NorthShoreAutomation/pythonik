@@ -9,13 +9,14 @@ from ...models.file_base_schema import FileBaseSchema
 from ...models.post_storages_by_storage_id_files_response_default import (
     PostStoragesByStorageIdFilesResponseDefault,
 )
+from ...models.storage_file_schema import StorageFileSchema
 from ...types import Response
 
 
 def _get_kwargs(
     storage_id: str,
     *,
-    body: FileBaseSchema,
+    body: StorageFileSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -72,13 +73,13 @@ def sync_detailed(
     storage_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: FileBaseSchema,
+    body: StorageFileSchema,
 ) -> Response[Any | FileBaseSchema | PostStoragesByStorageIdFilesResponseDefault]:
     """Create file without associating it to an asset
 
     Args:
         storage_id (str):
-        body (FileBaseSchema):
+        body (StorageFileSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -104,13 +105,13 @@ def sync(
     storage_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: FileBaseSchema,
+    body: StorageFileSchema,
 ) -> Any | FileBaseSchema | PostStoragesByStorageIdFilesResponseDefault | None:
     """Create file without associating it to an asset
 
     Args:
         storage_id (str):
-        body (FileBaseSchema):
+        body (StorageFileSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -131,13 +132,13 @@ async def asyncio_detailed(
     storage_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: FileBaseSchema,
+    body: StorageFileSchema,
 ) -> Response[Any | FileBaseSchema | PostStoragesByStorageIdFilesResponseDefault]:
     """Create file without associating it to an asset
 
     Args:
         storage_id (str):
-        body (FileBaseSchema):
+        body (StorageFileSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -161,13 +162,13 @@ async def asyncio(
     storage_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: FileBaseSchema,
+    body: StorageFileSchema,
 ) -> Any | FileBaseSchema | PostStoragesByStorageIdFilesResponseDefault | None:
     """Create file without associating it to an asset
 
     Args:
         storage_id (str):
-        body (FileBaseSchema):
+        body (StorageFileSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

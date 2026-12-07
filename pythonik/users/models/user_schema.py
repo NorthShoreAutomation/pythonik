@@ -24,6 +24,12 @@ T = TypeVar("T", bound="UserSchema")
 class UserSchema:
     """
     Attributes:
+        email (str):
+        groups (list[UUID]):
+        id (UUID):
+        metadata (Any):
+        system_domain_id (UUID):
+        system_domains (list[UUID]):
         type_ (UserSchemaType):
         app_id (None | Unset | UUID):
         date_checklist_completed (datetime.datetime | None | Unset):
@@ -36,14 +42,11 @@ class UserSchema:
         date_welcomed (datetime.datetime | None | Unset):
         description (None | str | Unset): Available only for admin users
         disable_mixpanel (bool | None | Unset):
-        email (None | str | Unset):
         email_marketing_consent (bool | None | Unset):
         first_name (None | str | Unset):
-        groups (list[UUID] | None | Unset):
         has_domain_been_migrated_to_simplified_acls (bool | None | Unset):
         hide_email (bool | None | Unset):
         hide_phone (bool | None | Unset):
-        id (None | Unset | UUID):
         identity_provider_id (None | Unset | UUID):
         is_admin (bool | None | Unset):
         is_super_admin (bool | None | Unset):
@@ -52,7 +55,6 @@ class UserSchema:
         last_successful_auth (datetime.datetime | None | Unset):
         last_unsuccessful_auth (datetime.datetime | None | Unset):
         last_web_login (datetime.datetime | None | Unset):
-        metadata (Any | Unset):
         onboarding_goal (None | Unset | UserSchemaOnboardingGoal):
         password (None | str | Unset):
         password_changed (datetime.datetime | None | Unset):
@@ -63,12 +65,16 @@ class UserSchema:
         photo_storage_id (None | Unset | UUID):
         primary_group (None | Unset | UUID):
         status (None | Unset | UserSchemaStatus):
-        system_domain_id (None | Unset | UUID):
-        system_domains (list[UUID] | None | Unset):
         system_metadata (None | Unset | UserSystemMetadata):
         system_name (None | str | Unset):
     """
 
+    email: str
+    groups: list[UUID]
+    id: UUID
+    metadata: Any
+    system_domain_id: UUID
+    system_domains: list[UUID]
     type_: UserSchemaType
     app_id: None | Unset | UUID = UNSET
     date_checklist_completed: datetime.datetime | None | Unset = UNSET
@@ -81,14 +87,11 @@ class UserSchema:
     date_welcomed: datetime.datetime | None | Unset = UNSET
     description: None | str | Unset = UNSET
     disable_mixpanel: bool | None | Unset = UNSET
-    email: None | str | Unset = UNSET
     email_marketing_consent: bool | None | Unset = UNSET
     first_name: None | str | Unset = UNSET
-    groups: list[UUID] | None | Unset = UNSET
     has_domain_been_migrated_to_simplified_acls: bool | None | Unset = UNSET
     hide_email: bool | None | Unset = UNSET
     hide_phone: bool | None | Unset = UNSET
-    id: None | Unset | UUID = UNSET
     identity_provider_id: None | Unset | UUID = UNSET
     is_admin: bool | None | Unset = UNSET
     is_super_admin: bool | None | Unset = UNSET
@@ -97,7 +100,6 @@ class UserSchema:
     last_successful_auth: datetime.datetime | None | Unset = UNSET
     last_unsuccessful_auth: datetime.datetime | None | Unset = UNSET
     last_web_login: datetime.datetime | None | Unset = UNSET
-    metadata: Any | Unset = UNSET
     onboarding_goal: None | Unset | UserSchemaOnboardingGoal = UNSET
     password: None | str | Unset = UNSET
     password_changed: datetime.datetime | None | Unset = UNSET
@@ -108,14 +110,30 @@ class UserSchema:
     photo_storage_id: None | Unset | UUID = UNSET
     primary_group: None | Unset | UUID = UNSET
     status: None | Unset | UserSchemaStatus = UNSET
-    system_domain_id: None | Unset | UUID = UNSET
-    system_domains: list[UUID] | None | Unset = UNSET
     system_metadata: None | Unset | UserSystemMetadata = UNSET
     system_name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.user_system_metadata import UserSystemMetadata
+
+        email = self.email
+
+        groups = []
+        for groups_item_data in self.groups:
+            groups_item = str(groups_item_data)
+            groups.append(groups_item)
+
+        id = str(self.id)
+
+        metadata = self.metadata
+
+        system_domain_id = str(self.system_domain_id)
+
+        system_domains = []
+        for system_domains_item_data in self.system_domains:
+            system_domains_item = str(system_domains_item_data)
+            system_domains.append(system_domains_item)
 
         type_ = self.type_.value
 
@@ -203,12 +221,6 @@ class UserSchema:
         else:
             disable_mixpanel = self.disable_mixpanel
 
-        email: None | str | Unset
-        if isinstance(self.email, Unset):
-            email = UNSET
-        else:
-            email = self.email
-
         email_marketing_consent: bool | None | Unset
         if isinstance(self.email_marketing_consent, Unset):
             email_marketing_consent = UNSET
@@ -220,18 +232,6 @@ class UserSchema:
             first_name = UNSET
         else:
             first_name = self.first_name
-
-        groups: list[str] | None | Unset
-        if isinstance(self.groups, Unset):
-            groups = UNSET
-        elif isinstance(self.groups, list):
-            groups = []
-            for groups_type_0_item_data in self.groups:
-                groups_type_0_item = str(groups_type_0_item_data)
-                groups.append(groups_type_0_item)
-
-        else:
-            groups = self.groups
 
         has_domain_been_migrated_to_simplified_acls: bool | None | Unset
         if isinstance(self.has_domain_been_migrated_to_simplified_acls, Unset):
@@ -252,14 +252,6 @@ class UserSchema:
             hide_phone = UNSET
         else:
             hide_phone = self.hide_phone
-
-        id: None | str | Unset
-        if isinstance(self.id, Unset):
-            id = UNSET
-        elif isinstance(self.id, UUID):
-            id = str(self.id)
-        else:
-            id = self.id
 
         identity_provider_id: None | str | Unset
         if isinstance(self.identity_provider_id, Unset):
@@ -316,8 +308,6 @@ class UserSchema:
             last_web_login = self.last_web_login.isoformat()
         else:
             last_web_login = self.last_web_login
-
-        metadata = self.metadata
 
         onboarding_goal: None | str | Unset
         if isinstance(self.onboarding_goal, Unset):
@@ -389,26 +379,6 @@ class UserSchema:
         else:
             status = self.status
 
-        system_domain_id: None | str | Unset
-        if isinstance(self.system_domain_id, Unset):
-            system_domain_id = UNSET
-        elif isinstance(self.system_domain_id, UUID):
-            system_domain_id = str(self.system_domain_id)
-        else:
-            system_domain_id = self.system_domain_id
-
-        system_domains: list[str] | None | Unset
-        if isinstance(self.system_domains, Unset):
-            system_domains = UNSET
-        elif isinstance(self.system_domains, list):
-            system_domains = []
-            for system_domains_type_0_item_data in self.system_domains:
-                system_domains_type_0_item = str(system_domains_type_0_item_data)
-                system_domains.append(system_domains_type_0_item)
-
-        else:
-            system_domains = self.system_domains
-
         system_metadata: dict[str, Any] | None | Unset
         if isinstance(self.system_metadata, Unset):
             system_metadata = UNSET
@@ -427,6 +397,12 @@ class UserSchema:
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "email": email,
+                "groups": groups,
+                "id": id,
+                "metadata": metadata,
+                "system_domain_id": system_domain_id,
+                "system_domains": system_domains,
                 "type": type_,
             }
         )
@@ -452,14 +428,10 @@ class UserSchema:
             field_dict["description"] = description
         if disable_mixpanel is not UNSET:
             field_dict["disable_mixpanel"] = disable_mixpanel
-        if email is not UNSET:
-            field_dict["email"] = email
         if email_marketing_consent is not UNSET:
             field_dict["email_marketing_consent"] = email_marketing_consent
         if first_name is not UNSET:
             field_dict["first_name"] = first_name
-        if groups is not UNSET:
-            field_dict["groups"] = groups
         if has_domain_been_migrated_to_simplified_acls is not UNSET:
             field_dict["has_domain_been_migrated_to_simplified_acls"] = (
                 has_domain_been_migrated_to_simplified_acls
@@ -468,8 +440,6 @@ class UserSchema:
             field_dict["hide_email"] = hide_email
         if hide_phone is not UNSET:
             field_dict["hide_phone"] = hide_phone
-        if id is not UNSET:
-            field_dict["id"] = id
         if identity_provider_id is not UNSET:
             field_dict["identity_provider_id"] = identity_provider_id
         if is_admin is not UNSET:
@@ -486,8 +456,6 @@ class UserSchema:
             field_dict["last_unsuccessful_auth"] = last_unsuccessful_auth
         if last_web_login is not UNSET:
             field_dict["last_web_login"] = last_web_login
-        if metadata is not UNSET:
-            field_dict["metadata"] = metadata
         if onboarding_goal is not UNSET:
             field_dict["onboarding_goal"] = onboarding_goal
         if password is not UNSET:
@@ -508,10 +476,6 @@ class UserSchema:
             field_dict["primary_group"] = primary_group
         if status is not UNSET:
             field_dict["status"] = status
-        if system_domain_id is not UNSET:
-            field_dict["system_domain_id"] = system_domain_id
-        if system_domains is not UNSET:
-            field_dict["system_domains"] = system_domains
         if system_metadata is not UNSET:
             field_dict["system_metadata"] = system_metadata
         if system_name is not UNSET:
@@ -524,6 +488,28 @@ class UserSchema:
         from ..models.user_system_metadata import UserSystemMetadata
 
         d = dict(src_dict)
+        email = d.pop("email")
+
+        groups = []
+        _groups = d.pop("groups")
+        for groups_item_data in _groups:
+            groups_item = UUID(groups_item_data)
+
+            groups.append(groups_item)
+
+        id = UUID(d.pop("id"))
+
+        metadata = d.pop("metadata")
+
+        system_domain_id = UUID(d.pop("system_domain_id"))
+
+        system_domains = []
+        _system_domains = d.pop("system_domains")
+        for system_domains_item_data in _system_domains:
+            system_domains_item = UUID(system_domains_item_data)
+
+            system_domains.append(system_domains_item)
+
         type_ = UserSchemaType(d.pop("type"))
 
         def _parse_app_id(data: object) -> None | Unset | UUID:
@@ -713,15 +699,6 @@ class UserSchema:
 
         disable_mixpanel = _parse_disable_mixpanel(d.pop("disable_mixpanel", UNSET))
 
-        def _parse_email(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        email = _parse_email(d.pop("email", UNSET))
-
         def _parse_email_marketing_consent(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -741,28 +718,6 @@ class UserSchema:
             return cast(None | str | Unset, data)
 
         first_name = _parse_first_name(d.pop("first_name", UNSET))
-
-        def _parse_groups(data: object) -> list[UUID] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                groups_type_0 = []
-                _groups_type_0 = data
-                for groups_type_0_item_data in _groups_type_0:
-                    groups_type_0_item = UUID(groups_type_0_item_data)
-
-                    groups_type_0.append(groups_type_0_item)
-
-                return groups_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[UUID] | None | Unset, data)
-
-        groups = _parse_groups(d.pop("groups", UNSET))
 
         def _parse_has_domain_been_migrated_to_simplified_acls(
             data: object,
@@ -796,23 +751,6 @@ class UserSchema:
             return cast(bool | None | Unset, data)
 
         hide_phone = _parse_hide_phone(d.pop("hide_phone", UNSET))
-
-        def _parse_id(data: object) -> None | Unset | UUID:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                id_type_0 = UUID(data)
-
-                return id_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | Unset | UUID, data)
-
-        id = _parse_id(d.pop("id", UNSET))
 
         def _parse_identity_provider_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -929,8 +867,6 @@ class UserSchema:
             return cast(datetime.datetime | None | Unset, data)
 
         last_web_login = _parse_last_web_login(d.pop("last_web_login", UNSET))
-
-        metadata = d.pop("metadata", UNSET)
 
         def _parse_onboarding_goal(
             data: object,
@@ -1064,45 +1000,6 @@ class UserSchema:
 
         status = _parse_status(d.pop("status", UNSET))
 
-        def _parse_system_domain_id(data: object) -> None | Unset | UUID:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                system_domain_id_type_0 = UUID(data)
-
-                return system_domain_id_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | Unset | UUID, data)
-
-        system_domain_id = _parse_system_domain_id(d.pop("system_domain_id", UNSET))
-
-        def _parse_system_domains(data: object) -> list[UUID] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                system_domains_type_0 = []
-                _system_domains_type_0 = data
-                for system_domains_type_0_item_data in _system_domains_type_0:
-                    system_domains_type_0_item = UUID(system_domains_type_0_item_data)
-
-                    system_domains_type_0.append(system_domains_type_0_item)
-
-                return system_domains_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[UUID] | None | Unset, data)
-
-        system_domains = _parse_system_domains(d.pop("system_domains", UNSET))
-
         def _parse_system_metadata(data: object) -> None | Unset | UserSystemMetadata:
             if data is None:
                 return data
@@ -1130,6 +1027,12 @@ class UserSchema:
         system_name = _parse_system_name(d.pop("system_name", UNSET))
 
         user_schema = cls(
+            email=email,
+            groups=groups,
+            id=id,
+            metadata=metadata,
+            system_domain_id=system_domain_id,
+            system_domains=system_domains,
             type_=type_,
             app_id=app_id,
             date_checklist_completed=date_checklist_completed,
@@ -1142,14 +1045,11 @@ class UserSchema:
             date_welcomed=date_welcomed,
             description=description,
             disable_mixpanel=disable_mixpanel,
-            email=email,
             email_marketing_consent=email_marketing_consent,
             first_name=first_name,
-            groups=groups,
             has_domain_been_migrated_to_simplified_acls=has_domain_been_migrated_to_simplified_acls,
             hide_email=hide_email,
             hide_phone=hide_phone,
-            id=id,
             identity_provider_id=identity_provider_id,
             is_admin=is_admin,
             is_super_admin=is_super_admin,
@@ -1158,7 +1058,6 @@ class UserSchema:
             last_successful_auth=last_successful_auth,
             last_unsuccessful_auth=last_unsuccessful_auth,
             last_web_login=last_web_login,
-            metadata=metadata,
             onboarding_goal=onboarding_goal,
             password=password,
             password_changed=password_changed,
@@ -1169,8 +1068,6 @@ class UserSchema:
             photo_storage_id=photo_storage_id,
             primary_group=primary_group,
             status=status,
-            system_domain_id=system_domain_id,
-            system_domains=system_domains,
             system_metadata=system_metadata,
             system_name=system_name,
         )

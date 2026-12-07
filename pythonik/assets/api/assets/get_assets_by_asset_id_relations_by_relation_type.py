@@ -62,6 +62,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = (
         GetAssetsByAssetIdRelationsByRelationTypeResponseDefault.from_dict(
             response.json()
@@ -96,7 +100,7 @@ def sync_detailed(
 ) -> Response[
     Any | AssetsSchema | GetAssetsByAssetIdRelationsByRelationTypeResponseDefault
 ]:
-    """Returns assets that has a relation to this asset
+    """Returns assets that have a relation to this asset
 
 
     Required roles:
@@ -146,7 +150,7 @@ def sync(
 ) -> (
     Any | AssetsSchema | GetAssetsByAssetIdRelationsByRelationTypeResponseDefault | None
 ):
-    """Returns assets that has a relation to this asset
+    """Returns assets that have a relation to this asset
 
 
     Required roles:
@@ -191,7 +195,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | AssetsSchema | GetAssetsByAssetIdRelationsByRelationTypeResponseDefault
 ]:
-    """Returns assets that has a relation to this asset
+    """Returns assets that have a relation to this asset
 
 
     Required roles:
@@ -239,7 +243,7 @@ async def asyncio(
 ) -> (
     Any | AssetsSchema | GetAssetsByAssetIdRelationsByRelationTypeResponseDefault | None
 ):
-    """Returns assets that has a relation to this asset
+    """Returns assets that have a relation to this asset
 
 
     Required roles:

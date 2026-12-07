@@ -13,6 +13,9 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.face_landmark_schema import FaceLandmarkSchema
+    from ..models.face_schema_quality_components_type_0 import (
+        FaceSchemaQualityComponentsType0,
+    )
 
 
 T = TypeVar("T", bound="FaceSchema")
@@ -35,8 +38,17 @@ class FaceSchema:
         id (None | Unset | UUID):
         image_url (None | str | Unset):
         landmarks (list[FaceLandmarkSchema] | None | Unset):
+        low_confidence_reason (None | str | Unset):
+        match_distance (float | None | Unset):
         person_id (None | Unset | UUID):
+        quality_components (FaceSchemaQualityComponentsType0 | None | Unset):
+        quality_flags (list[str] | None | Unset):
+        quality_score (float | None | Unset):
+        src_image_height (int | None | Unset):
+        src_image_width (int | None | Unset):
         status (FaceSchemaStatus | None | Unset):
+        status_changed_at (datetime.datetime | None | Unset):
+        status_source (None | str | Unset):
         storage_id (None | Unset | UUID):
         system_domain_id (None | Unset | UUID):
         timestamp_ms (int | None | Unset):
@@ -56,8 +68,17 @@ class FaceSchema:
     id: None | Unset | UUID = UNSET
     image_url: None | str | Unset = UNSET
     landmarks: list[FaceLandmarkSchema] | None | Unset = UNSET
+    low_confidence_reason: None | str | Unset = UNSET
+    match_distance: float | None | Unset = UNSET
     person_id: None | Unset | UUID = UNSET
+    quality_components: FaceSchemaQualityComponentsType0 | None | Unset = UNSET
+    quality_flags: list[str] | None | Unset = UNSET
+    quality_score: float | None | Unset = UNSET
+    src_image_height: int | None | Unset = UNSET
+    src_image_width: int | None | Unset = UNSET
     status: FaceSchemaStatus | None | Unset = UNSET
+    status_changed_at: datetime.datetime | None | Unset = UNSET
+    status_source: None | str | Unset = UNSET
     storage_id: None | Unset | UUID = UNSET
     system_domain_id: None | Unset | UUID = UNSET
     timestamp_ms: int | None | Unset = UNSET
@@ -65,6 +86,10 @@ class FaceSchema:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.face_schema_quality_components_type_0 import (
+            FaceSchemaQualityComponentsType0,
+        )
+
         asset_id: None | str | Unset
         if isinstance(self.asset_id, Unset):
             asset_id = UNSET
@@ -174,6 +199,18 @@ class FaceSchema:
         else:
             landmarks = self.landmarks
 
+        low_confidence_reason: None | str | Unset
+        if isinstance(self.low_confidence_reason, Unset):
+            low_confidence_reason = UNSET
+        else:
+            low_confidence_reason = self.low_confidence_reason
+
+        match_distance: float | None | Unset
+        if isinstance(self.match_distance, Unset):
+            match_distance = UNSET
+        else:
+            match_distance = self.match_distance
+
         person_id: None | str | Unset
         if isinstance(self.person_id, Unset):
             person_id = UNSET
@@ -182,6 +219,41 @@ class FaceSchema:
         else:
             person_id = self.person_id
 
+        quality_components: dict[str, Any] | None | Unset
+        if isinstance(self.quality_components, Unset):
+            quality_components = UNSET
+        elif isinstance(self.quality_components, FaceSchemaQualityComponentsType0):
+            quality_components = self.quality_components.to_dict()
+        else:
+            quality_components = self.quality_components
+
+        quality_flags: list[str] | None | Unset
+        if isinstance(self.quality_flags, Unset):
+            quality_flags = UNSET
+        elif isinstance(self.quality_flags, list):
+            quality_flags = self.quality_flags
+
+        else:
+            quality_flags = self.quality_flags
+
+        quality_score: float | None | Unset
+        if isinstance(self.quality_score, Unset):
+            quality_score = UNSET
+        else:
+            quality_score = self.quality_score
+
+        src_image_height: int | None | Unset
+        if isinstance(self.src_image_height, Unset):
+            src_image_height = UNSET
+        else:
+            src_image_height = self.src_image_height
+
+        src_image_width: int | None | Unset
+        if isinstance(self.src_image_width, Unset):
+            src_image_width = UNSET
+        else:
+            src_image_width = self.src_image_width
+
         status: None | str | Unset
         if isinstance(self.status, Unset):
             status = UNSET
@@ -189,6 +261,20 @@ class FaceSchema:
             status = self.status.value
         else:
             status = self.status
+
+        status_changed_at: None | str | Unset
+        if isinstance(self.status_changed_at, Unset):
+            status_changed_at = UNSET
+        elif isinstance(self.status_changed_at, datetime.datetime):
+            status_changed_at = self.status_changed_at.isoformat()
+        else:
+            status_changed_at = self.status_changed_at
+
+        status_source: None | str | Unset
+        if isinstance(self.status_source, Unset):
+            status_source = UNSET
+        else:
+            status_source = self.status_source
 
         storage_id: None | str | Unset
         if isinstance(self.storage_id, Unset):
@@ -249,10 +335,28 @@ class FaceSchema:
             field_dict["image_url"] = image_url
         if landmarks is not UNSET:
             field_dict["landmarks"] = landmarks
+        if low_confidence_reason is not UNSET:
+            field_dict["low_confidence_reason"] = low_confidence_reason
+        if match_distance is not UNSET:
+            field_dict["match_distance"] = match_distance
         if person_id is not UNSET:
             field_dict["person_id"] = person_id
+        if quality_components is not UNSET:
+            field_dict["quality_components"] = quality_components
+        if quality_flags is not UNSET:
+            field_dict["quality_flags"] = quality_flags
+        if quality_score is not UNSET:
+            field_dict["quality_score"] = quality_score
+        if src_image_height is not UNSET:
+            field_dict["src_image_height"] = src_image_height
+        if src_image_width is not UNSET:
+            field_dict["src_image_width"] = src_image_width
         if status is not UNSET:
             field_dict["status"] = status
+        if status_changed_at is not UNSET:
+            field_dict["status_changed_at"] = status_changed_at
+        if status_source is not UNSET:
+            field_dict["status_source"] = status_source
         if storage_id is not UNSET:
             field_dict["storage_id"] = storage_id
         if system_domain_id is not UNSET:
@@ -267,6 +371,9 @@ class FaceSchema:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.face_landmark_schema import FaceLandmarkSchema
+        from ..models.face_schema_quality_components_type_0 import (
+            FaceSchemaQualityComponentsType0,
+        )
 
         d = dict(src_dict)
 
@@ -481,6 +588,26 @@ class FaceSchema:
 
         landmarks = _parse_landmarks(d.pop("landmarks", UNSET))
 
+        def _parse_low_confidence_reason(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        low_confidence_reason = _parse_low_confidence_reason(
+            d.pop("low_confidence_reason", UNSET)
+        )
+
+        def _parse_match_distance(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        match_distance = _parse_match_distance(d.pop("match_distance", UNSET))
+
         def _parse_person_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
@@ -498,6 +625,73 @@ class FaceSchema:
 
         person_id = _parse_person_id(d.pop("person_id", UNSET))
 
+        def _parse_quality_components(
+            data: object,
+        ) -> FaceSchemaQualityComponentsType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                quality_components_type_0 = FaceSchemaQualityComponentsType0.from_dict(
+                    data
+                )
+
+                return quality_components_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(FaceSchemaQualityComponentsType0 | None | Unset, data)
+
+        quality_components = _parse_quality_components(
+            d.pop("quality_components", UNSET)
+        )
+
+        def _parse_quality_flags(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                quality_flags_type_0 = cast(list[str], data)
+
+                return quality_flags_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        quality_flags = _parse_quality_flags(d.pop("quality_flags", UNSET))
+
+        def _parse_quality_score(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        quality_score = _parse_quality_score(d.pop("quality_score", UNSET))
+
+        def _parse_src_image_height(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        src_image_height = _parse_src_image_height(d.pop("src_image_height", UNSET))
+
+        def _parse_src_image_width(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        src_image_width = _parse_src_image_width(d.pop("src_image_width", UNSET))
+
         def _parse_status(data: object) -> FaceSchemaStatus | None | Unset:
             if data is None:
                 return data
@@ -514,6 +708,32 @@ class FaceSchema:
             return cast(FaceSchemaStatus | None | Unset, data)
 
         status = _parse_status(d.pop("status", UNSET))
+
+        def _parse_status_changed_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                status_changed_at_type_0 = datetime.datetime.fromisoformat(data)
+
+                return status_changed_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        status_changed_at = _parse_status_changed_at(d.pop("status_changed_at", UNSET))
+
+        def _parse_status_source(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status_source = _parse_status_source(d.pop("status_source", UNSET))
 
         def _parse_storage_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -589,8 +809,17 @@ class FaceSchema:
             id=id,
             image_url=image_url,
             landmarks=landmarks,
+            low_confidence_reason=low_confidence_reason,
+            match_distance=match_distance,
             person_id=person_id,
+            quality_components=quality_components,
+            quality_flags=quality_flags,
+            quality_score=quality_score,
+            src_image_height=src_image_height,
+            src_image_width=src_image_width,
             status=status,
+            status_changed_at=status_changed_at,
+            status_source=status_source,
             storage_id=storage_id,
             system_domain_id=system_domain_id,
             timestamp_ms=timestamp_ms,

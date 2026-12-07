@@ -14,12 +14,20 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     body: ReindexAllEmbeddingsSchema | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/face_recognition/embeddings/reindex/",
+        "params": params,
     }
 
     if not isinstance(body, Unset):
@@ -37,6 +45,10 @@ def _parse_response(
     if response.status_code == 202:
         response_202 = cast(Any, None)
         return response_202
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -64,6 +76,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexAllEmbeddingsSchema | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PostFaceRecognitionEmbeddingsReindexResponseDefault]:
     """Trigger reindexing of all embeddings
 
@@ -72,6 +85,7 @@ def sync_detailed(
      - can_reindex_person
 
     Args:
+        low_priority_indexing (bool | Unset):
         body (ReindexAllEmbeddingsSchema | Unset):
 
     Raises:
@@ -84,6 +98,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -97,6 +112,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexAllEmbeddingsSchema | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PostFaceRecognitionEmbeddingsReindexResponseDefault | None:
     """Trigger reindexing of all embeddings
 
@@ -105,6 +121,7 @@ def sync(
      - can_reindex_person
 
     Args:
+        low_priority_indexing (bool | Unset):
         body (ReindexAllEmbeddingsSchema | Unset):
 
     Raises:
@@ -118,6 +135,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -125,6 +143,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexAllEmbeddingsSchema | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PostFaceRecognitionEmbeddingsReindexResponseDefault]:
     """Trigger reindexing of all embeddings
 
@@ -133,6 +152,7 @@ async def asyncio_detailed(
      - can_reindex_person
 
     Args:
+        low_priority_indexing (bool | Unset):
         body (ReindexAllEmbeddingsSchema | Unset):
 
     Raises:
@@ -145,6 +165,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -156,6 +177,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexAllEmbeddingsSchema | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PostFaceRecognitionEmbeddingsReindexResponseDefault | None:
     """Trigger reindexing of all embeddings
 
@@ -164,6 +186,7 @@ async def asyncio(
      - can_reindex_person
 
     Args:
+        low_priority_indexing (bool | Unset):
         body (ReindexAllEmbeddingsSchema | Unset):
 
     Raises:
@@ -178,5 +201,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

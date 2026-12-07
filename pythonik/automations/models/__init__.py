@@ -8,11 +8,16 @@ from .action_schema_base_parameters_type_0 import ActionSchemaBaseParametersType
 from .add_to_collection_action_parameters import AddToCollectionActionParameters
 from .add_to_collection_action_schema import AddToCollectionActionSchema
 from .add_to_collection_action_schema_type import AddToCollectionActionSchemaType
+from .add_to_portal_action_parameters import AddToPortalActionParameters
+from .add_to_portal_action_schema import AddToPortalActionSchema
+from .add_to_portal_action_schema_type import AddToPortalActionSchemaType
 from .ai_metadata_filling_action_parameters import AIMetadataFillingActionParameters
 from .ai_metadata_filling_action_schema import AIMetadataFillingActionSchema
 from .ai_metadata_filling_action_schema_type import AIMetadataFillingActionSchemaType
 from .analyze_action_parameters import AnalyzeActionParameters
-from .analyze_action_parameters_force_type import AnalyzeActionParametersForceType
+from .analyze_action_parameters_force_type_type_1 import (
+    AnalyzeActionParametersForceTypeType1,
+)
 from .analyze_action_schema import AnalyzeActionSchema
 from .analyze_action_schema_type import AnalyzeActionSchemaType
 from .archive_action_parameters import ArchiveActionParameters
@@ -107,8 +112,8 @@ from .delete_file_set_action_schema_type import DeleteFileSetActionSchemaType
 from .delete_file_set_action_type import DeleteFileSetActionType
 from .export_action import ExportAction
 from .export_action_parameters import ExportActionParameters
-from .export_action_parameters_metadata_format import (
-    ExportActionParametersMetadataFormat,
+from .export_action_parameters_metadata_format_type_1 import (
+    ExportActionParametersMetadataFormatType1,
 )
 from .export_action_schema import ExportActionSchema
 from .export_action_schema_type import ExportActionSchemaType
@@ -213,6 +218,11 @@ from .remove_asset_restriction_action_schema_type import (
     RemoveAssetRestrictionActionSchemaType,
 )
 from .remove_asset_restriction_action_type import RemoveAssetRestrictionActionType
+from .remove_from_portal_action import RemoveFromPortalAction
+from .remove_from_portal_action_parameters import RemoveFromPortalActionParameters
+from .remove_from_portal_action_schema import RemoveFromPortalActionSchema
+from .remove_from_portal_action_schema_type import RemoveFromPortalActionSchemaType
+from .remove_from_portal_action_type import RemoveFromPortalActionType
 from .request_original_action import RequestOriginalAction
 from .request_original_action_schema import RequestOriginalActionSchema
 from .request_original_action_schema_type import RequestOriginalActionSchemaType
@@ -321,11 +331,14 @@ __all__ = (
     "AddToCollectionActionParameters",
     "AddToCollectionActionSchema",
     "AddToCollectionActionSchemaType",
+    "AddToPortalActionParameters",
+    "AddToPortalActionSchema",
+    "AddToPortalActionSchemaType",
     "AIMetadataFillingActionParameters",
     "AIMetadataFillingActionSchema",
     "AIMetadataFillingActionSchemaType",
     "AnalyzeActionParameters",
-    "AnalyzeActionParametersForceType",
+    "AnalyzeActionParametersForceTypeType1",
     "AnalyzeActionSchema",
     "AnalyzeActionSchemaType",
     "ArchiveActionParameters",
@@ -398,7 +411,7 @@ __all__ = (
     "DeleteFileSetActionType",
     "ExportAction",
     "ExportActionParameters",
-    "ExportActionParametersMetadataFormat",
+    "ExportActionParametersMetadataFormatType1",
     "ExportActionSchema",
     "ExportActionSchemaType",
     "ExportActionType",
@@ -458,6 +471,11 @@ __all__ = (
     "RemoveAssetRestrictionActionSchema",
     "RemoveAssetRestrictionActionSchemaType",
     "RemoveAssetRestrictionActionType",
+    "RemoveFromPortalAction",
+    "RemoveFromPortalActionParameters",
+    "RemoveFromPortalActionSchema",
+    "RemoveFromPortalActionSchemaType",
+    "RemoveFromPortalActionType",
     "RequestOriginalAction",
     "RequestOriginalActionSchema",
     "RequestOriginalActionSchemaType",

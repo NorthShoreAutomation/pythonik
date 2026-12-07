@@ -8,14 +8,15 @@ from ...client import AuthenticatedClient, Client
 from ...models.patch_transcoders_by_transcoder_id_response_default import (
     PatchTranscodersByTranscoderIdResponseDefault,
 )
-from ...models.transcoder_schema import TranscoderSchema
+from ...models.transcoder_read_schema import TranscoderReadSchema
+from ...models.transcoder_update_schema import TranscoderUpdateSchema
 from ...types import Response
 
 
 def _get_kwargs(
     transcoder_id: str,
     *,
-    body: TranscoderSchema,
+    body: TranscoderUpdateSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -36,9 +37,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderSchema:
+) -> Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderReadSchema:
     if response.status_code == 200:
-        response_200 = TranscoderSchema.from_dict(response.json())
+        response_200 = TranscoderReadSchema.from_dict(response.json())
 
         return response_200
 
@@ -50,6 +51,14 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = PatchTranscodersByTranscoderIdResponseDefault.from_dict(
         response.json()
     )
@@ -59,7 +68,9 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderSchema]:
+) -> Response[
+    Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderReadSchema
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -72,8 +83,10 @@ def sync_detailed(
     transcoder_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: TranscoderSchema,
-) -> Response[Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderSchema]:
+    body: TranscoderUpdateSchema,
+) -> Response[
+    Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderReadSchema
+]:
     """Update transcoder
 
 
@@ -82,14 +95,14 @@ def sync_detailed(
 
     Args:
         transcoder_id (str):
-        body (TranscoderSchema):
+        body (TranscoderUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderSchema]
+        Response[Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderReadSchema]
     """
 
     kwargs = _get_kwargs(
@@ -108,8 +121,8 @@ def sync(
     transcoder_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: TranscoderSchema,
-) -> Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderSchema | None:
+    body: TranscoderUpdateSchema,
+) -> Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderReadSchema | None:
     """Update transcoder
 
 
@@ -118,14 +131,14 @@ def sync(
 
     Args:
         transcoder_id (str):
-        body (TranscoderSchema):
+        body (TranscoderUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderSchema
+        Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderReadSchema
     """
 
     return sync_detailed(
@@ -139,8 +152,10 @@ async def asyncio_detailed(
     transcoder_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: TranscoderSchema,
-) -> Response[Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderSchema]:
+    body: TranscoderUpdateSchema,
+) -> Response[
+    Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderReadSchema
+]:
     """Update transcoder
 
 
@@ -149,14 +164,14 @@ async def asyncio_detailed(
 
     Args:
         transcoder_id (str):
-        body (TranscoderSchema):
+        body (TranscoderUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderSchema]
+        Response[Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderReadSchema]
     """
 
     kwargs = _get_kwargs(
@@ -173,8 +188,8 @@ async def asyncio(
     transcoder_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: TranscoderSchema,
-) -> Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderSchema | None:
+    body: TranscoderUpdateSchema,
+) -> Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderReadSchema | None:
     """Update transcoder
 
 
@@ -183,14 +198,14 @@ async def asyncio(
 
     Args:
         transcoder_id (str):
-        body (TranscoderSchema):
+        body (TranscoderUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderSchema
+        Any | PatchTranscodersByTranscoderIdResponseDefault | TranscoderReadSchema
     """
 
     return (

@@ -19,12 +19,15 @@ def _get_kwargs(
     *,
     body: EditSegmentSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
     params: dict[str, Any] = {}
 
     params["generate_subclip_keyframes"] = generate_subclip_keyframes
+
+    params["index_immediately"] = index_immediately
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -61,6 +64,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
@@ -92,6 +99,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: EditSegmentSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[
     Any | PatchAssetsByAssetIdSegmentsBySegmentIdResponseDefault | SegmentSchema
 ]:
@@ -112,6 +120,7 @@ def sync_detailed(
         asset_id (str):
         segment_id (str):
         generate_subclip_keyframes (bool | Unset):
+        index_immediately (bool | Unset):
         body (EditSegmentSchema):
 
     Raises:
@@ -127,6 +136,7 @@ def sync_detailed(
         segment_id=segment_id,
         body=body,
         generate_subclip_keyframes=generate_subclip_keyframes,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -143,6 +153,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: EditSegmentSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    index_immediately: bool | Unset = UNSET,
 ) -> (
     Any | PatchAssetsByAssetIdSegmentsBySegmentIdResponseDefault | SegmentSchema | None
 ):
@@ -163,6 +174,7 @@ def sync(
         asset_id (str):
         segment_id (str):
         generate_subclip_keyframes (bool | Unset):
+        index_immediately (bool | Unset):
         body (EditSegmentSchema):
 
     Raises:
@@ -179,6 +191,7 @@ def sync(
         client=client,
         body=body,
         generate_subclip_keyframes=generate_subclip_keyframes,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -189,6 +202,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: EditSegmentSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[
     Any | PatchAssetsByAssetIdSegmentsBySegmentIdResponseDefault | SegmentSchema
 ]:
@@ -209,6 +223,7 @@ async def asyncio_detailed(
         asset_id (str):
         segment_id (str):
         generate_subclip_keyframes (bool | Unset):
+        index_immediately (bool | Unset):
         body (EditSegmentSchema):
 
     Raises:
@@ -224,6 +239,7 @@ async def asyncio_detailed(
         segment_id=segment_id,
         body=body,
         generate_subclip_keyframes=generate_subclip_keyframes,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -238,6 +254,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: EditSegmentSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    index_immediately: bool | Unset = UNSET,
 ) -> (
     Any | PatchAssetsByAssetIdSegmentsBySegmentIdResponseDefault | SegmentSchema | None
 ):
@@ -258,6 +275,7 @@ async def asyncio(
         asset_id (str):
         segment_id (str):
         generate_subclip_keyframes (bool | Unset):
+        index_immediately (bool | Unset):
         body (EditSegmentSchema):
 
     Raises:
@@ -275,5 +293,6 @@ async def asyncio(
             client=client,
             body=body,
             generate_subclip_keyframes=generate_subclip_keyframes,
+            index_immediately=index_immediately,
         )
     ).parsed

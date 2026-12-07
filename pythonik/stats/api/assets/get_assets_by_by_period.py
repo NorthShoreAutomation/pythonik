@@ -17,6 +17,7 @@ def _get_kwargs(
     *,
     from_date: str | Unset = UNSET,
     to_date: str | Unset = UNSET,
+    system_domain_id: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -24,6 +25,8 @@ def _get_kwargs(
     params["from_date"] = from_date
 
     params["to_date"] = to_date
+
+    params["system_domain_id"] = system_domain_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -80,6 +83,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     from_date: str | Unset = UNSET,
     to_date: str | Unset = UNSET,
+    system_domain_id: str | Unset = UNSET,
 ) -> Response[Any | AssetUsagesSchema | GetAssetsByByPeriodResponseDefault]:
     """Returns all asset usage
 
@@ -91,6 +95,7 @@ def sync_detailed(
         period (str):
         from_date (str | Unset):
         to_date (str | Unset):
+        system_domain_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -104,6 +109,7 @@ def sync_detailed(
         period=period,
         from_date=from_date,
         to_date=to_date,
+        system_domain_id=system_domain_id,
     )
 
     response = client.get_httpx_client().request(
@@ -119,6 +125,7 @@ def sync(
     client: AuthenticatedClient | Client,
     from_date: str | Unset = UNSET,
     to_date: str | Unset = UNSET,
+    system_domain_id: str | Unset = UNSET,
 ) -> Any | AssetUsagesSchema | GetAssetsByByPeriodResponseDefault | None:
     """Returns all asset usage
 
@@ -130,6 +137,7 @@ def sync(
         period (str):
         from_date (str | Unset):
         to_date (str | Unset):
+        system_domain_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -144,6 +152,7 @@ def sync(
         client=client,
         from_date=from_date,
         to_date=to_date,
+        system_domain_id=system_domain_id,
     ).parsed
 
 
@@ -153,6 +162,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     from_date: str | Unset = UNSET,
     to_date: str | Unset = UNSET,
+    system_domain_id: str | Unset = UNSET,
 ) -> Response[Any | AssetUsagesSchema | GetAssetsByByPeriodResponseDefault]:
     """Returns all asset usage
 
@@ -164,6 +174,7 @@ async def asyncio_detailed(
         period (str):
         from_date (str | Unset):
         to_date (str | Unset):
+        system_domain_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -177,6 +188,7 @@ async def asyncio_detailed(
         period=period,
         from_date=from_date,
         to_date=to_date,
+        system_domain_id=system_domain_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -190,6 +202,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     from_date: str | Unset = UNSET,
     to_date: str | Unset = UNSET,
+    system_domain_id: str | Unset = UNSET,
 ) -> Any | AssetUsagesSchema | GetAssetsByByPeriodResponseDefault | None:
     """Returns all asset usage
 
@@ -201,6 +214,7 @@ async def asyncio(
         period (str):
         from_date (str | Unset):
         to_date (str | Unset):
+        system_domain_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -216,5 +230,6 @@ async def asyncio(
             client=client,
             from_date=from_date,
             to_date=to_date,
+            system_domain_id=system_domain_id,
         )
     ).parsed

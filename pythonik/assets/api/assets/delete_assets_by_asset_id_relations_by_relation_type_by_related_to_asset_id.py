@@ -46,6 +46,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = DeleteAssetsByAssetIdRelationsByRelationTypeByRelatedToAssetIdResponseDefault.from_dict(
         response.json()
     )
@@ -75,7 +79,7 @@ def sync_detailed(
 ) -> Response[
     Any | DeleteAssetsByAssetIdRelationsByRelationTypeByRelatedToAssetIdResponseDefault
 ]:
-    """Delete a particular asset by id
+    """Delete a particular asset relation
 
 
     Required roles:
@@ -118,7 +122,7 @@ def sync(
     | DeleteAssetsByAssetIdRelationsByRelationTypeByRelatedToAssetIdResponseDefault
     | None
 ):
-    """Delete a particular asset by id
+    """Delete a particular asset relation
 
 
     Required roles:
@@ -154,7 +158,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | DeleteAssetsByAssetIdRelationsByRelationTypeByRelatedToAssetIdResponseDefault
 ]:
-    """Delete a particular asset by id
+    """Delete a particular asset relation
 
 
     Required roles:
@@ -195,7 +199,7 @@ async def asyncio(
     | DeleteAssetsByAssetIdRelationsByRelationTypeByRelatedToAssetIdResponseDefault
     | None
 ):
-    """Delete a particular asset by id
+    """Delete a particular asset relation
 
 
     Required roles:

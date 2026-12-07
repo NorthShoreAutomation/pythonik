@@ -67,6 +67,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 501:
+        response_501 = cast(Any, None)
+        return response_501
+
     response_default = (
         PostByObjectTypeByObjectIdApprovalsRequestResponseDefault.from_dict(
             response.json()
@@ -104,7 +108,7 @@ def sync_detailed(
     | ApprovalSchema
     | PostByObjectTypeByObjectIdApprovalsRequestResponseDefault
 ]:
-    """Creates an objects approval request
+    """Creates an object's approval request
 
 
     Required roles:
@@ -149,7 +153,7 @@ def sync(
     | PostByObjectTypeByObjectIdApprovalsRequestResponseDefault
     | None
 ):
-    """Creates an objects approval request
+    """Creates an object's approval request
 
 
     Required roles:
@@ -188,7 +192,7 @@ async def asyncio_detailed(
     | ApprovalSchema
     | PostByObjectTypeByObjectIdApprovalsRequestResponseDefault
 ]:
-    """Creates an objects approval request
+    """Creates an object's approval request
 
 
     Required roles:
@@ -231,7 +235,7 @@ async def asyncio(
     | PostByObjectTypeByObjectIdApprovalsRequestResponseDefault
     | None
 ):
-    """Creates an objects approval request
+    """Creates an object's approval request
 
 
     Required roles:

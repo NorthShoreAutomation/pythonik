@@ -13,23 +13,10 @@ T = TypeVar("T", bound="RangeBound")
 
 @_attrs_define
 class RangeBound:
-    """Bounds for a ``range`` keyword predicate (every bound is optional).
+    """Optional, AND-ed bounds of a ``range`` predicate (Elasticsearch names).
 
-    ``gte`` / ``lte`` are the inclusive pair and the ones producers normally
-    reach for (the Understanding prompt only ever asks for those). ``gt`` / ``lt``
-    are their strict counterparts, here so a producer that *does* mean "strictly
-    after" can say it instead of being silently rounded to the inclusive bound:
-    every backend honours all four, and the naming matches Elasticsearch's so
-    there is nothing to remember.
-
-    Bounds AND together, so several on one side simply intersect
-    (``gte=1, gt=5`` is ``x > 5``) -- a pointless-but-harmless combination that
-    is deliberately not rejected, since the producer is often an LLM and a
-    well-defined narrowing beats a failed compile.
-
-    Read them with :meth:`bounds` rather than four ``is not None`` checks: it is
-    the one place the set of bounds is enumerated, so a backend adapter cannot
-    quietly ignore one.
+    Redundant bounds are accepted (``gte=1, gt=5`` is ``x > 5``): the producer is
+    often an LLM. Read them with :meth:`bounds`, so no adapter skips one.
 
         Attributes:
             gt (bool | float | int | None | str | Unset):

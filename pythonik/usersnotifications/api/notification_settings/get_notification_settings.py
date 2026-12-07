@@ -50,10 +50,6 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
-    if response.status_code == 404:
-        response_404 = cast(Any, None)
-        return response_404
-
     response_default = GetNotificationSettingsResponseDefault.from_dict(response.json())
 
     return response_default
@@ -80,7 +76,7 @@ def sync_detailed(
 ) -> Response[
     Any | GetNotificationSettingsResponseDefault | NotificationSettingsSchema
 ]:
-    """Returns a particular notification_setting by id
+    """Returns a list of notification_settings
 
 
     Required roles:
@@ -116,7 +112,7 @@ def sync(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
 ) -> Any | GetNotificationSettingsResponseDefault | NotificationSettingsSchema | None:
-    """Returns a particular notification_setting by id
+    """Returns a list of notification_settings
 
 
     Required roles:
@@ -149,7 +145,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | GetNotificationSettingsResponseDefault | NotificationSettingsSchema
 ]:
-    """Returns a particular notification_setting by id
+    """Returns a list of notification_settings
 
 
     Required roles:
@@ -183,7 +179,7 @@ async def asyncio(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
 ) -> Any | GetNotificationSettingsResponseDefault | NotificationSettingsSchema | None:
-    """Returns a particular notification_setting by id
+    """Returns a list of notification_settings
 
 
     Required roles:

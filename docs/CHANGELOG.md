@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-07 "Spec Drift: 61 New Operations, Metadata Filling Moves to ML" - version 2.4.0
+
+### Added
+- 61 new friendly `Iconik` methods from iconik's live specs: **1062 operations, 1071 friendly methods** (was 1002/1011). New surface includes publication drafts and draft sync, bulk approval / reindex / delete-queue actions by search criteria, Dropbox storage OAuth and webhooks, imgproxy URLs for files and proxies, GCS multipart compose, face-recognition cleanup runs and decisions, metadata-filling state and playground runs, and OAuth client registration.
+- 144 existing friendly methods accept new optional keyword arguments that iconik added (mostly indexing flags). Existing calls are unaffected.
+
+### Breaking
+- `get_publications_drafts_by_asset` is gone: iconik removed the endpoint upstream.
+- Metadata filling moved from the transcode service to ml upstream. The nine friendly methods keep their names, but the endpoint modules and models are now under `pythonik.ml` instead of `pythonik.transcode`. Code importing them from `pythonik.transcode` must be updated.
+- Keyword arguments iconik removed: `scroll` / `scroll_id` on `get_asset_segment`, `content_type` on `get_asset_segment_attachment`, `filename` on `post_transcoder_logs`, and `last_id` / `per_page` on `delete_asset_version_file_sets` and `delete_asset_versions_all_file_sets`.
+- Seven `files` enum models were removed upstream (the `*MetadataFormat` and `*TemplateEngine` classes).
+
+### Known issues
+- The two new Dropbox GET operations (`get_storages_dropbox_oauth`, `get_storages_dropbox_webhook`) have no typed result, because iconik's spec declares their response with no body. The raw bytes are on the returned `Response.content`.
+
 ## 2026-10-12 "Spec Drift: Typed Search, 53 New Operations" - version 2.3.0
 
 ### Added

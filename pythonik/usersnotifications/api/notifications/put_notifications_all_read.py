@@ -55,7 +55,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | PutNotificationsAllReadResponseDefault]:
-    """Update notification
+    """Mark the latest 100 notifications as read
 
 
     Required roles:
@@ -82,7 +82,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | PutNotificationsAllReadResponseDefault | None:
-    """Update notification
+    """Mark the latest 100 notifications as read
 
 
     Required roles:
@@ -105,7 +105,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | PutNotificationsAllReadResponseDefault]:
-    """Update notification
+    """Mark the latest 100 notifications as read
 
 
     Required roles:
@@ -130,7 +130,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | PutNotificationsAllReadResponseDefault | None:
-    """Update notification
+    """Mark the latest 100 notifications as read
 
 
     Required roles:

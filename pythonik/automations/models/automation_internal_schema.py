@@ -13,6 +13,7 @@ from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
     from ..models.add_to_collection_action_schema import AddToCollectionActionSchema
+    from ..models.add_to_portal_action_schema import AddToPortalActionSchema
     from ..models.ai_metadata_filling_action_schema import AIMetadataFillingActionSchema
     from ..models.analyze_action_schema import AnalyzeActionSchema
     from ..models.archive_action_schema import ArchiveActionSchema
@@ -25,6 +26,7 @@ if TYPE_CHECKING:
     from ..models.extract_faces_action import ExtractFacesAction
     from ..models.metadata_update_action import MetadataUpdateAction
     from ..models.remove_asset_restriction_action import RemoveAssetRestrictionAction
+    from ..models.remove_from_portal_action import RemoveFromPortalAction
     from ..models.request_original_action import RequestOriginalAction
     from ..models.request_review_action import RequestReviewAction
     from ..models.restore_action import RestoreAction
@@ -44,11 +46,11 @@ T = TypeVar("T", bound="AutomationInternalSchema")
 class AutomationInternalSchema:
     """
     Attributes:
-        actions (list[AddToCollectionActionSchema | AIMetadataFillingActionSchema | AnalyzeActionSchema |
-            ArchiveActionSchema | CreatePublicationJobAction | CreateShareAction | DeleteAction | DeleteFileSetAction |
-            ExportAction | ExtractFacesAction | MetadataUpdateAction | RemoveAssetRestrictionAction | RequestOriginalAction
-            | RequestReviewAction | RestoreAction | RestrictAssetAction | TranscodeAction | TranscribeAction |
-            TransferAction | TriggerCustomAction | UpdateACLAction]):
+        actions (list[AddToCollectionActionSchema | AddToPortalActionSchema | AIMetadataFillingActionSchema |
+            AnalyzeActionSchema | ArchiveActionSchema | CreatePublicationJobAction | CreateShareAction | DeleteAction |
+            DeleteFileSetAction | ExportAction | ExtractFacesAction | MetadataUpdateAction | RemoveAssetRestrictionAction |
+            RemoveFromPortalAction | RequestOriginalAction | RequestReviewAction | RestoreAction | RestrictAssetAction |
+            TranscodeAction | TranscribeAction | TransferAction | TriggerCustomAction | UpdateACLAction]):
         name (str):
         triggers (list[Trigger]):
         conditions (list[Condition] | None | Unset):
@@ -64,6 +66,7 @@ class AutomationInternalSchema:
 
     actions: list[
         AddToCollectionActionSchema
+        | AddToPortalActionSchema
         | AIMetadataFillingActionSchema
         | AnalyzeActionSchema
         | ArchiveActionSchema
@@ -75,6 +78,7 @@ class AutomationInternalSchema:
         | ExtractFacesAction
         | MetadataUpdateAction
         | RemoveAssetRestrictionAction
+        | RemoveFromPortalAction
         | RequestOriginalAction
         | RequestReviewAction
         | RestoreAction
@@ -100,6 +104,7 @@ class AutomationInternalSchema:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.add_to_collection_action_schema import AddToCollectionActionSchema
+        from ..models.add_to_portal_action_schema import AddToPortalActionSchema
         from ..models.ai_metadata_filling_action_schema import (
             AIMetadataFillingActionSchema,
         )
@@ -115,6 +120,7 @@ class AutomationInternalSchema:
         from ..models.remove_asset_restriction_action import (
             RemoveAssetRestrictionAction,
         )
+        from ..models.remove_from_portal_action import RemoveFromPortalAction
         from ..models.request_original_action import RequestOriginalAction
         from ..models.request_review_action import RequestReviewAction
         from ..models.restore_action import RestoreAction
@@ -152,6 +158,10 @@ class AutomationInternalSchema:
             elif isinstance(actions_item_data, RequestOriginalAction):
                 actions_item = actions_item_data.to_dict()
             elif isinstance(actions_item_data, AddToCollectionActionSchema):
+                actions_item = actions_item_data.to_dict()
+            elif isinstance(actions_item_data, AddToPortalActionSchema):
+                actions_item = actions_item_data.to_dict()
+            elif isinstance(actions_item_data, RemoveFromPortalAction):
                 actions_item = actions_item_data.to_dict()
             elif isinstance(actions_item_data, TranscribeAction):
                 actions_item = actions_item_data.to_dict()
@@ -286,6 +296,7 @@ class AutomationInternalSchema:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.add_to_collection_action_schema import AddToCollectionActionSchema
+        from ..models.add_to_portal_action_schema import AddToPortalActionSchema
         from ..models.ai_metadata_filling_action_schema import (
             AIMetadataFillingActionSchema,
         )
@@ -302,6 +313,7 @@ class AutomationInternalSchema:
         from ..models.remove_asset_restriction_action import (
             RemoveAssetRestrictionAction,
         )
+        from ..models.remove_from_portal_action import RemoveFromPortalAction
         from ..models.request_original_action import RequestOriginalAction
         from ..models.request_review_action import RequestReviewAction
         from ..models.restore_action import RestoreAction
@@ -322,6 +334,7 @@ class AutomationInternalSchema:
                 data: object,
             ) -> (
                 AddToCollectionActionSchema
+                | AddToPortalActionSchema
                 | AIMetadataFillingActionSchema
                 | AnalyzeActionSchema
                 | ArchiveActionSchema
@@ -333,6 +346,7 @@ class AutomationInternalSchema:
                 | ExtractFacesAction
                 | MetadataUpdateAction
                 | RemoveAssetRestrictionAction
+                | RemoveFromPortalAction
                 | RequestOriginalAction
                 | RequestReviewAction
                 | RestoreAction
@@ -450,7 +464,7 @@ class AutomationInternalSchema:
                 try:
                     if not isinstance(data, dict):
                         raise TypeError()
-                    actions_item_type_13 = TranscribeAction.from_dict(data)
+                    actions_item_type_13 = AddToPortalActionSchema.from_dict(data)
 
                     return actions_item_type_13
                 except (TypeError, ValueError, AttributeError, KeyError):
@@ -458,7 +472,7 @@ class AutomationInternalSchema:
                 try:
                     if not isinstance(data, dict):
                         raise TypeError()
-                    actions_item_type_14 = CreateShareAction.from_dict(data)
+                    actions_item_type_14 = RemoveFromPortalAction.from_dict(data)
 
                     return actions_item_type_14
                 except (TypeError, ValueError, AttributeError, KeyError):
@@ -466,7 +480,7 @@ class AutomationInternalSchema:
                 try:
                     if not isinstance(data, dict):
                         raise TypeError()
-                    actions_item_type_15 = DeleteAction.from_dict(data)
+                    actions_item_type_15 = TranscribeAction.from_dict(data)
 
                     return actions_item_type_15
                 except (TypeError, ValueError, AttributeError, KeyError):
@@ -474,7 +488,7 @@ class AutomationInternalSchema:
                 try:
                     if not isinstance(data, dict):
                         raise TypeError()
-                    actions_item_type_16 = DeleteFileSetAction.from_dict(data)
+                    actions_item_type_16 = CreateShareAction.from_dict(data)
 
                     return actions_item_type_16
                 except (TypeError, ValueError, AttributeError, KeyError):
@@ -482,7 +496,7 @@ class AutomationInternalSchema:
                 try:
                     if not isinstance(data, dict):
                         raise TypeError()
-                    actions_item_type_17 = RestrictAssetAction.from_dict(data)
+                    actions_item_type_17 = DeleteAction.from_dict(data)
 
                     return actions_item_type_17
                 except (TypeError, ValueError, AttributeError, KeyError):
@@ -490,7 +504,7 @@ class AutomationInternalSchema:
                 try:
                     if not isinstance(data, dict):
                         raise TypeError()
-                    actions_item_type_18 = RemoveAssetRestrictionAction.from_dict(data)
+                    actions_item_type_18 = DeleteFileSetAction.from_dict(data)
 
                     return actions_item_type_18
                 except (TypeError, ValueError, AttributeError, KeyError):
@@ -498,16 +512,32 @@ class AutomationInternalSchema:
                 try:
                     if not isinstance(data, dict):
                         raise TypeError()
-                    actions_item_type_19 = RequestReviewAction.from_dict(data)
+                    actions_item_type_19 = RestrictAssetAction.from_dict(data)
 
                     return actions_item_type_19
                 except (TypeError, ValueError, AttributeError, KeyError):
                     pass
+                try:
+                    if not isinstance(data, dict):
+                        raise TypeError()
+                    actions_item_type_20 = RemoveAssetRestrictionAction.from_dict(data)
+
+                    return actions_item_type_20
+                except (TypeError, ValueError, AttributeError, KeyError):
+                    pass
+                try:
+                    if not isinstance(data, dict):
+                        raise TypeError()
+                    actions_item_type_21 = RequestReviewAction.from_dict(data)
+
+                    return actions_item_type_21
+                except (TypeError, ValueError, AttributeError, KeyError):
+                    pass
                 if not isinstance(data, dict):
                     raise TypeError()
-                actions_item_type_20 = TriggerCustomAction.from_dict(data)
+                actions_item_type_22 = TriggerCustomAction.from_dict(data)
 
-                return actions_item_type_20
+                return actions_item_type_22
 
             actions_item = _parse_actions_item(actions_item_data)
 

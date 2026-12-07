@@ -9,21 +9,32 @@ from ...models.playlist_item_schema import PlaylistItemSchema
 from ...models.post_playlists_by_playlist_id_items_response_default import (
     PostPlaylistsByPlaylistIdItemsResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     playlist_id: str,
     *,
     body: PlaylistItemSchema,
+    index_immediately: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/playlists/{playlist_id}/items/".format(
             playlist_id=quote(str(playlist_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -50,6 +61,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = PostPlaylistsByPlaylistIdItemsResponseDefault.from_dict(
         response.json()
     )
@@ -73,6 +88,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PlaylistItemSchema,
+    index_immediately: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PlaylistItemSchema | PostPlaylistsByPlaylistIdItemsResponseDefault]:
     """Add an item to a playlist
 
@@ -82,6 +99,8 @@ def sync_detailed(
 
     Args:
         playlist_id (str):
+        index_immediately (bool | Unset):
+        low_priority_indexing (bool | Unset):
         body (PlaylistItemSchema):
 
     Raises:
@@ -95,6 +114,8 @@ def sync_detailed(
     kwargs = _get_kwargs(
         playlist_id=playlist_id,
         body=body,
+        index_immediately=index_immediately,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -109,6 +130,8 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: PlaylistItemSchema,
+    index_immediately: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PlaylistItemSchema | PostPlaylistsByPlaylistIdItemsResponseDefault | None:
     """Add an item to a playlist
 
@@ -118,6 +141,8 @@ def sync(
 
     Args:
         playlist_id (str):
+        index_immediately (bool | Unset):
+        low_priority_indexing (bool | Unset):
         body (PlaylistItemSchema):
 
     Raises:
@@ -132,6 +157,8 @@ def sync(
         playlist_id=playlist_id,
         client=client,
         body=body,
+        index_immediately=index_immediately,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -140,6 +167,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PlaylistItemSchema,
+    index_immediately: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PlaylistItemSchema | PostPlaylistsByPlaylistIdItemsResponseDefault]:
     """Add an item to a playlist
 
@@ -149,6 +178,8 @@ async def asyncio_detailed(
 
     Args:
         playlist_id (str):
+        index_immediately (bool | Unset):
+        low_priority_indexing (bool | Unset):
         body (PlaylistItemSchema):
 
     Raises:
@@ -162,6 +193,8 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         playlist_id=playlist_id,
         body=body,
+        index_immediately=index_immediately,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -174,6 +207,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: PlaylistItemSchema,
+    index_immediately: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PlaylistItemSchema | PostPlaylistsByPlaylistIdItemsResponseDefault | None:
     """Add an item to a playlist
 
@@ -183,6 +218,8 @@ async def asyncio(
 
     Args:
         playlist_id (str):
+        index_immediately (bool | Unset):
+        low_priority_indexing (bool | Unset):
         body (PlaylistItemSchema):
 
     Raises:
@@ -198,5 +235,7 @@ async def asyncio(
             playlist_id=playlist_id,
             client=client,
             body=body,
+            index_immediately=index_immediately,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

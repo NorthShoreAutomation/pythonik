@@ -7,13 +7,13 @@ from ...client import AuthenticatedClient, Client
 from ...models.post_system_domains_response_default import (
     PostSystemDomainsResponseDefault,
 )
-from ...models.system_domain_schema import SystemDomainSchema
+from ...models.system_domain_super_admin_schema import SystemDomainSuperAdminSchema
 from ...types import Response
 
 
 def _get_kwargs(
     *,
-    body: SystemDomainSchema,
+    body: SystemDomainSuperAdminSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -32,9 +32,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | PostSystemDomainsResponseDefault | SystemDomainSchema:
+) -> Any | PostSystemDomainsResponseDefault | SystemDomainSuperAdminSchema:
     if response.status_code == 201:
-        response_201 = SystemDomainSchema.from_dict(response.json())
+        response_201 = SystemDomainSuperAdminSchema.from_dict(response.json())
 
         return response_201
 
@@ -46,6 +46,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     response_default = PostSystemDomainsResponseDefault.from_dict(response.json())
 
     return response_default
@@ -53,7 +57,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | PostSystemDomainsResponseDefault | SystemDomainSchema]:
+) -> Response[Any | PostSystemDomainsResponseDefault | SystemDomainSuperAdminSchema]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -65,19 +69,19 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: SystemDomainSchema,
-) -> Response[Any | PostSystemDomainsResponseDefault | SystemDomainSchema]:
+    body: SystemDomainSuperAdminSchema,
+) -> Response[Any | PostSystemDomainsResponseDefault | SystemDomainSuperAdminSchema]:
     """Create a new system domain
 
     Args:
-        body (SystemDomainSchema):
+        body (SystemDomainSuperAdminSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostSystemDomainsResponseDefault | SystemDomainSchema]
+        Response[Any | PostSystemDomainsResponseDefault | SystemDomainSuperAdminSchema]
     """
 
     kwargs = _get_kwargs(
@@ -94,19 +98,19 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: SystemDomainSchema,
-) -> Any | PostSystemDomainsResponseDefault | SystemDomainSchema | None:
+    body: SystemDomainSuperAdminSchema,
+) -> Any | PostSystemDomainsResponseDefault | SystemDomainSuperAdminSchema | None:
     """Create a new system domain
 
     Args:
-        body (SystemDomainSchema):
+        body (SystemDomainSuperAdminSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostSystemDomainsResponseDefault | SystemDomainSchema
+        Any | PostSystemDomainsResponseDefault | SystemDomainSuperAdminSchema
     """
 
     return sync_detailed(
@@ -118,19 +122,19 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: SystemDomainSchema,
-) -> Response[Any | PostSystemDomainsResponseDefault | SystemDomainSchema]:
+    body: SystemDomainSuperAdminSchema,
+) -> Response[Any | PostSystemDomainsResponseDefault | SystemDomainSuperAdminSchema]:
     """Create a new system domain
 
     Args:
-        body (SystemDomainSchema):
+        body (SystemDomainSuperAdminSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostSystemDomainsResponseDefault | SystemDomainSchema]
+        Response[Any | PostSystemDomainsResponseDefault | SystemDomainSuperAdminSchema]
     """
 
     kwargs = _get_kwargs(
@@ -145,19 +149,19 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: SystemDomainSchema,
-) -> Any | PostSystemDomainsResponseDefault | SystemDomainSchema | None:
+    body: SystemDomainSuperAdminSchema,
+) -> Any | PostSystemDomainsResponseDefault | SystemDomainSuperAdminSchema | None:
     """Create a new system domain
 
     Args:
-        body (SystemDomainSchema):
+        body (SystemDomainSuperAdminSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostSystemDomainsResponseDefault | SystemDomainSchema
+        Any | PostSystemDomainsResponseDefault | SystemDomainSuperAdminSchema
     """
 
     return (

@@ -91,7 +91,7 @@ def sync_detailed(
     body: BulkArchiveSavedSearchRequestSchema,
     allow_host_transfer: bool | Unset = UNSET,
 ) -> Response[Any | PostSavedSearchesBulkArchiveResponseDefault]:
-    """Transfer multiple objects.
+    """Archive multiple saved searches to a storage.
 
 
     Required roles:
@@ -127,7 +127,7 @@ def sync(
     body: BulkArchiveSavedSearchRequestSchema,
     allow_host_transfer: bool | Unset = UNSET,
 ) -> Any | PostSavedSearchesBulkArchiveResponseDefault | None:
-    """Transfer multiple objects.
+    """Archive multiple saved searches to a storage.
 
 
     Required roles:
@@ -158,7 +158,7 @@ async def asyncio_detailed(
     body: BulkArchiveSavedSearchRequestSchema,
     allow_host_transfer: bool | Unset = UNSET,
 ) -> Response[Any | PostSavedSearchesBulkArchiveResponseDefault]:
-    """Transfer multiple objects.
+    """Archive multiple saved searches to a storage.
 
 
     Required roles:
@@ -192,7 +192,7 @@ async def asyncio(
     body: BulkArchiveSavedSearchRequestSchema,
     allow_host_transfer: bool | Unset = UNSET,
 ) -> Any | PostSavedSearchesBulkArchiveResponseDefault | None:
-    """Transfer multiple objects.
+    """Archive multiple saved searches to a storage.
 
 
     Required roles:

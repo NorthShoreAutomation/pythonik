@@ -16,17 +16,28 @@ def _get_kwargs(
     asset_id: str,
     *,
     body: SegmentSchema,
+    ignore_reindexing: bool | Unset = UNSET,
+    should_reindex_assets: bool | Unset = UNSET,
     share_user_email: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     if not isinstance(share_user_email, Unset):
         headers["Share-User-Email"] = share_user_email
 
+    params: dict[str, Any] = {}
+
+    params["ignore_reindexing"] = ignore_reindexing
+
+    params["should_reindex_assets"] = should_reindex_assets
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/assets/{asset_id}/segments/".format(
             asset_id=quote(str(asset_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -53,6 +64,14 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = PostAssetsByAssetIdSegmentsResponseDefault.from_dict(
         response.json()
     )
@@ -76,6 +95,8 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SegmentSchema,
+    ignore_reindexing: bool | Unset = UNSET,
+    should_reindex_assets: bool | Unset = UNSET,
     share_user_email: str | Unset = UNSET,
 ) -> Response[Any | PostAssetsByAssetIdSegmentsResponseDefault | SegmentSchema]:
     """Create a new segment
@@ -85,21 +106,24 @@ def sync_detailed(
     status `ACTIVE`.<br/>An `AWAITED` comment is not posted yet: nobody is notified about it, and
     segment<br/>listings leave it out unless they filter on `status`, until it is updated to
     `ACTIVE`.<br/><br/>On a subclip, time-based metadata segments (TAG, GENERIC, TRANSCRIPTION,
-    SHOT,<br/>SEMANTIC_TRANSCRIPTION) are created on the subclip's original asset, under the<br/>version
-    the subclip was cut from. A `version_id`, if given, must be that version or<br/>one of the subclip's
-    own; any other is rejected with 400.<br/>Comments are segments with `segment_type` set to
-    `COMMENT`.<br/>A comment can be created directly with status `AWAITED`. When `status` is
-    not<br/>specified the segment is created with status `ACTIVE`.<br/>An `AWAITED` comment is not
-    posted yet: nobody is notified about it, and segment<br/>listings leave it out unless they filter on
-    `status`, until it is updated to `ACTIVE`.<br/><br/>On a subclip, time-based metadata segments (TAG,
-    GENERIC, TRANSCRIPTION, SHOT,<br/>SEMANTIC_TRANSCRIPTION) are created on the subclip's original
-    asset, under the<br/>version the subclip was cut from. A `version_id`, if given, must be that
-    version or<br/>one of the subclip's own; any other is rejected with 400.
+    SHOT,<br/>SEMANTIC_TRANSCRIPTION, SEMANTIC_VISUAL) are created on the subclip's original
+    asset,<br/>under the version the subclip was cut from. A `version_id`, if given, must be
+    that<br/>version or one of the subclip's own; any other is rejected with 400.<br/>Comments are
+    segments with `segment_type` set to `COMMENT`.<br/>A comment can be created directly with status
+    `AWAITED`. When `status` is not<br/>specified the segment is created with status `ACTIVE`.<br/>An
+    `AWAITED` comment is not posted yet: nobody is notified about it, and segment<br/>listings leave it
+    out unless they filter on `status`, until it is updated to `ACTIVE`.<br/><br/>On a subclip, time-
+    based metadata segments (TAG, GENERIC, TRANSCRIPTION, SHOT,<br/>SEMANTIC_TRANSCRIPTION,
+    SEMANTIC_VISUAL) are created on the subclip's original asset,<br/>under the version the subclip was
+    cut from. A `version_id`, if given, must be that<br/>version or one of the subclip's own; any other
+    is rejected with 400.
     Required roles:
      - can_create_segments
 
     Args:
         asset_id (str):
+        ignore_reindexing (bool | Unset):
+        should_reindex_assets (bool | Unset):
         share_user_email (str | Unset):
         body (SegmentSchema):
 
@@ -114,6 +138,8 @@ def sync_detailed(
     kwargs = _get_kwargs(
         asset_id=asset_id,
         body=body,
+        ignore_reindexing=ignore_reindexing,
+        should_reindex_assets=should_reindex_assets,
         share_user_email=share_user_email,
     )
 
@@ -129,6 +155,8 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: SegmentSchema,
+    ignore_reindexing: bool | Unset = UNSET,
+    should_reindex_assets: bool | Unset = UNSET,
     share_user_email: str | Unset = UNSET,
 ) -> Any | PostAssetsByAssetIdSegmentsResponseDefault | SegmentSchema | None:
     """Create a new segment
@@ -138,21 +166,24 @@ def sync(
     status `ACTIVE`.<br/>An `AWAITED` comment is not posted yet: nobody is notified about it, and
     segment<br/>listings leave it out unless they filter on `status`, until it is updated to
     `ACTIVE`.<br/><br/>On a subclip, time-based metadata segments (TAG, GENERIC, TRANSCRIPTION,
-    SHOT,<br/>SEMANTIC_TRANSCRIPTION) are created on the subclip's original asset, under the<br/>version
-    the subclip was cut from. A `version_id`, if given, must be that version or<br/>one of the subclip's
-    own; any other is rejected with 400.<br/>Comments are segments with `segment_type` set to
-    `COMMENT`.<br/>A comment can be created directly with status `AWAITED`. When `status` is
-    not<br/>specified the segment is created with status `ACTIVE`.<br/>An `AWAITED` comment is not
-    posted yet: nobody is notified about it, and segment<br/>listings leave it out unless they filter on
-    `status`, until it is updated to `ACTIVE`.<br/><br/>On a subclip, time-based metadata segments (TAG,
-    GENERIC, TRANSCRIPTION, SHOT,<br/>SEMANTIC_TRANSCRIPTION) are created on the subclip's original
-    asset, under the<br/>version the subclip was cut from. A `version_id`, if given, must be that
-    version or<br/>one of the subclip's own; any other is rejected with 400.
+    SHOT,<br/>SEMANTIC_TRANSCRIPTION, SEMANTIC_VISUAL) are created on the subclip's original
+    asset,<br/>under the version the subclip was cut from. A `version_id`, if given, must be
+    that<br/>version or one of the subclip's own; any other is rejected with 400.<br/>Comments are
+    segments with `segment_type` set to `COMMENT`.<br/>A comment can be created directly with status
+    `AWAITED`. When `status` is not<br/>specified the segment is created with status `ACTIVE`.<br/>An
+    `AWAITED` comment is not posted yet: nobody is notified about it, and segment<br/>listings leave it
+    out unless they filter on `status`, until it is updated to `ACTIVE`.<br/><br/>On a subclip, time-
+    based metadata segments (TAG, GENERIC, TRANSCRIPTION, SHOT,<br/>SEMANTIC_TRANSCRIPTION,
+    SEMANTIC_VISUAL) are created on the subclip's original asset,<br/>under the version the subclip was
+    cut from. A `version_id`, if given, must be that<br/>version or one of the subclip's own; any other
+    is rejected with 400.
     Required roles:
      - can_create_segments
 
     Args:
         asset_id (str):
+        ignore_reindexing (bool | Unset):
+        should_reindex_assets (bool | Unset):
         share_user_email (str | Unset):
         body (SegmentSchema):
 
@@ -168,6 +199,8 @@ def sync(
         asset_id=asset_id,
         client=client,
         body=body,
+        ignore_reindexing=ignore_reindexing,
+        should_reindex_assets=should_reindex_assets,
         share_user_email=share_user_email,
     ).parsed
 
@@ -177,6 +210,8 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SegmentSchema,
+    ignore_reindexing: bool | Unset = UNSET,
+    should_reindex_assets: bool | Unset = UNSET,
     share_user_email: str | Unset = UNSET,
 ) -> Response[Any | PostAssetsByAssetIdSegmentsResponseDefault | SegmentSchema]:
     """Create a new segment
@@ -186,21 +221,24 @@ async def asyncio_detailed(
     status `ACTIVE`.<br/>An `AWAITED` comment is not posted yet: nobody is notified about it, and
     segment<br/>listings leave it out unless they filter on `status`, until it is updated to
     `ACTIVE`.<br/><br/>On a subclip, time-based metadata segments (TAG, GENERIC, TRANSCRIPTION,
-    SHOT,<br/>SEMANTIC_TRANSCRIPTION) are created on the subclip's original asset, under the<br/>version
-    the subclip was cut from. A `version_id`, if given, must be that version or<br/>one of the subclip's
-    own; any other is rejected with 400.<br/>Comments are segments with `segment_type` set to
-    `COMMENT`.<br/>A comment can be created directly with status `AWAITED`. When `status` is
-    not<br/>specified the segment is created with status `ACTIVE`.<br/>An `AWAITED` comment is not
-    posted yet: nobody is notified about it, and segment<br/>listings leave it out unless they filter on
-    `status`, until it is updated to `ACTIVE`.<br/><br/>On a subclip, time-based metadata segments (TAG,
-    GENERIC, TRANSCRIPTION, SHOT,<br/>SEMANTIC_TRANSCRIPTION) are created on the subclip's original
-    asset, under the<br/>version the subclip was cut from. A `version_id`, if given, must be that
-    version or<br/>one of the subclip's own; any other is rejected with 400.
+    SHOT,<br/>SEMANTIC_TRANSCRIPTION, SEMANTIC_VISUAL) are created on the subclip's original
+    asset,<br/>under the version the subclip was cut from. A `version_id`, if given, must be
+    that<br/>version or one of the subclip's own; any other is rejected with 400.<br/>Comments are
+    segments with `segment_type` set to `COMMENT`.<br/>A comment can be created directly with status
+    `AWAITED`. When `status` is not<br/>specified the segment is created with status `ACTIVE`.<br/>An
+    `AWAITED` comment is not posted yet: nobody is notified about it, and segment<br/>listings leave it
+    out unless they filter on `status`, until it is updated to `ACTIVE`.<br/><br/>On a subclip, time-
+    based metadata segments (TAG, GENERIC, TRANSCRIPTION, SHOT,<br/>SEMANTIC_TRANSCRIPTION,
+    SEMANTIC_VISUAL) are created on the subclip's original asset,<br/>under the version the subclip was
+    cut from. A `version_id`, if given, must be that<br/>version or one of the subclip's own; any other
+    is rejected with 400.
     Required roles:
      - can_create_segments
 
     Args:
         asset_id (str):
+        ignore_reindexing (bool | Unset):
+        should_reindex_assets (bool | Unset):
         share_user_email (str | Unset):
         body (SegmentSchema):
 
@@ -215,6 +253,8 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         asset_id=asset_id,
         body=body,
+        ignore_reindexing=ignore_reindexing,
+        should_reindex_assets=should_reindex_assets,
         share_user_email=share_user_email,
     )
 
@@ -228,6 +268,8 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: SegmentSchema,
+    ignore_reindexing: bool | Unset = UNSET,
+    should_reindex_assets: bool | Unset = UNSET,
     share_user_email: str | Unset = UNSET,
 ) -> Any | PostAssetsByAssetIdSegmentsResponseDefault | SegmentSchema | None:
     """Create a new segment
@@ -237,21 +279,24 @@ async def asyncio(
     status `ACTIVE`.<br/>An `AWAITED` comment is not posted yet: nobody is notified about it, and
     segment<br/>listings leave it out unless they filter on `status`, until it is updated to
     `ACTIVE`.<br/><br/>On a subclip, time-based metadata segments (TAG, GENERIC, TRANSCRIPTION,
-    SHOT,<br/>SEMANTIC_TRANSCRIPTION) are created on the subclip's original asset, under the<br/>version
-    the subclip was cut from. A `version_id`, if given, must be that version or<br/>one of the subclip's
-    own; any other is rejected with 400.<br/>Comments are segments with `segment_type` set to
-    `COMMENT`.<br/>A comment can be created directly with status `AWAITED`. When `status` is
-    not<br/>specified the segment is created with status `ACTIVE`.<br/>An `AWAITED` comment is not
-    posted yet: nobody is notified about it, and segment<br/>listings leave it out unless they filter on
-    `status`, until it is updated to `ACTIVE`.<br/><br/>On a subclip, time-based metadata segments (TAG,
-    GENERIC, TRANSCRIPTION, SHOT,<br/>SEMANTIC_TRANSCRIPTION) are created on the subclip's original
-    asset, under the<br/>version the subclip was cut from. A `version_id`, if given, must be that
-    version or<br/>one of the subclip's own; any other is rejected with 400.
+    SHOT,<br/>SEMANTIC_TRANSCRIPTION, SEMANTIC_VISUAL) are created on the subclip's original
+    asset,<br/>under the version the subclip was cut from. A `version_id`, if given, must be
+    that<br/>version or one of the subclip's own; any other is rejected with 400.<br/>Comments are
+    segments with `segment_type` set to `COMMENT`.<br/>A comment can be created directly with status
+    `AWAITED`. When `status` is not<br/>specified the segment is created with status `ACTIVE`.<br/>An
+    `AWAITED` comment is not posted yet: nobody is notified about it, and segment<br/>listings leave it
+    out unless they filter on `status`, until it is updated to `ACTIVE`.<br/><br/>On a subclip, time-
+    based metadata segments (TAG, GENERIC, TRANSCRIPTION, SHOT,<br/>SEMANTIC_TRANSCRIPTION,
+    SEMANTIC_VISUAL) are created on the subclip's original asset,<br/>under the version the subclip was
+    cut from. A `version_id`, if given, must be that<br/>version or one of the subclip's own; any other
+    is rejected with 400.
     Required roles:
      - can_create_segments
 
     Args:
         asset_id (str):
+        ignore_reindexing (bool | Unset):
+        should_reindex_assets (bool | Unset):
         share_user_email (str | Unset):
         body (SegmentSchema):
 
@@ -268,6 +313,8 @@ async def asyncio(
             asset_id=asset_id,
             client=client,
             body=body,
+            ignore_reindexing=ignore_reindexing,
+            should_reindex_assets=should_reindex_assets,
             share_user_email=share_user_email,
         )
     ).parsed

@@ -6,8 +6,8 @@ from typing import Any, TypeVar, cast
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.analyze_action_parameters_force_type import (
-    AnalyzeActionParametersForceType,
+from ..models.analyze_action_parameters_force_type_type_1 import (
+    AnalyzeActionParametersForceTypeType1,
 )
 from ..types import UNSET, Unset
 
@@ -19,11 +19,11 @@ class AnalyzeActionParameters:
     """
     Attributes:
         force (bool | None | Unset):  Default: False.
-        force_type (AnalyzeActionParametersForceType | None | Unset):
+        force_type (AnalyzeActionParametersForceTypeType1 | None | Unset):
     """
 
     force: bool | None | Unset = False
-    force_type: AnalyzeActionParametersForceType | None | Unset = UNSET
+    force_type: AnalyzeActionParametersForceTypeType1 | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -36,7 +36,7 @@ class AnalyzeActionParameters:
         force_type: None | str | Unset
         if isinstance(self.force_type, Unset):
             force_type = UNSET
-        elif isinstance(self.force_type, AnalyzeActionParametersForceType):
+        elif isinstance(self.force_type, AnalyzeActionParametersForceTypeType1):
             force_type = self.force_type.value
         else:
             force_type = self.force_type
@@ -66,7 +66,7 @@ class AnalyzeActionParameters:
 
         def _parse_force_type(
             data: object,
-        ) -> AnalyzeActionParametersForceType | None | Unset:
+        ) -> AnalyzeActionParametersForceTypeType1 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -74,12 +74,14 @@ class AnalyzeActionParameters:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                force_type_type_1 = AnalyzeActionParametersForceType(data)
+                componentsschemas_analyze_action_parameters_force_type_type_1 = (
+                    AnalyzeActionParametersForceTypeType1(data)
+                )
 
-                return force_type_type_1
+                return componentsschemas_analyze_action_parameters_force_type_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(AnalyzeActionParametersForceType | None | Unset, data)
+            return cast(AnalyzeActionParametersForceTypeType1 | None | Unset, data)
 
         force_type = _parse_force_type(d.pop("force_type", UNSET))
 

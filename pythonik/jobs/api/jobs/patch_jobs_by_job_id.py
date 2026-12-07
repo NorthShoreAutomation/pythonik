@@ -16,7 +16,7 @@ def _get_kwargs(
     job_id: str,
     *,
     body: JobSchema,
-    merge_metadata: str | Unset = UNSET,
+    merge_metadata: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -58,6 +58,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = PatchJobsByJobIdResponseDefault.from_dict(response.json())
 
     return response_default
@@ -79,7 +83,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: JobSchema,
-    merge_metadata: str | Unset = UNSET,
+    merge_metadata: bool | Unset = UNSET,
 ) -> Response[Any | JobSchema | PatchJobsByJobIdResponseDefault]:
     """Update job
 
@@ -89,7 +93,7 @@ def sync_detailed(
 
     Args:
         job_id (str):
-        merge_metadata (str | Unset):
+        merge_metadata (bool | Unset):
         body (JobSchema):
 
     Raises:
@@ -118,7 +122,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: JobSchema,
-    merge_metadata: str | Unset = UNSET,
+    merge_metadata: bool | Unset = UNSET,
 ) -> Any | JobSchema | PatchJobsByJobIdResponseDefault | None:
     """Update job
 
@@ -128,7 +132,7 @@ def sync(
 
     Args:
         job_id (str):
-        merge_metadata (str | Unset):
+        merge_metadata (bool | Unset):
         body (JobSchema):
 
     Raises:
@@ -152,7 +156,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: JobSchema,
-    merge_metadata: str | Unset = UNSET,
+    merge_metadata: bool | Unset = UNSET,
 ) -> Response[Any | JobSchema | PatchJobsByJobIdResponseDefault]:
     """Update job
 
@@ -162,7 +166,7 @@ async def asyncio_detailed(
 
     Args:
         job_id (str):
-        merge_metadata (str | Unset):
+        merge_metadata (bool | Unset):
         body (JobSchema):
 
     Raises:
@@ -189,7 +193,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: JobSchema,
-    merge_metadata: str | Unset = UNSET,
+    merge_metadata: bool | Unset = UNSET,
 ) -> Any | JobSchema | PatchJobsByJobIdResponseDefault | None:
     """Update job
 
@@ -199,7 +203,7 @@ async def asyncio(
 
     Args:
         job_id (str):
-        merge_metadata (str | Unset):
+        merge_metadata (bool | Unset):
         body (JobSchema):
 
     Raises:

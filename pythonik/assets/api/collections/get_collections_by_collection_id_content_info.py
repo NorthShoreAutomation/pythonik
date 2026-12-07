@@ -19,7 +19,7 @@ def _get_kwargs(
     include_subcollections: bool | Unset = UNSET,
     format_name: str | Unset = UNSET,
     by_storage_id: bool | Unset = UNSET,
-    types: bool | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -101,7 +101,7 @@ def sync_detailed(
     include_subcollections: bool | Unset = UNSET,
     format_name: str | Unset = UNSET,
     by_storage_id: bool | Unset = UNSET,
-    types: bool | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> Response[
     Any
     | CollectionContentInfoSchema
@@ -123,7 +123,7 @@ def sync_detailed(
         include_subcollections (bool | Unset):
         format_name (str | Unset):
         by_storage_id (bool | Unset):
-        types (bool | Unset):
+        types (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -157,7 +157,7 @@ def sync(
     include_subcollections: bool | Unset = UNSET,
     format_name: str | Unset = UNSET,
     by_storage_id: bool | Unset = UNSET,
-    types: bool | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> (
     Any
     | CollectionContentInfoSchema
@@ -180,7 +180,7 @@ def sync(
         include_subcollections (bool | Unset):
         format_name (str | Unset):
         by_storage_id (bool | Unset):
-        types (bool | Unset):
+        types (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -209,7 +209,7 @@ async def asyncio_detailed(
     include_subcollections: bool | Unset = UNSET,
     format_name: str | Unset = UNSET,
     by_storage_id: bool | Unset = UNSET,
-    types: bool | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> Response[
     Any
     | CollectionContentInfoSchema
@@ -231,7 +231,7 @@ async def asyncio_detailed(
         include_subcollections (bool | Unset):
         format_name (str | Unset):
         by_storage_id (bool | Unset):
-        types (bool | Unset):
+        types (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -263,7 +263,7 @@ async def asyncio(
     include_subcollections: bool | Unset = UNSET,
     format_name: str | Unset = UNSET,
     by_storage_id: bool | Unset = UNSET,
-    types: bool | Unset = UNSET,
+    types: str | Unset = UNSET,
 ) -> (
     Any
     | CollectionContentInfoSchema
@@ -286,7 +286,7 @@ async def asyncio(
         include_subcollections (bool | Unset):
         format_name (str | Unset):
         by_storage_id (bool | Unset):
-        types (bool | Unset):
+        types (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

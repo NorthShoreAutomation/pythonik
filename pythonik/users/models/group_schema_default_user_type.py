@@ -2,7 +2,6 @@ from enum import Enum
 
 
 class GroupSchemaDefaultUserType(str, Enum):
-    BROWSE_API_ONLY = "BROWSE_API_ONLY"
     BROWSE_ONLY = "BROWSE_ONLY"
     POWER = "POWER"
     STANDARD = "STANDARD"

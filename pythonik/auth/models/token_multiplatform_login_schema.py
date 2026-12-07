@@ -37,6 +37,7 @@ class TokenMultiplatformLoginSchema:
         is_saml_authenticated (bool | None | Unset):
         is_super_admin (bool | None | Unset):
         is_super_admin_light (bool | None | Unset):
+        refresh_token (None | str | Unset): Only returned when the login is requested with grant_type=refresh_token
         system_domain_id (None | Unset | UUID):
         system_domain_is_plg (bool | None | Unset):
         system_domain_status (None | TokenMultiplatformLoginSchemaSystemDomainStatus | Unset):
@@ -60,6 +61,7 @@ class TokenMultiplatformLoginSchema:
     is_saml_authenticated: bool | None | Unset = UNSET
     is_super_admin: bool | None | Unset = UNSET
     is_super_admin_light: bool | None | Unset = UNSET
+    refresh_token: None | str | Unset = UNSET
     system_domain_id: None | Unset | UUID = UNSET
     system_domain_is_plg: bool | None | Unset = UNSET
     system_domain_status: (
@@ -157,6 +159,12 @@ class TokenMultiplatformLoginSchema:
         else:
             is_super_admin_light = self.is_super_admin_light
 
+        refresh_token: None | str | Unset
+        if isinstance(self.refresh_token, Unset):
+            refresh_token = UNSET
+        else:
+            refresh_token = self.refresh_token
+
         system_domain_id: None | str | Unset
         if isinstance(self.system_domain_id, Unset):
             system_domain_id = UNSET
@@ -244,6 +252,8 @@ class TokenMultiplatformLoginSchema:
             field_dict["is_super_admin"] = is_super_admin
         if is_super_admin_light is not UNSET:
             field_dict["is_super_admin_light"] = is_super_admin_light
+        if refresh_token is not UNSET:
+            field_dict["refresh_token"] = refresh_token
         if system_domain_id is not UNSET:
             field_dict["system_domain_id"] = system_domain_id
         if system_domain_is_plg is not UNSET:
@@ -437,6 +447,15 @@ class TokenMultiplatformLoginSchema:
             d.pop("is_super_admin_light", UNSET)
         )
 
+        def _parse_refresh_token(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        refresh_token = _parse_refresh_token(d.pop("refresh_token", UNSET))
+
         def _parse_system_domain_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
@@ -572,6 +591,7 @@ class TokenMultiplatformLoginSchema:
             is_saml_authenticated=is_saml_authenticated,
             is_super_admin=is_super_admin,
             is_super_admin_light=is_super_admin_light,
+            refresh_token=refresh_token,
             system_domain_id=system_domain_id,
             system_domain_is_plg=system_domain_is_plg,
             system_domain_status=system_domain_status,

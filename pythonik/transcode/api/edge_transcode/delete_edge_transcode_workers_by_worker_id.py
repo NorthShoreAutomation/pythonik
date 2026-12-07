@@ -67,7 +67,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeleteEdgeTranscodeWorkersByWorkerIdResponseDefault]:
-    """Delete a edge transcode worker
+    """Delete an edge transcode worker
 
 
     Required roles:
@@ -101,7 +101,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteEdgeTranscodeWorkersByWorkerIdResponseDefault | None:
-    """Delete a edge transcode worker
+    """Delete an edge transcode worker
 
 
     Required roles:
@@ -130,7 +130,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeleteEdgeTranscodeWorkersByWorkerIdResponseDefault]:
-    """Delete a edge transcode worker
+    """Delete an edge transcode worker
 
 
     Required roles:
@@ -162,7 +162,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteEdgeTranscodeWorkersByWorkerIdResponseDefault | None:
-    """Delete a edge transcode worker
+    """Delete an edge transcode worker
 
 
     Required roles:

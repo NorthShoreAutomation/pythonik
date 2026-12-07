@@ -22,6 +22,7 @@ class PersonInstancesQueryParamsSchema:
         scroll (bool | None | Unset):
         scroll_id (None | Unset | UUID):
         sort (None | str | Unset): A comma separated list of fieldnames with order (asc/desc)
+        status (None | str | Unset):
         use_instance_as_main_face (bool | None | Unset):  Default: True.
     """
 
@@ -31,6 +32,7 @@ class PersonInstancesQueryParamsSchema:
     scroll: bool | None | Unset = UNSET
     scroll_id: None | Unset | UUID = UNSET
     sort: None | str | Unset = UNSET
+    status: None | str | Unset = UNSET
     use_instance_as_main_face: bool | None | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -73,6 +75,12 @@ class PersonInstancesQueryParamsSchema:
         else:
             sort = self.sort
 
+        status: None | str | Unset
+        if isinstance(self.status, Unset):
+            status = UNSET
+        else:
+            status = self.status
+
         use_instance_as_main_face: bool | None | Unset
         if isinstance(self.use_instance_as_main_face, Unset):
             use_instance_as_main_face = UNSET
@@ -94,6 +102,8 @@ class PersonInstancesQueryParamsSchema:
             field_dict["scroll_id"] = scroll_id
         if sort is not UNSET:
             field_dict["sort"] = sort
+        if status is not UNSET:
+            field_dict["status"] = status
         if use_instance_as_main_face is not UNSET:
             field_dict["use_instance_as_main_face"] = use_instance_as_main_face
 
@@ -167,6 +177,15 @@ class PersonInstancesQueryParamsSchema:
 
         sort = _parse_sort(d.pop("sort", UNSET))
 
+        def _parse_status(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status = _parse_status(d.pop("status", UNSET))
+
         def _parse_use_instance_as_main_face(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -185,6 +204,7 @@ class PersonInstancesQueryParamsSchema:
             scroll=scroll,
             scroll_id=scroll_id,
             sort=sort,
+            status=status,
             use_instance_as_main_face=use_instance_as_main_face,
         )
 

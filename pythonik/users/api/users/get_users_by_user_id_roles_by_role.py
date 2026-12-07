@@ -38,9 +38,9 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
-    if response.status_code == 404:
-        response_404 = cast(Any, None)
-        return response_404
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     response_default = GetUsersByUserIdRolesByRoleResponseDefault.from_dict(
         response.json()
@@ -66,7 +66,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | GetUsersByUserIdRolesByRoleResponseDefault]:
-    """Returns user roles by user_id
+    """Check if a user has a particular role
 
 
     Required roles:
@@ -102,7 +102,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | GetUsersByUserIdRolesByRoleResponseDefault | None:
-    """Returns user roles by user_id
+    """Check if a user has a particular role
 
 
     Required roles:
@@ -133,7 +133,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | GetUsersByUserIdRolesByRoleResponseDefault]:
-    """Returns user roles by user_id
+    """Check if a user has a particular role
 
 
     Required roles:
@@ -167,7 +167,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | GetUsersByUserIdRolesByRoleResponseDefault | None:
-    """Returns user roles by user_id
+    """Check if a user has a particular role
 
 
     Required roles:

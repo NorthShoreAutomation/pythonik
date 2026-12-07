@@ -15,6 +15,7 @@ def _get_kwargs(
     to_date: str | Unset = UNSET,
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    system_domain_id: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -26,6 +27,8 @@ def _get_kwargs(
     params["per_page"] = per_page
 
     params["last_id"] = last_id
+
+    params["system_domain_id"] = system_domain_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -81,6 +84,7 @@ def sync_detailed(
     to_date: str | Unset = UNSET,
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    system_domain_id: str | Unset = UNSET,
 ) -> Response[Any | BillingsSchema | GetBillingResponseDefault]:
     """Returns billing info
 
@@ -93,6 +97,7 @@ def sync_detailed(
         to_date (str | Unset):
         per_page (int | Unset):
         last_id (str | Unset):
+        system_domain_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -107,6 +112,7 @@ def sync_detailed(
         to_date=to_date,
         per_page=per_page,
         last_id=last_id,
+        system_domain_id=system_domain_id,
     )
 
     response = client.get_httpx_client().request(
@@ -123,6 +129,7 @@ def sync(
     to_date: str | Unset = UNSET,
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    system_domain_id: str | Unset = UNSET,
 ) -> Any | BillingsSchema | GetBillingResponseDefault | None:
     """Returns billing info
 
@@ -135,6 +142,7 @@ def sync(
         to_date (str | Unset):
         per_page (int | Unset):
         last_id (str | Unset):
+        system_domain_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -150,6 +158,7 @@ def sync(
         to_date=to_date,
         per_page=per_page,
         last_id=last_id,
+        system_domain_id=system_domain_id,
     ).parsed
 
 
@@ -160,6 +169,7 @@ async def asyncio_detailed(
     to_date: str | Unset = UNSET,
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    system_domain_id: str | Unset = UNSET,
 ) -> Response[Any | BillingsSchema | GetBillingResponseDefault]:
     """Returns billing info
 
@@ -172,6 +182,7 @@ async def asyncio_detailed(
         to_date (str | Unset):
         per_page (int | Unset):
         last_id (str | Unset):
+        system_domain_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -186,6 +197,7 @@ async def asyncio_detailed(
         to_date=to_date,
         per_page=per_page,
         last_id=last_id,
+        system_domain_id=system_domain_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -200,6 +212,7 @@ async def asyncio(
     to_date: str | Unset = UNSET,
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    system_domain_id: str | Unset = UNSET,
 ) -> Any | BillingsSchema | GetBillingResponseDefault | None:
     """Returns billing info
 
@@ -212,6 +225,7 @@ async def asyncio(
         to_date (str | Unset):
         per_page (int | Unset):
         last_id (str | Unset):
+        system_domain_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -228,5 +242,6 @@ async def asyncio(
             to_date=to_date,
             per_page=per_page,
             last_id=last_id,
+            system_domain_id=system_domain_id,
         )
     ).parsed

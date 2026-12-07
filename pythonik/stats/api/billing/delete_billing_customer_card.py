@@ -65,7 +65,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeleteBillingCustomerCardResponseDefault]:
-    """Creates billing customer card
+    """Deletes billing customer card
 
 
     Required roles:
@@ -92,7 +92,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteBillingCustomerCardResponseDefault | None:
-    """Creates billing customer card
+    """Deletes billing customer card
 
 
     Required roles:
@@ -115,7 +115,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeleteBillingCustomerCardResponseDefault]:
-    """Creates billing customer card
+    """Deletes billing customer card
 
 
     Required roles:
@@ -140,7 +140,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteBillingCustomerCardResponseDefault | None:
-    """Creates billing customer card
+    """Deletes billing customer card
 
 
     Required roles:

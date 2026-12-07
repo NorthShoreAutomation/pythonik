@@ -8,6 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...models.get_auth_token_by_token_id_response_default import (
     GetAuthTokenByTokenIdResponseDefault,
 )
+from ...models.token_output_schema import TokenOutputSchema
 from ...types import Response
 
 
@@ -27,9 +28,10 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | GetAuthTokenByTokenIdResponseDefault:
+) -> Any | GetAuthTokenByTokenIdResponseDefault | TokenOutputSchema:
     if response.status_code == 200:
-        response_200 = cast(Any, None)
+        response_200 = TokenOutputSchema.from_dict(response.json())
+
         return response_200
 
     if response.status_code == 400:
@@ -40,6 +42,14 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = GetAuthTokenByTokenIdResponseDefault.from_dict(response.json())
 
     return response_default
@@ -47,7 +57,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | GetAuthTokenByTokenIdResponseDefault]:
+) -> Response[Any | GetAuthTokenByTokenIdResponseDefault | TokenOutputSchema]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -60,7 +70,7 @@ def sync_detailed(
     token_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Any | GetAuthTokenByTokenIdResponseDefault]:
+) -> Response[Any | GetAuthTokenByTokenIdResponseDefault | TokenOutputSchema]:
     """Get token by ID
 
     Args:
@@ -71,7 +81,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | GetAuthTokenByTokenIdResponseDefault]
+        Response[Any | GetAuthTokenByTokenIdResponseDefault | TokenOutputSchema]
     """
 
     kwargs = _get_kwargs(
@@ -89,7 +99,7 @@ def sync(
     token_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Any | GetAuthTokenByTokenIdResponseDefault | None:
+) -> Any | GetAuthTokenByTokenIdResponseDefault | TokenOutputSchema | None:
     """Get token by ID
 
     Args:
@@ -100,7 +110,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | GetAuthTokenByTokenIdResponseDefault
+        Any | GetAuthTokenByTokenIdResponseDefault | TokenOutputSchema
     """
 
     return sync_detailed(
@@ -113,7 +123,7 @@ async def asyncio_detailed(
     token_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Any | GetAuthTokenByTokenIdResponseDefault]:
+) -> Response[Any | GetAuthTokenByTokenIdResponseDefault | TokenOutputSchema]:
     """Get token by ID
 
     Args:
@@ -124,7 +134,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | GetAuthTokenByTokenIdResponseDefault]
+        Response[Any | GetAuthTokenByTokenIdResponseDefault | TokenOutputSchema]
     """
 
     kwargs = _get_kwargs(
@@ -140,7 +150,7 @@ async def asyncio(
     token_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Any | GetAuthTokenByTokenIdResponseDefault | None:
+) -> Any | GetAuthTokenByTokenIdResponseDefault | TokenOutputSchema | None:
     """Get token by ID
 
     Args:
@@ -151,7 +161,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | GetAuthTokenByTokenIdResponseDefault
+        Any | GetAuthTokenByTokenIdResponseDefault | TokenOutputSchema
     """
 
     return (

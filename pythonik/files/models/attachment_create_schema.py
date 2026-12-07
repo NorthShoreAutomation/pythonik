@@ -27,6 +27,7 @@ T = TypeVar("T", bound="AttachmentCreateSchema")
 class AttachmentCreateSchema:
     """
     Attributes:
+        size (int):
         asset_id (None | Unset | UUID):
         content_type (None | str | Unset):
         date_created (datetime.datetime | None | Unset):
@@ -36,7 +37,6 @@ class AttachmentCreateSchema:
         id (None | Unset | UUID):
         name (None | str | Unset):
         segment_id (None | Unset | UUID):
-        size (int | None | Unset):
         status (AttachmentCreateSchemaStatus | None | Unset):
         storage_id (None | Unset | UUID):
         storage_method (None | str | Unset):
@@ -47,6 +47,7 @@ class AttachmentCreateSchema:
         url (None | str | Unset):
     """
 
+    size: int
     asset_id: None | Unset | UUID = UNSET
     content_type: None | str | Unset = UNSET
     date_created: datetime.datetime | None | Unset = UNSET
@@ -56,7 +57,6 @@ class AttachmentCreateSchema:
     id: None | Unset | UUID = UNSET
     name: None | str | Unset = UNSET
     segment_id: None | Unset | UUID = UNSET
-    size: int | None | Unset = UNSET
     status: AttachmentCreateSchemaStatus | None | Unset = UNSET
     storage_id: None | Unset | UUID = UNSET
     storage_method: None | str | Unset = UNSET
@@ -76,6 +76,8 @@ class AttachmentCreateSchema:
         from ..models.attachment_create_schema_upload_headers_type_0 import (
             AttachmentCreateSchemaUploadHeadersType0,
         )
+
+        size = self.size
 
         asset_id: None | str | Unset
         if isinstance(self.asset_id, Unset):
@@ -141,12 +143,6 @@ class AttachmentCreateSchema:
         else:
             segment_id = self.segment_id
 
-        size: int | None | Unset
-        if isinstance(self.size, Unset):
-            size = UNSET
-        else:
-            size = self.size
-
         status: None | str | Unset
         if isinstance(self.status, Unset):
             status = UNSET
@@ -207,7 +203,11 @@ class AttachmentCreateSchema:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
+        field_dict.update(
+            {
+                "size": size,
+            }
+        )
         if asset_id is not UNSET:
             field_dict["asset_id"] = asset_id
         if content_type is not UNSET:
@@ -226,8 +226,6 @@ class AttachmentCreateSchema:
             field_dict["name"] = name
         if segment_id is not UNSET:
             field_dict["segment_id"] = segment_id
-        if size is not UNSET:
-            field_dict["size"] = size
         if status is not UNSET:
             field_dict["status"] = status
         if storage_id is not UNSET:
@@ -257,6 +255,7 @@ class AttachmentCreateSchema:
         )
 
         d = dict(src_dict)
+        size = d.pop("size")
 
         def _parse_asset_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -379,15 +378,6 @@ class AttachmentCreateSchema:
 
         segment_id = _parse_segment_id(d.pop("segment_id", UNSET))
 
-        def _parse_size(data: object) -> int | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(int | None | Unset, data)
-
-        size = _parse_size(d.pop("size", UNSET))
-
         def _parse_status(data: object) -> AttachmentCreateSchemaStatus | None | Unset:
             if data is None:
                 return data
@@ -505,6 +495,7 @@ class AttachmentCreateSchema:
         url = _parse_url(d.pop("url", UNSET))
 
         attachment_create_schema = cls(
+            size=size,
             asset_id=asset_id,
             content_type=content_type,
             date_created=date_created,
@@ -514,7 +505,6 @@ class AttachmentCreateSchema:
             id=id,
             name=name,
             segment_id=segment_id,
-            size=size,
             status=status,
             storage_id=storage_id,
             storage_method=storage_method,

@@ -5,35 +5,37 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.post_transcoders_by_transcoder_id_logs_response_200 import (
-    PostTranscodersByTranscoderIdLogsResponse200,
+from ...models.post_transcoders_by_transcoder_id_logs_response_201 import (
+    PostTranscodersByTranscoderIdLogsResponse201,
 )
 from ...models.post_transcoders_by_transcoder_id_logs_response_default import (
     PostTranscodersByTranscoderIdLogsResponseDefault,
 )
-from ...types import UNSET, Response
+from ...models.upload_iconik_storage_gateway_logs_schema import (
+    UploadIconikStorageGatewayLogsSchema,
+)
+from ...types import Response
 
 
 def _get_kwargs(
     transcoder_id: str,
     *,
-    filename: str,
+    body: UploadIconikStorageGatewayLogsSchema,
 ) -> dict[str, Any]:
-
-    params: dict[str, Any] = {}
-
-    params["filename"] = filename
-
-    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+    headers: dict[str, Any] = {}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/transcoders/{transcoder_id}/logs/".format(
             transcoder_id=quote(str(transcoder_id), safe=""),
         ),
-        "params": params,
     }
 
+    _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -41,15 +43,15 @@ def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> (
     Any
-    | PostTranscodersByTranscoderIdLogsResponse200
+    | PostTranscodersByTranscoderIdLogsResponse201
     | PostTranscodersByTranscoderIdLogsResponseDefault
 ):
-    if response.status_code == 200:
-        response_200 = PostTranscodersByTranscoderIdLogsResponse200.from_dict(
+    if response.status_code == 201:
+        response_201 = PostTranscodersByTranscoderIdLogsResponse201.from_dict(
             response.json()
         )
 
-        return response_200
+        return response_201
 
     if response.status_code == 400:
         response_400 = cast(Any, None)
@@ -63,6 +65,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 503:
+        response_503 = cast(Any, None)
+        return response_503
+
     response_default = PostTranscodersByTranscoderIdLogsResponseDefault.from_dict(
         response.json()
     )
@@ -74,7 +80,7 @@ def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
     Any
-    | PostTranscodersByTranscoderIdLogsResponse200
+    | PostTranscodersByTranscoderIdLogsResponse201
     | PostTranscodersByTranscoderIdLogsResponseDefault
 ]:
     return Response(
@@ -89,10 +95,10 @@ def sync_detailed(
     transcoder_id: str,
     *,
     client: AuthenticatedClient | Client,
-    filename: str,
+    body: UploadIconikStorageGatewayLogsSchema,
 ) -> Response[
     Any
-    | PostTranscodersByTranscoderIdLogsResponse200
+    | PostTranscodersByTranscoderIdLogsResponse201
     | PostTranscodersByTranscoderIdLogsResponseDefault
 ]:
     """Upload transcoder logs
@@ -103,19 +109,19 @@ def sync_detailed(
 
     Args:
         transcoder_id (str):
-        filename (str):
+        body (UploadIconikStorageGatewayLogsSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostTranscodersByTranscoderIdLogsResponse200 | PostTranscodersByTranscoderIdLogsResponseDefault]
+        Response[Any | PostTranscodersByTranscoderIdLogsResponse201 | PostTranscodersByTranscoderIdLogsResponseDefault]
     """
 
     kwargs = _get_kwargs(
         transcoder_id=transcoder_id,
-        filename=filename,
+        body=body,
     )
 
     response = client.get_httpx_client().request(
@@ -129,10 +135,10 @@ def sync(
     transcoder_id: str,
     *,
     client: AuthenticatedClient | Client,
-    filename: str,
+    body: UploadIconikStorageGatewayLogsSchema,
 ) -> (
     Any
-    | PostTranscodersByTranscoderIdLogsResponse200
+    | PostTranscodersByTranscoderIdLogsResponse201
     | PostTranscodersByTranscoderIdLogsResponseDefault
     | None
 ):
@@ -144,20 +150,20 @@ def sync(
 
     Args:
         transcoder_id (str):
-        filename (str):
+        body (UploadIconikStorageGatewayLogsSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostTranscodersByTranscoderIdLogsResponse200 | PostTranscodersByTranscoderIdLogsResponseDefault
+        Any | PostTranscodersByTranscoderIdLogsResponse201 | PostTranscodersByTranscoderIdLogsResponseDefault
     """
 
     return sync_detailed(
         transcoder_id=transcoder_id,
         client=client,
-        filename=filename,
+        body=body,
     ).parsed
 
 
@@ -165,10 +171,10 @@ async def asyncio_detailed(
     transcoder_id: str,
     *,
     client: AuthenticatedClient | Client,
-    filename: str,
+    body: UploadIconikStorageGatewayLogsSchema,
 ) -> Response[
     Any
-    | PostTranscodersByTranscoderIdLogsResponse200
+    | PostTranscodersByTranscoderIdLogsResponse201
     | PostTranscodersByTranscoderIdLogsResponseDefault
 ]:
     """Upload transcoder logs
@@ -179,19 +185,19 @@ async def asyncio_detailed(
 
     Args:
         transcoder_id (str):
-        filename (str):
+        body (UploadIconikStorageGatewayLogsSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostTranscodersByTranscoderIdLogsResponse200 | PostTranscodersByTranscoderIdLogsResponseDefault]
+        Response[Any | PostTranscodersByTranscoderIdLogsResponse201 | PostTranscodersByTranscoderIdLogsResponseDefault]
     """
 
     kwargs = _get_kwargs(
         transcoder_id=transcoder_id,
-        filename=filename,
+        body=body,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -203,10 +209,10 @@ async def asyncio(
     transcoder_id: str,
     *,
     client: AuthenticatedClient | Client,
-    filename: str,
+    body: UploadIconikStorageGatewayLogsSchema,
 ) -> (
     Any
-    | PostTranscodersByTranscoderIdLogsResponse200
+    | PostTranscodersByTranscoderIdLogsResponse201
     | PostTranscodersByTranscoderIdLogsResponseDefault
     | None
 ):
@@ -218,20 +224,20 @@ async def asyncio(
 
     Args:
         transcoder_id (str):
-        filename (str):
+        body (UploadIconikStorageGatewayLogsSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostTranscodersByTranscoderIdLogsResponse200 | PostTranscodersByTranscoderIdLogsResponseDefault
+        Any | PostTranscodersByTranscoderIdLogsResponse201 | PostTranscodersByTranscoderIdLogsResponseDefault
     """
 
     return (
         await asyncio_detailed(
             transcoder_id=transcoder_id,
             client=client,
-            filename=filename,
+            body=body,
         )
     ).parsed

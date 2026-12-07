@@ -55,7 +55,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[ACLTemplatesSchema | Any | GetAclTemplatesResponseDefault]:
-    """Retreive all acl templates
+    """Retrieve all acl templates
 
 
     Required roles:
@@ -82,7 +82,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> ACLTemplatesSchema | Any | GetAclTemplatesResponseDefault | None:
-    """Retreive all acl templates
+    """Retrieve all acl templates
 
 
     Required roles:
@@ -105,7 +105,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[ACLTemplatesSchema | Any | GetAclTemplatesResponseDefault]:
-    """Retreive all acl templates
+    """Retrieve all acl templates
 
 
     Required roles:
@@ -130,7 +130,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> ACLTemplatesSchema | Any | GetAclTemplatesResponseDefault | None:
-    """Retreive all acl templates
+    """Retrieve all acl templates
 
 
     Required roles:

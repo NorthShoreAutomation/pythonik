@@ -22,6 +22,7 @@ if TYPE_CHECKING:
         SegmentElasticSchemaMetadataType0,
     )
     from ..models.semantic_transcription import SemanticTranscription
+    from ..models.semantic_visual import SemanticVisual
     from ..models.shot import Shot
     from ..models.transcription_type import TranscriptionType
     from ..models.user import User
@@ -58,6 +59,7 @@ class SegmentElasticSchema:
         segment_text (None | str | Unset):
         segment_track (None | str | Unset):
         semantic_transcription (None | SemanticTranscription | Unset):
+        semantic_visual (None | SemanticVisual | Unset):
         share_id (None | Unset | UUID): ID of a share if the segment is created from a share
         share_session_id (None | Unset | UUID):
         share_user_email (None | str | Unset):
@@ -101,6 +103,7 @@ class SegmentElasticSchema:
     segment_text: None | str | Unset = UNSET
     segment_track: None | str | Unset = UNSET
     semantic_transcription: None | SemanticTranscription | Unset = UNSET
+    semantic_visual: None | SemanticVisual | Unset = UNSET
     share_id: None | Unset | UUID = UNSET
     share_session_id: None | Unset | UUID = UNSET
     share_user_email: None | str | Unset = UNSET
@@ -126,6 +129,7 @@ class SegmentElasticSchema:
             SegmentElasticSchemaMetadataType0,
         )
         from ..models.semantic_transcription import SemanticTranscription
+        from ..models.semantic_visual import SemanticVisual
         from ..models.shot import Shot
         from ..models.transcription_type import TranscriptionType
         from ..models.user import User
@@ -308,6 +312,14 @@ class SegmentElasticSchema:
         else:
             semantic_transcription = self.semantic_transcription
 
+        semantic_visual: dict[str, Any] | None | Unset
+        if isinstance(self.semantic_visual, Unset):
+            semantic_visual = UNSET
+        elif isinstance(self.semantic_visual, SemanticVisual):
+            semantic_visual = self.semantic_visual.to_dict()
+        else:
+            semantic_visual = self.semantic_visual
+
         share_id: None | str | Unset
         if isinstance(self.share_id, Unset):
             share_id = UNSET
@@ -483,6 +495,8 @@ class SegmentElasticSchema:
             field_dict["segment_track"] = segment_track
         if semantic_transcription is not UNSET:
             field_dict["semantic_transcription"] = semantic_transcription
+        if semantic_visual is not UNSET:
+            field_dict["semantic_visual"] = semantic_visual
         if share_id is not UNSET:
             field_dict["share_id"] = share_id
         if share_session_id is not UNSET:
@@ -531,6 +545,7 @@ class SegmentElasticSchema:
             SegmentElasticSchemaMetadataType0,
         )
         from ..models.semantic_transcription import SemanticTranscription
+        from ..models.semantic_visual import SemanticVisual
         from ..models.shot import Shot
         from ..models.transcription_type import TranscriptionType
         from ..models.user import User
@@ -887,6 +902,23 @@ class SegmentElasticSchema:
             d.pop("semantic_transcription", UNSET)
         )
 
+        def _parse_semantic_visual(data: object) -> None | SemanticVisual | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                semantic_visual_type_1 = SemanticVisual.from_dict(data)
+
+                return semantic_visual_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | SemanticVisual | Unset, data)
+
+        semantic_visual = _parse_semantic_visual(d.pop("semantic_visual", UNSET))
+
         def _parse_share_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
@@ -1149,6 +1181,7 @@ class SegmentElasticSchema:
             segment_text=segment_text,
             segment_track=segment_track,
             semantic_transcription=semantic_transcription,
+            semantic_visual=semantic_visual,
             share_id=share_id,
             share_session_id=share_session_id,
             share_user_email=share_user_email,

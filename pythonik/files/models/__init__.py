@@ -63,11 +63,13 @@ from .archive_saved_search_request import ArchiveSavedSearchRequest
 from .archive_saved_search_request_schema import ArchiveSavedSearchRequestSchema
 from .asset_batch_export_item_schema import AssetBatchExportItemSchema
 from .asset_batch_export_schema import AssetBatchExportSchema
-from .asset_batch_export_schema_metadata_format import (
-    AssetBatchExportSchemaMetadataFormat,
+from .asset_batch_export_schema_metadata_format_type_1 import (
+    AssetBatchExportSchemaMetadataFormatType1,
 )
 from .asset_export_schema import AssetExportSchema
-from .asset_export_schema_metadata_format import AssetExportSchemaMetadataFormat
+from .asset_export_schema_metadata_format_type_1 import (
+    AssetExportSchemaMetadataFormatType1,
+)
 from .asset_link_proxy_schema import AssetLinkProxySchema
 from .asset_subclip_keyframes_schema import AssetSubclipKeyframesSchema
 from .asset_version_keyframes_schema import AssetVersionKeyframesSchema
@@ -94,7 +96,9 @@ from .attachments_schema import AttachmentsSchema
 from .azure_settings_schema import AzureSettingsSchema
 from .b2_settings_schema import B2SettingsSchema
 from .base_export_schema import BaseExportSchema
-from .base_export_schema_metadata_format import BaseExportSchemaMetadataFormat
+from .base_export_schema_metadata_format_type_1 import (
+    BaseExportSchemaMetadataFormatType1,
+)
 from .base_query_params_schema import BaseQueryParamsSchema
 from .bulk_action_schema import BulkActionSchema
 from .bulk_action_schema_object_type import BulkActionSchemaObjectType
@@ -112,8 +116,8 @@ from .bulk_export_saved_search_request_schema import BulkExportSavedSearchReques
 from .bulk_fileset_archive_schema import BulkFilesetArchiveSchema
 from .bulk_fileset_archive_schema_object_type import BulkFilesetArchiveSchemaObjectType
 from .bulk_fileset_export_schema import BulkFilesetExportSchema
-from .bulk_fileset_export_schema_metadata_format import (
-    BulkFilesetExportSchemaMetadataFormat,
+from .bulk_fileset_export_schema_metadata_format_type_1 import (
+    BulkFilesetExportSchemaMetadataFormatType1,
 )
 from .bulk_fileset_export_schema_object_type import BulkFilesetExportSchemaObjectType
 from .bulk_fileset_restore_schema import BulkFilesetRestoreSchema
@@ -150,8 +154,8 @@ from .collection_copy_keyframes_response_schema import (
     CollectionCopyKeyframesResponseSchema,
 )
 from .collection_export_schema import CollectionExportSchema
-from .collection_export_schema_metadata_format import (
-    CollectionExportSchemaMetadataFormat,
+from .collection_export_schema_metadata_format_type_1 import (
+    CollectionExportSchemaMetadataFormatType1,
 )
 from .collection_keyframe_create_schema import CollectionKeyframeCreateSchema
 from .collection_keyframe_create_schema_status import (
@@ -310,6 +314,9 @@ from .delete_queue_formats_query_params_schema import (
     DeleteQueueFormatsQueryParamsSchema,
 )
 from .delete_queue_schema import DeleteQueueSchema
+from .delete_search_criteria_storages_by_storage_id_files_response_default import (
+    DeleteSearchCriteriaStoragesByStorageIdFilesResponseDefault,
+)
 from .delete_storage_gateway_clusters_by_cluster_id_response_default import (
     DeleteStorageGatewayClustersByClusterIdResponseDefault,
 )
@@ -349,6 +356,8 @@ from .delete_storages_by_storage_id_transfers_to_by_transfer_id_response_default
 from .delete_transcoders_by_transcoder_id_response_default import (
     DeleteTranscodersByTranscoderIdResponseDefault,
 )
+from .dropbox_settings_schema import DropboxSettingsSchema
+from .dropbox_settings_schema_namespace import DropboxSettingsSchemaNamespace
 from .edit_proxy_response_schema import EditProxyResponseSchema
 from .edit_proxy_schema import EditProxySchema
 from .edit_proxy_settings_schema import EditProxySettingsSchema
@@ -375,11 +384,13 @@ from .f_fmpeg_settings_schema import FFmpegSettingsSchema
 from .f_fmpeg_settings_schema_scaling_method import FFmpegSettingsSchemaScalingMethod
 from .file_base_schema import FileBaseSchema
 from .file_base_schema_status import FileBaseSchemaStatus
-from .file_base_schema_template_engine import FileBaseSchemaTemplateEngine
+from .file_base_schema_template_engine_type_1 import FileBaseSchemaTemplateEngineType1
 from .file_base_schema_type import FileBaseSchemaType
 from .file_create_schema import FileCreateSchema
 from .file_create_schema_status import FileCreateSchemaStatus
-from .file_create_schema_template_engine import FileCreateSchemaTemplateEngine
+from .file_create_schema_template_engine_type_1 import (
+    FileCreateSchemaTemplateEngineType1,
+)
 from .file_create_schema_type import FileCreateSchemaType
 from .file_create_schema_upload_credentials_type_0 import (
     FileCreateSchemaUploadCredentialsType0,
@@ -390,13 +401,15 @@ from .file_deletions_schema import FileDeletionsSchema
 from .file_download_url_schema import FileDownloadURLSchema
 from .file_elastic_schema import FileElasticSchema
 from .file_elastic_schema_status import FileElasticSchemaStatus
-from .file_elastic_schema_template_engine import FileElasticSchemaTemplateEngine
+from .file_elastic_schema_template_engine_type_1 import (
+    FileElasticSchemaTemplateEngineType1,
+)
 from .file_elastic_schema_type import FileElasticSchemaType
 from .file_existence_check_schema import FileExistenceCheckSchema
 from .file_existence_check_schema_file_type import FileExistenceCheckSchemaFileType
 from .file_schema import FileSchema
 from .file_schema_status import FileSchemaStatus
-from .file_schema_template_engine import FileSchemaTemplateEngine
+from .file_schema_template_engine_type_1 import FileSchemaTemplateEngineType1
 from .file_schema_type import FileSchemaType
 from .file_schema_upload_credentials_type_0 import FileSchemaUploadCredentialsType0
 from .file_schema_upload_headers_type_0 import FileSchemaUploadHeadersType0
@@ -473,6 +486,9 @@ from .get_assets_by_asset_id_file_sets_response_default import (
 from .get_assets_by_asset_id_files_by_file_id_download_url_response_default import (
     GetAssetsByAssetIdFilesByFileIdDownloadUrlResponseDefault,
 )
+from .get_assets_by_asset_id_files_by_file_id_imgproxy_url_response_default import (
+    GetAssetsByAssetIdFilesByFileIdImgproxyUrlResponseDefault,
+)
 from .get_assets_by_asset_id_files_by_file_id_isg_handler_url_response_default import (
     GetAssetsByAssetIdFilesByFileIdIsgHandlerUrlResponseDefault,
 )
@@ -520,6 +536,9 @@ from .get_assets_by_asset_id_keyframes_response_default import (
 )
 from .get_assets_by_asset_id_proxies_by_proxy_id_download_url_response_default import (
     GetAssetsByAssetIdProxiesByProxyIdDownloadUrlResponseDefault,
+)
+from .get_assets_by_asset_id_proxies_by_proxy_id_imgproxy_url_response_default import (
+    GetAssetsByAssetIdProxiesByProxyIdImgproxyUrlResponseDefault,
 )
 from .get_assets_by_asset_id_proxies_by_proxy_id_multipart_url_part_response_default import (
     GetAssetsByAssetIdProxiesByProxyIdMultipartUrlPartResponseDefault,
@@ -693,6 +712,12 @@ from .get_storages_by_storage_id_verifications_permissions_response_200 import (
 from .get_storages_by_storage_id_verifications_permissions_response_default import (
     GetStoragesByStorageIdVerificationsPermissionsResponseDefault,
 )
+from .get_storages_dropbox_oauth_response_default import (
+    GetStoragesDropboxOauthResponseDefault,
+)
+from .get_storages_dropbox_webhook_response_default import (
+    GetStoragesDropboxWebhookResponseDefault,
+)
 from .get_storages_isg_latest_version_response_200 import (
     GetStoragesIsgLatestVersionResponse200,
 )
@@ -723,6 +748,9 @@ from .google_cloud_storage_settings_schema import GoogleCloudStorageSettingsSche
 from .http_settings_schema import HttpSettingsSchema
 from .iconik_edge_transcoder_schema import IconikEdgeTranscoderSchema
 from .iconik_storage_gateway_base_schema import IconikStorageGatewayBaseSchema
+from .iconik_storage_gateway_base_schema_settings_type_1_type_0 import (
+    IconikStorageGatewayBaseSchemaSettingsType1Type0,
+)
 from .iconik_storage_gateway_cluster_read_schema import (
     IconikStorageGatewayClusterReadSchema,
 )
@@ -753,11 +781,17 @@ from .iconik_storage_gateway_read_schema import IconikStorageGatewayReadSchema
 from .iconik_storage_gateway_read_schema_roles_type_0_item import (
     IconikStorageGatewayReadSchemaRolesType0Item,
 )
+from .iconik_storage_gateway_read_schema_settings_type_1_type_0 import (
+    IconikStorageGatewayReadSchemaSettingsType1Type0,
+)
 from .iconik_storage_gateway_read_schema_status import (
     IconikStorageGatewayReadSchemaStatus,
 )
 from .iconik_storage_gateway_read_schema_storages_type_0 import (
     IconikStorageGatewayReadSchemaStoragesType0,
+)
+from .iconik_storage_gateway_read_settings_type_1_type_0 import (
+    IconikStorageGatewayReadSettingsType1Type0,
 )
 from .iconik_storage_gateway_read_status import IconikStorageGatewayReadStatus
 from .iconik_storage_gateway_read_storages_type_0 import (
@@ -766,6 +800,9 @@ from .iconik_storage_gateway_read_storages_type_0 import (
 from .iconik_storage_gateway_schema import IconikStorageGatewaySchema
 from .iconik_storage_gateway_schema_roles_type_0_item import (
     IconikStorageGatewaySchemaRolesType0Item,
+)
+from .iconik_storage_gateway_schema_settings_type_1_type_0 import (
+    IconikStorageGatewaySchemaSettingsType1Type0,
 )
 from .iconik_storage_gateway_schema_storages_type_0 import (
     IconikStorageGatewaySchemaStoragesType0,
@@ -791,6 +828,7 @@ from .iconik_storage_gateways_telemetry_schema import (
     IconikStorageGatewaysTelemetrySchema,
 )
 from .image_magick_settings_schema import ImageMagickSettingsSchema
+from .imgproxy_url_schema import ImgproxyURLSchema
 from .isg_config_cluster_settings_schema import ISGConfigClusterSettingsSchema
 from .isg_config_settings_schema import ISGConfigSettingsSchema
 from .isg_handler_url_schema import ISGHandlerURLSchema
@@ -989,9 +1027,6 @@ from .post_assets_by_asset_id_files_by_file_id_multipart_response_default import
 from .post_assets_by_asset_id_files_by_file_id_multipart_url_s3_part_response_default import (
     PostAssetsByAssetIdFilesByFileIdMultipartUrlS3PartResponseDefault,
 )
-from .post_assets_by_asset_id_files_by_file_id_reindex_body import (
-    PostAssetsByAssetIdFilesByFileIdReindexBody,
-)
 from .post_assets_by_asset_id_files_by_file_id_reindex_response_default import (
     PostAssetsByAssetIdFilesByFileIdReindexResponseDefault,
 )
@@ -1115,9 +1150,6 @@ from .post_drm_assets_by_asset_id_versions_by_version_id_proxies_by_proxy_id_aut
 from .post_export_locations_by_export_location_id_bulk_export_response_default import (
     PostExportLocationsByExportLocationIdBulkExportResponseDefault,
 )
-from .post_export_locations_by_export_location_id_reindex_body import (
-    PostExportLocationsByExportLocationIdReindexBody,
-)
 from .post_export_locations_by_export_location_id_reindex_response_default import (
     PostExportLocationsByExportLocationIdReindexResponseDefault,
 )
@@ -1157,6 +1189,18 @@ from .post_saved_searches_export_locations_by_export_location_id_bulk_export_res
 from .post_saved_searches_storages_by_storage_id_bulk_transfer_response_default import (
     PostSavedSearchesStoragesByStorageIdBulkTransferResponseDefault,
 )
+from .post_search_criteria_assets_bulk_keyframes_response_default import (
+    PostSearchCriteriaAssetsBulkKeyframesResponseDefault,
+)
+from .post_search_criteria_formats_by_format_name_archive_bulk_response_default import (
+    PostSearchCriteriaFormatsByFormatNameArchiveBulkResponseDefault,
+)
+from .post_search_criteria_formats_by_format_name_restore_bulk_response_default import (
+    PostSearchCriteriaFormatsByFormatNameRestoreBulkResponseDefault,
+)
+from .post_search_criteria_storages_by_storage_id_bulk_response_default import (
+    PostSearchCriteriaStoragesByStorageIdBulkResponseDefault,
+)
 from .post_storage_gateway_clusters_response_default import (
     PostStorageGatewayClustersResponseDefault,
 )
@@ -1179,9 +1223,6 @@ from .post_storages_by_storage_id_bulk_response_default import (
 from .post_storages_by_storage_id_default_response_default import (
     PostStoragesByStorageIdDefaultResponseDefault,
 )
-from .post_storages_by_storage_id_files_by_file_id_reindex_body import (
-    PostStoragesByStorageIdFilesByFileIdReindexBody,
-)
 from .post_storages_by_storage_id_files_by_file_id_reindex_response_default import (
     PostStoragesByStorageIdFilesByFileIdReindexResponseDefault,
 )
@@ -1200,18 +1241,20 @@ from .post_storages_by_storage_id_gateway_events_purge_response_default import (
 from .post_storages_by_storage_id_gateway_events_response_default import (
     PostStoragesByStorageIdGatewayEventsResponseDefault,
 )
-from .post_storages_by_storage_id_logs_response_200 import (
-    PostStoragesByStorageIdLogsResponse200,
+from .post_storages_by_storage_id_logs_response_201 import (
+    PostStoragesByStorageIdLogsResponse201,
 )
 from .post_storages_by_storage_id_logs_response_default import (
     PostStoragesByStorageIdLogsResponseDefault,
 )
-from .post_storages_by_storage_id_reindex_body import PostStoragesByStorageIdReindexBody
 from .post_storages_by_storage_id_reindex_response_default import (
     PostStoragesByStorageIdReindexResponseDefault,
 )
 from .post_storages_by_storage_id_scan_response_default import (
     PostStoragesByStorageIdScanResponseDefault,
+)
+from .post_storages_dropbox_webhook_response_default import (
+    PostStoragesDropboxWebhookResponseDefault,
 )
 from .post_storages_files_reindex_body import PostStoragesFilesReindexBody
 from .post_storages_files_reindex_response_default import (
@@ -1233,14 +1276,11 @@ from .post_storages_verifications_permissions_response_200 import (
 from .post_storages_verifications_permissions_response_default import (
     PostStoragesVerificationsPermissionsResponseDefault,
 )
-from .post_transcoders_by_transcoder_id_logs_response_200 import (
-    PostTranscodersByTranscoderIdLogsResponse200,
+from .post_transcoders_by_transcoder_id_logs_response_201 import (
+    PostTranscodersByTranscoderIdLogsResponse201,
 )
 from .post_transcoders_by_transcoder_id_logs_response_default import (
     PostTranscodersByTranscoderIdLogsResponseDefault,
-)
-from .post_transcoders_by_transcoder_id_reindex_body import (
-    PostTranscodersByTranscoderIdReindexBody,
 )
 from .post_transcoders_by_transcoder_id_reindex_response_default import (
     PostTranscodersByTranscoderIdReindexResponseDefault,
@@ -1270,7 +1310,7 @@ from .proxy_create_schema_upload_headers_type_0 import (
 from .proxy_download_url_schema import ProxyDownloadURLSchema
 from .proxy_file_schema import ProxyFileSchema
 from .proxy_file_schema_status import ProxyFileSchemaStatus
-from .proxy_file_schema_template_engine import ProxyFileSchemaTemplateEngine
+from .proxy_file_schema_template_engine_type_1 import ProxyFileSchemaTemplateEngineType1
 from .proxy_file_schema_type import ProxyFileSchemaType
 from .proxy_file_update_schema import ProxyFileUpdateSchema
 from .proxy_file_update_schema_status import ProxyFileUpdateSchemaStatus
@@ -1334,6 +1374,9 @@ from .put_collections_by_collection_id_keyframes_by_keyframe_id_response_default
 from .put_export_locations_by_export_location_id_response_default import (
     PutExportLocationsByExportLocationIdResponseDefault,
 )
+from .put_multipart_gcs_compose_response_default import (
+    PutMultipartGcsComposeResponseDefault,
+)
 from .put_playlists_by_playlist_id_keyframes_by_keyframe_id_response_default import (
     PutPlaylistsByPlaylistIdKeyframesByKeyframeIdResponseDefault,
 )
@@ -1366,7 +1409,7 @@ from .put_transcoders_by_transcoder_id_response_default import (
 )
 from .redline_schema import RedlineSchema
 from .redline_schema_format import RedlineSchemaFormat
-from .redline_schema_prcodec import RedlineSchemaPrcodec
+from .redline_schema_prcodec_type_1 import RedlineSchemaPrcodecType1
 from .redline_schema_qt_codec import RedlineSchemaQtCodec
 from .reindex_export_location_schema import ReindexExportLocationSchema
 from .reindex_file_schema import ReindexFileSchema
@@ -1378,16 +1421,61 @@ from .reindex_transcoder_schema import ReindexTranscoderSchema
 from .resolution_type import ResolutionType
 from .resolution_type_schema import ResolutionTypeSchema
 from .restore_asset_to_storage_request import RestoreAssetToStorageRequest
+from .restore_asset_to_storage_request_restore_priority_type_1 import (
+    RestoreAssetToStorageRequestRestorePriorityType1,
+)
 from .restore_asset_to_storage_request_schema import RestoreAssetToStorageRequestSchema
+from .restore_asset_to_storage_request_schema_restore_priority_type_1 import (
+    RestoreAssetToStorageRequestSchemaRestorePriorityType1,
+)
 from .restore_collection_to_storage_request import RestoreCollectionToStorageRequest
+from .restore_collection_to_storage_request_restore_priority_type_1 import (
+    RestoreCollectionToStorageRequestRestorePriorityType1,
+)
 from .restore_collection_to_storage_request_schema import (
     RestoreCollectionToStorageRequestSchema,
 )
+from .restore_collection_to_storage_request_schema_restore_priority_type_1 import (
+    RestoreCollectionToStorageRequestSchemaRestorePriorityType1,
+)
 from .restore_saved_search_to_storage_request import RestoreSavedSearchToStorageRequest
+from .restore_saved_search_to_storage_request_restore_priority_type_1 import (
+    RestoreSavedSearchToStorageRequestRestorePriorityType1,
+)
 from .restore_saved_search_to_storage_request_schema import (
     RestoreSavedSearchToStorageRequestSchema,
 )
+from .restore_saved_search_to_storage_request_schema_restore_priority_type_1 import (
+    RestoreSavedSearchToStorageRequestSchemaRestorePriorityType1,
+)
 from .s3_settings_schema import S3SettingsSchema
+from .search_bulk_fileset_archive_schema import SearchBulkFilesetArchiveSchema
+from .search_bulk_fileset_archive_schema_search_criteria import (
+    SearchBulkFilesetArchiveSchemaSearchCriteria,
+)
+from .search_bulk_fileset_restore_schema import SearchBulkFilesetRestoreSchema
+from .search_bulk_fileset_restore_schema_search_criteria import (
+    SearchBulkFilesetRestoreSchemaSearchCriteria,
+)
+from .search_bulk_transcode_schema import SearchBulkTranscodeSchema
+from .search_bulk_transcode_schema_preferred_storage_method import (
+    SearchBulkTranscodeSchemaPreferredStorageMethod,
+)
+from .search_bulk_transcode_schema_search_criteria import (
+    SearchBulkTranscodeSchemaSearchCriteria,
+)
+from .search_bulk_transfer_schema import SearchBulkTransferSchema
+from .search_bulk_transfer_schema_search_criteria import (
+    SearchBulkTransferSchemaSearchCriteria,
+)
+from .search_bulk_transfer_to_storage_schema import SearchBulkTransferToStorageSchema
+from .search_bulk_transfer_to_storage_schema_search_criteria import (
+    SearchBulkTransferToStorageSchemaSearchCriteria,
+)
+from .search_storage_files_delete_bulk_schema import SearchStorageFilesDeleteBulkSchema
+from .search_storage_files_delete_bulk_schema_search_criteria import (
+    SearchStorageFilesDeleteBulkSchemaSearchCriteria,
+)
 from .segment_attachments_copy_pair_schema import SegmentAttachmentsCopyPairSchema
 from .segment_attachments_copy_request_schema import SegmentAttachmentsCopyRequestSchema
 from .segment_attachments_copy_response_schema import (
@@ -1399,7 +1487,9 @@ from .segment_attachments_move_response_schema import (
 )
 from .sequence_update_schema import SequenceUpdateSchema
 from .sequence_update_schema_status import SequenceUpdateSchemaStatus
-from .sequence_update_schema_template_engine import SequenceUpdateSchemaTemplateEngine
+from .sequence_update_schema_template_engine_type_1 import (
+    SequenceUpdateSchemaTemplateEngineType1,
+)
 from .sequence_update_schema_type import SequenceUpdateSchemaType
 from .sftp_settings_schema import SftpSettingsSchema
 from .source_context import SourceContext
@@ -1410,12 +1500,14 @@ from .storage_auto_scan_schema import StorageAutoScanSchema
 from .storage_base_schema import StorageBaseSchema
 from .storage_file_schema import StorageFileSchema
 from .storage_file_schema_status import StorageFileSchemaStatus
-from .storage_file_schema_template_engine import StorageFileSchemaTemplateEngine
+from .storage_file_schema_template_engine_type_1 import (
+    StorageFileSchemaTemplateEngineType1,
+)
 from .storage_file_schema_type import StorageFileSchemaType
 from .storage_file_update_schema import StorageFileUpdateSchema
 from .storage_file_update_schema_status import StorageFileUpdateSchemaStatus
-from .storage_file_update_schema_template_engine import (
-    StorageFileUpdateSchemaTemplateEngine,
+from .storage_file_update_schema_template_engine_type_1 import (
+    StorageFileUpdateSchemaTemplateEngineType1,
 )
 from .storage_file_update_schema_type import StorageFileUpdateSchemaType
 from .storage_files_delete_bulk_schema import StorageFilesDeleteBulkSchema
@@ -1455,8 +1547,8 @@ from .swap_storages_schema import SwapStoragesSchema
 from .telestream_cloud_schema import TelestreamCloudSchema
 from .temporary_file_create_schema import TemporaryFileCreateSchema
 from .temporary_file_create_schema_status import TemporaryFileCreateSchemaStatus
-from .temporary_file_create_schema_template_engine import (
-    TemporaryFileCreateSchemaTemplateEngine,
+from .temporary_file_create_schema_template_engine_type_1 import (
+    TemporaryFileCreateSchemaTemplateEngineType1,
 )
 from .temporary_file_create_schema_type import TemporaryFileCreateSchemaType
 from .temporary_file_create_schema_upload_credentials_type_0 import (
@@ -1601,9 +1693,9 @@ __all__ = (
     "ArchiveSavedSearchRequestSchema",
     "AssetBatchExportItemSchema",
     "AssetBatchExportSchema",
-    "AssetBatchExportSchemaMetadataFormat",
+    "AssetBatchExportSchemaMetadataFormatType1",
     "AssetExportSchema",
-    "AssetExportSchemaMetadataFormat",
+    "AssetExportSchemaMetadataFormatType1",
     "AssetLinkProxySchema",
     "AssetSubclipKeyframesSchema",
     "AssetVersionKeyframesSchema",
@@ -1624,7 +1716,7 @@ __all__ = (
     "AzureSettingsSchema",
     "B2SettingsSchema",
     "BaseExportSchema",
-    "BaseExportSchemaMetadataFormat",
+    "BaseExportSchemaMetadataFormatType1",
     "BaseQueryParamsSchema",
     "BulkActionSchema",
     "BulkActionSchemaObjectType",
@@ -1640,7 +1732,7 @@ __all__ = (
     "BulkFilesetArchiveSchema",
     "BulkFilesetArchiveSchemaObjectType",
     "BulkFilesetExportSchema",
-    "BulkFilesetExportSchemaMetadataFormat",
+    "BulkFilesetExportSchemaMetadataFormatType1",
     "BulkFilesetExportSchemaObjectType",
     "BulkFilesetRestoreSchema",
     "BulkFilesetRestoreSchemaObjectType",
@@ -1664,7 +1756,7 @@ __all__ = (
     "CollectionCopyKeyframesRequestSchema",
     "CollectionCopyKeyframesResponseSchema",
     "CollectionExportSchema",
-    "CollectionExportSchemaMetadataFormat",
+    "CollectionExportSchemaMetadataFormatType1",
     "CollectionKeyframeCreateSchema",
     "CollectionKeyframeCreateSchemaStatus",
     "CollectionKeyframeCreateSchemaType",
@@ -1728,6 +1820,7 @@ __all__ = (
     "DeleteQueueFileSetsQueryParamsSchema",
     "DeleteQueueFormatsQueryParamsSchema",
     "DeleteQueueSchema",
+    "DeleteSearchCriteriaStoragesByStorageIdFilesResponseDefault",
     "DeleteStorageGatewayClustersByClusterIdResponseDefault",
     "DeleteStorageGatewaysByStorageGatewayIdResponseDefault",
     "DeleteStoragesByStorageIdAutoScanResponseDefault",
@@ -1741,6 +1834,8 @@ __all__ = (
     "DeleteStoragesByStorageIdTransfersFromByTransferIdResponseDefault",
     "DeleteStoragesByStorageIdTransfersToByTransferIdResponseDefault",
     "DeleteTranscodersByTranscoderIdResponseDefault",
+    "DropboxSettingsSchema",
+    "DropboxSettingsSchemaNamespace",
     "EditProxyResponseSchema",
     "EditProxySchema",
     "EditProxySettingsSchema",
@@ -1765,11 +1860,11 @@ __all__ = (
     "FFmpegSettingsSchemaScalingMethod",
     "FileBaseSchema",
     "FileBaseSchemaStatus",
-    "FileBaseSchemaTemplateEngine",
+    "FileBaseSchemaTemplateEngineType1",
     "FileBaseSchemaType",
     "FileCreateSchema",
     "FileCreateSchemaStatus",
-    "FileCreateSchemaTemplateEngine",
+    "FileCreateSchemaTemplateEngineType1",
     "FileCreateSchemaType",
     "FileCreateSchemaUploadCredentialsType0",
     "FileCreateSchemaUploadHeadersType0",
@@ -1778,13 +1873,13 @@ __all__ = (
     "FileDownloadURLSchema",
     "FileElasticSchema",
     "FileElasticSchemaStatus",
-    "FileElasticSchemaTemplateEngine",
+    "FileElasticSchemaTemplateEngineType1",
     "FileElasticSchemaType",
     "FileExistenceCheckSchema",
     "FileExistenceCheckSchemaFileType",
     "FileSchema",
     "FileSchemaStatus",
-    "FileSchemaTemplateEngine",
+    "FileSchemaTemplateEngineType1",
     "FileSchemaType",
     "FileSchemaUploadCredentialsType0",
     "FileSchemaUploadHeadersType0",
@@ -1836,6 +1931,7 @@ __all__ = (
     "GetAnalysisServiceAccountsResponseDefault",
     "GetAnalysisSettingsTranscriptionDefaultResponseDefault",
     "GetAssetsByAssetIdFilesByFileIdDownloadUrlResponseDefault",
+    "GetAssetsByAssetIdFilesByFileIdImgproxyUrlResponseDefault",
     "GetAssetsByAssetIdFilesByFileIdIsgHandlerUrlResponseDefault",
     "GetAssetsByAssetIdFilesByFileIdMultipartUrlPartResponseDefault",
     "GetAssetsByAssetIdFilesByFileIdMultipartUrlResponseDefault",
@@ -1855,6 +1951,7 @@ __all__ = (
     "GetAssetsByAssetIdKeyframesByKeyframeIdResponseDefault",
     "GetAssetsByAssetIdKeyframesResponseDefault",
     "GetAssetsByAssetIdProxiesByProxyIdDownloadUrlResponseDefault",
+    "GetAssetsByAssetIdProxiesByProxyIdImgproxyUrlResponseDefault",
     "GetAssetsByAssetIdProxiesByProxyIdMultipartUrlPartResponseDefault",
     "GetAssetsByAssetIdProxiesByProxyIdMultipartUrlResponseDefault",
     "GetAssetsByAssetIdProxiesByProxyIdResponseDefault",
@@ -1915,6 +2012,8 @@ __all__ = (
     "GetStoragesByStorageIdVerificationsAccessResponseDefault",
     "GetStoragesByStorageIdVerificationsPermissionsResponse200",
     "GetStoragesByStorageIdVerificationsPermissionsResponseDefault",
+    "GetStoragesDropboxOauthResponseDefault",
+    "GetStoragesDropboxWebhookResponseDefault",
     "GetStoragesIsgLatestVersionResponse200",
     "GetStoragesIsgLatestVersionResponseDefault",
     "GetStoragesMatchingByPurposeMethodByMethodResponseDefault",
@@ -1929,6 +2028,7 @@ __all__ = (
     "HttpSettingsSchema",
     "IconikEdgeTranscoderSchema",
     "IconikStorageGatewayBaseSchema",
+    "IconikStorageGatewayBaseSchemaSettingsType1Type0",
     "IconikStorageGatewayClusterReadSchema",
     "IconikStorageGatewayClusterReadSchemaStatus",
     "IconikStorageGatewayClusterSchema",
@@ -1943,12 +2043,15 @@ __all__ = (
     "IconikStorageGatewayReadRolesType0Item",
     "IconikStorageGatewayReadSchema",
     "IconikStorageGatewayReadSchemaRolesType0Item",
+    "IconikStorageGatewayReadSchemaSettingsType1Type0",
     "IconikStorageGatewayReadSchemaStatus",
     "IconikStorageGatewayReadSchemaStoragesType0",
+    "IconikStorageGatewayReadSettingsType1Type0",
     "IconikStorageGatewayReadStatus",
     "IconikStorageGatewayReadStoragesType0",
     "IconikStorageGatewaySchema",
     "IconikStorageGatewaySchemaRolesType0Item",
+    "IconikStorageGatewaySchemaSettingsType1Type0",
     "IconikStorageGatewaySchemaStoragesType0",
     "IconikStorageGatewaysSchema",
     "IconikStorageGatewaysTelemetrySchema",
@@ -1961,6 +2064,7 @@ __all__ = (
     "IconikStorageGatewayTelemetryStartStatus",
     "IconikStorageGatewayTelemetryStatus",
     "ImageMagickSettingsSchema",
+    "ImgproxyURLSchema",
     "ISGConfigClusterSettingsSchema",
     "ISGConfigSettingsSchema",
     "ISGHandlerURLSchema",
@@ -2065,7 +2169,6 @@ __all__ = (
     "PostAssetsByAssetIdFilesByFileIdMultipartGcsComposeUrlResponseDefault",
     "PostAssetsByAssetIdFilesByFileIdMultipartResponseDefault",
     "PostAssetsByAssetIdFilesByFileIdMultipartUrlS3PartResponseDefault",
-    "PostAssetsByAssetIdFilesByFileIdReindexBody",
     "PostAssetsByAssetIdFilesByFileIdReindexResponseDefault",
     "PostAssetsByAssetIdFilesByFileIdSubtitlesResponseDefault",
     "PostAssetsByAssetIdFileSetsBulkResponseDefault",
@@ -2109,7 +2212,6 @@ __all__ = (
     "PostDrmAssetsByAssetIdVersionsByVersionIdProxiesByProxyIdAuthResponse200",
     "PostDrmAssetsByAssetIdVersionsByVersionIdProxiesByProxyIdAuthResponseDefault",
     "PostExportLocationsByExportLocationIdBulkExportResponseDefault",
-    "PostExportLocationsByExportLocationIdReindexBody",
     "PostExportLocationsByExportLocationIdReindexResponseDefault",
     "PostExportLocationsResponseDefault",
     "PostExportsTemporaryFileSetsByFileSetIdStoragesByStorageIdResponseDefault",
@@ -2125,6 +2227,10 @@ __all__ = (
     "PostSavedSearchesBulkRestoreResponseDefault",
     "PostSavedSearchesExportLocationsByExportLocationIdBulkExportResponseDefault",
     "PostSavedSearchesStoragesByStorageIdBulkTransferResponseDefault",
+    "PostSearchCriteriaAssetsBulkKeyframesResponseDefault",
+    "PostSearchCriteriaFormatsByFormatNameArchiveBulkResponseDefault",
+    "PostSearchCriteriaFormatsByFormatNameRestoreBulkResponseDefault",
+    "PostSearchCriteriaStoragesByStorageIdBulkResponseDefault",
     "PostStorageGatewayClustersResponseDefault",
     "PostStorageGatewaysByStorageGatewayIdLogsResponse201",
     "PostStorageGatewaysByStorageGatewayIdLogsResponseDefault",
@@ -2133,18 +2239,17 @@ __all__ = (
     "PostStoragesByStorageIdAutoScanResponseDefault",
     "PostStoragesByStorageIdBulkResponseDefault",
     "PostStoragesByStorageIdDefaultResponseDefault",
-    "PostStoragesByStorageIdFilesByFileIdReindexBody",
     "PostStoragesByStorageIdFilesByFileIdReindexResponseDefault",
     "PostStoragesByStorageIdFilesReindexBody",
     "PostStoragesByStorageIdFilesReindexResponseDefault",
     "PostStoragesByStorageIdFilesResponseDefault",
     "PostStoragesByStorageIdGatewayEventsPurgeResponseDefault",
     "PostStoragesByStorageIdGatewayEventsResponseDefault",
-    "PostStoragesByStorageIdLogsResponse200",
+    "PostStoragesByStorageIdLogsResponse201",
     "PostStoragesByStorageIdLogsResponseDefault",
-    "PostStoragesByStorageIdReindexBody",
     "PostStoragesByStorageIdReindexResponseDefault",
     "PostStoragesByStorageIdScanResponseDefault",
+    "PostStoragesDropboxWebhookResponseDefault",
     "PostStoragesFilesReindexBody",
     "PostStoragesFilesReindexResponseDefault",
     "PostStoragesReindexBody",
@@ -2155,9 +2260,8 @@ __all__ = (
     "PostStoragesVerificationsAccessResponseDefault",
     "PostStoragesVerificationsPermissionsResponse200",
     "PostStoragesVerificationsPermissionsResponseDefault",
-    "PostTranscodersByTranscoderIdLogsResponse200",
+    "PostTranscodersByTranscoderIdLogsResponse201",
     "PostTranscodersByTranscoderIdLogsResponseDefault",
-    "PostTranscodersByTranscoderIdReindexBody",
     "PostTranscodersByTranscoderIdReindexResponseDefault",
     "PostTranscodersResponseDefault",
     "PostTransfersByTransferIdUrlsResponseDefault",
@@ -2178,7 +2282,7 @@ __all__ = (
     "ProxyDownloadURLSchema",
     "ProxyFileSchema",
     "ProxyFileSchemaStatus",
-    "ProxyFileSchemaTemplateEngine",
+    "ProxyFileSchemaTemplateEngineType1",
     "ProxyFileSchemaType",
     "ProxyFileUpdateSchema",
     "ProxyFileUpdateSchemaStatus",
@@ -2208,6 +2312,7 @@ __all__ = (
     "PutAssetsByAssetIdTemporaryFilesByFileIdResponseDefault",
     "PutCollectionsByCollectionIdKeyframesByKeyframeIdResponseDefault",
     "PutExportLocationsByExportLocationIdResponseDefault",
+    "PutMultipartGcsComposeResponseDefault",
     "PutPlaylistsByPlaylistIdKeyframesByKeyframeIdResponseDefault",
     "PutStorageGatewayClustersByClusterIdResponseDefault",
     "PutStorageGatewaysByStorageGatewayIdResponseDefault",
@@ -2220,7 +2325,7 @@ __all__ = (
     "PutTranscodersByTranscoderIdResponseDefault",
     "RedlineSchema",
     "RedlineSchemaFormat",
-    "RedlineSchemaPrcodec",
+    "RedlineSchemaPrcodecType1",
     "RedlineSchemaQtCodec",
     "ReindexExportLocationSchema",
     "ReindexFileSchema",
@@ -2232,12 +2337,31 @@ __all__ = (
     "ResolutionType",
     "ResolutionTypeSchema",
     "RestoreAssetToStorageRequest",
+    "RestoreAssetToStorageRequestRestorePriorityType1",
     "RestoreAssetToStorageRequestSchema",
+    "RestoreAssetToStorageRequestSchemaRestorePriorityType1",
     "RestoreCollectionToStorageRequest",
+    "RestoreCollectionToStorageRequestRestorePriorityType1",
     "RestoreCollectionToStorageRequestSchema",
+    "RestoreCollectionToStorageRequestSchemaRestorePriorityType1",
     "RestoreSavedSearchToStorageRequest",
+    "RestoreSavedSearchToStorageRequestRestorePriorityType1",
     "RestoreSavedSearchToStorageRequestSchema",
+    "RestoreSavedSearchToStorageRequestSchemaRestorePriorityType1",
     "S3SettingsSchema",
+    "SearchBulkFilesetArchiveSchema",
+    "SearchBulkFilesetArchiveSchemaSearchCriteria",
+    "SearchBulkFilesetRestoreSchema",
+    "SearchBulkFilesetRestoreSchemaSearchCriteria",
+    "SearchBulkTranscodeSchema",
+    "SearchBulkTranscodeSchemaPreferredStorageMethod",
+    "SearchBulkTranscodeSchemaSearchCriteria",
+    "SearchBulkTransferSchema",
+    "SearchBulkTransferSchemaSearchCriteria",
+    "SearchBulkTransferToStorageSchema",
+    "SearchBulkTransferToStorageSchemaSearchCriteria",
+    "SearchStorageFilesDeleteBulkSchema",
+    "SearchStorageFilesDeleteBulkSchemaSearchCriteria",
     "SegmentAttachmentsCopyPairSchema",
     "SegmentAttachmentsCopyRequestSchema",
     "SegmentAttachmentsCopyResponseSchema",
@@ -2245,7 +2369,7 @@ __all__ = (
     "SegmentAttachmentsMoveResponseSchema",
     "SequenceUpdateSchema",
     "SequenceUpdateSchemaStatus",
-    "SequenceUpdateSchemaTemplateEngine",
+    "SequenceUpdateSchemaTemplateEngineType1",
     "SequenceUpdateSchemaType",
     "SftpSettingsSchema",
     "SourceContext",
@@ -2256,13 +2380,13 @@ __all__ = (
     "StorageBaseSchema",
     "StorageFileSchema",
     "StorageFileSchemaStatus",
-    "StorageFileSchemaTemplateEngine",
+    "StorageFileSchemaTemplateEngineType1",
     "StorageFileSchemaType",
     "StorageFilesDeleteBulkSchema",
     "StorageFilesQueryParamsSchema",
     "StorageFileUpdateSchema",
     "StorageFileUpdateSchemaStatus",
-    "StorageFileUpdateSchemaTemplateEngine",
+    "StorageFileUpdateSchemaTemplateEngineType1",
     "StorageFileUpdateSchemaType",
     "StorageGatewayParamsSchema",
     "StoragePermissionsSchema",
@@ -2299,7 +2423,7 @@ __all__ = (
     "TelestreamCloudSchema",
     "TemporaryFileCreateSchema",
     "TemporaryFileCreateSchemaStatus",
-    "TemporaryFileCreateSchemaTemplateEngine",
+    "TemporaryFileCreateSchemaTemplateEngineType1",
     "TemporaryFileCreateSchemaType",
     "TemporaryFileCreateSchemaUploadCredentialsType0",
     "TemporaryFileCreateSchemaUploadHeadersType0",

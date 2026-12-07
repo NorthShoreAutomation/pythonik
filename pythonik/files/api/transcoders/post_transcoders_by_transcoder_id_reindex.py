@@ -5,19 +5,17 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.post_transcoders_by_transcoder_id_reindex_body import (
-    PostTranscodersByTranscoderIdReindexBody,
-)
 from ...models.post_transcoders_by_transcoder_id_reindex_response_default import (
     PostTranscodersByTranscoderIdReindexResponseDefault,
 )
+from ...models.reindex_transcoder_schema import ReindexTranscoderSchema
 from ...types import Response
 
 
 def _get_kwargs(
     transcoder_id: str,
     *,
-    body: PostTranscodersByTranscoderIdReindexBody,
+    body: ReindexTranscoderSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -43,9 +41,17 @@ def _parse_response(
         response_201 = cast(Any, None)
         return response_201
 
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     response_default = PostTranscodersByTranscoderIdReindexResponseDefault.from_dict(
         response.json()
@@ -69,7 +75,7 @@ def sync_detailed(
     transcoder_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostTranscodersByTranscoderIdReindexBody,
+    body: ReindexTranscoderSchema,
 ) -> Response[Any | PostTranscodersByTranscoderIdReindexResponseDefault]:
     """Trigger reindexing of a transcoder
 
@@ -79,7 +85,7 @@ def sync_detailed(
 
     Args:
         transcoder_id (str):
-        body (PostTranscodersByTranscoderIdReindexBody):
+        body (ReindexTranscoderSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -105,7 +111,7 @@ def sync(
     transcoder_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostTranscodersByTranscoderIdReindexBody,
+    body: ReindexTranscoderSchema,
 ) -> Any | PostTranscodersByTranscoderIdReindexResponseDefault | None:
     """Trigger reindexing of a transcoder
 
@@ -115,7 +121,7 @@ def sync(
 
     Args:
         transcoder_id (str):
-        body (PostTranscodersByTranscoderIdReindexBody):
+        body (ReindexTranscoderSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -136,7 +142,7 @@ async def asyncio_detailed(
     transcoder_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostTranscodersByTranscoderIdReindexBody,
+    body: ReindexTranscoderSchema,
 ) -> Response[Any | PostTranscodersByTranscoderIdReindexResponseDefault]:
     """Trigger reindexing of a transcoder
 
@@ -146,7 +152,7 @@ async def asyncio_detailed(
 
     Args:
         transcoder_id (str):
-        body (PostTranscodersByTranscoderIdReindexBody):
+        body (ReindexTranscoderSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -170,7 +176,7 @@ async def asyncio(
     transcoder_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostTranscodersByTranscoderIdReindexBody,
+    body: ReindexTranscoderSchema,
 ) -> Any | PostTranscodersByTranscoderIdReindexResponseDefault | None:
     """Trigger reindexing of a transcoder
 
@@ -180,7 +186,7 @@ async def asyncio(
 
     Args:
         transcoder_id (str):
-        body (PostTranscodersByTranscoderIdReindexBody):
+        body (ReindexTranscoderSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

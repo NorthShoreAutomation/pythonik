@@ -6,8 +6,8 @@ import httpx
 
 from ...client import AuthenticatedClient, Client
 from ...models.post_teams_by_team_id_logo_body import PostTeamsByTeamIdLogoBody
-from ...models.post_teams_by_team_id_logo_response_200 import (
-    PostTeamsByTeamIdLogoResponse200,
+from ...models.post_teams_by_team_id_logo_response_201 import (
+    PostTeamsByTeamIdLogoResponse201,
 )
 from ...models.post_teams_by_team_id_logo_response_default import (
     PostTeamsByTeamIdLogoResponseDefault,
@@ -38,11 +38,11 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | PostTeamsByTeamIdLogoResponse200 | PostTeamsByTeamIdLogoResponseDefault:
-    if response.status_code == 200:
-        response_200 = PostTeamsByTeamIdLogoResponse200.from_dict(response.json())
+) -> Any | PostTeamsByTeamIdLogoResponse201 | PostTeamsByTeamIdLogoResponseDefault:
+    if response.status_code == 201:
+        response_201 = PostTeamsByTeamIdLogoResponse201.from_dict(response.json())
 
-        return response_200
+        return response_201
 
     if response.status_code == 400:
         response_400 = cast(Any, None)
@@ -60,7 +60,7 @@ def _parse_response(
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
-    Any | PostTeamsByTeamIdLogoResponse200 | PostTeamsByTeamIdLogoResponseDefault
+    Any | PostTeamsByTeamIdLogoResponse201 | PostTeamsByTeamIdLogoResponseDefault
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -76,7 +76,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: PostTeamsByTeamIdLogoBody,
 ) -> Response[
-    Any | PostTeamsByTeamIdLogoResponse200 | PostTeamsByTeamIdLogoResponseDefault
+    Any | PostTeamsByTeamIdLogoResponse201 | PostTeamsByTeamIdLogoResponseDefault
 ]:
     """Upload team logo image
 
@@ -93,7 +93,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostTeamsByTeamIdLogoResponse200 | PostTeamsByTeamIdLogoResponseDefault]
+        Response[Any | PostTeamsByTeamIdLogoResponse201 | PostTeamsByTeamIdLogoResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -114,7 +114,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: PostTeamsByTeamIdLogoBody,
 ) -> (
-    Any | PostTeamsByTeamIdLogoResponse200 | PostTeamsByTeamIdLogoResponseDefault | None
+    Any | PostTeamsByTeamIdLogoResponse201 | PostTeamsByTeamIdLogoResponseDefault | None
 ):
     """Upload team logo image
 
@@ -131,7 +131,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostTeamsByTeamIdLogoResponse200 | PostTeamsByTeamIdLogoResponseDefault
+        Any | PostTeamsByTeamIdLogoResponse201 | PostTeamsByTeamIdLogoResponseDefault
     """
 
     return sync_detailed(
@@ -147,7 +147,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: PostTeamsByTeamIdLogoBody,
 ) -> Response[
-    Any | PostTeamsByTeamIdLogoResponse200 | PostTeamsByTeamIdLogoResponseDefault
+    Any | PostTeamsByTeamIdLogoResponse201 | PostTeamsByTeamIdLogoResponseDefault
 ]:
     """Upload team logo image
 
@@ -164,7 +164,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostTeamsByTeamIdLogoResponse200 | PostTeamsByTeamIdLogoResponseDefault]
+        Response[Any | PostTeamsByTeamIdLogoResponse201 | PostTeamsByTeamIdLogoResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -183,7 +183,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: PostTeamsByTeamIdLogoBody,
 ) -> (
-    Any | PostTeamsByTeamIdLogoResponse200 | PostTeamsByTeamIdLogoResponseDefault | None
+    Any | PostTeamsByTeamIdLogoResponse201 | PostTeamsByTeamIdLogoResponseDefault | None
 ):
     """Upload team logo image
 
@@ -200,7 +200,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostTeamsByTeamIdLogoResponse200 | PostTeamsByTeamIdLogoResponseDefault
+        Any | PostTeamsByTeamIdLogoResponse201 | PostTeamsByTeamIdLogoResponseDefault
     """
 
     return (

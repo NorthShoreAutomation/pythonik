@@ -61,7 +61,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | BillingSettingsSchema | GetBillingSettingsResponseDefault]:
-    """Updates Billing Settings
+    """Returns Billing Settings
 
 
     Required roles:
@@ -88,7 +88,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | BillingSettingsSchema | GetBillingSettingsResponseDefault | None:
-    """Updates Billing Settings
+    """Returns Billing Settings
 
 
     Required roles:
@@ -111,7 +111,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | BillingSettingsSchema | GetBillingSettingsResponseDefault]:
-    """Updates Billing Settings
+    """Returns Billing Settings
 
 
     Required roles:
@@ -136,7 +136,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | BillingSettingsSchema | GetBillingSettingsResponseDefault | None:
-    """Updates Billing Settings
+    """Returns Billing Settings
 
 
     Required roles:

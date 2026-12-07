@@ -3,6 +3,7 @@ from __future__ import annotations
 import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -19,11 +20,13 @@ class EmbeddingBaseSchema:
     Attributes:
         date_created (datetime.datetime | None | Unset):
         embedding_vector (list[float] | None | Unset):
+        face_id (None | Unset | UUID):
         type_ (EmbeddingBaseSchemaType | None | Unset):
     """
 
     date_created: datetime.datetime | None | Unset = UNSET
     embedding_vector: list[float] | None | Unset = UNSET
+    face_id: None | Unset | UUID = UNSET
     type_: EmbeddingBaseSchemaType | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
@@ -45,6 +48,14 @@ class EmbeddingBaseSchema:
         else:
             embedding_vector = self.embedding_vector
 
+        face_id: None | str | Unset
+        if isinstance(self.face_id, Unset):
+            face_id = UNSET
+        elif isinstance(self.face_id, UUID):
+            face_id = str(self.face_id)
+        else:
+            face_id = self.face_id
+
         type_: None | str | Unset
         if isinstance(self.type_, Unset):
             type_ = UNSET
@@ -60,6 +71,8 @@ class EmbeddingBaseSchema:
             field_dict["date_created"] = date_created
         if embedding_vector is not UNSET:
             field_dict["embedding_vector"] = embedding_vector
+        if face_id is not UNSET:
+            field_dict["face_id"] = face_id
         if type_ is not UNSET:
             field_dict["type"] = type_
 
@@ -103,6 +116,23 @@ class EmbeddingBaseSchema:
 
         embedding_vector = _parse_embedding_vector(d.pop("embedding_vector", UNSET))
 
+        def _parse_face_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                face_id_type_0 = UUID(data)
+
+                return face_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        face_id = _parse_face_id(d.pop("face_id", UNSET))
+
         def _parse_type_(data: object) -> EmbeddingBaseSchemaType | None | Unset:
             if data is None:
                 return data
@@ -123,6 +153,7 @@ class EmbeddingBaseSchema:
         embedding_base_schema = cls(
             date_created=date_created,
             embedding_vector=embedding_vector,
+            face_id=face_id,
             type_=type_,
         )
 

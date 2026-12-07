@@ -36,10 +36,11 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | PutStoragesByStorageIdGatewayReportResponseDefault:
-    if response.status_code == 200:
-        response_200 = cast(Any, None)
-        return response_200
+) -> Any | GatewayReportSchema | PutStoragesByStorageIdGatewayReportResponseDefault:
+    if response.status_code == 201:
+        response_201 = GatewayReportSchema.from_dict(response.json())
+
+        return response_201
 
     if response.status_code == 400:
         response_400 = cast(Any, None)
@@ -62,7 +63,9 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | PutStoragesByStorageIdGatewayReportResponseDefault]:
+) -> Response[
+    Any | GatewayReportSchema | PutStoragesByStorageIdGatewayReportResponseDefault
+]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -76,7 +79,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: GatewayReportSchema,
-) -> Response[Any | PutStoragesByStorageIdGatewayReportResponseDefault]:
+) -> Response[
+    Any | GatewayReportSchema | PutStoragesByStorageIdGatewayReportResponseDefault
+]:
     """Create storage gateway report
 
 
@@ -92,7 +97,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PutStoragesByStorageIdGatewayReportResponseDefault]
+        Response[Any | GatewayReportSchema | PutStoragesByStorageIdGatewayReportResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -112,7 +117,12 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: GatewayReportSchema,
-) -> Any | PutStoragesByStorageIdGatewayReportResponseDefault | None:
+) -> (
+    Any
+    | GatewayReportSchema
+    | PutStoragesByStorageIdGatewayReportResponseDefault
+    | None
+):
     """Create storage gateway report
 
 
@@ -128,7 +138,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PutStoragesByStorageIdGatewayReportResponseDefault
+        Any | GatewayReportSchema | PutStoragesByStorageIdGatewayReportResponseDefault
     """
 
     return sync_detailed(
@@ -143,7 +153,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: GatewayReportSchema,
-) -> Response[Any | PutStoragesByStorageIdGatewayReportResponseDefault]:
+) -> Response[
+    Any | GatewayReportSchema | PutStoragesByStorageIdGatewayReportResponseDefault
+]:
     """Create storage gateway report
 
 
@@ -159,7 +171,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PutStoragesByStorageIdGatewayReportResponseDefault]
+        Response[Any | GatewayReportSchema | PutStoragesByStorageIdGatewayReportResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -177,7 +189,12 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: GatewayReportSchema,
-) -> Any | PutStoragesByStorageIdGatewayReportResponseDefault | None:
+) -> (
+    Any
+    | GatewayReportSchema
+    | PutStoragesByStorageIdGatewayReportResponseDefault
+    | None
+):
     """Create storage gateway report
 
 
@@ -193,7 +210,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PutStoragesByStorageIdGatewayReportResponseDefault
+        Any | GatewayReportSchema | PutStoragesByStorageIdGatewayReportResponseDefault
     """
 
     return (

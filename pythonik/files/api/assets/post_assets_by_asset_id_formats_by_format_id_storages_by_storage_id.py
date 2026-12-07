@@ -104,7 +104,7 @@ def sync_detailed(
 ) -> Response[
     Any | PostAssetsByAssetIdFormatsByFormatIdStoragesByStorageIdResponseDefault
 ]:
-    """Transfer formats file sets to another storage.
+    """Transfer format's file sets to another storage.
 
 
     Required roles:
@@ -151,7 +151,7 @@ def sync(
 ) -> (
     Any | PostAssetsByAssetIdFormatsByFormatIdStoragesByStorageIdResponseDefault | None
 ):
-    """Transfer formats file sets to another storage.
+    """Transfer format's file sets to another storage.
 
 
     Required roles:
@@ -193,7 +193,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | PostAssetsByAssetIdFormatsByFormatIdStoragesByStorageIdResponseDefault
 ]:
-    """Transfer formats file sets to another storage.
+    """Transfer format's file sets to another storage.
 
 
     Required roles:
@@ -238,7 +238,7 @@ async def asyncio(
 ) -> (
     Any | PostAssetsByAssetIdFormatsByFormatIdStoragesByStorageIdResponseDefault | None
 ):
-    """Transfer formats file sets to another storage.
+    """Transfer format's file sets to another storage.
 
 
     Required roles:

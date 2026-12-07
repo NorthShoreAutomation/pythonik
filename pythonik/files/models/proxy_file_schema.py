@@ -9,7 +9,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.proxy_file_schema_status import ProxyFileSchemaStatus
-from ..models.proxy_file_schema_template_engine import ProxyFileSchemaTemplateEngine
+from ..models.proxy_file_schema_template_engine_type_1 import (
+    ProxyFileSchemaTemplateEngineType1,
+)
 from ..models.proxy_file_schema_type import ProxyFileSchemaType
 from ..types import UNSET, Unset
 
@@ -23,6 +25,7 @@ class ProxyFileSchema:
         directory_path (str):
         original_name (str):
         proxy_sequence_type (str):
+        storage_id (UUID):
         type_ (ProxyFileSchemaType):
         asset_id (None | Unset | UUID):
         checksum (None | str | Unset):
@@ -37,9 +40,8 @@ class ProxyFileSchema:
         parent_id (None | Unset | UUID):
         size (int | None | Unset):
         status (None | ProxyFileSchemaStatus | Unset):
-        storage_id (None | Unset | UUID):
         template (None | str | Unset):
-        template_engine (None | ProxyFileSchemaTemplateEngine | Unset):
+        template_engine (None | ProxyFileSchemaTemplateEngineType1 | Unset):
         user_id (None | Unset | UUID):
         version_id (None | Unset | UUID):
     """
@@ -47,6 +49,7 @@ class ProxyFileSchema:
     directory_path: str
     original_name: str
     proxy_sequence_type: str
+    storage_id: UUID
     type_: ProxyFileSchemaType
     asset_id: None | Unset | UUID = UNSET
     checksum: None | str | Unset = UNSET
@@ -61,9 +64,8 @@ class ProxyFileSchema:
     parent_id: None | Unset | UUID = UNSET
     size: int | None | Unset = UNSET
     status: None | ProxyFileSchemaStatus | Unset = UNSET
-    storage_id: None | Unset | UUID = UNSET
     template: None | str | Unset = UNSET
-    template_engine: None | ProxyFileSchemaTemplateEngine | Unset = UNSET
+    template_engine: None | ProxyFileSchemaTemplateEngineType1 | Unset = UNSET
     user_id: None | Unset | UUID = UNSET
     version_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -74,6 +76,8 @@ class ProxyFileSchema:
         original_name = self.original_name
 
         proxy_sequence_type = self.proxy_sequence_type
+
+        storage_id = str(self.storage_id)
 
         type_ = self.type_.value
 
@@ -175,14 +179,6 @@ class ProxyFileSchema:
         else:
             status = self.status
 
-        storage_id: None | str | Unset
-        if isinstance(self.storage_id, Unset):
-            storage_id = UNSET
-        elif isinstance(self.storage_id, UUID):
-            storage_id = str(self.storage_id)
-        else:
-            storage_id = self.storage_id
-
         template: None | str | Unset
         if isinstance(self.template, Unset):
             template = UNSET
@@ -192,7 +188,7 @@ class ProxyFileSchema:
         template_engine: None | str | Unset
         if isinstance(self.template_engine, Unset):
             template_engine = UNSET
-        elif isinstance(self.template_engine, ProxyFileSchemaTemplateEngine):
+        elif isinstance(self.template_engine, ProxyFileSchemaTemplateEngineType1):
             template_engine = self.template_engine.value
         else:
             template_engine = self.template_engine
@@ -220,6 +216,7 @@ class ProxyFileSchema:
                 "directory_path": directory_path,
                 "original_name": original_name,
                 "proxy_sequence_type": proxy_sequence_type,
+                "storage_id": storage_id,
                 "type": type_,
             }
         )
@@ -249,8 +246,6 @@ class ProxyFileSchema:
             field_dict["size"] = size
         if status is not UNSET:
             field_dict["status"] = status
-        if storage_id is not UNSET:
-            field_dict["storage_id"] = storage_id
         if template is not UNSET:
             field_dict["template"] = template
         if template_engine is not UNSET:
@@ -270,6 +265,8 @@ class ProxyFileSchema:
         original_name = d.pop("original_name")
 
         proxy_sequence_type = d.pop("proxy_sequence_type")
+
+        storage_id = UUID(d.pop("storage_id"))
 
         type_ = ProxyFileSchemaType(d.pop("type"))
 
@@ -472,23 +469,6 @@ class ProxyFileSchema:
 
         status = _parse_status(d.pop("status", UNSET))
 
-        def _parse_storage_id(data: object) -> None | Unset | UUID:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                storage_id_type_0 = UUID(data)
-
-                return storage_id_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | Unset | UUID, data)
-
-        storage_id = _parse_storage_id(d.pop("storage_id", UNSET))
-
         def _parse_template(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -500,7 +480,7 @@ class ProxyFileSchema:
 
         def _parse_template_engine(
             data: object,
-        ) -> None | ProxyFileSchemaTemplateEngine | Unset:
+        ) -> None | ProxyFileSchemaTemplateEngineType1 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -508,12 +488,14 @@ class ProxyFileSchema:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                template_engine_type_1 = ProxyFileSchemaTemplateEngine(data)
+                componentsschemas_proxy_file_schema_template_engine_type_1 = (
+                    ProxyFileSchemaTemplateEngineType1(data)
+                )
 
-                return template_engine_type_1
+                return componentsschemas_proxy_file_schema_template_engine_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | ProxyFileSchemaTemplateEngine | Unset, data)
+            return cast(None | ProxyFileSchemaTemplateEngineType1 | Unset, data)
 
         template_engine = _parse_template_engine(d.pop("template_engine", UNSET))
 
@@ -555,6 +537,7 @@ class ProxyFileSchema:
             directory_path=directory_path,
             original_name=original_name,
             proxy_sequence_type=proxy_sequence_type,
+            storage_id=storage_id,
             type_=type_,
             asset_id=asset_id,
             checksum=checksum,
@@ -569,7 +552,6 @@ class ProxyFileSchema:
             parent_id=parent_id,
             size=size,
             status=status,
-            storage_id=storage_id,
             template=template,
             template_engine=template_engine,
             user_id=user_id,

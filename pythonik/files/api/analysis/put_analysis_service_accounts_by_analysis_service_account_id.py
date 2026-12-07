@@ -5,6 +5,9 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
+from ...models.analysis_service_account_read_schema import (
+    AnalysisServiceAccountReadSchema,
+)
 from ...models.analysis_service_account_schema import AnalysisServiceAccountSchema
 from ...models.put_analysis_service_accounts_by_analysis_service_account_id_response_default import (
     PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault,
@@ -39,12 +42,12 @@ def _get_kwargs(
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> (
-    AnalysisServiceAccountSchema
+    AnalysisServiceAccountReadSchema
     | Any
     | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault
 ):
     if response.status_code == 200:
-        response_200 = AnalysisServiceAccountSchema.from_dict(response.json())
+        response_200 = AnalysisServiceAccountReadSchema.from_dict(response.json())
 
         return response_200
 
@@ -55,6 +58,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if response.status_code == 404:
         response_404 = cast(Any, None)
@@ -72,7 +79,7 @@ def _parse_response(
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
-    AnalysisServiceAccountSchema
+    AnalysisServiceAccountReadSchema
     | Any
     | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault
 ]:
@@ -90,7 +97,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: AnalysisServiceAccountSchema,
 ) -> Response[
-    AnalysisServiceAccountSchema
+    AnalysisServiceAccountReadSchema
     | Any
     | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault
 ]:
@@ -109,7 +116,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AnalysisServiceAccountSchema | Any | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault]
+        Response[AnalysisServiceAccountReadSchema | Any | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -130,7 +137,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: AnalysisServiceAccountSchema,
 ) -> (
-    AnalysisServiceAccountSchema
+    AnalysisServiceAccountReadSchema
     | Any
     | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault
     | None
@@ -150,7 +157,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AnalysisServiceAccountSchema | Any | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault
+        AnalysisServiceAccountReadSchema | Any | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault
     """
 
     return sync_detailed(
@@ -166,7 +173,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: AnalysisServiceAccountSchema,
 ) -> Response[
-    AnalysisServiceAccountSchema
+    AnalysisServiceAccountReadSchema
     | Any
     | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault
 ]:
@@ -185,7 +192,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[AnalysisServiceAccountSchema | Any | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault]
+        Response[AnalysisServiceAccountReadSchema | Any | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -204,7 +211,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: AnalysisServiceAccountSchema,
 ) -> (
-    AnalysisServiceAccountSchema
+    AnalysisServiceAccountReadSchema
     | Any
     | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault
     | None
@@ -224,7 +231,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        AnalysisServiceAccountSchema | Any | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault
+        AnalysisServiceAccountReadSchema | Any | PutAnalysisServiceAccountsByAnalysisServiceAccountIdResponseDefault
     """
 
     return (

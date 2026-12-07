@@ -6,6 +6,7 @@ import httpx
 
 from ...client import AuthenticatedClient, Client
 from ...models.collection_keyframe_schema import CollectionKeyframeSchema
+from ...models.collection_keyframe_update_schema import CollectionKeyframeUpdateSchema
 from ...models.patch_collections_by_collection_id_keyframes_by_keyframe_id_response_default import (
     PatchCollectionsByCollectionIdKeyframesByKeyframeIdResponseDefault,
 )
@@ -16,7 +17,7 @@ def _get_kwargs(
     collection_id: str,
     keyframe_id: str,
     *,
-    body: CollectionKeyframeSchema,
+    body: CollectionKeyframeUpdateSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -89,7 +90,7 @@ def sync_detailed(
     keyframe_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: CollectionKeyframeSchema,
+    body: CollectionKeyframeUpdateSchema,
 ) -> Response[
     Any
     | CollectionKeyframeSchema
@@ -104,7 +105,7 @@ def sync_detailed(
     Args:
         collection_id (str):
         keyframe_id (str):
-        body (CollectionKeyframeSchema):
+        body (CollectionKeyframeUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -132,7 +133,7 @@ def sync(
     keyframe_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: CollectionKeyframeSchema,
+    body: CollectionKeyframeUpdateSchema,
 ) -> (
     Any
     | CollectionKeyframeSchema
@@ -148,7 +149,7 @@ def sync(
     Args:
         collection_id (str):
         keyframe_id (str):
-        body (CollectionKeyframeSchema):
+        body (CollectionKeyframeUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -171,7 +172,7 @@ async def asyncio_detailed(
     keyframe_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: CollectionKeyframeSchema,
+    body: CollectionKeyframeUpdateSchema,
 ) -> Response[
     Any
     | CollectionKeyframeSchema
@@ -186,7 +187,7 @@ async def asyncio_detailed(
     Args:
         collection_id (str):
         keyframe_id (str):
-        body (CollectionKeyframeSchema):
+        body (CollectionKeyframeUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -212,7 +213,7 @@ async def asyncio(
     keyframe_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: CollectionKeyframeSchema,
+    body: CollectionKeyframeUpdateSchema,
 ) -> (
     Any
     | CollectionKeyframeSchema
@@ -228,7 +229,7 @@ async def asyncio(
     Args:
         collection_id (str):
         keyframe_id (str):
-        body (CollectionKeyframeSchema):
+        body (CollectionKeyframeUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

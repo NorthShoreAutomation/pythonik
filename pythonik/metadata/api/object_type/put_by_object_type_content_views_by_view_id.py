@@ -57,6 +57,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 501:
+        response_501 = cast(Any, None)
+        return response_501
+
     response_default = PutByObjectTypeContentViewsByViewIdResponseDefault.from_dict(
         response.json()
     )

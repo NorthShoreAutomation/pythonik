@@ -37,6 +37,10 @@ def _parse_response(
         response_201 = cast(Any, None)
         return response_201
 
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401

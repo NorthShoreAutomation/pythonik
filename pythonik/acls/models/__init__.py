@@ -108,6 +108,9 @@ from .put_acl_by_object_type_content_response_default import (
     PutAclByObjectTypeContentResponseDefault,
 )
 from .put_acl_by_object_type_response_default import PutAclByObjectTypeResponseDefault
+from .put_acl_search_criteria_content_response_default import (
+    PutAclSearchCriteriaContentResponseDefault,
+)
 from .put_acl_templates_by_template_id_response_default import (
     PutAclTemplatesByTemplateIdResponseDefault,
 )
@@ -124,6 +127,11 @@ from .put_users_by_user_id_acl_by_object_type_by_object_key_response_default imp
     PutUsersByUserIdAclByObjectTypeByObjectKeyResponseDefault,
 )
 from .reindex_propagating_acl_schema import ReindexPropagatingACLSchema
+from .search_create_bulk_ac_ls_schema import SearchCreateBulkACLsSchema
+from .search_create_bulk_ac_ls_schema_mode import SearchCreateBulkACLsSchemaMode
+from .search_create_bulk_ac_ls_schema_search_criteria import (
+    SearchCreateBulkACLsSchemaSearchCriteria,
+)
 from .share_acl_schema import ShareACLSchema
 from .shares_acl_schema import SharesACLSchema
 from .user_acl_base import UserACLBase
@@ -194,12 +202,16 @@ __all__ = (
     "PutAclByObjectTypeBulkResponseDefault",
     "PutAclByObjectTypeContentResponseDefault",
     "PutAclByObjectTypeResponseDefault",
+    "PutAclSearchCriteriaContentResponseDefault",
     "PutAclTemplatesByTemplateIdResponseDefault",
     "PutGroupsByGroupIdAclByObjectTypeByObjectKeyResponseDefault",
     "PutSharesByShareIdAclByObjectTypeByObjectKeyResponseDefault",
     "PutSharesByShareIdAclByObjectTypeResponseDefault",
     "PutUsersByUserIdAclByObjectTypeByObjectKeyResponseDefault",
     "ReindexPropagatingACLSchema",
+    "SearchCreateBulkACLsSchema",
+    "SearchCreateBulkACLsSchemaMode",
+    "SearchCreateBulkACLsSchemaSearchCriteria",
     "ShareACLSchema",
     "SharesACLSchema",
     "UserACLBase",

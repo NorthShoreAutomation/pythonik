@@ -14,12 +14,20 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     *,
     body: ReindexAllCollectionsSchema | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/collections/reindex/",
+        "params": params,
     }
 
     if not isinstance(body, Unset):
@@ -37,6 +45,10 @@ def _parse_response(
     if response.status_code == 201:
         response_201 = cast(Any, None)
         return response_201
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -62,6 +74,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexAllCollectionsSchema | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PostCollectionsReindexResponseDefault]:
     """Trigger reindexing of all collections
 
@@ -70,6 +83,7 @@ def sync_detailed(
      - can_reindex_collections
 
     Args:
+        low_priority_indexing (bool | Unset):
         body (ReindexAllCollectionsSchema | Unset):
 
     Raises:
@@ -82,6 +96,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -95,6 +110,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexAllCollectionsSchema | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PostCollectionsReindexResponseDefault | None:
     """Trigger reindexing of all collections
 
@@ -103,6 +119,7 @@ def sync(
      - can_reindex_collections
 
     Args:
+        low_priority_indexing (bool | Unset):
         body (ReindexAllCollectionsSchema | Unset):
 
     Raises:
@@ -116,6 +133,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -123,6 +141,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexAllCollectionsSchema | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PostCollectionsReindexResponseDefault]:
     """Trigger reindexing of all collections
 
@@ -131,6 +150,7 @@ async def asyncio_detailed(
      - can_reindex_collections
 
     Args:
+        low_priority_indexing (bool | Unset):
         body (ReindexAllCollectionsSchema | Unset):
 
     Raises:
@@ -143,6 +163,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -154,6 +175,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexAllCollectionsSchema | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PostCollectionsReindexResponseDefault | None:
     """Trigger reindexing of all collections
 
@@ -162,6 +184,7 @@ async def asyncio(
      - can_reindex_collections
 
     Args:
+        low_priority_indexing (bool | Unset):
         body (ReindexAllCollectionsSchema | Unset):
 
     Raises:
@@ -176,5 +199,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

@@ -19,6 +19,7 @@ def _get_kwargs(
     body: MetadataValuesSchema,
     check_if_subclip: bool | Unset = UNSET,
     ignore_unchanged: bool | Unset = UNSET,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -27,6 +28,8 @@ def _get_kwargs(
     params["check_if_subclip"] = check_if_subclip
 
     params["ignore_unchanged"] = ignore_unchanged
+
+    params["ignore_reindexing"] = ignore_reindexing
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -63,9 +66,9 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
-    if response.status_code == 404:
-        response_404 = cast(Any, None)
-        return response_404
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     response_default = PutByObjectTypeByObjectIdResponseDefault.from_dict(
         response.json()
@@ -93,6 +96,7 @@ def sync_detailed(
     body: MetadataValuesSchema,
     check_if_subclip: bool | Unset = UNSET,
     ignore_unchanged: bool | Unset = UNSET,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Response[Any | MetadataValuesSchema | PutByObjectTypeByObjectIdResponseDefault]:
     """Edit metadata values directly without a view. Admin access required.
 
@@ -101,6 +105,7 @@ def sync_detailed(
         object_id (str):
         check_if_subclip (bool | Unset):
         ignore_unchanged (bool | Unset):
+        ignore_reindexing (bool | Unset):
         body (MetadataValuesSchema):
 
     Raises:
@@ -117,6 +122,7 @@ def sync_detailed(
         body=body,
         check_if_subclip=check_if_subclip,
         ignore_unchanged=ignore_unchanged,
+        ignore_reindexing=ignore_reindexing,
     )
 
     response = client.get_httpx_client().request(
@@ -134,6 +140,7 @@ def sync(
     body: MetadataValuesSchema,
     check_if_subclip: bool | Unset = UNSET,
     ignore_unchanged: bool | Unset = UNSET,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Any | MetadataValuesSchema | PutByObjectTypeByObjectIdResponseDefault | None:
     """Edit metadata values directly without a view. Admin access required.
 
@@ -142,6 +149,7 @@ def sync(
         object_id (str):
         check_if_subclip (bool | Unset):
         ignore_unchanged (bool | Unset):
+        ignore_reindexing (bool | Unset):
         body (MetadataValuesSchema):
 
     Raises:
@@ -159,6 +167,7 @@ def sync(
         body=body,
         check_if_subclip=check_if_subclip,
         ignore_unchanged=ignore_unchanged,
+        ignore_reindexing=ignore_reindexing,
     ).parsed
 
 
@@ -170,6 +179,7 @@ async def asyncio_detailed(
     body: MetadataValuesSchema,
     check_if_subclip: bool | Unset = UNSET,
     ignore_unchanged: bool | Unset = UNSET,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Response[Any | MetadataValuesSchema | PutByObjectTypeByObjectIdResponseDefault]:
     """Edit metadata values directly without a view. Admin access required.
 
@@ -178,6 +188,7 @@ async def asyncio_detailed(
         object_id (str):
         check_if_subclip (bool | Unset):
         ignore_unchanged (bool | Unset):
+        ignore_reindexing (bool | Unset):
         body (MetadataValuesSchema):
 
     Raises:
@@ -194,6 +205,7 @@ async def asyncio_detailed(
         body=body,
         check_if_subclip=check_if_subclip,
         ignore_unchanged=ignore_unchanged,
+        ignore_reindexing=ignore_reindexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -209,6 +221,7 @@ async def asyncio(
     body: MetadataValuesSchema,
     check_if_subclip: bool | Unset = UNSET,
     ignore_unchanged: bool | Unset = UNSET,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Any | MetadataValuesSchema | PutByObjectTypeByObjectIdResponseDefault | None:
     """Edit metadata values directly without a view. Admin access required.
 
@@ -217,6 +230,7 @@ async def asyncio(
         object_id (str):
         check_if_subclip (bool | Unset):
         ignore_unchanged (bool | Unset):
+        ignore_reindexing (bool | Unset):
         body (MetadataValuesSchema):
 
     Raises:
@@ -235,5 +249,6 @@ async def asyncio(
             body=body,
             check_if_subclip=check_if_subclip,
             ignore_unchanged=ignore_unchanged,
+            ignore_reindexing=ignore_reindexing,
         )
     ).parsed

@@ -46,6 +46,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 500:
+        response_500 = cast(Any, None)
+        return response_500
+
     response_default = PostTransfersByTransferIdUrlsResponseDefault.from_dict(
         response.json()
     )
@@ -73,7 +77,7 @@ def sync_detailed(
 ) -> Response[
     Any | PostTransfersByTransferIdUrlsResponseDefault | TransferSignedURLSchema
 ]:
-    """Generates a url for direct file downloads (for IGSs)
+    """Generates a url for direct file downloads (for ISGs)
 
     Args:
         transfer_id (str):
@@ -104,7 +108,7 @@ def sync(
 ) -> (
     Any | PostTransfersByTransferIdUrlsResponseDefault | TransferSignedURLSchema | None
 ):
-    """Generates a url for direct file downloads (for IGSs)
+    """Generates a url for direct file downloads (for ISGs)
 
     Args:
         transfer_id (str):
@@ -130,7 +134,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | PostTransfersByTransferIdUrlsResponseDefault | TransferSignedURLSchema
 ]:
-    """Generates a url for direct file downloads (for IGSs)
+    """Generates a url for direct file downloads (for ISGs)
 
     Args:
         transfer_id (str):
@@ -159,7 +163,7 @@ async def asyncio(
 ) -> (
     Any | PostTransfersByTransferIdUrlsResponseDefault | TransferSignedURLSchema | None
 ):
-    """Generates a url for direct file downloads (for IGSs)
+    """Generates a url for direct file downloads (for ISGs)
 
     Args:
         transfer_id (str):

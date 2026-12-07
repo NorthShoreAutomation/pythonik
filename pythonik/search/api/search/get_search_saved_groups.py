@@ -17,6 +17,7 @@ def _get_kwargs(
     page: int | Unset = UNSET,
     ids: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    query: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -28,6 +29,8 @@ def _get_kwargs(
     params["ids"] = ids
 
     params["sort"] = sort
+
+    params["query"] = query
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -83,6 +86,7 @@ def sync_detailed(
     page: int | Unset = UNSET,
     ids: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    query: str | Unset = UNSET,
 ) -> Response[Any | GetSearchSavedGroupsResponseDefault | SavedSearchGroupsSchema]:
     """Returns paginated list of search groups
 
@@ -95,6 +99,7 @@ def sync_detailed(
         page (int | Unset):
         ids (str | Unset):
         sort (str | Unset):
+        query (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,6 +114,7 @@ def sync_detailed(
         page=page,
         ids=ids,
         sort=sort,
+        query=query,
     )
 
     response = client.get_httpx_client().request(
@@ -125,6 +131,7 @@ def sync(
     page: int | Unset = UNSET,
     ids: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    query: str | Unset = UNSET,
 ) -> Any | GetSearchSavedGroupsResponseDefault | SavedSearchGroupsSchema | None:
     """Returns paginated list of search groups
 
@@ -137,6 +144,7 @@ def sync(
         page (int | Unset):
         ids (str | Unset):
         sort (str | Unset):
+        query (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -152,6 +160,7 @@ def sync(
         page=page,
         ids=ids,
         sort=sort,
+        query=query,
     ).parsed
 
 
@@ -162,6 +171,7 @@ async def asyncio_detailed(
     page: int | Unset = UNSET,
     ids: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    query: str | Unset = UNSET,
 ) -> Response[Any | GetSearchSavedGroupsResponseDefault | SavedSearchGroupsSchema]:
     """Returns paginated list of search groups
 
@@ -174,6 +184,7 @@ async def asyncio_detailed(
         page (int | Unset):
         ids (str | Unset):
         sort (str | Unset):
+        query (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -188,6 +199,7 @@ async def asyncio_detailed(
         page=page,
         ids=ids,
         sort=sort,
+        query=query,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -202,6 +214,7 @@ async def asyncio(
     page: int | Unset = UNSET,
     ids: str | Unset = UNSET,
     sort: str | Unset = UNSET,
+    query: str | Unset = UNSET,
 ) -> Any | GetSearchSavedGroupsResponseDefault | SavedSearchGroupsSchema | None:
     """Returns paginated list of search groups
 
@@ -214,6 +227,7 @@ async def asyncio(
         page (int | Unset):
         ids (str | Unset):
         sort (str | Unset):
+        query (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -230,5 +244,6 @@ async def asyncio(
             page=page,
             ids=ids,
             sort=sort,
+            query=query,
         )
     ).parsed

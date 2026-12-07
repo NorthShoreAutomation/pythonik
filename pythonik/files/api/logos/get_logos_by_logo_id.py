@@ -9,18 +9,27 @@ from ...models.get_logos_by_logo_id_response_default import (
     GetLogosByLogoIdResponseDefault,
 )
 from ...models.logo_schema import LogoSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     logo_id: str,
+    *,
+    generate_signed_url: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["generate_signed_url"] = generate_signed_url
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/logos/{logo_id}/".format(
             logo_id=quote(str(logo_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -33,6 +42,10 @@ def _parse_response(
         response_200 = LogoSchema.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -62,6 +75,7 @@ def sync_detailed(
     logo_id: str,
     *,
     client: AuthenticatedClient | Client,
+    generate_signed_url: bool | Unset = UNSET,
 ) -> Response[Any | GetLogosByLogoIdResponseDefault | LogoSchema]:
     """Returns a particular logo by id
 
@@ -71,6 +85,7 @@ def sync_detailed(
 
     Args:
         logo_id (str):
+        generate_signed_url (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -82,6 +97,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         logo_id=logo_id,
+        generate_signed_url=generate_signed_url,
     )
 
     response = client.get_httpx_client().request(
@@ -95,6 +111,7 @@ def sync(
     logo_id: str,
     *,
     client: AuthenticatedClient | Client,
+    generate_signed_url: bool | Unset = UNSET,
 ) -> Any | GetLogosByLogoIdResponseDefault | LogoSchema | None:
     """Returns a particular logo by id
 
@@ -104,6 +121,7 @@ def sync(
 
     Args:
         logo_id (str):
+        generate_signed_url (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -116,6 +134,7 @@ def sync(
     return sync_detailed(
         logo_id=logo_id,
         client=client,
+        generate_signed_url=generate_signed_url,
     ).parsed
 
 
@@ -123,6 +142,7 @@ async def asyncio_detailed(
     logo_id: str,
     *,
     client: AuthenticatedClient | Client,
+    generate_signed_url: bool | Unset = UNSET,
 ) -> Response[Any | GetLogosByLogoIdResponseDefault | LogoSchema]:
     """Returns a particular logo by id
 
@@ -132,6 +152,7 @@ async def asyncio_detailed(
 
     Args:
         logo_id (str):
+        generate_signed_url (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,6 +164,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         logo_id=logo_id,
+        generate_signed_url=generate_signed_url,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -154,6 +176,7 @@ async def asyncio(
     logo_id: str,
     *,
     client: AuthenticatedClient | Client,
+    generate_signed_url: bool | Unset = UNSET,
 ) -> Any | GetLogosByLogoIdResponseDefault | LogoSchema | None:
     """Returns a particular logo by id
 
@@ -163,6 +186,7 @@ async def asyncio(
 
     Args:
         logo_id (str):
+        generate_signed_url (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,5 +200,6 @@ async def asyncio(
         await asyncio_detailed(
             logo_id=logo_id,
             client=client,
+            generate_signed_url=generate_signed_url,
         )
     ).parsed

@@ -20,6 +20,7 @@ class MetadataViewFieldSchema:
     """
     Attributes:
         name (str):
+        ai_generation_excluded (bool | None | Unset):
         auto_set (bool | None | Unset):
         hide_if_not_set (bool | None | Unset):
         label (None | str | Unset):
@@ -39,6 +40,7 @@ class MetadataViewFieldSchema:
     """
 
     name: str
+    ai_generation_excluded: bool | None | Unset = UNSET
     auto_set: bool | None | Unset = UNSET
     hide_if_not_set: bool | None | Unset = UNSET
     label: None | str | Unset = UNSET
@@ -51,6 +53,12 @@ class MetadataViewFieldSchema:
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
+
+        ai_generation_excluded: bool | None | Unset
+        if isinstance(self.ai_generation_excluded, Unset):
+            ai_generation_excluded = UNSET
+        else:
+            ai_generation_excluded = self.ai_generation_excluded
 
         auto_set: bool | None | Unset
         if isinstance(self.auto_set, Unset):
@@ -113,6 +121,8 @@ class MetadataViewFieldSchema:
                 "name": name,
             }
         )
+        if ai_generation_excluded is not UNSET:
+            field_dict["ai_generation_excluded"] = ai_generation_excluded
         if auto_set is not UNSET:
             field_dict["auto_set"] = auto_set
         if hide_if_not_set is not UNSET:
@@ -138,6 +148,17 @@ class MetadataViewFieldSchema:
 
         d = dict(src_dict)
         name = d.pop("name")
+
+        def _parse_ai_generation_excluded(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        ai_generation_excluded = _parse_ai_generation_excluded(
+            d.pop("ai_generation_excluded", UNSET)
+        )
 
         def _parse_auto_set(data: object) -> bool | None | Unset:
             if data is None:
@@ -228,6 +249,7 @@ class MetadataViewFieldSchema:
 
         metadata_view_field_schema = cls(
             name=name,
+            ai_generation_excluded=ai_generation_excluded,
             auto_set=auto_set,
             hide_if_not_set=hide_if_not_set,
             label=label,

@@ -8,7 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...models.get_storages_by_storage_id_response_default import (
     GetStoragesByStorageIdResponseDefault,
 )
-from ...models.storage_schema import StorageSchema
+from ...models.storage_read_schema import StorageReadSchema
 from ...types import Response
 
 
@@ -28,11 +28,15 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | GetStoragesByStorageIdResponseDefault | StorageSchema:
+) -> Any | GetStoragesByStorageIdResponseDefault | StorageReadSchema:
     if response.status_code == 200:
-        response_200 = StorageSchema.from_dict(response.json())
+        response_200 = StorageReadSchema.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -49,7 +53,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | GetStoragesByStorageIdResponseDefault | StorageSchema]:
+) -> Response[Any | GetStoragesByStorageIdResponseDefault | StorageReadSchema]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -62,7 +66,7 @@ def sync_detailed(
     storage_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Any | GetStoragesByStorageIdResponseDefault | StorageSchema]:
+) -> Response[Any | GetStoragesByStorageIdResponseDefault | StorageReadSchema]:
     """Returns a particular storage by id
 
 
@@ -77,7 +81,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | GetStoragesByStorageIdResponseDefault | StorageSchema]
+        Response[Any | GetStoragesByStorageIdResponseDefault | StorageReadSchema]
     """
 
     kwargs = _get_kwargs(
@@ -95,7 +99,7 @@ def sync(
     storage_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Any | GetStoragesByStorageIdResponseDefault | StorageSchema | None:
+) -> Any | GetStoragesByStorageIdResponseDefault | StorageReadSchema | None:
     """Returns a particular storage by id
 
 
@@ -110,7 +114,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | GetStoragesByStorageIdResponseDefault | StorageSchema
+        Any | GetStoragesByStorageIdResponseDefault | StorageReadSchema
     """
 
     return sync_detailed(
@@ -123,7 +127,7 @@ async def asyncio_detailed(
     storage_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[Any | GetStoragesByStorageIdResponseDefault | StorageSchema]:
+) -> Response[Any | GetStoragesByStorageIdResponseDefault | StorageReadSchema]:
     """Returns a particular storage by id
 
 
@@ -138,7 +142,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | GetStoragesByStorageIdResponseDefault | StorageSchema]
+        Response[Any | GetStoragesByStorageIdResponseDefault | StorageReadSchema]
     """
 
     kwargs = _get_kwargs(
@@ -154,7 +158,7 @@ async def asyncio(
     storage_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Any | GetStoragesByStorageIdResponseDefault | StorageSchema | None:
+) -> Any | GetStoragesByStorageIdResponseDefault | StorageReadSchema | None:
     """Returns a particular storage by id
 
 
@@ -169,7 +173,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | GetStoragesByStorageIdResponseDefault | StorageSchema
+        Any | GetStoragesByStorageIdResponseDefault | StorageReadSchema
     """
 
     return (

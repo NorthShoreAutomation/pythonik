@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any
+from typing import Any, cast
 from urllib.parse import quote
 
 import httpx
@@ -43,12 +43,18 @@ def _get_kwargs(
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> (
-    GetStoragesByStorageIdTranscodeResponseDefault | LocalStorageFileTranscodeJobsSchema
+    Any
+    | GetStoragesByStorageIdTranscodeResponseDefault
+    | LocalStorageFileTranscodeJobsSchema
 ):
     if response.status_code == 200:
         response_200 = LocalStorageFileTranscodeJobsSchema.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     response_default = GetStoragesByStorageIdTranscodeResponseDefault.from_dict(
         response.json()
@@ -60,7 +66,9 @@ def _parse_response(
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
-    GetStoragesByStorageIdTranscodeResponseDefault | LocalStorageFileTranscodeJobsSchema
+    Any
+    | GetStoragesByStorageIdTranscodeResponseDefault
+    | LocalStorageFileTranscodeJobsSchema
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -77,7 +85,9 @@ def sync_detailed(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
 ) -> Response[
-    GetStoragesByStorageIdTranscodeResponseDefault | LocalStorageFileTranscodeJobsSchema
+    Any
+    | GetStoragesByStorageIdTranscodeResponseDefault
+    | LocalStorageFileTranscodeJobsSchema
 ]:
     """Get pending local storage transcode jobs.
 
@@ -95,7 +105,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetStoragesByStorageIdTranscodeResponseDefault | LocalStorageFileTranscodeJobsSchema]
+        Response[Any | GetStoragesByStorageIdTranscodeResponseDefault | LocalStorageFileTranscodeJobsSchema]
     """
 
     kwargs = _get_kwargs(
@@ -118,7 +128,8 @@ def sync(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
 ) -> (
-    GetStoragesByStorageIdTranscodeResponseDefault
+    Any
+    | GetStoragesByStorageIdTranscodeResponseDefault
     | LocalStorageFileTranscodeJobsSchema
     | None
 ):
@@ -138,7 +149,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetStoragesByStorageIdTranscodeResponseDefault | LocalStorageFileTranscodeJobsSchema
+        Any | GetStoragesByStorageIdTranscodeResponseDefault | LocalStorageFileTranscodeJobsSchema
     """
 
     return sync_detailed(
@@ -156,7 +167,9 @@ async def asyncio_detailed(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
 ) -> Response[
-    GetStoragesByStorageIdTranscodeResponseDefault | LocalStorageFileTranscodeJobsSchema
+    Any
+    | GetStoragesByStorageIdTranscodeResponseDefault
+    | LocalStorageFileTranscodeJobsSchema
 ]:
     """Get pending local storage transcode jobs.
 
@@ -174,7 +187,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[GetStoragesByStorageIdTranscodeResponseDefault | LocalStorageFileTranscodeJobsSchema]
+        Response[Any | GetStoragesByStorageIdTranscodeResponseDefault | LocalStorageFileTranscodeJobsSchema]
     """
 
     kwargs = _get_kwargs(
@@ -195,7 +208,8 @@ async def asyncio(
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
 ) -> (
-    GetStoragesByStorageIdTranscodeResponseDefault
+    Any
+    | GetStoragesByStorageIdTranscodeResponseDefault
     | LocalStorageFileTranscodeJobsSchema
     | None
 ):
@@ -215,7 +229,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        GetStoragesByStorageIdTranscodeResponseDefault | LocalStorageFileTranscodeJobsSchema
+        Any | GetStoragesByStorageIdTranscodeResponseDefault | LocalStorageFileTranscodeJobsSchema
     """
 
     return (

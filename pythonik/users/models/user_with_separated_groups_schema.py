@@ -30,6 +30,14 @@ T = TypeVar("T", bound="UserWithSeparatedGroupsSchema")
 class UserWithSeparatedGroupsSchema:
     """
     Attributes:
+        email (str):
+        groups (list[UUID]):
+        id (UUID):
+        metadata (Any):
+        role_groups (list[UUID]):
+        system_domain_id (UUID):
+        system_domains (list[UUID]):
+        teams (list[UUID]):
         type_ (UserWithSeparatedGroupsSchemaType):
         app_id (None | Unset | UUID):
         date_checklist_completed (datetime.datetime | None | Unset):
@@ -42,14 +50,11 @@ class UserWithSeparatedGroupsSchema:
         date_welcomed (datetime.datetime | None | Unset):
         description (None | str | Unset): Available only for admin users
         disable_mixpanel (bool | None | Unset):
-        email (None | str | Unset):
         email_marketing_consent (bool | None | Unset):
         first_name (None | str | Unset):
-        groups (list[UUID] | None | Unset):
         has_domain_been_migrated_to_simplified_acls (bool | None | Unset):
         hide_email (bool | None | Unset):
         hide_phone (bool | None | Unset):
-        id (None | Unset | UUID):
         identity_provider_id (None | Unset | UUID):
         is_admin (bool | None | Unset):
         is_super_admin (bool | None | Unset):
@@ -58,7 +63,6 @@ class UserWithSeparatedGroupsSchema:
         last_successful_auth (datetime.datetime | None | Unset):
         last_unsuccessful_auth (datetime.datetime | None | Unset):
         last_web_login (datetime.datetime | None | Unset):
-        metadata (Any | Unset):
         onboarding_goal (None | Unset | UserWithSeparatedGroupsSchemaOnboardingGoal):
         password (None | str | Unset):
         password_changed (datetime.datetime | None | Unset):
@@ -68,15 +72,19 @@ class UserWithSeparatedGroupsSchema:
         photo_small (None | str | Unset):
         photo_storage_id (None | Unset | UUID):
         primary_group (None | Unset | UUID):
-        role_groups (list[UUID] | None | Unset):
         status (None | Unset | UserWithSeparatedGroupsSchemaStatus):
-        system_domain_id (None | Unset | UUID):
-        system_domains (list[UUID] | None | Unset):
         system_metadata (None | Unset | UserSystemMetadataSchema):
         system_name (None | str | Unset):
-        teams (list[UUID] | None | Unset):
     """
 
+    email: str
+    groups: list[UUID]
+    id: UUID
+    metadata: Any
+    role_groups: list[UUID]
+    system_domain_id: UUID
+    system_domains: list[UUID]
+    teams: list[UUID]
     type_: UserWithSeparatedGroupsSchemaType
     app_id: None | Unset | UUID = UNSET
     date_checklist_completed: datetime.datetime | None | Unset = UNSET
@@ -89,14 +97,11 @@ class UserWithSeparatedGroupsSchema:
     date_welcomed: datetime.datetime | None | Unset = UNSET
     description: None | str | Unset = UNSET
     disable_mixpanel: bool | None | Unset = UNSET
-    email: None | str | Unset = UNSET
     email_marketing_consent: bool | None | Unset = UNSET
     first_name: None | str | Unset = UNSET
-    groups: list[UUID] | None | Unset = UNSET
     has_domain_been_migrated_to_simplified_acls: bool | None | Unset = UNSET
     hide_email: bool | None | Unset = UNSET
     hide_phone: bool | None | Unset = UNSET
-    id: None | Unset | UUID = UNSET
     identity_provider_id: None | Unset | UUID = UNSET
     is_admin: bool | None | Unset = UNSET
     is_super_admin: bool | None | Unset = UNSET
@@ -105,7 +110,6 @@ class UserWithSeparatedGroupsSchema:
     last_successful_auth: datetime.datetime | None | Unset = UNSET
     last_unsuccessful_auth: datetime.datetime | None | Unset = UNSET
     last_web_login: datetime.datetime | None | Unset = UNSET
-    metadata: Any | Unset = UNSET
     onboarding_goal: None | Unset | UserWithSeparatedGroupsSchemaOnboardingGoal = UNSET
     password: None | str | Unset = UNSET
     password_changed: datetime.datetime | None | Unset = UNSET
@@ -115,17 +119,41 @@ class UserWithSeparatedGroupsSchema:
     photo_small: None | str | Unset = UNSET
     photo_storage_id: None | Unset | UUID = UNSET
     primary_group: None | Unset | UUID = UNSET
-    role_groups: list[UUID] | None | Unset = UNSET
     status: None | Unset | UserWithSeparatedGroupsSchemaStatus = UNSET
-    system_domain_id: None | Unset | UUID = UNSET
-    system_domains: list[UUID] | None | Unset = UNSET
     system_metadata: None | Unset | UserSystemMetadataSchema = UNSET
     system_name: None | str | Unset = UNSET
-    teams: list[UUID] | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.user_system_metadata_schema import UserSystemMetadataSchema
+
+        email = self.email
+
+        groups = []
+        for groups_item_data in self.groups:
+            groups_item = str(groups_item_data)
+            groups.append(groups_item)
+
+        id = str(self.id)
+
+        metadata = self.metadata
+
+        role_groups = []
+        for role_groups_item_data in self.role_groups:
+            role_groups_item = str(role_groups_item_data)
+            role_groups.append(role_groups_item)
+
+        system_domain_id = str(self.system_domain_id)
+
+        system_domains = []
+        for system_domains_item_data in self.system_domains:
+            system_domains_item = str(system_domains_item_data)
+            system_domains.append(system_domains_item)
+
+        teams = []
+        for teams_item_data in self.teams:
+            teams_item = str(teams_item_data)
+            teams.append(teams_item)
 
         type_ = self.type_.value
 
@@ -213,12 +241,6 @@ class UserWithSeparatedGroupsSchema:
         else:
             disable_mixpanel = self.disable_mixpanel
 
-        email: None | str | Unset
-        if isinstance(self.email, Unset):
-            email = UNSET
-        else:
-            email = self.email
-
         email_marketing_consent: bool | None | Unset
         if isinstance(self.email_marketing_consent, Unset):
             email_marketing_consent = UNSET
@@ -230,18 +252,6 @@ class UserWithSeparatedGroupsSchema:
             first_name = UNSET
         else:
             first_name = self.first_name
-
-        groups: list[str] | None | Unset
-        if isinstance(self.groups, Unset):
-            groups = UNSET
-        elif isinstance(self.groups, list):
-            groups = []
-            for groups_type_0_item_data in self.groups:
-                groups_type_0_item = str(groups_type_0_item_data)
-                groups.append(groups_type_0_item)
-
-        else:
-            groups = self.groups
 
         has_domain_been_migrated_to_simplified_acls: bool | None | Unset
         if isinstance(self.has_domain_been_migrated_to_simplified_acls, Unset):
@@ -262,14 +272,6 @@ class UserWithSeparatedGroupsSchema:
             hide_phone = UNSET
         else:
             hide_phone = self.hide_phone
-
-        id: None | str | Unset
-        if isinstance(self.id, Unset):
-            id = UNSET
-        elif isinstance(self.id, UUID):
-            id = str(self.id)
-        else:
-            id = self.id
 
         identity_provider_id: None | str | Unset
         if isinstance(self.identity_provider_id, Unset):
@@ -326,8 +328,6 @@ class UserWithSeparatedGroupsSchema:
             last_web_login = self.last_web_login.isoformat()
         else:
             last_web_login = self.last_web_login
-
-        metadata = self.metadata
 
         onboarding_goal: None | str | Unset
         if isinstance(self.onboarding_goal, Unset):
@@ -393,18 +393,6 @@ class UserWithSeparatedGroupsSchema:
         else:
             primary_group = self.primary_group
 
-        role_groups: list[str] | None | Unset
-        if isinstance(self.role_groups, Unset):
-            role_groups = UNSET
-        elif isinstance(self.role_groups, list):
-            role_groups = []
-            for role_groups_type_0_item_data in self.role_groups:
-                role_groups_type_0_item = str(role_groups_type_0_item_data)
-                role_groups.append(role_groups_type_0_item)
-
-        else:
-            role_groups = self.role_groups
-
         status: None | str | Unset
         if isinstance(self.status, Unset):
             status = UNSET
@@ -412,26 +400,6 @@ class UserWithSeparatedGroupsSchema:
             status = self.status.value
         else:
             status = self.status
-
-        system_domain_id: None | str | Unset
-        if isinstance(self.system_domain_id, Unset):
-            system_domain_id = UNSET
-        elif isinstance(self.system_domain_id, UUID):
-            system_domain_id = str(self.system_domain_id)
-        else:
-            system_domain_id = self.system_domain_id
-
-        system_domains: list[str] | None | Unset
-        if isinstance(self.system_domains, Unset):
-            system_domains = UNSET
-        elif isinstance(self.system_domains, list):
-            system_domains = []
-            for system_domains_type_0_item_data in self.system_domains:
-                system_domains_type_0_item = str(system_domains_type_0_item_data)
-                system_domains.append(system_domains_type_0_item)
-
-        else:
-            system_domains = self.system_domains
 
         system_metadata: dict[str, Any] | None | Unset
         if isinstance(self.system_metadata, Unset):
@@ -447,22 +415,18 @@ class UserWithSeparatedGroupsSchema:
         else:
             system_name = self.system_name
 
-        teams: list[str] | None | Unset
-        if isinstance(self.teams, Unset):
-            teams = UNSET
-        elif isinstance(self.teams, list):
-            teams = []
-            for teams_type_0_item_data in self.teams:
-                teams_type_0_item = str(teams_type_0_item_data)
-                teams.append(teams_type_0_item)
-
-        else:
-            teams = self.teams
-
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
             {
+                "email": email,
+                "groups": groups,
+                "id": id,
+                "metadata": metadata,
+                "role_groups": role_groups,
+                "system_domain_id": system_domain_id,
+                "system_domains": system_domains,
+                "teams": teams,
                 "type": type_,
             }
         )
@@ -488,14 +452,10 @@ class UserWithSeparatedGroupsSchema:
             field_dict["description"] = description
         if disable_mixpanel is not UNSET:
             field_dict["disable_mixpanel"] = disable_mixpanel
-        if email is not UNSET:
-            field_dict["email"] = email
         if email_marketing_consent is not UNSET:
             field_dict["email_marketing_consent"] = email_marketing_consent
         if first_name is not UNSET:
             field_dict["first_name"] = first_name
-        if groups is not UNSET:
-            field_dict["groups"] = groups
         if has_domain_been_migrated_to_simplified_acls is not UNSET:
             field_dict["has_domain_been_migrated_to_simplified_acls"] = (
                 has_domain_been_migrated_to_simplified_acls
@@ -504,8 +464,6 @@ class UserWithSeparatedGroupsSchema:
             field_dict["hide_email"] = hide_email
         if hide_phone is not UNSET:
             field_dict["hide_phone"] = hide_phone
-        if id is not UNSET:
-            field_dict["id"] = id
         if identity_provider_id is not UNSET:
             field_dict["identity_provider_id"] = identity_provider_id
         if is_admin is not UNSET:
@@ -522,8 +480,6 @@ class UserWithSeparatedGroupsSchema:
             field_dict["last_unsuccessful_auth"] = last_unsuccessful_auth
         if last_web_login is not UNSET:
             field_dict["last_web_login"] = last_web_login
-        if metadata is not UNSET:
-            field_dict["metadata"] = metadata
         if onboarding_goal is not UNSET:
             field_dict["onboarding_goal"] = onboarding_goal
         if password is not UNSET:
@@ -542,20 +498,12 @@ class UserWithSeparatedGroupsSchema:
             field_dict["photo_storage_id"] = photo_storage_id
         if primary_group is not UNSET:
             field_dict["primary_group"] = primary_group
-        if role_groups is not UNSET:
-            field_dict["role_groups"] = role_groups
         if status is not UNSET:
             field_dict["status"] = status
-        if system_domain_id is not UNSET:
-            field_dict["system_domain_id"] = system_domain_id
-        if system_domains is not UNSET:
-            field_dict["system_domains"] = system_domains
         if system_metadata is not UNSET:
             field_dict["system_metadata"] = system_metadata
         if system_name is not UNSET:
             field_dict["system_name"] = system_name
-        if teams is not UNSET:
-            field_dict["teams"] = teams
 
         return field_dict
 
@@ -564,6 +512,42 @@ class UserWithSeparatedGroupsSchema:
         from ..models.user_system_metadata_schema import UserSystemMetadataSchema
 
         d = dict(src_dict)
+        email = d.pop("email")
+
+        groups = []
+        _groups = d.pop("groups")
+        for groups_item_data in _groups:
+            groups_item = UUID(groups_item_data)
+
+            groups.append(groups_item)
+
+        id = UUID(d.pop("id"))
+
+        metadata = d.pop("metadata")
+
+        role_groups = []
+        _role_groups = d.pop("role_groups")
+        for role_groups_item_data in _role_groups:
+            role_groups_item = UUID(role_groups_item_data)
+
+            role_groups.append(role_groups_item)
+
+        system_domain_id = UUID(d.pop("system_domain_id"))
+
+        system_domains = []
+        _system_domains = d.pop("system_domains")
+        for system_domains_item_data in _system_domains:
+            system_domains_item = UUID(system_domains_item_data)
+
+            system_domains.append(system_domains_item)
+
+        teams = []
+        _teams = d.pop("teams")
+        for teams_item_data in _teams:
+            teams_item = UUID(teams_item_data)
+
+            teams.append(teams_item)
+
         type_ = UserWithSeparatedGroupsSchemaType(d.pop("type"))
 
         def _parse_app_id(data: object) -> None | Unset | UUID:
@@ -753,15 +737,6 @@ class UserWithSeparatedGroupsSchema:
 
         disable_mixpanel = _parse_disable_mixpanel(d.pop("disable_mixpanel", UNSET))
 
-        def _parse_email(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        email = _parse_email(d.pop("email", UNSET))
-
         def _parse_email_marketing_consent(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -781,28 +756,6 @@ class UserWithSeparatedGroupsSchema:
             return cast(None | str | Unset, data)
 
         first_name = _parse_first_name(d.pop("first_name", UNSET))
-
-        def _parse_groups(data: object) -> list[UUID] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                groups_type_0 = []
-                _groups_type_0 = data
-                for groups_type_0_item_data in _groups_type_0:
-                    groups_type_0_item = UUID(groups_type_0_item_data)
-
-                    groups_type_0.append(groups_type_0_item)
-
-                return groups_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[UUID] | None | Unset, data)
-
-        groups = _parse_groups(d.pop("groups", UNSET))
 
         def _parse_has_domain_been_migrated_to_simplified_acls(
             data: object,
@@ -836,23 +789,6 @@ class UserWithSeparatedGroupsSchema:
             return cast(bool | None | Unset, data)
 
         hide_phone = _parse_hide_phone(d.pop("hide_phone", UNSET))
-
-        def _parse_id(data: object) -> None | Unset | UUID:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                id_type_0 = UUID(data)
-
-                return id_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | Unset | UUID, data)
-
-        id = _parse_id(d.pop("id", UNSET))
 
         def _parse_identity_provider_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -969,8 +905,6 @@ class UserWithSeparatedGroupsSchema:
             return cast(datetime.datetime | None | Unset, data)
 
         last_web_login = _parse_last_web_login(d.pop("last_web_login", UNSET))
-
-        metadata = d.pop("metadata", UNSET)
 
         def _parse_onboarding_goal(
             data: object,
@@ -1091,28 +1025,6 @@ class UserWithSeparatedGroupsSchema:
 
         primary_group = _parse_primary_group(d.pop("primary_group", UNSET))
 
-        def _parse_role_groups(data: object) -> list[UUID] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                role_groups_type_0 = []
-                _role_groups_type_0 = data
-                for role_groups_type_0_item_data in _role_groups_type_0:
-                    role_groups_type_0_item = UUID(role_groups_type_0_item_data)
-
-                    role_groups_type_0.append(role_groups_type_0_item)
-
-                return role_groups_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[UUID] | None | Unset, data)
-
-        role_groups = _parse_role_groups(d.pop("role_groups", UNSET))
-
         def _parse_status(
             data: object,
         ) -> None | Unset | UserWithSeparatedGroupsSchemaStatus:
@@ -1131,45 +1043,6 @@ class UserWithSeparatedGroupsSchema:
             return cast(None | Unset | UserWithSeparatedGroupsSchemaStatus, data)
 
         status = _parse_status(d.pop("status", UNSET))
-
-        def _parse_system_domain_id(data: object) -> None | Unset | UUID:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, str):
-                    raise TypeError()
-                system_domain_id_type_0 = UUID(data)
-
-                return system_domain_id_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(None | Unset | UUID, data)
-
-        system_domain_id = _parse_system_domain_id(d.pop("system_domain_id", UNSET))
-
-        def _parse_system_domains(data: object) -> list[UUID] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                system_domains_type_0 = []
-                _system_domains_type_0 = data
-                for system_domains_type_0_item_data in _system_domains_type_0:
-                    system_domains_type_0_item = UUID(system_domains_type_0_item_data)
-
-                    system_domains_type_0.append(system_domains_type_0_item)
-
-                return system_domains_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[UUID] | None | Unset, data)
-
-        system_domains = _parse_system_domains(d.pop("system_domains", UNSET))
 
         def _parse_system_metadata(
             data: object,
@@ -1199,29 +1072,15 @@ class UserWithSeparatedGroupsSchema:
 
         system_name = _parse_system_name(d.pop("system_name", UNSET))
 
-        def _parse_teams(data: object) -> list[UUID] | None | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            try:
-                if not isinstance(data, list):
-                    raise TypeError()
-                teams_type_0 = []
-                _teams_type_0 = data
-                for teams_type_0_item_data in _teams_type_0:
-                    teams_type_0_item = UUID(teams_type_0_item_data)
-
-                    teams_type_0.append(teams_type_0_item)
-
-                return teams_type_0
-            except (TypeError, ValueError, AttributeError, KeyError):
-                pass
-            return cast(list[UUID] | None | Unset, data)
-
-        teams = _parse_teams(d.pop("teams", UNSET))
-
         user_with_separated_groups_schema = cls(
+            email=email,
+            groups=groups,
+            id=id,
+            metadata=metadata,
+            role_groups=role_groups,
+            system_domain_id=system_domain_id,
+            system_domains=system_domains,
+            teams=teams,
             type_=type_,
             app_id=app_id,
             date_checklist_completed=date_checklist_completed,
@@ -1234,14 +1093,11 @@ class UserWithSeparatedGroupsSchema:
             date_welcomed=date_welcomed,
             description=description,
             disable_mixpanel=disable_mixpanel,
-            email=email,
             email_marketing_consent=email_marketing_consent,
             first_name=first_name,
-            groups=groups,
             has_domain_been_migrated_to_simplified_acls=has_domain_been_migrated_to_simplified_acls,
             hide_email=hide_email,
             hide_phone=hide_phone,
-            id=id,
             identity_provider_id=identity_provider_id,
             is_admin=is_admin,
             is_super_admin=is_super_admin,
@@ -1250,7 +1106,6 @@ class UserWithSeparatedGroupsSchema:
             last_successful_auth=last_successful_auth,
             last_unsuccessful_auth=last_unsuccessful_auth,
             last_web_login=last_web_login,
-            metadata=metadata,
             onboarding_goal=onboarding_goal,
             password=password,
             password_changed=password_changed,
@@ -1260,13 +1115,9 @@ class UserWithSeparatedGroupsSchema:
             photo_small=photo_small,
             photo_storage_id=photo_storage_id,
             primary_group=primary_group,
-            role_groups=role_groups,
             status=status,
-            system_domain_id=system_domain_id,
-            system_domains=system_domains,
             system_metadata=system_metadata,
             system_name=system_name,
-            teams=teams,
         )
 
         user_with_separated_groups_schema.additional_properties = d

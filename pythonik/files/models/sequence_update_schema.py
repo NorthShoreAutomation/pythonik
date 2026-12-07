@@ -9,8 +9,8 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.sequence_update_schema_status import SequenceUpdateSchemaStatus
-from ..models.sequence_update_schema_template_engine import (
-    SequenceUpdateSchemaTemplateEngine,
+from ..models.sequence_update_schema_template_engine_type_1 import (
+    SequenceUpdateSchemaTemplateEngineType1,
 )
 from ..models.sequence_update_schema_type import SequenceUpdateSchemaType
 from ..types import UNSET, Unset
@@ -40,7 +40,7 @@ class SequenceUpdateSchema:
         status (None | SequenceUpdateSchemaStatus | Unset):
         storage_id (None | Unset | UUID):
         template (None | str | Unset):
-        template_engine (None | SequenceUpdateSchemaTemplateEngine | Unset):
+        template_engine (None | SequenceUpdateSchemaTemplateEngineType1 | Unset):
         user_id (None | Unset | UUID):
         version_id (None | Unset | UUID):
     """
@@ -63,7 +63,7 @@ class SequenceUpdateSchema:
     status: None | SequenceUpdateSchemaStatus | Unset = UNSET
     storage_id: None | Unset | UUID = UNSET
     template: None | str | Unset = UNSET
-    template_engine: None | SequenceUpdateSchemaTemplateEngine | Unset = UNSET
+    template_engine: None | SequenceUpdateSchemaTemplateEngineType1 | Unset = UNSET
     user_id: None | Unset | UUID = UNSET
     version_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -190,7 +190,7 @@ class SequenceUpdateSchema:
         template_engine: None | str | Unset
         if isinstance(self.template_engine, Unset):
             template_engine = UNSET
-        elif isinstance(self.template_engine, SequenceUpdateSchemaTemplateEngine):
+        elif isinstance(self.template_engine, SequenceUpdateSchemaTemplateEngineType1):
             template_engine = self.template_engine.value
         else:
             template_engine = self.template_engine
@@ -495,7 +495,7 @@ class SequenceUpdateSchema:
 
         def _parse_template_engine(
             data: object,
-        ) -> None | SequenceUpdateSchemaTemplateEngine | Unset:
+        ) -> None | SequenceUpdateSchemaTemplateEngineType1 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -503,12 +503,14 @@ class SequenceUpdateSchema:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                template_engine_type_1 = SequenceUpdateSchemaTemplateEngine(data)
+                componentsschemas_sequence_update_schema_template_engine_type_1 = (
+                    SequenceUpdateSchemaTemplateEngineType1(data)
+                )
 
-                return template_engine_type_1
+                return componentsschemas_sequence_update_schema_template_engine_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | SequenceUpdateSchemaTemplateEngine | Unset, data)
+            return cast(None | SequenceUpdateSchemaTemplateEngineType1 | Unset, data)
 
         template_engine = _parse_template_engine(d.pop("template_engine", UNSET))
 

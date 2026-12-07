@@ -18,12 +18,15 @@ def _get_kwargs(
     *,
     body: AssetPostSchema | AssetSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
     params: dict[str, Any] = {}
 
     params["generate_subclip_keyframes"] = generate_subclip_keyframes
+
+    params["low_priority_indexing"] = low_priority_indexing
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -82,6 +85,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
@@ -108,6 +115,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: AssetPostSchema | AssetSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | AssetPostSchema | AssetSchema | PutAssetsByAssetIdResponseDefault]:
     """Update asset
 
@@ -118,6 +126,7 @@ def sync_detailed(
     Args:
         asset_id (str):
         generate_subclip_keyframes (bool | Unset):
+        low_priority_indexing (bool | Unset):
         body (AssetPostSchema | AssetSchema):
 
     Raises:
@@ -132,6 +141,7 @@ def sync_detailed(
         asset_id=asset_id,
         body=body,
         generate_subclip_keyframes=generate_subclip_keyframes,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -147,6 +157,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: AssetPostSchema | AssetSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | AssetPostSchema | AssetSchema | PutAssetsByAssetIdResponseDefault | None:
     """Update asset
 
@@ -157,6 +168,7 @@ def sync(
     Args:
         asset_id (str):
         generate_subclip_keyframes (bool | Unset):
+        low_priority_indexing (bool | Unset):
         body (AssetPostSchema | AssetSchema):
 
     Raises:
@@ -172,6 +184,7 @@ def sync(
         client=client,
         body=body,
         generate_subclip_keyframes=generate_subclip_keyframes,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -181,6 +194,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: AssetPostSchema | AssetSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | AssetPostSchema | AssetSchema | PutAssetsByAssetIdResponseDefault]:
     """Update asset
 
@@ -191,6 +205,7 @@ async def asyncio_detailed(
     Args:
         asset_id (str):
         generate_subclip_keyframes (bool | Unset):
+        low_priority_indexing (bool | Unset):
         body (AssetPostSchema | AssetSchema):
 
     Raises:
@@ -205,6 +220,7 @@ async def asyncio_detailed(
         asset_id=asset_id,
         body=body,
         generate_subclip_keyframes=generate_subclip_keyframes,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -218,6 +234,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: AssetPostSchema | AssetSchema,
     generate_subclip_keyframes: bool | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | AssetPostSchema | AssetSchema | PutAssetsByAssetIdResponseDefault | None:
     """Update asset
 
@@ -228,6 +245,7 @@ async def asyncio(
     Args:
         asset_id (str):
         generate_subclip_keyframes (bool | Unset):
+        low_priority_indexing (bool | Unset):
         body (AssetPostSchema | AssetSchema):
 
     Raises:
@@ -244,5 +262,6 @@ async def asyncio(
             client=client,
             body=body,
             generate_subclip_keyframes=generate_subclip_keyframes,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

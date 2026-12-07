@@ -22,6 +22,7 @@ class IconikEdgeTranscoderSchema:
         max_transcoding_jobs (int | None | Unset):
         merge_multichannel_audio_tracks (bool | None | Unset):
         priority (int | None | Unset):
+        use_next_generation_transcoder (bool | None | Unset):
     """
 
     enable_multi_channel_audio: bool | None | Unset = UNSET
@@ -31,6 +32,7 @@ class IconikEdgeTranscoderSchema:
     max_transcoding_jobs: int | None | Unset = UNSET
     merge_multichannel_audio_tracks: bool | None | Unset = UNSET
     priority: int | None | Unset = UNSET
+    use_next_generation_transcoder: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -82,6 +84,12 @@ class IconikEdgeTranscoderSchema:
         else:
             priority = self.priority
 
+        use_next_generation_transcoder: bool | None | Unset
+        if isinstance(self.use_next_generation_transcoder, Unset):
+            use_next_generation_transcoder = UNSET
+        else:
+            use_next_generation_transcoder = self.use_next_generation_transcoder
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
@@ -101,6 +109,10 @@ class IconikEdgeTranscoderSchema:
             )
         if priority is not UNSET:
             field_dict["priority"] = priority
+        if use_next_generation_transcoder is not UNSET:
+            field_dict["use_next_generation_transcoder"] = (
+                use_next_generation_transcoder
+            )
 
         return field_dict
 
@@ -193,6 +205,17 @@ class IconikEdgeTranscoderSchema:
 
         priority = _parse_priority(d.pop("priority", UNSET))
 
+        def _parse_use_next_generation_transcoder(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        use_next_generation_transcoder = _parse_use_next_generation_transcoder(
+            d.pop("use_next_generation_transcoder", UNSET)
+        )
+
         iconik_edge_transcoder_schema = cls(
             enable_multi_channel_audio=enable_multi_channel_audio,
             exclude_patterns=exclude_patterns,
@@ -201,6 +224,7 @@ class IconikEdgeTranscoderSchema:
             max_transcoding_jobs=max_transcoding_jobs,
             merge_multichannel_audio_tracks=merge_multichannel_audio_tracks,
             priority=priority,
+            use_next_generation_transcoder=use_next_generation_transcoder,
         )
 
         iconik_edge_transcoder_schema.additional_properties = d

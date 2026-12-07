@@ -90,7 +90,7 @@ def sync_detailed(
     | GetNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocolResponseDefault
     | NotificationSettingSchema
 ]:
-    """Returns a particular notification_setting by id
+    """Returns a particular notification_setting
 
 
     Required roles:
@@ -137,7 +137,7 @@ def sync(
     | NotificationSettingSchema
     | None
 ):
-    """Returns a particular notification_setting by id
+    """Returns a particular notification_setting
 
 
     Required roles:
@@ -178,7 +178,7 @@ async def asyncio_detailed(
     | GetNotificationSettingsByObjectTypeBySubObjectTypeByEventTypeByProtocolResponseDefault
     | NotificationSettingSchema
 ]:
-    """Returns a particular notification_setting by id
+    """Returns a particular notification_setting
 
 
     Required roles:
@@ -223,7 +223,7 @@ async def asyncio(
     | NotificationSettingSchema
     | None
 ):
-    """Returns a particular notification_setting by id
+    """Returns a particular notification_setting
 
 
     Required roles:

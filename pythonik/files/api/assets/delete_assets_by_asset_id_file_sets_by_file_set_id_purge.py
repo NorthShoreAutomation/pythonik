@@ -8,13 +8,21 @@ from ...client import AuthenticatedClient, Client
 from ...models.delete_assets_by_asset_id_file_sets_by_file_set_id_purge_response_default import (
     DeleteAssetsByAssetIdFileSetsByFileSetIdPurgeResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     asset_id: str,
     file_set_id: str,
+    *,
+    keep_source: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["keep_source"] = keep_source
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
@@ -22,6 +30,7 @@ def _get_kwargs(
             asset_id=quote(str(asset_id), safe=""),
             file_set_id=quote(str(file_set_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -71,6 +80,7 @@ def sync_detailed(
     file_set_id: str,
     *,
     client: AuthenticatedClient | Client,
+    keep_source: bool | Unset = UNSET,
 ) -> Response[Any | DeleteAssetsByAssetIdFileSetsByFileSetIdPurgeResponseDefault]:
     """Purge deleted asset's file set, file entries, and actual files.
 
@@ -81,6 +91,7 @@ def sync_detailed(
     Args:
         asset_id (str):
         file_set_id (str):
+        keep_source (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -93,6 +104,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         asset_id=asset_id,
         file_set_id=file_set_id,
+        keep_source=keep_source,
     )
 
     response = client.get_httpx_client().request(
@@ -107,6 +119,7 @@ def sync(
     file_set_id: str,
     *,
     client: AuthenticatedClient | Client,
+    keep_source: bool | Unset = UNSET,
 ) -> Any | DeleteAssetsByAssetIdFileSetsByFileSetIdPurgeResponseDefault | None:
     """Purge deleted asset's file set, file entries, and actual files.
 
@@ -117,6 +130,7 @@ def sync(
     Args:
         asset_id (str):
         file_set_id (str):
+        keep_source (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -130,6 +144,7 @@ def sync(
         asset_id=asset_id,
         file_set_id=file_set_id,
         client=client,
+        keep_source=keep_source,
     ).parsed
 
 
@@ -138,6 +153,7 @@ async def asyncio_detailed(
     file_set_id: str,
     *,
     client: AuthenticatedClient | Client,
+    keep_source: bool | Unset = UNSET,
 ) -> Response[Any | DeleteAssetsByAssetIdFileSetsByFileSetIdPurgeResponseDefault]:
     """Purge deleted asset's file set, file entries, and actual files.
 
@@ -148,6 +164,7 @@ async def asyncio_detailed(
     Args:
         asset_id (str):
         file_set_id (str):
+        keep_source (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -160,6 +177,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         asset_id=asset_id,
         file_set_id=file_set_id,
+        keep_source=keep_source,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -172,6 +190,7 @@ async def asyncio(
     file_set_id: str,
     *,
     client: AuthenticatedClient | Client,
+    keep_source: bool | Unset = UNSET,
 ) -> Any | DeleteAssetsByAssetIdFileSetsByFileSetIdPurgeResponseDefault | None:
     """Purge deleted asset's file set, file entries, and actual files.
 
@@ -182,6 +201,7 @@ async def asyncio(
     Args:
         asset_id (str):
         file_set_id (str):
+        keep_source (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -196,5 +216,6 @@ async def asyncio(
             asset_id=asset_id,
             file_set_id=file_set_id,
             client=client,
+            keep_source=keep_source,
         )
     ).parsed

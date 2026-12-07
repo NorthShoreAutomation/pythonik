@@ -70,6 +70,8 @@ class SystemSettingPublicSchema:
         enable_ai (bool | None | Unset): Master switch for AI features.
         enable_ai_metadata_filling (bool | None | Unset):
         enable_face_recognition (bool | None | Unset):
+        enable_media_understanding (bool | None | Unset): Add Iconik Media Understanding to the asset's transcodes. Null
+            means never set, which is off.
         enable_nltf (bool | None | Unset):
         enable_portals (bool | None | Unset):
         enable_shield (bool | None | Unset):
@@ -155,6 +157,7 @@ class SystemSettingPublicSchema:
     enable_ai: bool | None | Unset = UNSET
     enable_ai_metadata_filling: bool | None | Unset = UNSET
     enable_face_recognition: bool | None | Unset = UNSET
+    enable_media_understanding: bool | None | Unset = UNSET
     enable_nltf: bool | None | Unset = UNSET
     enable_portals: bool | None | Unset = UNSET
     enable_shield: bool | None | Unset = UNSET
@@ -427,6 +430,12 @@ class SystemSettingPublicSchema:
             enable_face_recognition = UNSET
         else:
             enable_face_recognition = self.enable_face_recognition
+
+        enable_media_understanding: bool | None | Unset
+        if isinstance(self.enable_media_understanding, Unset):
+            enable_media_understanding = UNSET
+        else:
+            enable_media_understanding = self.enable_media_understanding
 
         enable_nltf: bool | None | Unset
         if isinstance(self.enable_nltf, Unset):
@@ -868,6 +877,8 @@ class SystemSettingPublicSchema:
             field_dict["enable_ai_metadata_filling"] = enable_ai_metadata_filling
         if enable_face_recognition is not UNSET:
             field_dict["enable_face_recognition"] = enable_face_recognition
+        if enable_media_understanding is not UNSET:
+            field_dict["enable_media_understanding"] = enable_media_understanding
         if enable_nltf is not UNSET:
             field_dict["enable_nltf"] = enable_nltf
         if enable_portals is not UNSET:
@@ -1390,6 +1401,17 @@ class SystemSettingPublicSchema:
 
         enable_face_recognition = _parse_enable_face_recognition(
             d.pop("enable_face_recognition", UNSET)
+        )
+
+        def _parse_enable_media_understanding(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        enable_media_understanding = _parse_enable_media_understanding(
+            d.pop("enable_media_understanding", UNSET)
         )
 
         def _parse_enable_nltf(data: object) -> bool | None | Unset:
@@ -2133,6 +2155,7 @@ class SystemSettingPublicSchema:
             enable_ai=enable_ai,
             enable_ai_metadata_filling=enable_ai_metadata_filling,
             enable_face_recognition=enable_face_recognition,
+            enable_media_understanding=enable_media_understanding,
             enable_nltf=enable_nltf,
             enable_portals=enable_portals,
             enable_shield=enable_shield,

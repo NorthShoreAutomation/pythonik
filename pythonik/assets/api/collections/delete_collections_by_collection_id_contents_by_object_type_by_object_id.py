@@ -8,14 +8,22 @@ from ...client import AuthenticatedClient, Client
 from ...models.delete_collections_by_collection_id_contents_by_object_type_by_object_id_response_default import (
     DeleteCollectionsByCollectionIdContentsByObjectTypeByObjectIdResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     collection_id: str,
     object_type: str,
     object_id: str,
+    *,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
@@ -24,6 +32,7 @@ def _get_kwargs(
             object_type=quote(str(object_type), safe=""),
             object_id=quote(str(object_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -43,6 +52,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if response.status_code == 404:
         response_404 = cast(Any, None)
@@ -74,6 +87,7 @@ def sync_detailed(
     object_id: str,
     *,
     client: AuthenticatedClient | Client,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[
     Any | DeleteCollectionsByCollectionIdContentsByObjectTypeByObjectIdResponseDefault
 ]:
@@ -87,6 +101,7 @@ def sync_detailed(
         collection_id (str):
         object_type (str):
         object_id (str):
+        low_priority_indexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -100,6 +115,7 @@ def sync_detailed(
         collection_id=collection_id,
         object_type=object_type,
         object_id=object_id,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -115,6 +131,7 @@ def sync(
     object_id: str,
     *,
     client: AuthenticatedClient | Client,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> (
     Any
     | DeleteCollectionsByCollectionIdContentsByObjectTypeByObjectIdResponseDefault
@@ -130,6 +147,7 @@ def sync(
         collection_id (str):
         object_type (str):
         object_id (str):
+        low_priority_indexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -144,6 +162,7 @@ def sync(
         object_type=object_type,
         object_id=object_id,
         client=client,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -153,6 +172,7 @@ async def asyncio_detailed(
     object_id: str,
     *,
     client: AuthenticatedClient | Client,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[
     Any | DeleteCollectionsByCollectionIdContentsByObjectTypeByObjectIdResponseDefault
 ]:
@@ -166,6 +186,7 @@ async def asyncio_detailed(
         collection_id (str):
         object_type (str):
         object_id (str):
+        low_priority_indexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -179,6 +200,7 @@ async def asyncio_detailed(
         collection_id=collection_id,
         object_type=object_type,
         object_id=object_id,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -192,6 +214,7 @@ async def asyncio(
     object_id: str,
     *,
     client: AuthenticatedClient | Client,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> (
     Any
     | DeleteCollectionsByCollectionIdContentsByObjectTypeByObjectIdResponseDefault
@@ -207,6 +230,7 @@ async def asyncio(
         collection_id (str):
         object_type (str):
         object_id (str):
+        low_priority_indexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -222,5 +246,6 @@ async def asyncio(
             object_type=object_type,
             object_id=object_id,
             client=client,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

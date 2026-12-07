@@ -18,6 +18,7 @@ def _get_kwargs(
     *,
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -25,6 +26,8 @@ def _get_kwargs(
     params["per_page"] = per_page
 
     params["last_id"] = last_id
+
+    params["fields"] = fields
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -47,6 +50,10 @@ def _parse_response(
         response_200 = FormatsSchema.from_dict(response.json())
 
         return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -85,6 +92,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Response[
     Any | FormatsSchema | GetAssetsByAssetIdVersionsByVersionIdFormatsResponseDefault
 ]:
@@ -99,6 +107,7 @@ def sync_detailed(
         version_id (str):
         per_page (int | Unset):
         last_id (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -113,6 +122,7 @@ def sync_detailed(
         version_id=version_id,
         per_page=per_page,
         last_id=last_id,
+        fields=fields,
     )
 
     response = client.get_httpx_client().request(
@@ -129,6 +139,7 @@ def sync(
     client: AuthenticatedClient | Client,
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> (
     Any
     | FormatsSchema
@@ -146,6 +157,7 @@ def sync(
         version_id (str):
         per_page (int | Unset):
         last_id (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -161,6 +173,7 @@ def sync(
         client=client,
         per_page=per_page,
         last_id=last_id,
+        fields=fields,
     ).parsed
 
 
@@ -171,6 +184,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Response[
     Any | FormatsSchema | GetAssetsByAssetIdVersionsByVersionIdFormatsResponseDefault
 ]:
@@ -185,6 +199,7 @@ async def asyncio_detailed(
         version_id (str):
         per_page (int | Unset):
         last_id (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -199,6 +214,7 @@ async def asyncio_detailed(
         version_id=version_id,
         per_page=per_page,
         last_id=last_id,
+        fields=fields,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -213,6 +229,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     per_page: int | Unset = UNSET,
     last_id: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> (
     Any
     | FormatsSchema
@@ -230,6 +247,7 @@ async def asyncio(
         version_id (str):
         per_page (int | Unset):
         last_id (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -246,5 +264,6 @@ async def asyncio(
             client=client,
             per_page=per_page,
             last_id=last_id,
+            fields=fields,
         )
     ).parsed

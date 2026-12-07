@@ -80,7 +80,7 @@ def sync_detailed(
 ) -> Response[
     Any | GetSharesByShareIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
 ]:
-    """Returns a share acl for an object
+    """Check if a share has a particular permission for an object
 
 
     Required roles:
@@ -124,7 +124,7 @@ def sync(
 ) -> (
     Any | GetSharesByShareIdAclByObjectTypeByObjectKeyByPermissionResponseDefault | None
 ):
-    """Returns a share acl for an object
+    """Check if a share has a particular permission for an object
 
 
     Required roles:
@@ -163,7 +163,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | GetSharesByShareIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
 ]:
-    """Returns a share acl for an object
+    """Check if a share has a particular permission for an object
 
 
     Required roles:
@@ -205,7 +205,7 @@ async def asyncio(
 ) -> (
     Any | GetSharesByShareIdAclByObjectTypeByObjectKeyByPermissionResponseDefault | None
 ):
-    """Returns a share acl for an object
+    """Check if a share has a particular permission for an object
 
 
     Required roles:

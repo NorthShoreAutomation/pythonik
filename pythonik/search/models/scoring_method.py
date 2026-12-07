@@ -18,20 +18,13 @@ T = TypeVar("T", bound="ScoringMethod")
 
 @_attrs_define
 class ScoringMethod:
-    """One scoring/ranking method applied at one stage of the pipeline.
+    """One scoring method applied at one stage.
 
-    Strengthens what used to be a pair of free-text fields into an ordered,
-    typed record so the response can attest *exactly* how it ranked: the stage,
-    the method (an enum value), the concrete model when the method is
-    model-backed, and any tuning knobs (e.g. the RRF ``k``). Several may apply
-    (e.g. an RRF fusion followed by a cross-encoder rerank), hence a list on
-    :class:`ScoringDiagnostics`.
-
-        Attributes:
-            method (str):
-            stage (ScoringStage): Which stage of the ranking pipeline a :class:`ScoringMethod` describes.
-            model (None | str | Unset):
-            params (None | ScoringMethodParamsType0 | Unset):
+    Attributes:
+        method (str):
+        stage (ScoringStage): Which stage of the ranking pipeline a :class:`ScoringMethod` describes.
+        model (None | str | Unset):
+        params (None | ScoringMethodParamsType0 | Unset):
     """
 
     method: str

@@ -28,10 +28,6 @@ def _get_kwargs(
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Any | DeleteProjectsByProjectIdResponseDefault:
-    if response.status_code == 202:
-        response_202 = cast(Any, None)
-        return response_202
-
     if response.status_code == 204:
         response_204 = cast(Any, None)
         return response_204
@@ -43,6 +39,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if response.status_code == 404:
         response_404 = cast(Any, None)

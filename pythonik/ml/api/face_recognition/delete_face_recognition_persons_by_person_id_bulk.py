@@ -57,6 +57,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
+
     response_default = (
         DeleteFaceRecognitionPersonsByPersonIdBulkResponseDefault.from_dict(
             response.json()
@@ -83,7 +87,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: BulkDeletePersonsSchema,
 ) -> Response[Any | DeleteFaceRecognitionPersonsByPersonIdBulkResponseDefault]:
-    """Delete a persons's instances in bulk
+    """Delete a person's instances in bulk
 
 
     Required roles:
@@ -119,7 +123,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: BulkDeletePersonsSchema,
 ) -> Any | DeleteFaceRecognitionPersonsByPersonIdBulkResponseDefault | None:
-    """Delete a persons's instances in bulk
+    """Delete a person's instances in bulk
 
 
     Required roles:
@@ -150,7 +154,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: BulkDeletePersonsSchema,
 ) -> Response[Any | DeleteFaceRecognitionPersonsByPersonIdBulkResponseDefault]:
-    """Delete a persons's instances in bulk
+    """Delete a person's instances in bulk
 
 
     Required roles:
@@ -184,7 +188,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: BulkDeletePersonsSchema,
 ) -> Any | DeleteFaceRecognitionPersonsByPersonIdBulkResponseDefault | None:
-    """Delete a persons's instances in bulk
+    """Delete a person's instances in bulk
 
 
     Required roles:

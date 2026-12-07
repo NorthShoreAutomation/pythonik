@@ -32,6 +32,10 @@ def _parse_response(
         response_204 = cast(Any, None)
         return response_204
 
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
@@ -63,7 +67,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeleteAssetsByAssetIdVersionsAllFilesResponseDefault]:
-    """Delete asset's files entries by version (Not the actual file, use DELETE file_set for that)
+    """Delete asset's files entries for all versions (Not the actual file, use DELETE file_set)
 
 
     Required roles:
@@ -96,7 +100,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteAssetsByAssetIdVersionsAllFilesResponseDefault | None:
-    """Delete asset's files entries by version (Not the actual file, use DELETE file_set for that)
+    """Delete asset's files entries for all versions (Not the actual file, use DELETE file_set)
 
 
     Required roles:
@@ -124,7 +128,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeleteAssetsByAssetIdVersionsAllFilesResponseDefault]:
-    """Delete asset's files entries by version (Not the actual file, use DELETE file_set for that)
+    """Delete asset's files entries for all versions (Not the actual file, use DELETE file_set)
 
 
     Required roles:
@@ -155,7 +159,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteAssetsByAssetIdVersionsAllFilesResponseDefault | None:
-    """Delete asset's files entries by version (Not the actual file, use DELETE file_set for that)
+    """Delete asset's files entries for all versions (Not the actual file, use DELETE file_set)
 
 
     Required roles:

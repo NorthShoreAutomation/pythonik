@@ -41,6 +41,9 @@ if TYPE_CHECKING:
     from ..models.asset_post_elastic_schema_proxies_type_0_item import (
         AssetPostElasticSchemaProxiesType0Item,
     )
+    from ..models.asset_post_elastic_schema_publication_metadata_type_0 import (
+        AssetPostElasticSchemaPublicationMetadataType0,
+    )
     from ..models.asset_version import AssetVersion
     from ..models.relation_elastic import RelationElastic
     from ..models.user import User
@@ -106,6 +109,7 @@ class AssetPostElasticSchema:
         position (int | None | Unset):
         proxies (list[AssetPostElasticSchemaProxiesType0Item] | None | Unset):
         publication_id (int | None | Unset):
+        publication_metadata (AssetPostElasticSchemaPublicationMetadataType0 | None | Unset):
         publication_status (AssetPostElasticSchemaPublicationStatus | None | Unset):
         relations (list[RelationElastic] | None | Unset):
         site_name (None | str | Unset):
@@ -176,6 +180,9 @@ class AssetPostElasticSchema:
     position: int | None | Unset = UNSET
     proxies: list[AssetPostElasticSchemaProxiesType0Item] | None | Unset = UNSET
     publication_id: int | None | Unset = UNSET
+    publication_metadata: (
+        AssetPostElasticSchemaPublicationMetadataType0 | None | Unset
+    ) = UNSET
     publication_status: AssetPostElasticSchemaPublicationStatus | None | Unset = UNSET
     relations: list[RelationElastic] | None | Unset = UNSET
     site_name: None | str | Unset = UNSET
@@ -195,6 +202,9 @@ class AssetPostElasticSchema:
         from ..models.approval_schema import ApprovalSchema
         from ..models.asset_post_elastic_schema_metadata_type_0 import (
             AssetPostElasticSchemaMetadataType0,
+        )
+        from ..models.asset_post_elastic_schema_publication_metadata_type_0 import (
+            AssetPostElasticSchemaPublicationMetadataType0,
         )
         from ..models.user import User
 
@@ -604,6 +614,16 @@ class AssetPostElasticSchema:
         else:
             publication_id = self.publication_id
 
+        publication_metadata: dict[str, Any] | None | Unset
+        if isinstance(self.publication_metadata, Unset):
+            publication_metadata = UNSET
+        elif isinstance(
+            self.publication_metadata, AssetPostElasticSchemaPublicationMetadataType0
+        ):
+            publication_metadata = self.publication_metadata.to_dict()
+        else:
+            publication_metadata = self.publication_metadata
+
         publication_status: None | str | Unset
         if isinstance(self.publication_status, Unset):
             publication_status = UNSET
@@ -817,6 +837,8 @@ class AssetPostElasticSchema:
             field_dict["proxies"] = proxies
         if publication_id is not UNSET:
             field_dict["publication_id"] = publication_id
+        if publication_metadata is not UNSET:
+            field_dict["publication_metadata"] = publication_metadata
         if publication_status is not UNSET:
             field_dict["publication_status"] = publication_status
         if relations is not UNSET:
@@ -863,6 +885,9 @@ class AssetPostElasticSchema:
         )
         from ..models.asset_post_elastic_schema_proxies_type_0_item import (
             AssetPostElasticSchemaProxiesType0Item,
+        )
+        from ..models.asset_post_elastic_schema_publication_metadata_type_0 import (
+            AssetPostElasticSchemaPublicationMetadataType0,
         )
         from ..models.asset_version import AssetVersion
         from ..models.relation_elastic import RelationElastic
@@ -1679,6 +1704,31 @@ class AssetPostElasticSchema:
 
         publication_id = _parse_publication_id(d.pop("publication_id", UNSET))
 
+        def _parse_publication_metadata(
+            data: object,
+        ) -> AssetPostElasticSchemaPublicationMetadataType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                publication_metadata_type_0 = (
+                    AssetPostElasticSchemaPublicationMetadataType0.from_dict(data)
+                )
+
+                return publication_metadata_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                AssetPostElasticSchemaPublicationMetadataType0 | None | Unset, data
+            )
+
+        publication_metadata = _parse_publication_metadata(
+            d.pop("publication_metadata", UNSET)
+        )
+
         def _parse_publication_status(
             data: object,
         ) -> AssetPostElasticSchemaPublicationStatus | None | Unset:
@@ -1932,6 +1982,7 @@ class AssetPostElasticSchema:
             position=position,
             proxies=proxies,
             publication_id=publication_id,
+            publication_metadata=publication_metadata,
             publication_status=publication_status,
             relations=relations,
             site_name=site_name,

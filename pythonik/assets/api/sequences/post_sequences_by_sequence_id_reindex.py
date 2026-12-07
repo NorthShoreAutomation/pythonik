@@ -9,21 +9,29 @@ from ...models.post_sequences_by_sequence_id_reindex_response_default import (
     PostSequencesBySequenceIdReindexResponseDefault,
 )
 from ...models.reindex_sequence_schema import ReindexSequenceSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     sequence_id: str,
     *,
     body: ReindexSequenceSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/sequences/{sequence_id}/reindex/".format(
             sequence_id=quote(str(sequence_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -76,6 +84,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexSequenceSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostSequencesBySequenceIdReindexResponseDefault]:
     """Reindex the sequence
 
@@ -85,6 +94,7 @@ def sync_detailed(
 
     Args:
         sequence_id (str):
+        index_immediately (bool | Unset):
         body (ReindexSequenceSchema):
 
     Raises:
@@ -98,6 +108,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         sequence_id=sequence_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -112,6 +123,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexSequenceSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostSequencesBySequenceIdReindexResponseDefault | None:
     """Reindex the sequence
 
@@ -121,6 +133,7 @@ def sync(
 
     Args:
         sequence_id (str):
+        index_immediately (bool | Unset):
         body (ReindexSequenceSchema):
 
     Raises:
@@ -135,6 +148,7 @@ def sync(
         sequence_id=sequence_id,
         client=client,
         body=body,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -143,6 +157,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexSequenceSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostSequencesBySequenceIdReindexResponseDefault]:
     """Reindex the sequence
 
@@ -152,6 +167,7 @@ async def asyncio_detailed(
 
     Args:
         sequence_id (str):
+        index_immediately (bool | Unset):
         body (ReindexSequenceSchema):
 
     Raises:
@@ -165,6 +181,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         sequence_id=sequence_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -177,6 +194,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexSequenceSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostSequencesBySequenceIdReindexResponseDefault | None:
     """Reindex the sequence
 
@@ -186,6 +204,7 @@ async def asyncio(
 
     Args:
         sequence_id (str):
+        index_immediately (bool | Unset):
         body (ReindexSequenceSchema):
 
     Raises:
@@ -201,5 +220,6 @@ async def asyncio(
             sequence_id=sequence_id,
             client=client,
             body=body,
+            index_immediately=index_immediately,
         )
     ).parsed

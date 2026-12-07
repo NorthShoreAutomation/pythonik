@@ -20,6 +20,7 @@ class DefaultShareOptionsTypeSchema:
         allow_custom_actions (bool | None | Unset):
         allow_download (bool | None | Unset):
         allow_download_proxy (bool | None | Unset):
+        allow_extended_attachment_types (bool | None | Unset):
         allow_setting_approve_status (bool | None | Unset):
         allow_upload (bool | None | Unset):
         allow_view_transcriptions (bool | None | Unset):
@@ -29,6 +30,7 @@ class DefaultShareOptionsTypeSchema:
         can_change_allow_custom_actions (bool | None | Unset):
         can_change_allow_download (bool | None | Unset):
         can_change_allow_download_proxy (bool | None | Unset):
+        can_change_allow_extended_attachment_types (bool | None | Unset):
         can_change_allow_setting_approve_status (bool | None | Unset):
         can_change_allow_upload (bool | None | Unset):
         can_change_allow_view_transcriptions (bool | None | Unset):
@@ -47,6 +49,7 @@ class DefaultShareOptionsTypeSchema:
     allow_custom_actions: bool | None | Unset = UNSET
     allow_download: bool | None | Unset = UNSET
     allow_download_proxy: bool | None | Unset = UNSET
+    allow_extended_attachment_types: bool | None | Unset = UNSET
     allow_setting_approve_status: bool | None | Unset = UNSET
     allow_upload: bool | None | Unset = UNSET
     allow_view_transcriptions: bool | None | Unset = UNSET
@@ -56,6 +59,7 @@ class DefaultShareOptionsTypeSchema:
     can_change_allow_custom_actions: bool | None | Unset = UNSET
     can_change_allow_download: bool | None | Unset = UNSET
     can_change_allow_download_proxy: bool | None | Unset = UNSET
+    can_change_allow_extended_attachment_types: bool | None | Unset = UNSET
     can_change_allow_setting_approve_status: bool | None | Unset = UNSET
     can_change_allow_upload: bool | None | Unset = UNSET
     can_change_allow_view_transcriptions: bool | None | Unset = UNSET
@@ -99,6 +103,12 @@ class DefaultShareOptionsTypeSchema:
             allow_download_proxy = UNSET
         else:
             allow_download_proxy = self.allow_download_proxy
+
+        allow_extended_attachment_types: bool | None | Unset
+        if isinstance(self.allow_extended_attachment_types, Unset):
+            allow_extended_attachment_types = UNSET
+        else:
+            allow_extended_attachment_types = self.allow_extended_attachment_types
 
         allow_setting_approve_status: bool | None | Unset
         if isinstance(self.allow_setting_approve_status, Unset):
@@ -155,6 +165,14 @@ class DefaultShareOptionsTypeSchema:
             can_change_allow_download_proxy = UNSET
         else:
             can_change_allow_download_proxy = self.can_change_allow_download_proxy
+
+        can_change_allow_extended_attachment_types: bool | None | Unset
+        if isinstance(self.can_change_allow_extended_attachment_types, Unset):
+            can_change_allow_extended_attachment_types = UNSET
+        else:
+            can_change_allow_extended_attachment_types = (
+                self.can_change_allow_extended_attachment_types
+            )
 
         can_change_allow_setting_approve_status: bool | None | Unset
         if isinstance(self.can_change_allow_setting_approve_status, Unset):
@@ -239,6 +257,10 @@ class DefaultShareOptionsTypeSchema:
             field_dict["allow_download"] = allow_download
         if allow_download_proxy is not UNSET:
             field_dict["allow_download_proxy"] = allow_download_proxy
+        if allow_extended_attachment_types is not UNSET:
+            field_dict["allow_extended_attachment_types"] = (
+                allow_extended_attachment_types
+            )
         if allow_setting_approve_status is not UNSET:
             field_dict["allow_setting_approve_status"] = allow_setting_approve_status
         if allow_upload is not UNSET:
@@ -262,6 +284,10 @@ class DefaultShareOptionsTypeSchema:
         if can_change_allow_download_proxy is not UNSET:
             field_dict["can_change_allow_download_proxy"] = (
                 can_change_allow_download_proxy
+            )
+        if can_change_allow_extended_attachment_types is not UNSET:
+            field_dict["can_change_allow_extended_attachment_types"] = (
+                can_change_allow_extended_attachment_types
             )
         if can_change_allow_setting_approve_status is not UNSET:
             field_dict["can_change_allow_setting_approve_status"] = (
@@ -353,6 +379,17 @@ class DefaultShareOptionsTypeSchema:
 
         allow_download_proxy = _parse_allow_download_proxy(
             d.pop("allow_download_proxy", UNSET)
+        )
+
+        def _parse_allow_extended_attachment_types(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        allow_extended_attachment_types = _parse_allow_extended_attachment_types(
+            d.pop("allow_extended_attachment_types", UNSET)
         )
 
         def _parse_allow_setting_approve_status(data: object) -> bool | None | Unset:
@@ -454,6 +491,21 @@ class DefaultShareOptionsTypeSchema:
 
         can_change_allow_download_proxy = _parse_can_change_allow_download_proxy(
             d.pop("can_change_allow_download_proxy", UNSET)
+        )
+
+        def _parse_can_change_allow_extended_attachment_types(
+            data: object,
+        ) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        can_change_allow_extended_attachment_types = (
+            _parse_can_change_allow_extended_attachment_types(
+                d.pop("can_change_allow_extended_attachment_types", UNSET)
+            )
         )
 
         def _parse_can_change_allow_setting_approve_status(
@@ -593,6 +645,7 @@ class DefaultShareOptionsTypeSchema:
             allow_custom_actions=allow_custom_actions,
             allow_download=allow_download,
             allow_download_proxy=allow_download_proxy,
+            allow_extended_attachment_types=allow_extended_attachment_types,
             allow_setting_approve_status=allow_setting_approve_status,
             allow_upload=allow_upload,
             allow_view_transcriptions=allow_view_transcriptions,
@@ -602,6 +655,7 @@ class DefaultShareOptionsTypeSchema:
             can_change_allow_custom_actions=can_change_allow_custom_actions,
             can_change_allow_download=can_change_allow_download,
             can_change_allow_download_proxy=can_change_allow_download_proxy,
+            can_change_allow_extended_attachment_types=can_change_allow_extended_attachment_types,
             can_change_allow_setting_approve_status=can_change_allow_setting_approve_status,
             can_change_allow_upload=can_change_allow_upload,
             can_change_allow_view_transcriptions=can_change_allow_view_transcriptions,

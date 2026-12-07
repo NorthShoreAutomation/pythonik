@@ -5,8 +5,8 @@ import httpx
 
 from ...client import AuthenticatedClient, Client
 from ...models.otp_schema import OtpSchema
-from ...models.post_users_current_totp_configure_response_201 import (
-    PostUsersCurrentTotpConfigureResponse201,
+from ...models.post_users_current_totp_configure_response_200 import (
+    PostUsersCurrentTotpConfigureResponse200,
 )
 from ...models.post_users_current_totp_configure_response_default import (
     PostUsersCurrentTotpConfigureResponseDefault,
@@ -38,19 +38,31 @@ def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> (
     Any
-    | PostUsersCurrentTotpConfigureResponse201
+    | PostUsersCurrentTotpConfigureResponse200
     | PostUsersCurrentTotpConfigureResponseDefault
 ):
-    if response.status_code == 201:
-        response_201 = PostUsersCurrentTotpConfigureResponse201.from_dict(
+    if response.status_code == 200:
+        response_200 = PostUsersCurrentTotpConfigureResponse200.from_dict(
             response.json()
         )
 
-        return response_201
+        return response_200
 
     if response.status_code == 400:
         response_400 = cast(Any, None)
         return response_400
+
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     response_default = PostUsersCurrentTotpConfigureResponseDefault.from_dict(
         response.json()
@@ -63,7 +75,7 @@ def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
     Any
-    | PostUsersCurrentTotpConfigureResponse201
+    | PostUsersCurrentTotpConfigureResponse200
     | PostUsersCurrentTotpConfigureResponseDefault
 ]:
     return Response(
@@ -80,7 +92,7 @@ def sync_detailed(
     body: OtpSchema | Unset = UNSET,
 ) -> Response[
     Any
-    | PostUsersCurrentTotpConfigureResponse201
+    | PostUsersCurrentTotpConfigureResponse200
     | PostUsersCurrentTotpConfigureResponseDefault
 ]:
     """Setup totp
@@ -93,7 +105,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostUsersCurrentTotpConfigureResponse201 | PostUsersCurrentTotpConfigureResponseDefault]
+        Response[Any | PostUsersCurrentTotpConfigureResponse200 | PostUsersCurrentTotpConfigureResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -113,7 +125,7 @@ def sync(
     body: OtpSchema | Unset = UNSET,
 ) -> (
     Any
-    | PostUsersCurrentTotpConfigureResponse201
+    | PostUsersCurrentTotpConfigureResponse200
     | PostUsersCurrentTotpConfigureResponseDefault
     | None
 ):
@@ -127,7 +139,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostUsersCurrentTotpConfigureResponse201 | PostUsersCurrentTotpConfigureResponseDefault
+        Any | PostUsersCurrentTotpConfigureResponse200 | PostUsersCurrentTotpConfigureResponseDefault
     """
 
     return sync_detailed(
@@ -142,7 +154,7 @@ async def asyncio_detailed(
     body: OtpSchema | Unset = UNSET,
 ) -> Response[
     Any
-    | PostUsersCurrentTotpConfigureResponse201
+    | PostUsersCurrentTotpConfigureResponse200
     | PostUsersCurrentTotpConfigureResponseDefault
 ]:
     """Setup totp
@@ -155,7 +167,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostUsersCurrentTotpConfigureResponse201 | PostUsersCurrentTotpConfigureResponseDefault]
+        Response[Any | PostUsersCurrentTotpConfigureResponse200 | PostUsersCurrentTotpConfigureResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -173,7 +185,7 @@ async def asyncio(
     body: OtpSchema | Unset = UNSET,
 ) -> (
     Any
-    | PostUsersCurrentTotpConfigureResponse201
+    | PostUsersCurrentTotpConfigureResponse200
     | PostUsersCurrentTotpConfigureResponseDefault
     | None
 ):
@@ -187,7 +199,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostUsersCurrentTotpConfigureResponse201 | PostUsersCurrentTotpConfigureResponseDefault
+        Any | PostUsersCurrentTotpConfigureResponse200 | PostUsersCurrentTotpConfigureResponseDefault
     """
 
     return (

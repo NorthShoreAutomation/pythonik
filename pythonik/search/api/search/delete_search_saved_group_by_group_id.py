@@ -36,6 +36,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
@@ -63,7 +67,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeleteSearchSavedGroupByGroupIdResponseDefault]:
-    """Delete a saved search group by it's id
+    """Delete a saved search group by its id
 
 
     Required roles:
@@ -96,7 +100,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteSearchSavedGroupByGroupIdResponseDefault | None:
-    """Delete a saved search group by it's id
+    """Delete a saved search group by its id
 
 
     Required roles:
@@ -124,7 +128,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeleteSearchSavedGroupByGroupIdResponseDefault]:
-    """Delete a saved search group by it's id
+    """Delete a saved search group by its id
 
 
     Required roles:
@@ -155,7 +159,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteSearchSavedGroupByGroupIdResponseDefault | None:
-    """Delete a saved search group by it's id
+    """Delete a saved search group by its id
 
 
     Required roles:

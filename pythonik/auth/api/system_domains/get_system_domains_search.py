@@ -20,6 +20,8 @@ def _get_kwargs(
     statuses: str | Unset = UNSET,
     types: str | Unset = UNSET,
     field_name: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -37,6 +39,10 @@ def _get_kwargs(
     params["types"] = types
 
     params["field_name"] = field_name
+
+    params["ids"] = ids
+
+    params["fields"] = fields
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -57,9 +63,17 @@ def _parse_response(
 
         return response_200
 
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     response_default = GetSystemDomainsSearchResponseDefault.from_dict(response.json())
 
@@ -87,6 +101,8 @@ def sync_detailed(
     statuses: str | Unset = UNSET,
     types: str | Unset = UNSET,
     field_name: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Response[Any | GetSystemDomainsSearchResponseDefault | SystemDomainsSchema]:
     """List of system domains from Elasticsearch
 
@@ -98,6 +114,8 @@ def sync_detailed(
         statuses (str | Unset):
         types (str | Unset):
         field_name (str | Unset):
+        ids (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -115,6 +133,8 @@ def sync_detailed(
         statuses=statuses,
         types=types,
         field_name=field_name,
+        ids=ids,
+        fields=fields,
     )
 
     response = client.get_httpx_client().request(
@@ -134,6 +154,8 @@ def sync(
     statuses: str | Unset = UNSET,
     types: str | Unset = UNSET,
     field_name: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Any | GetSystemDomainsSearchResponseDefault | SystemDomainsSchema | None:
     """List of system domains from Elasticsearch
 
@@ -145,6 +167,8 @@ def sync(
         statuses (str | Unset):
         types (str | Unset):
         field_name (str | Unset):
+        ids (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -163,6 +187,8 @@ def sync(
         statuses=statuses,
         types=types,
         field_name=field_name,
+        ids=ids,
+        fields=fields,
     ).parsed
 
 
@@ -176,6 +202,8 @@ async def asyncio_detailed(
     statuses: str | Unset = UNSET,
     types: str | Unset = UNSET,
     field_name: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Response[Any | GetSystemDomainsSearchResponseDefault | SystemDomainsSchema]:
     """List of system domains from Elasticsearch
 
@@ -187,6 +215,8 @@ async def asyncio_detailed(
         statuses (str | Unset):
         types (str | Unset):
         field_name (str | Unset):
+        ids (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -204,6 +234,8 @@ async def asyncio_detailed(
         statuses=statuses,
         types=types,
         field_name=field_name,
+        ids=ids,
+        fields=fields,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -221,6 +253,8 @@ async def asyncio(
     statuses: str | Unset = UNSET,
     types: str | Unset = UNSET,
     field_name: str | Unset = UNSET,
+    ids: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Any | GetSystemDomainsSearchResponseDefault | SystemDomainsSchema | None:
     """List of system domains from Elasticsearch
 
@@ -232,6 +266,8 @@ async def asyncio(
         statuses (str | Unset):
         types (str | Unset):
         field_name (str | Unset):
+        ids (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -251,5 +287,7 @@ async def asyncio(
             statuses=statuses,
             types=types,
             field_name=field_name,
+            ids=ids,
+            fields=fields,
         )
     ).parsed

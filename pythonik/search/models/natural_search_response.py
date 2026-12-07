@@ -52,12 +52,18 @@ class NaturalSearchResponse:
                 aggregations.
             filters (None | ResponseFilters | Unset):
             first_url (None | str | Unset):
-            interpretations (list[ResponseInterpretation] | None | Unset): Every way the query was read, best first; more
-                than one when the query is ambiguous (e.g. a name to filter on, or a word in the content). The search stops at
-                the first reading that finds something; `answered` marks it.
+            interpretations (list[ResponseInterpretation] | None | Unset): Every way the query was read; more than one when
+                the query is ambiguous (e.g. a name to filter on, or a word in the content). Entries with an `error` come first,
+                then the others best first; do not take the first entry for the executed one.
+
+                At most one entry has `answered: true`: the reading that was executed and produced `objects`. The search stops
+                at the first reading that finds something; when none does, the last one tried is `answered` and `objects` is
+                empty. No entry is `answered` when nothing ran, e.g. an `advanced:` query with invalid syntax, whose entry
+                carries the `error`.
 
                 Show another entry's `why` as a "did you mean ...?" and, if picked, re-post with that entry's `filters` as
-                `replay`. Each is shaped like this response's `filters`; the `answered` entry carries it unchanged.
+                `replay`; an entry with an `error` cannot be replayed. Each is shaped like this response's `filters`; the
+                `answered` entry carries it unchanged.
             language (None | str | Unset): BCP-47 tag of the query's language, which the `interpretations` sentences are
                 written in. Empty when unknown. Default: ''.
             last_url (None | str | Unset):

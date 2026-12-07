@@ -5,22 +5,20 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.post_search_saved_groups_by_group_id_reindex_body import (
-    PostSearchSavedGroupsByGroupIdReindexBody,
-)
 from ...models.post_search_saved_groups_by_group_id_reindex_response_201 import (
     PostSearchSavedGroupsByGroupIdReindexResponse201,
 )
 from ...models.post_search_saved_groups_by_group_id_reindex_response_default import (
     PostSearchSavedGroupsByGroupIdReindexResponseDefault,
 )
+from ...models.reindex_saved_search_group_schema import ReindexSavedSearchGroupSchema
 from ...types import Response
 
 
 def _get_kwargs(
     group_id: str,
     *,
-    body: PostSearchSavedGroupsByGroupIdReindexBody,
+    body: ReindexSavedSearchGroupSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -91,7 +89,7 @@ def sync_detailed(
     group_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostSearchSavedGroupsByGroupIdReindexBody,
+    body: ReindexSavedSearchGroupSchema,
 ) -> Response[
     Any
     | PostSearchSavedGroupsByGroupIdReindexResponse201
@@ -105,7 +103,7 @@ def sync_detailed(
 
     Args:
         group_id (str):
-        body (PostSearchSavedGroupsByGroupIdReindexBody):
+        body (ReindexSavedSearchGroupSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -131,7 +129,7 @@ def sync(
     group_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostSearchSavedGroupsByGroupIdReindexBody,
+    body: ReindexSavedSearchGroupSchema,
 ) -> (
     Any
     | PostSearchSavedGroupsByGroupIdReindexResponse201
@@ -146,7 +144,7 @@ def sync(
 
     Args:
         group_id (str):
-        body (PostSearchSavedGroupsByGroupIdReindexBody):
+        body (ReindexSavedSearchGroupSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -167,7 +165,7 @@ async def asyncio_detailed(
     group_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostSearchSavedGroupsByGroupIdReindexBody,
+    body: ReindexSavedSearchGroupSchema,
 ) -> Response[
     Any
     | PostSearchSavedGroupsByGroupIdReindexResponse201
@@ -181,7 +179,7 @@ async def asyncio_detailed(
 
     Args:
         group_id (str):
-        body (PostSearchSavedGroupsByGroupIdReindexBody):
+        body (ReindexSavedSearchGroupSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -205,7 +203,7 @@ async def asyncio(
     group_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostSearchSavedGroupsByGroupIdReindexBody,
+    body: ReindexSavedSearchGroupSchema,
 ) -> (
     Any
     | PostSearchSavedGroupsByGroupIdReindexResponse201
@@ -220,7 +218,7 @@ async def asyncio(
 
     Args:
         group_id (str):
-        body (PostSearchSavedGroupsByGroupIdReindexBody):
+        body (ReindexSavedSearchGroupSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

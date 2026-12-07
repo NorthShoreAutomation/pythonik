@@ -8,14 +8,22 @@ from ...client import AuthenticatedClient, Client
 from ...models.delete_assets_by_asset_id_segments_by_segment_id_attachments_by_attachment_id_response_default import (
     DeleteAssetsByAssetIdSegmentsBySegmentIdAttachmentsByAttachmentIdResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     asset_id: str,
     segment_id: str,
     attachment_id: str,
+    *,
+    reindex: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["reindex"] = reindex
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
@@ -24,6 +32,7 @@ def _get_kwargs(
             segment_id=quote(str(segment_id), safe=""),
             attachment_id=quote(str(attachment_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -82,6 +91,7 @@ def sync_detailed(
     attachment_id: str,
     *,
     client: AuthenticatedClient | Client,
+    reindex: bool | Unset = UNSET,
 ) -> Response[
     Any
     | DeleteAssetsByAssetIdSegmentsBySegmentIdAttachmentsByAttachmentIdResponseDefault
@@ -96,6 +106,7 @@ def sync_detailed(
         asset_id (str):
         segment_id (str):
         attachment_id (str):
+        reindex (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,6 +120,7 @@ def sync_detailed(
         asset_id=asset_id,
         segment_id=segment_id,
         attachment_id=attachment_id,
+        reindex=reindex,
     )
 
     response = client.get_httpx_client().request(
@@ -124,6 +136,7 @@ def sync(
     attachment_id: str,
     *,
     client: AuthenticatedClient | Client,
+    reindex: bool | Unset = UNSET,
 ) -> (
     Any
     | DeleteAssetsByAssetIdSegmentsBySegmentIdAttachmentsByAttachmentIdResponseDefault
@@ -139,6 +152,7 @@ def sync(
         asset_id (str):
         segment_id (str):
         attachment_id (str):
+        reindex (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -153,6 +167,7 @@ def sync(
         segment_id=segment_id,
         attachment_id=attachment_id,
         client=client,
+        reindex=reindex,
     ).parsed
 
 
@@ -162,6 +177,7 @@ async def asyncio_detailed(
     attachment_id: str,
     *,
     client: AuthenticatedClient | Client,
+    reindex: bool | Unset = UNSET,
 ) -> Response[
     Any
     | DeleteAssetsByAssetIdSegmentsBySegmentIdAttachmentsByAttachmentIdResponseDefault
@@ -176,6 +192,7 @@ async def asyncio_detailed(
         asset_id (str):
         segment_id (str):
         attachment_id (str):
+        reindex (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -189,6 +206,7 @@ async def asyncio_detailed(
         asset_id=asset_id,
         segment_id=segment_id,
         attachment_id=attachment_id,
+        reindex=reindex,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -202,6 +220,7 @@ async def asyncio(
     attachment_id: str,
     *,
     client: AuthenticatedClient | Client,
+    reindex: bool | Unset = UNSET,
 ) -> (
     Any
     | DeleteAssetsByAssetIdSegmentsBySegmentIdAttachmentsByAttachmentIdResponseDefault
@@ -217,6 +236,7 @@ async def asyncio(
         asset_id (str):
         segment_id (str):
         attachment_id (str):
+        reindex (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -232,5 +252,6 @@ async def asyncio(
             segment_id=segment_id,
             attachment_id=attachment_id,
             client=client,
+            reindex=reindex,
         )
     ).parsed

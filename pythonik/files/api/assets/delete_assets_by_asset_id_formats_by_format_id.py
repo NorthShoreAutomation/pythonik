@@ -16,11 +16,14 @@ def _get_kwargs(
     format_id: str,
     *,
     immediately: bool | Unset = UNSET,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["immediately"] = immediately
+
+    params["ignore_reindexing"] = ignore_reindexing
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -46,6 +49,10 @@ def _parse_response(
     if response.status_code == 204:
         response_204 = cast(Any, None)
         return response_204
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -79,6 +86,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     immediately: bool | Unset = UNSET,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Response[Any | DeleteAssetsByAssetIdFormatsByFormatIdResponseDefault]:
     """Delete asset's format
 
@@ -90,6 +98,7 @@ def sync_detailed(
         asset_id (str):
         format_id (str):
         immediately (bool | Unset):
+        ignore_reindexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -103,6 +112,7 @@ def sync_detailed(
         asset_id=asset_id,
         format_id=format_id,
         immediately=immediately,
+        ignore_reindexing=ignore_reindexing,
     )
 
     response = client.get_httpx_client().request(
@@ -118,6 +128,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     immediately: bool | Unset = UNSET,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Any | DeleteAssetsByAssetIdFormatsByFormatIdResponseDefault | None:
     """Delete asset's format
 
@@ -129,6 +140,7 @@ def sync(
         asset_id (str):
         format_id (str):
         immediately (bool | Unset):
+        ignore_reindexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,6 +155,7 @@ def sync(
         format_id=format_id,
         client=client,
         immediately=immediately,
+        ignore_reindexing=ignore_reindexing,
     ).parsed
 
 
@@ -152,6 +165,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     immediately: bool | Unset = UNSET,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Response[Any | DeleteAssetsByAssetIdFormatsByFormatIdResponseDefault]:
     """Delete asset's format
 
@@ -163,6 +177,7 @@ async def asyncio_detailed(
         asset_id (str):
         format_id (str):
         immediately (bool | Unset):
+        ignore_reindexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,6 +191,7 @@ async def asyncio_detailed(
         asset_id=asset_id,
         format_id=format_id,
         immediately=immediately,
+        ignore_reindexing=ignore_reindexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -189,6 +205,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     immediately: bool | Unset = UNSET,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Any | DeleteAssetsByAssetIdFormatsByFormatIdResponseDefault | None:
     """Delete asset's format
 
@@ -200,6 +217,7 @@ async def asyncio(
         asset_id (str):
         format_id (str):
         immediately (bool | Unset):
+        ignore_reindexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -215,5 +233,6 @@ async def asyncio(
             format_id=format_id,
             client=client,
             immediately=immediately,
+            ignore_reindexing=ignore_reindexing,
         )
     ).parsed

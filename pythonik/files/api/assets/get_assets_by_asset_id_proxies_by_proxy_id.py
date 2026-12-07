@@ -18,6 +18,7 @@ def _get_kwargs(
     *,
     content_disposition: str | Unset = UNSET,
     content_type: str | Unset = UNSET,
+    generate_signed_post_url: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -25,6 +26,8 @@ def _get_kwargs(
     params["content_disposition"] = content_disposition
 
     params["content_type"] = content_type
+
+    params["generate_signed_post_url"] = generate_signed_post_url
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -85,6 +88,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     content_disposition: str | Unset = UNSET,
     content_type: str | Unset = UNSET,
+    generate_signed_post_url: bool | Unset = UNSET,
 ) -> Response[Any | GetAssetsByAssetIdProxiesByProxyIdResponseDefault | ProxySchema]:
     """Get asset's proxy
 
@@ -97,6 +101,7 @@ def sync_detailed(
         proxy_id (str):
         content_disposition (str | Unset):
         content_type (str | Unset):
+        generate_signed_post_url (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -111,6 +116,7 @@ def sync_detailed(
         proxy_id=proxy_id,
         content_disposition=content_disposition,
         content_type=content_type,
+        generate_signed_post_url=generate_signed_post_url,
     )
 
     response = client.get_httpx_client().request(
@@ -127,6 +133,7 @@ def sync(
     client: AuthenticatedClient | Client,
     content_disposition: str | Unset = UNSET,
     content_type: str | Unset = UNSET,
+    generate_signed_post_url: bool | Unset = UNSET,
 ) -> Any | GetAssetsByAssetIdProxiesByProxyIdResponseDefault | ProxySchema | None:
     """Get asset's proxy
 
@@ -139,6 +146,7 @@ def sync(
         proxy_id (str):
         content_disposition (str | Unset):
         content_type (str | Unset):
+        generate_signed_post_url (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -154,6 +162,7 @@ def sync(
         client=client,
         content_disposition=content_disposition,
         content_type=content_type,
+        generate_signed_post_url=generate_signed_post_url,
     ).parsed
 
 
@@ -164,6 +173,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     content_disposition: str | Unset = UNSET,
     content_type: str | Unset = UNSET,
+    generate_signed_post_url: bool | Unset = UNSET,
 ) -> Response[Any | GetAssetsByAssetIdProxiesByProxyIdResponseDefault | ProxySchema]:
     """Get asset's proxy
 
@@ -176,6 +186,7 @@ async def asyncio_detailed(
         proxy_id (str):
         content_disposition (str | Unset):
         content_type (str | Unset):
+        generate_signed_post_url (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -190,6 +201,7 @@ async def asyncio_detailed(
         proxy_id=proxy_id,
         content_disposition=content_disposition,
         content_type=content_type,
+        generate_signed_post_url=generate_signed_post_url,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -204,6 +216,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     content_disposition: str | Unset = UNSET,
     content_type: str | Unset = UNSET,
+    generate_signed_post_url: bool | Unset = UNSET,
 ) -> Any | GetAssetsByAssetIdProxiesByProxyIdResponseDefault | ProxySchema | None:
     """Get asset's proxy
 
@@ -216,6 +229,7 @@ async def asyncio(
         proxy_id (str):
         content_disposition (str | Unset):
         content_type (str | Unset):
+        generate_signed_post_url (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -232,5 +246,6 @@ async def asyncio(
             client=client,
             content_disposition=content_disposition,
             content_type=content_type,
+            generate_signed_post_url=generate_signed_post_url,
         )
     ).parsed

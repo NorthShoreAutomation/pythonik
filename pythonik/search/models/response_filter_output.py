@@ -23,13 +23,9 @@ T = TypeVar("T", bound="ResponseFilterOutput")
 
 @_attrs_define
 class ResponseFilterOutput:
-    """One filter as the response states it, re-sendable as-is in
-    ``SearchConstraint.filters``.
+    """One filter or retrieval clause as the answering round ran it, re-sendable as-is.
 
-    Retrieval clauses (words, meaning) are reported here too, on the field they
-    ran against, in the form the answering round actually ran (e.g. fuzzed).
-    ``disposition`` is not serialized: ``applied`` vs ``relaxed`` already says
-    it, and it is ignored inbound.
+    ``disposition`` is not serialized: ``applied`` vs ``relaxed`` says it.
 
         Attributes:
             field (str):

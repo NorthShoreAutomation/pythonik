@@ -9,8 +9,8 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.temporary_file_create_schema_status import TemporaryFileCreateSchemaStatus
-from ..models.temporary_file_create_schema_template_engine import (
-    TemporaryFileCreateSchemaTemplateEngine,
+from ..models.temporary_file_create_schema_template_engine_type_1 import (
+    TemporaryFileCreateSchemaTemplateEngineType1,
 )
 from ..models.temporary_file_create_schema_type import TemporaryFileCreateSchemaType
 from ..types import UNSET, Unset
@@ -53,7 +53,7 @@ class TemporaryFileCreateSchema:
         storage_id (None | Unset | UUID):
         storage_method (None | str | Unset):
         template (None | str | Unset):
-        template_engine (None | TemporaryFileCreateSchemaTemplateEngine | Unset):
+        template_engine (None | TemporaryFileCreateSchemaTemplateEngineType1 | Unset):
         upload_credentials (None | TemporaryFileCreateSchemaUploadCredentialsType0 | Unset):
         upload_filename (None | str | Unset):
         upload_headers (None | TemporaryFileCreateSchemaUploadHeadersType0 | Unset):
@@ -85,7 +85,7 @@ class TemporaryFileCreateSchema:
     storage_id: None | Unset | UUID = UNSET
     storage_method: None | str | Unset = UNSET
     template: None | str | Unset = UNSET
-    template_engine: None | TemporaryFileCreateSchemaTemplateEngine | Unset = UNSET
+    template_engine: None | TemporaryFileCreateSchemaTemplateEngineType1 | Unset = UNSET
     upload_credentials: (
         None | TemporaryFileCreateSchemaUploadCredentialsType0 | Unset
     ) = UNSET
@@ -250,7 +250,9 @@ class TemporaryFileCreateSchema:
         template_engine: None | str | Unset
         if isinstance(self.template_engine, Unset):
             template_engine = UNSET
-        elif isinstance(self.template_engine, TemporaryFileCreateSchemaTemplateEngine):
+        elif isinstance(
+            self.template_engine, TemporaryFileCreateSchemaTemplateEngineType1
+        ):
             template_engine = self.template_engine.value
         else:
             template_engine = self.template_engine
@@ -658,7 +660,7 @@ class TemporaryFileCreateSchema:
 
         def _parse_template_engine(
             data: object,
-        ) -> None | TemporaryFileCreateSchemaTemplateEngine | Unset:
+        ) -> None | TemporaryFileCreateSchemaTemplateEngineType1 | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -666,12 +668,16 @@ class TemporaryFileCreateSchema:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                template_engine_type_1 = TemporaryFileCreateSchemaTemplateEngine(data)
+                componentsschemas_temporary_file_create_schema_template_engine_type_1 = TemporaryFileCreateSchemaTemplateEngineType1(
+                    data
+                )
 
-                return template_engine_type_1
+                return componentsschemas_temporary_file_create_schema_template_engine_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(None | TemporaryFileCreateSchemaTemplateEngine | Unset, data)
+            return cast(
+                None | TemporaryFileCreateSchemaTemplateEngineType1 | Unset, data
+            )
 
         template_engine = _parse_template_engine(d.pop("template_engine", UNSET))
 

@@ -51,6 +51,14 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = PostAppsByAppIdTokenResponseDefault.from_dict(response.json())
 
     return response_default
@@ -73,7 +81,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     expires_in: int | Unset = UNSET,
 ) -> Response[Any | PostAppsByAppIdTokenResponseDefault | TokenSchema]:
-    """Creates app token by id and returns it's data
+    """Creates app token by id and returns its data
 
 
     Required roles:
@@ -109,7 +117,7 @@ def sync(
     client: AuthenticatedClient | Client,
     expires_in: int | Unset = UNSET,
 ) -> Any | PostAppsByAppIdTokenResponseDefault | TokenSchema | None:
-    """Creates app token by id and returns it's data
+    """Creates app token by id and returns its data
 
 
     Required roles:
@@ -140,7 +148,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     expires_in: int | Unset = UNSET,
 ) -> Response[Any | PostAppsByAppIdTokenResponseDefault | TokenSchema]:
-    """Creates app token by id and returns it's data
+    """Creates app token by id and returns its data
 
 
     Required roles:
@@ -174,7 +182,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     expires_in: int | Unset = UNSET,
 ) -> Any | PostAppsByAppIdTokenResponseDefault | TokenSchema | None:
-    """Creates app token by id and returns it's data
+    """Creates app token by id and returns its data
 
 
     Required roles:

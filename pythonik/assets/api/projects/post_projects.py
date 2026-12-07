@@ -7,18 +7,26 @@ from ...client import AuthenticatedClient, Client
 from ...models.post_projects_response_default import PostProjectsResponseDefault
 from ...models.project_create_schema import ProjectCreateSchema
 from ...models.project_schema import ProjectSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: ProjectCreateSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/projects/",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -45,6 +53,14 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = PostProjectsResponseDefault.from_dict(response.json())
 
     return response_default
@@ -65,6 +81,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ProjectCreateSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PostProjectsResponseDefault | ProjectSchema]:
     """Create a new project
 
@@ -73,6 +90,7 @@ def sync_detailed(
      - can_create_projects
 
     Args:
+        low_priority_indexing (bool | Unset):
         body (ProjectCreateSchema):
 
     Raises:
@@ -85,6 +103,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -98,6 +117,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ProjectCreateSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PostProjectsResponseDefault | ProjectSchema | None:
     """Create a new project
 
@@ -106,6 +126,7 @@ def sync(
      - can_create_projects
 
     Args:
+        low_priority_indexing (bool | Unset):
         body (ProjectCreateSchema):
 
     Raises:
@@ -119,6 +140,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -126,6 +148,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ProjectCreateSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PostProjectsResponseDefault | ProjectSchema]:
     """Create a new project
 
@@ -134,6 +157,7 @@ async def asyncio_detailed(
      - can_create_projects
 
     Args:
+        low_priority_indexing (bool | Unset):
         body (ProjectCreateSchema):
 
     Raises:
@@ -146,6 +170,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -157,6 +182,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ProjectCreateSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PostProjectsResponseDefault | ProjectSchema | None:
     """Create a new project
 
@@ -165,6 +191,7 @@ async def asyncio(
      - can_create_projects
 
     Args:
+        low_priority_indexing (bool | Unset):
         body (ProjectCreateSchema):
 
     Raises:
@@ -179,5 +206,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

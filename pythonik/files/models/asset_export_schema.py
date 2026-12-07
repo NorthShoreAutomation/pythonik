@@ -7,7 +7,9 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.asset_export_schema_metadata_format import AssetExportSchemaMetadataFormat
+from ..models.asset_export_schema_metadata_format_type_1 import (
+    AssetExportSchemaMetadataFormatType1,
+)
 from ..types import UNSET, Unset
 
 T = TypeVar("T", bound="AssetExportSchema")
@@ -21,7 +23,7 @@ class AssetExportSchema:
         export_to_asset_folder (bool | None | Unset):
         file_name (None | str | Unset):
         format_id (None | Unset | UUID):
-        metadata_format (AssetExportSchemaMetadataFormat | None | Unset):
+        metadata_format (AssetExportSchemaMetadataFormatType1 | None | Unset):
         metadata_view (None | Unset | UUID):
         overwrite (bool | None | Unset):
         preferred_original_storage_id (None | Unset | UUID):
@@ -32,7 +34,7 @@ class AssetExportSchema:
     export_to_asset_folder: bool | None | Unset = UNSET
     file_name: None | str | Unset = UNSET
     format_id: None | Unset | UUID = UNSET
-    metadata_format: AssetExportSchemaMetadataFormat | None | Unset = UNSET
+    metadata_format: AssetExportSchemaMetadataFormatType1 | None | Unset = UNSET
     metadata_view: None | Unset | UUID = UNSET
     overwrite: bool | None | Unset = UNSET
     preferred_original_storage_id: None | Unset | UUID = UNSET
@@ -69,7 +71,7 @@ class AssetExportSchema:
         metadata_format: None | str | Unset
         if isinstance(self.metadata_format, Unset):
             metadata_format = UNSET
-        elif isinstance(self.metadata_format, AssetExportSchemaMetadataFormat):
+        elif isinstance(self.metadata_format, AssetExportSchemaMetadataFormatType1):
             metadata_format = self.metadata_format.value
         else:
             metadata_format = self.metadata_format
@@ -186,7 +188,7 @@ class AssetExportSchema:
 
         def _parse_metadata_format(
             data: object,
-        ) -> AssetExportSchemaMetadataFormat | None | Unset:
+        ) -> AssetExportSchemaMetadataFormatType1 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -194,12 +196,14 @@ class AssetExportSchema:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                metadata_format_type_1 = AssetExportSchemaMetadataFormat(data)
+                componentsschemas_asset_export_schema_metadata_format_type_1 = (
+                    AssetExportSchemaMetadataFormatType1(data)
+                )
 
-                return metadata_format_type_1
+                return componentsschemas_asset_export_schema_metadata_format_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(AssetExportSchemaMetadataFormat | None | Unset, data)
+            return cast(AssetExportSchemaMetadataFormatType1 | None | Unset, data)
 
         metadata_format = _parse_metadata_format(d.pop("metadata_format", UNSET))
 

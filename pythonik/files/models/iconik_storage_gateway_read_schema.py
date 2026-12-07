@@ -17,6 +17,9 @@ from ..models.iconik_storage_gateway_read_schema_status import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.iconik_storage_gateway_read_schema_settings_type_1_type_0 import (
+        IconikStorageGatewayReadSchemaSettingsType1Type0,
+    )
     from ..models.iconik_storage_gateway_read_schema_storages_type_0 import (
         IconikStorageGatewayReadSchemaStoragesType0,
     )
@@ -48,7 +51,8 @@ class IconikStorageGatewayReadSchema:
         public_identity (None | str | Unset):
         roles (list[IconikStorageGatewayReadSchemaRolesType0Item] | None | Unset): Set of roles this gateway can perform
             when part of cluster
-        settings (ISGConfigSettingsSchema | None | Unset): Application configuration settings as key-value pairs
+        settings (IconikStorageGatewayReadSchemaSettingsType1Type0 | ISGConfigSettingsSchema | None | Unset):
+            Application configuration settings as key-value pairs
         status (IconikStorageGatewayReadSchemaStatus | None | Unset):
         storage_addr (None | str | Unset): Server address for direct transfers between storage gateways
         storages (IconikStorageGatewayReadSchemaStoragesType0 | None | Unset): Storage mount points mapped by storage ID
@@ -67,7 +71,12 @@ class IconikStorageGatewayReadSchema:
     merged_settings: ISGConfigClusterSettingsSchema | None | Unset = UNSET
     public_identity: None | str | Unset = UNSET
     roles: list[IconikStorageGatewayReadSchemaRolesType0Item] | None | Unset = UNSET
-    settings: ISGConfigSettingsSchema | None | Unset = UNSET
+    settings: (
+        IconikStorageGatewayReadSchemaSettingsType1Type0
+        | ISGConfigSettingsSchema
+        | None
+        | Unset
+    ) = UNSET
     status: IconikStorageGatewayReadSchemaStatus | None | Unset = UNSET
     storage_addr: None | str | Unset = UNSET
     storages: IconikStorageGatewayReadSchemaStoragesType0 | None | Unset = UNSET
@@ -75,6 +84,9 @@ class IconikStorageGatewayReadSchema:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.iconik_storage_gateway_read_schema_settings_type_1_type_0 import (
+            IconikStorageGatewayReadSchemaSettingsType1Type0,
+        )
         from ..models.iconik_storage_gateway_read_schema_storages_type_0 import (
             IconikStorageGatewayReadSchemaStoragesType0,
         )
@@ -187,6 +199,10 @@ class IconikStorageGatewayReadSchema:
             settings = UNSET
         elif isinstance(self.settings, ISGConfigSettingsSchema):
             settings = self.settings.to_dict()
+        elif isinstance(
+            self.settings, IconikStorageGatewayReadSchemaSettingsType1Type0
+        ):
+            settings = self.settings.to_dict()
         else:
             settings = self.settings
 
@@ -263,6 +279,9 @@ class IconikStorageGatewayReadSchema:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.iconik_storage_gateway_read_schema_settings_type_1_type_0 import (
+            IconikStorageGatewayReadSchemaSettingsType1Type0,
+        )
         from ..models.iconik_storage_gateway_read_schema_storages_type_0 import (
             IconikStorageGatewayReadSchemaStoragesType0,
         )
@@ -468,7 +487,14 @@ class IconikStorageGatewayReadSchema:
 
         roles = _parse_roles(d.pop("roles", UNSET))
 
-        def _parse_settings(data: object) -> ISGConfigSettingsSchema | None | Unset:
+        def _parse_settings(
+            data: object,
+        ) -> (
+            IconikStorageGatewayReadSchemaSettingsType1Type0
+            | ISGConfigSettingsSchema
+            | None
+            | Unset
+        ):
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -476,12 +502,28 @@ class IconikStorageGatewayReadSchema:
             try:
                 if not isinstance(data, dict):
                     raise TypeError()
-                settings_type_1 = ISGConfigSettingsSchema.from_dict(data)
+                settings_type_0 = ISGConfigSettingsSchema.from_dict(data)
 
-                return settings_type_1
+                return settings_type_0
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(ISGConfigSettingsSchema | None | Unset, data)
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                settings_type_1_type_0 = (
+                    IconikStorageGatewayReadSchemaSettingsType1Type0.from_dict(data)
+                )
+
+                return settings_type_1_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                IconikStorageGatewayReadSchemaSettingsType1Type0
+                | ISGConfigSettingsSchema
+                | None
+                | Unset,
+                data,
+            )
 
         settings = _parse_settings(d.pop("settings", UNSET))
 

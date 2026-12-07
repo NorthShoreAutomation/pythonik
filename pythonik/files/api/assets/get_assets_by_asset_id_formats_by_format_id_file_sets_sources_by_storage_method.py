@@ -5,7 +5,7 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.file_sets_schema import FileSetsSchema
+from ...models.file_set_sources_schema import FileSetSourcesSchema
 from ...models.get_assets_by_asset_id_formats_by_format_id_file_sets_sources_by_storage_method_response_default import (
     GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault,
 )
@@ -34,11 +34,11 @@ def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> (
     Any
-    | FileSetsSchema
+    | FileSetSourcesSchema
     | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault
 ):
     if response.status_code == 200:
-        response_200 = FileSetsSchema.from_dict(response.json())
+        response_200 = FileSetSourcesSchema.from_dict(response.json())
 
         return response_200
 
@@ -57,7 +57,7 @@ def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
     Any
-    | FileSetsSchema
+    | FileSetSourcesSchema
     | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault
 ]:
     return Response(
@@ -76,7 +76,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
 ) -> Response[
     Any
-    | FileSetsSchema
+    | FileSetSourcesSchema
     | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault
 ]:
     """Get all file sets with matching format and storage method
@@ -95,7 +95,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | FileSetsSchema | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault]
+        Response[Any | FileSetSourcesSchema | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -119,7 +119,7 @@ def sync(
     client: AuthenticatedClient | Client,
 ) -> (
     Any
-    | FileSetsSchema
+    | FileSetSourcesSchema
     | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault
     | None
 ):
@@ -139,7 +139,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | FileSetsSchema | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault
+        Any | FileSetSourcesSchema | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault
     """
 
     return sync_detailed(
@@ -158,7 +158,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
 ) -> Response[
     Any
-    | FileSetsSchema
+    | FileSetSourcesSchema
     | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault
 ]:
     """Get all file sets with matching format and storage method
@@ -177,7 +177,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | FileSetsSchema | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault]
+        Response[Any | FileSetSourcesSchema | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -199,7 +199,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
 ) -> (
     Any
-    | FileSetsSchema
+    | FileSetSourcesSchema
     | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault
     | None
 ):
@@ -219,7 +219,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | FileSetsSchema | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault
+        Any | FileSetSourcesSchema | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesByStorageMethodResponseDefault
     """
 
     return (

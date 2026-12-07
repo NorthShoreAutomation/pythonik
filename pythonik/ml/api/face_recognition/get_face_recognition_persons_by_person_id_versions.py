@@ -19,6 +19,8 @@ def _get_kwargs(
     page: int | Unset = UNSET,
     include_admin_details: bool | Unset = UNSET,
     use_instance_as_main_face: bool | Unset = UNSET,
+    status: str | Unset = UNSET,
+    sort: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -30,6 +32,10 @@ def _get_kwargs(
     params["include_admin_details"] = include_admin_details
 
     params["use_instance_as_main_face"] = use_instance_as_main_face
+
+    params["status"] = status
+
+    params["sort"] = sort
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -96,6 +102,8 @@ def sync_detailed(
     page: int | Unset = UNSET,
     include_admin_details: bool | Unset = UNSET,
     use_instance_as_main_face: bool | Unset = UNSET,
+    status: str | Unset = UNSET,
+    sort: str | Unset = UNSET,
 ) -> Response[
     Any
     | GetFaceRecognitionPersonsByPersonIdVersionsResponseDefault
@@ -113,6 +121,8 @@ def sync_detailed(
         page (int | Unset):
         include_admin_details (bool | Unset):
         use_instance_as_main_face (bool | Unset):
+        status (str | Unset):
+        sort (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -128,6 +138,8 @@ def sync_detailed(
         page=page,
         include_admin_details=include_admin_details,
         use_instance_as_main_face=use_instance_as_main_face,
+        status=status,
+        sort=sort,
     )
 
     response = client.get_httpx_client().request(
@@ -145,6 +157,8 @@ def sync(
     page: int | Unset = UNSET,
     include_admin_details: bool | Unset = UNSET,
     use_instance_as_main_face: bool | Unset = UNSET,
+    status: str | Unset = UNSET,
+    sort: str | Unset = UNSET,
 ) -> (
     Any
     | GetFaceRecognitionPersonsByPersonIdVersionsResponseDefault
@@ -163,6 +177,8 @@ def sync(
         page (int | Unset):
         include_admin_details (bool | Unset):
         use_instance_as_main_face (bool | Unset):
+        status (str | Unset):
+        sort (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -179,6 +195,8 @@ def sync(
         page=page,
         include_admin_details=include_admin_details,
         use_instance_as_main_face=use_instance_as_main_face,
+        status=status,
+        sort=sort,
     ).parsed
 
 
@@ -190,6 +208,8 @@ async def asyncio_detailed(
     page: int | Unset = UNSET,
     include_admin_details: bool | Unset = UNSET,
     use_instance_as_main_face: bool | Unset = UNSET,
+    status: str | Unset = UNSET,
+    sort: str | Unset = UNSET,
 ) -> Response[
     Any
     | GetFaceRecognitionPersonsByPersonIdVersionsResponseDefault
@@ -207,6 +227,8 @@ async def asyncio_detailed(
         page (int | Unset):
         include_admin_details (bool | Unset):
         use_instance_as_main_face (bool | Unset):
+        status (str | Unset):
+        sort (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -222,6 +244,8 @@ async def asyncio_detailed(
         page=page,
         include_admin_details=include_admin_details,
         use_instance_as_main_face=use_instance_as_main_face,
+        status=status,
+        sort=sort,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -237,6 +261,8 @@ async def asyncio(
     page: int | Unset = UNSET,
     include_admin_details: bool | Unset = UNSET,
     use_instance_as_main_face: bool | Unset = UNSET,
+    status: str | Unset = UNSET,
+    sort: str | Unset = UNSET,
 ) -> (
     Any
     | GetFaceRecognitionPersonsByPersonIdVersionsResponseDefault
@@ -255,6 +281,8 @@ async def asyncio(
         page (int | Unset):
         include_admin_details (bool | Unset):
         use_instance_as_main_face (bool | Unset):
+        status (str | Unset):
+        sort (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -272,5 +300,7 @@ async def asyncio(
             page=page,
             include_admin_details=include_admin_details,
             use_instance_as_main_face=use_instance_as_main_face,
+            status=status,
+            sort=sort,
         )
     ).parsed

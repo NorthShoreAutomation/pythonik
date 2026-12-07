@@ -19,6 +19,7 @@ T = TypeVar("T", bound="PortalsSchema")
 class PortalsSchema:
     """
     Attributes:
+        domain_total (int | None | Unset):
         first_url (None | str | Unset):
         last_url (None | str | Unset):
         next_url (None | str | Unset):
@@ -32,6 +33,7 @@ class PortalsSchema:
         total (int | None | Unset):
     """
 
+    domain_total: int | None | Unset = UNSET
     first_url: None | str | Unset = UNSET
     last_url: None | str | Unset = UNSET
     next_url: None | str | Unset = UNSET
@@ -46,6 +48,12 @@ class PortalsSchema:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        domain_total: int | None | Unset
+        if isinstance(self.domain_total, Unset):
+            domain_total = UNSET
+        else:
+            domain_total = self.domain_total
+
         first_url: None | str | Unset
         if isinstance(self.first_url, Unset):
             first_url = UNSET
@@ -124,6 +132,8 @@ class PortalsSchema:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if domain_total is not UNSET:
+            field_dict["domain_total"] = domain_total
         if first_url is not UNSET:
             field_dict["first_url"] = first_url
         if last_url is not UNSET:
@@ -154,6 +164,15 @@ class PortalsSchema:
         from ..models.portal_schema import PortalSchema
 
         d = dict(src_dict)
+
+        def _parse_domain_total(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        domain_total = _parse_domain_total(d.pop("domain_total", UNSET))
 
         def _parse_first_url(data: object) -> None | str | Unset:
             if data is None:
@@ -278,6 +297,7 @@ class PortalsSchema:
         total = _parse_total(d.pop("total", UNSET))
 
         portals_schema = cls(
+            domain_total=domain_total,
             first_url=first_url,
             last_url=last_url,
             next_url=next_url,

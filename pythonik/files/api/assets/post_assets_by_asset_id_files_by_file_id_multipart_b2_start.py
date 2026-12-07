@@ -65,6 +65,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = (
         PostAssetsByAssetIdFilesByFileIdMultipartB2StartResponseDefault.from_dict(
             response.json()

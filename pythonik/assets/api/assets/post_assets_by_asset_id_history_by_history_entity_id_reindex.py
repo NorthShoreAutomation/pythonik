@@ -5,12 +5,10 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.post_assets_by_asset_id_history_by_history_entity_id_reindex_body import (
-    PostAssetsByAssetIdHistoryByHistoryEntityIdReindexBody,
-)
 from ...models.post_assets_by_asset_id_history_by_history_entity_id_reindex_response_default import (
     PostAssetsByAssetIdHistoryByHistoryEntityIdReindexResponseDefault,
 )
+from ...models.reindex_asset_history_schema import ReindexAssetHistorySchema
 from ...types import Response
 
 
@@ -18,7 +16,7 @@ def _get_kwargs(
     asset_id: str,
     history_entity_id: str,
     *,
-    body: PostAssetsByAssetIdHistoryByHistoryEntityIdReindexBody,
+    body: ReindexAssetHistorySchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -44,6 +42,10 @@ def _parse_response(
     if response.status_code == 201:
         response_201 = cast(Any, None)
         return response_201
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -78,7 +80,7 @@ def sync_detailed(
     history_entity_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostAssetsByAssetIdHistoryByHistoryEntityIdReindexBody,
+    body: ReindexAssetHistorySchema,
 ) -> Response[Any | PostAssetsByAssetIdHistoryByHistoryEntityIdReindexResponseDefault]:
     """Reindex asset history entity
 
@@ -89,7 +91,7 @@ def sync_detailed(
     Args:
         asset_id (str):
         history_entity_id (str):
-        body (PostAssetsByAssetIdHistoryByHistoryEntityIdReindexBody):
+        body (ReindexAssetHistorySchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -117,7 +119,7 @@ def sync(
     history_entity_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostAssetsByAssetIdHistoryByHistoryEntityIdReindexBody,
+    body: ReindexAssetHistorySchema,
 ) -> Any | PostAssetsByAssetIdHistoryByHistoryEntityIdReindexResponseDefault | None:
     """Reindex asset history entity
 
@@ -128,7 +130,7 @@ def sync(
     Args:
         asset_id (str):
         history_entity_id (str):
-        body (PostAssetsByAssetIdHistoryByHistoryEntityIdReindexBody):
+        body (ReindexAssetHistorySchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -151,7 +153,7 @@ async def asyncio_detailed(
     history_entity_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostAssetsByAssetIdHistoryByHistoryEntityIdReindexBody,
+    body: ReindexAssetHistorySchema,
 ) -> Response[Any | PostAssetsByAssetIdHistoryByHistoryEntityIdReindexResponseDefault]:
     """Reindex asset history entity
 
@@ -162,7 +164,7 @@ async def asyncio_detailed(
     Args:
         asset_id (str):
         history_entity_id (str):
-        body (PostAssetsByAssetIdHistoryByHistoryEntityIdReindexBody):
+        body (ReindexAssetHistorySchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -188,7 +190,7 @@ async def asyncio(
     history_entity_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostAssetsByAssetIdHistoryByHistoryEntityIdReindexBody,
+    body: ReindexAssetHistorySchema,
 ) -> Any | PostAssetsByAssetIdHistoryByHistoryEntityIdReindexResponseDefault | None:
     """Reindex asset history entity
 
@@ -199,7 +201,7 @@ async def asyncio(
     Args:
         asset_id (str):
         history_entity_id (str):
-        body (PostAssetsByAssetIdHistoryByHistoryEntityIdReindexBody):
+        body (ReindexAssetHistorySchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

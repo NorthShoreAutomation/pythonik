@@ -87,7 +87,7 @@ def sync_detailed(
     body: BulkArchiveCollectionRequestSchema,
     allow_host_transfer: bool | Unset = UNSET,
 ) -> Response[Any | PostCollectionsBulkArchiveResponseDefault]:
-    """Archive multiple assets to a storage.
+    """Archive multiple collections to a storage.
 
 
     Required roles:
@@ -123,7 +123,7 @@ def sync(
     body: BulkArchiveCollectionRequestSchema,
     allow_host_transfer: bool | Unset = UNSET,
 ) -> Any | PostCollectionsBulkArchiveResponseDefault | None:
-    """Archive multiple assets to a storage.
+    """Archive multiple collections to a storage.
 
 
     Required roles:
@@ -154,7 +154,7 @@ async def asyncio_detailed(
     body: BulkArchiveCollectionRequestSchema,
     allow_host_transfer: bool | Unset = UNSET,
 ) -> Response[Any | PostCollectionsBulkArchiveResponseDefault]:
-    """Archive multiple assets to a storage.
+    """Archive multiple collections to a storage.
 
 
     Required roles:
@@ -188,7 +188,7 @@ async def asyncio(
     body: BulkArchiveCollectionRequestSchema,
     allow_host_transfer: bool | Unset = UNSET,
 ) -> Any | PostCollectionsBulkArchiveResponseDefault | None:
-    """Archive multiple assets to a storage.
+    """Archive multiple collections to a storage.
 
 
     Required roles:

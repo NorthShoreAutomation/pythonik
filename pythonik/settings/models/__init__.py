@@ -13,6 +13,7 @@ from .ai_consent_revoke_schema import AIConsentRevokeSchema
 from .ai_consent_schema import AIConsentSchema
 from .ai_consent_schema_origin import AIConsentSchemaOrigin
 from .ai_consent_schema_status import AIConsentSchemaStatus
+from .ai_consent_signup_schema import AIConsentSignupSchema
 from .ai_consents_schema import AIConsentsSchema
 from .ai_feature_state_schema import AIFeatureStateSchema
 from .ai_feature_state_schema_status import AIFeatureStateSchemaStatus
@@ -191,6 +192,7 @@ __all__ = (
     "AIConsentSchema",
     "AIConsentSchemaOrigin",
     "AIConsentSchemaStatus",
+    "AIConsentSignupSchema",
     "AIConsentsSchema",
     "AIFeatureStateSchema",
     "AIFeatureStateSchemaStatus",

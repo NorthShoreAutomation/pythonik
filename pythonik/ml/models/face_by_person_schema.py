@@ -27,8 +27,13 @@ class FaceByPersonSchema:
         filename (None | str | Unset):
         id (None | Unset | UUID):
         image_url (None | str | Unset):
+        low_confidence_reason (None | str | Unset):
         person_id (None | Unset | UUID):
+        quality_flags (list[str] | None | Unset):
+        quality_score (float | None | Unset):
         status (FaceByPersonSchemaStatus | None | Unset):
+        status_changed_at (datetime.datetime | None | Unset):
+        status_source (None | str | Unset):
         storage_id (None | Unset | UUID):
         system_domain_id (None | Unset | UUID):
     """
@@ -42,8 +47,13 @@ class FaceByPersonSchema:
     filename: None | str | Unset = UNSET
     id: None | Unset | UUID = UNSET
     image_url: None | str | Unset = UNSET
+    low_confidence_reason: None | str | Unset = UNSET
     person_id: None | Unset | UUID = UNSET
+    quality_flags: list[str] | None | Unset = UNSET
+    quality_score: float | None | Unset = UNSET
     status: FaceByPersonSchemaStatus | None | Unset = UNSET
+    status_changed_at: datetime.datetime | None | Unset = UNSET
+    status_source: None | str | Unset = UNSET
     storage_id: None | Unset | UUID = UNSET
     system_domain_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -123,6 +133,12 @@ class FaceByPersonSchema:
         else:
             image_url = self.image_url
 
+        low_confidence_reason: None | str | Unset
+        if isinstance(self.low_confidence_reason, Unset):
+            low_confidence_reason = UNSET
+        else:
+            low_confidence_reason = self.low_confidence_reason
+
         person_id: None | str | Unset
         if isinstance(self.person_id, Unset):
             person_id = UNSET
@@ -131,6 +147,21 @@ class FaceByPersonSchema:
         else:
             person_id = self.person_id
 
+        quality_flags: list[str] | None | Unset
+        if isinstance(self.quality_flags, Unset):
+            quality_flags = UNSET
+        elif isinstance(self.quality_flags, list):
+            quality_flags = self.quality_flags
+
+        else:
+            quality_flags = self.quality_flags
+
+        quality_score: float | None | Unset
+        if isinstance(self.quality_score, Unset):
+            quality_score = UNSET
+        else:
+            quality_score = self.quality_score
+
         status: None | str | Unset
         if isinstance(self.status, Unset):
             status = UNSET
@@ -138,6 +169,20 @@ class FaceByPersonSchema:
             status = self.status.value
         else:
             status = self.status
+
+        status_changed_at: None | str | Unset
+        if isinstance(self.status_changed_at, Unset):
+            status_changed_at = UNSET
+        elif isinstance(self.status_changed_at, datetime.datetime):
+            status_changed_at = self.status_changed_at.isoformat()
+        else:
+            status_changed_at = self.status_changed_at
+
+        status_source: None | str | Unset
+        if isinstance(self.status_source, Unset):
+            status_source = UNSET
+        else:
+            status_source = self.status_source
 
         storage_id: None | str | Unset
         if isinstance(self.storage_id, Unset):
@@ -176,10 +221,20 @@ class FaceByPersonSchema:
             field_dict["id"] = id
         if image_url is not UNSET:
             field_dict["image_url"] = image_url
+        if low_confidence_reason is not UNSET:
+            field_dict["low_confidence_reason"] = low_confidence_reason
         if person_id is not UNSET:
             field_dict["person_id"] = person_id
+        if quality_flags is not UNSET:
+            field_dict["quality_flags"] = quality_flags
+        if quality_score is not UNSET:
+            field_dict["quality_score"] = quality_score
         if status is not UNSET:
             field_dict["status"] = status
+        if status_changed_at is not UNSET:
+            field_dict["status_changed_at"] = status_changed_at
+        if status_source is not UNSET:
+            field_dict["status_source"] = status_source
         if storage_id is not UNSET:
             field_dict["storage_id"] = storage_id
         if system_domain_id is not UNSET:
@@ -333,6 +388,17 @@ class FaceByPersonSchema:
 
         image_url = _parse_image_url(d.pop("image_url", UNSET))
 
+        def _parse_low_confidence_reason(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        low_confidence_reason = _parse_low_confidence_reason(
+            d.pop("low_confidence_reason", UNSET)
+        )
+
         def _parse_person_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
@@ -350,6 +416,32 @@ class FaceByPersonSchema:
 
         person_id = _parse_person_id(d.pop("person_id", UNSET))
 
+        def _parse_quality_flags(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                quality_flags_type_0 = cast(list[str], data)
+
+                return quality_flags_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        quality_flags = _parse_quality_flags(d.pop("quality_flags", UNSET))
+
+        def _parse_quality_score(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        quality_score = _parse_quality_score(d.pop("quality_score", UNSET))
+
         def _parse_status(data: object) -> FaceByPersonSchemaStatus | None | Unset:
             if data is None:
                 return data
@@ -366,6 +458,32 @@ class FaceByPersonSchema:
             return cast(FaceByPersonSchemaStatus | None | Unset, data)
 
         status = _parse_status(d.pop("status", UNSET))
+
+        def _parse_status_changed_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                status_changed_at_type_0 = datetime.datetime.fromisoformat(data)
+
+                return status_changed_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        status_changed_at = _parse_status_changed_at(d.pop("status_changed_at", UNSET))
+
+        def _parse_status_source(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        status_source = _parse_status_source(d.pop("status_source", UNSET))
 
         def _parse_storage_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -411,8 +529,13 @@ class FaceByPersonSchema:
             filename=filename,
             id=id,
             image_url=image_url,
+            low_confidence_reason=low_confidence_reason,
             person_id=person_id,
+            quality_flags=quality_flags,
+            quality_score=quality_score,
             status=status,
+            status_changed_at=status_changed_at,
+            status_source=status_source,
             storage_id=storage_id,
             system_domain_id=system_domain_id,
         )

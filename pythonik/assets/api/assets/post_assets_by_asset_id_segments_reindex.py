@@ -41,6 +41,10 @@ def _parse_response(
         response_201 = cast(Any, None)
         return response_201
 
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
@@ -73,7 +77,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: ReindexSegmentSchema,
 ) -> Response[Any | PostAssetsByAssetIdSegmentsReindexResponseDefault]:
-    """Reindex assets segments
+    """Reindex asset segments
 
 
     Required roles:
@@ -109,7 +113,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: ReindexSegmentSchema,
 ) -> Any | PostAssetsByAssetIdSegmentsReindexResponseDefault | None:
-    """Reindex assets segments
+    """Reindex asset segments
 
 
     Required roles:
@@ -140,7 +144,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: ReindexSegmentSchema,
 ) -> Response[Any | PostAssetsByAssetIdSegmentsReindexResponseDefault]:
-    """Reindex assets segments
+    """Reindex asset segments
 
 
     Required roles:
@@ -174,7 +178,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: ReindexSegmentSchema,
 ) -> Any | PostAssetsByAssetIdSegmentsReindexResponseDefault | None:
-    """Reindex assets segments
+    """Reindex asset segments
 
 
     Required roles:

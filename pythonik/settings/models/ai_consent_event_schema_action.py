@@ -3,6 +3,7 @@ from enum import Enum
 
 class AIConsentEventSchemaAction(str, Enum):
     ACCEPTED = "ACCEPTED"
+    ACCEPTED_AT_SIGNUP = "ACCEPTED_AT_SIGNUP"
     DECLINED = "DECLINED"
     LEGACY_IMPORTED = "LEGACY_IMPORTED"
     NOTICE_ELAPSED = "NOTICE_ELAPSED"

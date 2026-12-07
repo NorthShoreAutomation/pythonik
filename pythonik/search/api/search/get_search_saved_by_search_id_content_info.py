@@ -58,6 +58,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     response_default = GetSearchSavedBySearchIdContentInfoResponseDefault.from_dict(
         response.json()
     )

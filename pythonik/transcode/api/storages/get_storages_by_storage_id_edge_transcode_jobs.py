@@ -87,7 +87,7 @@ def sync_detailed(
     | EdgeTranscodeJobsSchema
     | GetStoragesByStorageIdEdgeTranscodeJobsResponseDefault
 ]:
-    """Get a edge transcode jobs from the job queue
+    """Get edge transcode jobs from the job queue
 
 
     Required roles:
@@ -128,7 +128,7 @@ def sync(
     | GetStoragesByStorageIdEdgeTranscodeJobsResponseDefault
     | None
 ):
-    """Get a edge transcode jobs from the job queue
+    """Get edge transcode jobs from the job queue
 
 
     Required roles:
@@ -163,7 +163,7 @@ async def asyncio_detailed(
     | EdgeTranscodeJobsSchema
     | GetStoragesByStorageIdEdgeTranscodeJobsResponseDefault
 ]:
-    """Get a edge transcode jobs from the job queue
+    """Get edge transcode jobs from the job queue
 
 
     Required roles:
@@ -202,7 +202,7 @@ async def asyncio(
     | GetStoragesByStorageIdEdgeTranscodeJobsResponseDefault
     | None
 ):
-    """Get a edge transcode jobs from the job queue
+    """Get edge transcode jobs from the job queue
 
 
     Required roles:

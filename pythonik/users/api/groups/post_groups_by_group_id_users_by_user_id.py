@@ -9,13 +9,21 @@ from ...models.post_groups_by_group_id_users_by_user_id_response_default import 
     PostGroupsByGroupIdUsersByUserIdResponseDefault,
 )
 from ...models.user_schema import UserSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     group_id: str,
     user_id: str,
+    *,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -23,6 +31,7 @@ def _get_kwargs(
             group_id=quote(str(group_id), safe=""),
             user_id=quote(str(user_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -35,6 +44,10 @@ def _parse_response(
         response_201 = UserSchema.from_dict(response.json())
 
         return response_201
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -67,6 +80,7 @@ def sync_detailed(
     user_id: str,
     *,
     client: AuthenticatedClient | Client,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostGroupsByGroupIdUsersByUserIdResponseDefault | UserSchema]:
     """Add user into a group
 
@@ -77,6 +91,7 @@ def sync_detailed(
     Args:
         group_id (str):
         user_id (str):
+        index_immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -89,6 +104,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         group_id=group_id,
         user_id=user_id,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -103,6 +119,7 @@ def sync(
     user_id: str,
     *,
     client: AuthenticatedClient | Client,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostGroupsByGroupIdUsersByUserIdResponseDefault | UserSchema | None:
     """Add user into a group
 
@@ -113,6 +130,7 @@ def sync(
     Args:
         group_id (str):
         user_id (str):
+        index_immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -126,6 +144,7 @@ def sync(
         group_id=group_id,
         user_id=user_id,
         client=client,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -134,6 +153,7 @@ async def asyncio_detailed(
     user_id: str,
     *,
     client: AuthenticatedClient | Client,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostGroupsByGroupIdUsersByUserIdResponseDefault | UserSchema]:
     """Add user into a group
 
@@ -144,6 +164,7 @@ async def asyncio_detailed(
     Args:
         group_id (str):
         user_id (str):
+        index_immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,6 +177,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         group_id=group_id,
         user_id=user_id,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -168,6 +190,7 @@ async def asyncio(
     user_id: str,
     *,
     client: AuthenticatedClient | Client,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostGroupsByGroupIdUsersByUserIdResponseDefault | UserSchema | None:
     """Add user into a group
 
@@ -178,6 +201,7 @@ async def asyncio(
     Args:
         group_id (str):
         user_id (str):
+        index_immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -192,5 +216,6 @@ async def asyncio(
             group_id=group_id,
             user_id=user_id,
             client=client,
+            index_immediately=index_immediately,
         )
     ).parsed

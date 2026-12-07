@@ -45,6 +45,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
+
     response_default = PostFieldsResponseDefault.from_dict(response.json())
 
     return response_default

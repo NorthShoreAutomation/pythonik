@@ -26,6 +26,8 @@ class EditProxySettingsSchema:
         delete_after_upload (bool | None | Unset):
         destination_path (None | str | Unset):
         exclude_patterns (list[str] | None | Unset):
+        gop_length_seconds (float | None | Unset): Maximum interval in seconds between keyframes in video encoding. The
+            actual gop is calculated from framerate. 0 is treated as I-frame only
         include_patterns (list[str] | None | Unset):
         local (bool | None | Unset):
         local_destination_path (None | str | Unset):
@@ -45,6 +47,7 @@ class EditProxySettingsSchema:
     delete_after_upload: bool | None | Unset = UNSET
     destination_path: None | str | Unset = UNSET
     exclude_patterns: list[str] | None | Unset = UNSET
+    gop_length_seconds: float | None | Unset = UNSET
     include_patterns: list[str] | None | Unset = UNSET
     local: bool | None | Unset = UNSET
     local_destination_path: None | str | Unset = UNSET
@@ -109,6 +112,12 @@ class EditProxySettingsSchema:
 
         else:
             exclude_patterns = self.exclude_patterns
+
+        gop_length_seconds: float | None | Unset
+        if isinstance(self.gop_length_seconds, Unset):
+            gop_length_seconds = UNSET
+        else:
+            gop_length_seconds = self.gop_length_seconds
 
         include_patterns: list[str] | None | Unset
         if isinstance(self.include_patterns, Unset):
@@ -181,6 +190,8 @@ class EditProxySettingsSchema:
             field_dict["destination_path"] = destination_path
         if exclude_patterns is not UNSET:
             field_dict["exclude_patterns"] = exclude_patterns
+        if gop_length_seconds is not UNSET:
+            field_dict["gop_length_seconds"] = gop_length_seconds
         if include_patterns is not UNSET:
             field_dict["include_patterns"] = include_patterns
         if local is not UNSET:
@@ -287,6 +298,17 @@ class EditProxySettingsSchema:
 
         exclude_patterns = _parse_exclude_patterns(d.pop("exclude_patterns", UNSET))
 
+        def _parse_gop_length_seconds(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        gop_length_seconds = _parse_gop_length_seconds(
+            d.pop("gop_length_seconds", UNSET)
+        )
+
         def _parse_include_patterns(data: object) -> list[str] | None | Unset:
             if data is None:
                 return data
@@ -379,6 +401,7 @@ class EditProxySettingsSchema:
             delete_after_upload=delete_after_upload,
             destination_path=destination_path,
             exclude_patterns=exclude_patterns,
+            gop_length_seconds=gop_length_seconds,
             include_patterns=include_patterns,
             local=local,
             local_destination_path=local_destination_path,

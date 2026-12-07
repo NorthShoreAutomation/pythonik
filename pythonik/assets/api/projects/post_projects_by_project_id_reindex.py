@@ -9,21 +9,29 @@ from ...models.post_projects_by_project_id_reindex_response_default import (
     PostProjectsByProjectIdReindexResponseDefault,
 )
 from ...models.reindex_project_schema import ReindexProjectSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     project_id: str,
     *,
     body: ReindexProjectSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/projects/{project_id}/reindex/".format(
             project_id=quote(str(project_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -41,9 +49,17 @@ def _parse_response(
         response_201 = cast(Any, None)
         return response_201
 
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if response.status_code == 404:
         response_404 = cast(Any, None)
@@ -72,6 +88,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexProjectSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostProjectsByProjectIdReindexResponseDefault]:
     """Reindex the project
 
@@ -81,6 +98,7 @@ def sync_detailed(
 
     Args:
         project_id (str):
+        index_immediately (bool | Unset):
         body (ReindexProjectSchema):
 
     Raises:
@@ -94,6 +112,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         project_id=project_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -108,6 +127,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexProjectSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostProjectsByProjectIdReindexResponseDefault | None:
     """Reindex the project
 
@@ -117,6 +137,7 @@ def sync(
 
     Args:
         project_id (str):
+        index_immediately (bool | Unset):
         body (ReindexProjectSchema):
 
     Raises:
@@ -131,6 +152,7 @@ def sync(
         project_id=project_id,
         client=client,
         body=body,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -139,6 +161,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexProjectSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostProjectsByProjectIdReindexResponseDefault]:
     """Reindex the project
 
@@ -148,6 +171,7 @@ async def asyncio_detailed(
 
     Args:
         project_id (str):
+        index_immediately (bool | Unset):
         body (ReindexProjectSchema):
 
     Raises:
@@ -161,6 +185,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         project_id=project_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -173,6 +198,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexProjectSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostProjectsByProjectIdReindexResponseDefault | None:
     """Reindex the project
 
@@ -182,6 +208,7 @@ async def asyncio(
 
     Args:
         project_id (str):
+        index_immediately (bool | Unset):
         body (ReindexProjectSchema):
 
     Raises:
@@ -197,5 +224,6 @@ async def asyncio(
             project_id=project_id,
             client=client,
             body=body,
+            index_immediately=index_immediately,
         )
     ).parsed

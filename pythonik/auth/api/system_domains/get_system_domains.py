@@ -15,6 +15,8 @@ def _get_kwargs(
     *,
     query: str | Unset = UNSET,
     statuses: str | Unset = UNSET,
+    types: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -22,6 +24,10 @@ def _get_kwargs(
     params["query"] = query
 
     params["statuses"] = statuses
+
+    params["types"] = types
+
+    params["fields"] = fields
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -46,6 +52,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     response_default = GetSystemDomainsResponseDefault.from_dict(response.json())
 
     return response_default
@@ -67,12 +77,16 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     query: str | Unset = UNSET,
     statuses: str | Unset = UNSET,
+    types: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Response[Any | GetSystemDomainsResponseDefault | SystemDomainsSchema]:
     """List of system domains
 
     Args:
         query (str | Unset):
         statuses (str | Unset):
+        types (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -85,6 +99,8 @@ def sync_detailed(
     kwargs = _get_kwargs(
         query=query,
         statuses=statuses,
+        types=types,
+        fields=fields,
     )
 
     response = client.get_httpx_client().request(
@@ -99,12 +115,16 @@ def sync(
     client: AuthenticatedClient | Client,
     query: str | Unset = UNSET,
     statuses: str | Unset = UNSET,
+    types: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Any | GetSystemDomainsResponseDefault | SystemDomainsSchema | None:
     """List of system domains
 
     Args:
         query (str | Unset):
         statuses (str | Unset):
+        types (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -118,6 +138,8 @@ def sync(
         client=client,
         query=query,
         statuses=statuses,
+        types=types,
+        fields=fields,
     ).parsed
 
 
@@ -126,12 +148,16 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     query: str | Unset = UNSET,
     statuses: str | Unset = UNSET,
+    types: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Response[Any | GetSystemDomainsResponseDefault | SystemDomainsSchema]:
     """List of system domains
 
     Args:
         query (str | Unset):
         statuses (str | Unset):
+        types (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -144,6 +170,8 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         query=query,
         statuses=statuses,
+        types=types,
+        fields=fields,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -156,12 +184,16 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     query: str | Unset = UNSET,
     statuses: str | Unset = UNSET,
+    types: str | Unset = UNSET,
+    fields: str | Unset = UNSET,
 ) -> Any | GetSystemDomainsResponseDefault | SystemDomainsSchema | None:
     """List of system domains
 
     Args:
         query (str | Unset):
         statuses (str | Unset):
+        types (str | Unset):
+        fields (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,5 +208,7 @@ async def asyncio(
             client=client,
             query=query,
             statuses=statuses,
+            types=types,
+            fields=fields,
         )
     ).parsed

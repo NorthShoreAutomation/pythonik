@@ -26,28 +26,10 @@ T = TypeVar("T", bound="KeywordPredicate")
 class KeywordPredicate:
     """Exact keyword / metadata constraint.
 
-    Ops: ``eq`` (scalar), ``in`` (ANY of a list), ``all`` (EVERY value of a
-    list must be present -- multivalued fields), ``range`` (bounds),
-    ``exists`` (field presence; ``value`` is ignored and normalized to ``True``)
-    and ``any_of`` (see below). ``negate`` inverts whichever op is set ("not
-    archived", "not in July", "has no approval status"), composing with every op
-    instead of doubling the op vocabulary.
-
-    ``any_of`` is the *disjunctive* op: ``value`` is a list of branches (each a
-    scalar / list / :class:`RangeBound`) on the **same field**, of which at least
-    one must match -- the one way to state a mandatory "A or B" that plain
-    clauses cannot, since those all AND together (two ranges on one field would
-    contradict). Its canonical use is an OR of date windows ("created this month
-    or three months ago"). Negated, De Morgan applies: "in none of the branches".
-    Cross-field OR is explicitly out of scope: it would explode both pushdown and
-    gate validation, and a disjunction across fields is better expressed as a
-    ``try`` probe.
-
-    The Understanding compiler's ``_keyword_predicate`` is the single place
-    that builds these; each backend adapter folds only the ops it declares
-    support for (``FieldCapability.supported_ops``), so a simple plugin never
-    sees a shape it cannot express -- mandatory enforcement of the rest is the
-    authority gate's job.
+    Ops: ``eq`` (scalar), ``in`` (any of a list), ``all`` (every value of a
+    list), ``range``, ``exists`` (``value`` ignored) and ``any_of``: branches on
+    the same field, at least one matching (e.g. an OR of date windows; plain
+    clauses AND together). ``negate`` inverts any op.
 
         Attributes:
             op (KeywordPredicateOp):

@@ -15,11 +15,20 @@ from ...types import UNSET, Response, Unset
 def _get_kwargs(
     search_history_id: str,
     *,
+    per_page: int | Unset = UNSET,
+    page: int | Unset = UNSET,
+    generate_signed_url: bool | Unset = UNSET,
     generate_signed_download_url: bool | Unset = UNSET,
     generate_signed_proxy_url: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
+
+    params["per_page"] = per_page
+
+    params["page"] = page
+
+    params["generate_signed_url"] = generate_signed_url
 
     params["generate_signed_download_url"] = generate_signed_download_url
 
@@ -58,6 +67,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 422:
+        response_422 = cast(Any, None)
+        return response_422
+
     response_default = GetSearchHistoryBySearchHistoryIdResponseDefault.from_dict(
         response.json()
     )
@@ -82,6 +95,9 @@ def sync_detailed(
     search_history_id: str,
     *,
     client: AuthenticatedClient | Client,
+    per_page: int | Unset = UNSET,
+    page: int | Unset = UNSET,
+    generate_signed_url: bool | Unset = UNSET,
     generate_signed_download_url: bool | Unset = UNSET,
     generate_signed_proxy_url: bool | Unset = UNSET,
 ) -> Response[
@@ -95,6 +111,9 @@ def sync_detailed(
 
     Args:
         search_history_id (str):
+        per_page (int | Unset):
+        page (int | Unset):
+        generate_signed_url (bool | Unset):
         generate_signed_download_url (bool | Unset):
         generate_signed_proxy_url (bool | Unset):
 
@@ -108,6 +127,9 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         search_history_id=search_history_id,
+        per_page=per_page,
+        page=page,
+        generate_signed_url=generate_signed_url,
         generate_signed_download_url=generate_signed_download_url,
         generate_signed_proxy_url=generate_signed_proxy_url,
     )
@@ -123,6 +145,9 @@ def sync(
     search_history_id: str,
     *,
     client: AuthenticatedClient | Client,
+    per_page: int | Unset = UNSET,
+    page: int | Unset = UNSET,
+    generate_signed_url: bool | Unset = UNSET,
     generate_signed_download_url: bool | Unset = UNSET,
     generate_signed_proxy_url: bool | Unset = UNSET,
 ) -> (
@@ -139,6 +164,9 @@ def sync(
 
     Args:
         search_history_id (str):
+        per_page (int | Unset):
+        page (int | Unset):
+        generate_signed_url (bool | Unset):
         generate_signed_download_url (bool | Unset):
         generate_signed_proxy_url (bool | Unset):
 
@@ -153,6 +181,9 @@ def sync(
     return sync_detailed(
         search_history_id=search_history_id,
         client=client,
+        per_page=per_page,
+        page=page,
+        generate_signed_url=generate_signed_url,
         generate_signed_download_url=generate_signed_download_url,
         generate_signed_proxy_url=generate_signed_proxy_url,
     ).parsed
@@ -162,6 +193,9 @@ async def asyncio_detailed(
     search_history_id: str,
     *,
     client: AuthenticatedClient | Client,
+    per_page: int | Unset = UNSET,
+    page: int | Unset = UNSET,
+    generate_signed_url: bool | Unset = UNSET,
     generate_signed_download_url: bool | Unset = UNSET,
     generate_signed_proxy_url: bool | Unset = UNSET,
 ) -> Response[
@@ -175,6 +209,9 @@ async def asyncio_detailed(
 
     Args:
         search_history_id (str):
+        per_page (int | Unset):
+        page (int | Unset):
+        generate_signed_url (bool | Unset):
         generate_signed_download_url (bool | Unset):
         generate_signed_proxy_url (bool | Unset):
 
@@ -188,6 +225,9 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         search_history_id=search_history_id,
+        per_page=per_page,
+        page=page,
+        generate_signed_url=generate_signed_url,
         generate_signed_download_url=generate_signed_download_url,
         generate_signed_proxy_url=generate_signed_proxy_url,
     )
@@ -201,6 +241,9 @@ async def asyncio(
     search_history_id: str,
     *,
     client: AuthenticatedClient | Client,
+    per_page: int | Unset = UNSET,
+    page: int | Unset = UNSET,
+    generate_signed_url: bool | Unset = UNSET,
     generate_signed_download_url: bool | Unset = UNSET,
     generate_signed_proxy_url: bool | Unset = UNSET,
 ) -> (
@@ -217,6 +260,9 @@ async def asyncio(
 
     Args:
         search_history_id (str):
+        per_page (int | Unset):
+        page (int | Unset):
+        generate_signed_url (bool | Unset):
         generate_signed_download_url (bool | Unset):
         generate_signed_proxy_url (bool | Unset):
 
@@ -232,6 +278,9 @@ async def asyncio(
         await asyncio_detailed(
             search_history_id=search_history_id,
             client=client,
+            per_page=per_page,
+            page=page,
+            generate_signed_url=generate_signed_url,
             generate_signed_download_url=generate_signed_download_url,
             generate_signed_proxy_url=generate_signed_proxy_url,
         )

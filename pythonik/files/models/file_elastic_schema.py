@@ -9,7 +9,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.file_elastic_schema_status import FileElasticSchemaStatus
-from ..models.file_elastic_schema_template_engine import FileElasticSchemaTemplateEngine
+from ..models.file_elastic_schema_template_engine_type_1 import (
+    FileElasticSchemaTemplateEngineType1,
+)
 from ..models.file_elastic_schema_type import FileElasticSchemaType
 from ..types import UNSET, Unset
 
@@ -40,7 +42,7 @@ class FileElasticSchema:
         status (FileElasticSchemaStatus | None | Unset):
         storage_id (None | Unset | UUID):
         template (None | str | Unset):
-        template_engine (FileElasticSchemaTemplateEngine | None | Unset):
+        template_engine (FileElasticSchemaTemplateEngineType1 | None | Unset):
         user_id (None | Unset | UUID):
         version_id (None | Unset | UUID):
     """
@@ -65,7 +67,7 @@ class FileElasticSchema:
     status: FileElasticSchemaStatus | None | Unset = UNSET
     storage_id: None | Unset | UUID = UNSET
     template: None | str | Unset = UNSET
-    template_engine: FileElasticSchemaTemplateEngine | None | Unset = UNSET
+    template_engine: FileElasticSchemaTemplateEngineType1 | None | Unset = UNSET
     user_id: None | Unset | UUID = UNSET
     version_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -204,7 +206,7 @@ class FileElasticSchema:
         template_engine: None | str | Unset
         if isinstance(self.template_engine, Unset):
             template_engine = UNSET
-        elif isinstance(self.template_engine, FileElasticSchemaTemplateEngine):
+        elif isinstance(self.template_engine, FileElasticSchemaTemplateEngineType1):
             template_engine = self.template_engine.value
         else:
             template_engine = self.template_engine
@@ -531,7 +533,7 @@ class FileElasticSchema:
 
         def _parse_template_engine(
             data: object,
-        ) -> FileElasticSchemaTemplateEngine | None | Unset:
+        ) -> FileElasticSchemaTemplateEngineType1 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -539,12 +541,14 @@ class FileElasticSchema:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                template_engine_type_1 = FileElasticSchemaTemplateEngine(data)
+                componentsschemas_file_elastic_schema_template_engine_type_1 = (
+                    FileElasticSchemaTemplateEngineType1(data)
+                )
 
-                return template_engine_type_1
+                return componentsschemas_file_elastic_schema_template_engine_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(FileElasticSchemaTemplateEngine | None | Unset, data)
+            return cast(FileElasticSchemaTemplateEngineType1 | None | Unset, data)
 
         template_engine = _parse_template_engine(d.pop("template_engine", UNSET))
 

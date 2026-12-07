@@ -9,20 +9,28 @@ from ...models.post_auth_multidomain_login_response_default import (
     PostAuthMultidomainLoginResponseDefault,
 )
 from ...models.token_schema import TokenSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: MultiDomainLoginSchema,
+    grant_type: str | Unset = UNSET,
     temp_auth_token: str,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
     headers["Temp-Auth-Token"] = temp_auth_token
 
+    params: dict[str, Any] = {}
+
+    params["grant_type"] = grant_type
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
+
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/auth/multidomain/login/",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -49,6 +57,14 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = PostAuthMultidomainLoginResponseDefault.from_dict(
         response.json()
     )
@@ -71,11 +87,13 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: MultiDomainLoginSchema,
+    grant_type: str | Unset = UNSET,
     temp_auth_token: str,
 ) -> Response[Any | PostAuthMultidomainLoginResponseDefault | TokenSchema]:
     """Login by using temp token
 
     Args:
+        grant_type (str | Unset):
         temp_auth_token (str):
         body (MultiDomainLoginSchema):
 
@@ -89,6 +107,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        grant_type=grant_type,
         temp_auth_token=temp_auth_token,
     )
 
@@ -103,11 +122,13 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: MultiDomainLoginSchema,
+    grant_type: str | Unset = UNSET,
     temp_auth_token: str,
 ) -> Any | PostAuthMultidomainLoginResponseDefault | TokenSchema | None:
     """Login by using temp token
 
     Args:
+        grant_type (str | Unset):
         temp_auth_token (str):
         body (MultiDomainLoginSchema):
 
@@ -122,6 +143,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        grant_type=grant_type,
         temp_auth_token=temp_auth_token,
     ).parsed
 
@@ -130,11 +152,13 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: MultiDomainLoginSchema,
+    grant_type: str | Unset = UNSET,
     temp_auth_token: str,
 ) -> Response[Any | PostAuthMultidomainLoginResponseDefault | TokenSchema]:
     """Login by using temp token
 
     Args:
+        grant_type (str | Unset):
         temp_auth_token (str):
         body (MultiDomainLoginSchema):
 
@@ -148,6 +172,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        grant_type=grant_type,
         temp_auth_token=temp_auth_token,
     )
 
@@ -160,11 +185,13 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: MultiDomainLoginSchema,
+    grant_type: str | Unset = UNSET,
     temp_auth_token: str,
 ) -> Any | PostAuthMultidomainLoginResponseDefault | TokenSchema | None:
     """Login by using temp token
 
     Args:
+        grant_type (str | Unset):
         temp_auth_token (str):
         body (MultiDomainLoginSchema):
 
@@ -180,6 +207,7 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            grant_type=grant_type,
             temp_auth_token=temp_auth_token,
         )
     ).parsed

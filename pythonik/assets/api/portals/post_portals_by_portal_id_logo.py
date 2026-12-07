@@ -10,21 +10,29 @@ from ...models.post_portals_by_portal_id_logo_body import PostPortalsByPortalIdL
 from ...models.post_portals_by_portal_id_logo_response_default import (
     PostPortalsByPortalIdLogoResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     portal_id: str,
     *,
     body: PostPortalsByPortalIdLogoBody,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/portals/{portal_id}/logo/".format(
             portal_id=quote(str(portal_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["content"] = body.payload
@@ -77,6 +85,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PostPortalsByPortalIdLogoBody,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PortalSchema | PostPortalsByPortalIdLogoResponseDefault]:
     """Upload a portal logo image
 
@@ -86,6 +95,7 @@ def sync_detailed(
 
     Args:
         portal_id (str):
+        low_priority_indexing (bool | Unset):
         body (PostPortalsByPortalIdLogoBody):
 
     Raises:
@@ -99,6 +109,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         portal_id=portal_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -113,6 +124,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: PostPortalsByPortalIdLogoBody,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PortalSchema | PostPortalsByPortalIdLogoResponseDefault | None:
     """Upload a portal logo image
 
@@ -122,6 +134,7 @@ def sync(
 
     Args:
         portal_id (str):
+        low_priority_indexing (bool | Unset):
         body (PostPortalsByPortalIdLogoBody):
 
     Raises:
@@ -136,6 +149,7 @@ def sync(
         portal_id=portal_id,
         client=client,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -144,6 +158,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PostPortalsByPortalIdLogoBody,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PortalSchema | PostPortalsByPortalIdLogoResponseDefault]:
     """Upload a portal logo image
 
@@ -153,6 +168,7 @@ async def asyncio_detailed(
 
     Args:
         portal_id (str):
+        low_priority_indexing (bool | Unset):
         body (PostPortalsByPortalIdLogoBody):
 
     Raises:
@@ -166,6 +182,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         portal_id=portal_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -178,6 +195,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: PostPortalsByPortalIdLogoBody,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PortalSchema | PostPortalsByPortalIdLogoResponseDefault | None:
     """Upload a portal logo image
 
@@ -187,6 +205,7 @@ async def asyncio(
 
     Args:
         portal_id (str):
+        low_priority_indexing (bool | Unset):
         body (PostPortalsByPortalIdLogoBody):
 
     Raises:
@@ -202,5 +221,6 @@ async def asyncio(
             portal_id=portal_id,
             client=client,
             body=body,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

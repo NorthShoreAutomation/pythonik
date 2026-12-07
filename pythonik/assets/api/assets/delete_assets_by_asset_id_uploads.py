@@ -8,18 +8,27 @@ from ...client import AuthenticatedClient, Client
 from ...models.delete_assets_by_asset_id_uploads_response_default import (
     DeleteAssetsByAssetIdUploadsResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     asset_id: str,
+    *,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/v1/assets/{asset_id}/uploads/".format(
             asset_id=quote(str(asset_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -39,6 +48,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if response.status_code == 404:
         response_404 = cast(Any, None)
@@ -66,8 +79,9 @@ def sync_detailed(
     asset_id: str,
     *,
     client: AuthenticatedClient | Client,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | DeleteAssetsByAssetIdUploadsResponseDefault]:
-    """Delete a particular asset by id on failed uplaod
+    """Delete a particular asset by id on failed upload
 
 
     Required roles:
@@ -75,6 +89,7 @@ def sync_detailed(
 
     Args:
         asset_id (str):
+        low_priority_indexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -86,6 +101,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         asset_id=asset_id,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -99,8 +115,9 @@ def sync(
     asset_id: str,
     *,
     client: AuthenticatedClient | Client,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | DeleteAssetsByAssetIdUploadsResponseDefault | None:
-    """Delete a particular asset by id on failed uplaod
+    """Delete a particular asset by id on failed upload
 
 
     Required roles:
@@ -108,6 +125,7 @@ def sync(
 
     Args:
         asset_id (str):
+        low_priority_indexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -120,6 +138,7 @@ def sync(
     return sync_detailed(
         asset_id=asset_id,
         client=client,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -127,8 +146,9 @@ async def asyncio_detailed(
     asset_id: str,
     *,
     client: AuthenticatedClient | Client,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | DeleteAssetsByAssetIdUploadsResponseDefault]:
-    """Delete a particular asset by id on failed uplaod
+    """Delete a particular asset by id on failed upload
 
 
     Required roles:
@@ -136,6 +156,7 @@ async def asyncio_detailed(
 
     Args:
         asset_id (str):
+        low_priority_indexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -147,6 +168,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         asset_id=asset_id,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -158,8 +180,9 @@ async def asyncio(
     asset_id: str,
     *,
     client: AuthenticatedClient | Client,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | DeleteAssetsByAssetIdUploadsResponseDefault | None:
-    """Delete a particular asset by id on failed uplaod
+    """Delete a particular asset by id on failed upload
 
 
     Required roles:
@@ -167,6 +190,7 @@ async def asyncio(
 
     Args:
         asset_id (str):
+        low_priority_indexing (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -180,5 +204,6 @@ async def asyncio(
         await asyncio_detailed(
             asset_id=asset_id,
             client=client,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

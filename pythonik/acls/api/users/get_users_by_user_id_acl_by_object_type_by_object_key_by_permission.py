@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...models.get_users_by_user_id_acl_by_object_type_by_object_key_by_permission_response_default import (
     GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault,
 )
-from ...models.user_acl_schema import UserACLSchema
 from ...types import Response
 
 
@@ -34,14 +33,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    Any
-    | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
-    | UserACLSchema
-):
+) -> Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault:
     if response.status_code == 200:
-        response_200 = UserACLSchema.from_dict(response.json())
-
+        response_200 = cast(Any, None)
         return response_200
 
     if response.status_code == 400:
@@ -68,9 +62,7 @@ def _parse_response(
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
-    Any
-    | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
-    | UserACLSchema
+    Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -88,11 +80,9 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[
-    Any
-    | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
-    | UserACLSchema
+    Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
 ]:
-    """Returns a user acl for an object
+    """Check if a user has a particular permission for an object
 
 
     Required roles:
@@ -109,7 +99,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault | UserACLSchema]
+        Response[Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -133,13 +123,8 @@ def sync(
     permission: str,
     *,
     client: AuthenticatedClient | Client,
-) -> (
-    Any
-    | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
-    | UserACLSchema
-    | None
-):
-    """Returns a user acl for an object
+) -> Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault | None:
+    """Check if a user has a particular permission for an object
 
 
     Required roles:
@@ -156,7 +141,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault | UserACLSchema
+        Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
     """
 
     return sync_detailed(
@@ -176,11 +161,9 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[
-    Any
-    | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
-    | UserACLSchema
+    Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
 ]:
-    """Returns a user acl for an object
+    """Check if a user has a particular permission for an object
 
 
     Required roles:
@@ -197,7 +180,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault | UserACLSchema]
+        Response[Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -219,13 +202,8 @@ async def asyncio(
     permission: str,
     *,
     client: AuthenticatedClient | Client,
-) -> (
-    Any
-    | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
-    | UserACLSchema
-    | None
-):
-    """Returns a user acl for an object
+) -> Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault | None:
+    """Check if a user has a particular permission for an object
 
 
     Required roles:
@@ -242,7 +220,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault | UserACLSchema
+        Any | GetUsersByUserIdAclByObjectTypeByObjectKeyByPermissionResponseDefault
     """
 
     return (

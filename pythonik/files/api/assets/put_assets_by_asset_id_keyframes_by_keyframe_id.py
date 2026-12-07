@@ -5,8 +5,8 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.keyframe_create_schema import KeyframeCreateSchema
 from ...models.keyframe_schema import KeyframeSchema
+from ...models.keyframe_update_schema import KeyframeUpdateSchema
 from ...models.put_assets_by_asset_id_keyframes_by_keyframe_id_response_default import (
     PutAssetsByAssetIdKeyframesByKeyframeIdResponseDefault,
 )
@@ -17,7 +17,7 @@ def _get_kwargs(
     asset_id: str,
     keyframe_id: str,
     *,
-    body: KeyframeCreateSchema,
+    body: KeyframeUpdateSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -82,7 +82,7 @@ def sync_detailed(
     keyframe_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: KeyframeCreateSchema,
+    body: KeyframeUpdateSchema,
 ) -> Response[
     Any | KeyframeSchema | PutAssetsByAssetIdKeyframesByKeyframeIdResponseDefault
 ]:
@@ -95,7 +95,7 @@ def sync_detailed(
     Args:
         asset_id (str):
         keyframe_id (str):
-        body (KeyframeCreateSchema):
+        body (KeyframeUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -123,7 +123,7 @@ def sync(
     keyframe_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: KeyframeCreateSchema,
+    body: KeyframeUpdateSchema,
 ) -> (
     Any | KeyframeSchema | PutAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | None
 ):
@@ -136,7 +136,7 @@ def sync(
     Args:
         asset_id (str):
         keyframe_id (str):
-        body (KeyframeCreateSchema):
+        body (KeyframeUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -159,7 +159,7 @@ async def asyncio_detailed(
     keyframe_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: KeyframeCreateSchema,
+    body: KeyframeUpdateSchema,
 ) -> Response[
     Any | KeyframeSchema | PutAssetsByAssetIdKeyframesByKeyframeIdResponseDefault
 ]:
@@ -172,7 +172,7 @@ async def asyncio_detailed(
     Args:
         asset_id (str):
         keyframe_id (str):
-        body (KeyframeCreateSchema):
+        body (KeyframeUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -198,7 +198,7 @@ async def asyncio(
     keyframe_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: KeyframeCreateSchema,
+    body: KeyframeUpdateSchema,
 ) -> (
     Any | KeyframeSchema | PutAssetsByAssetIdKeyframesByKeyframeIdResponseDefault | None
 ):
@@ -211,7 +211,7 @@ async def asyncio(
     Args:
         asset_id (str):
         keyframe_id (str):
-        body (KeyframeCreateSchema):
+        body (KeyframeUpdateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

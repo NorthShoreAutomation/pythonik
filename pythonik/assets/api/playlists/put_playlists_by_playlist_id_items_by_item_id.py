@@ -9,7 +9,7 @@ from ...models.playlist_item_schema import PlaylistItemSchema
 from ...models.put_playlists_by_playlist_id_items_by_item_id_response_default import (
     PutPlaylistsByPlaylistIdItemsByItemIdResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
@@ -17,8 +17,15 @@ def _get_kwargs(
     item_id: str,
     *,
     body: PlaylistItemSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "put",
@@ -26,6 +33,7 @@ def _get_kwargs(
             playlist_id=quote(str(playlist_id), safe=""),
             item_id=quote(str(item_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -51,6 +59,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     response_default = PutPlaylistsByPlaylistIdItemsByItemIdResponseDefault.from_dict(
         response.json()
@@ -78,6 +90,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PlaylistItemSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[
     Any | PlaylistItemSchema | PutPlaylistsByPlaylistIdItemsByItemIdResponseDefault
 ]:
@@ -90,6 +103,7 @@ def sync_detailed(
     Args:
         playlist_id (str):
         item_id (str):
+        index_immediately (bool | Unset):
         body (PlaylistItemSchema):
 
     Raises:
@@ -104,6 +118,7 @@ def sync_detailed(
         playlist_id=playlist_id,
         item_id=item_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -119,6 +134,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: PlaylistItemSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> (
     Any
     | PlaylistItemSchema
@@ -134,6 +150,7 @@ def sync(
     Args:
         playlist_id (str):
         item_id (str):
+        index_immediately (bool | Unset):
         body (PlaylistItemSchema):
 
     Raises:
@@ -149,6 +166,7 @@ def sync(
         item_id=item_id,
         client=client,
         body=body,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -158,6 +176,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PlaylistItemSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[
     Any | PlaylistItemSchema | PutPlaylistsByPlaylistIdItemsByItemIdResponseDefault
 ]:
@@ -170,6 +189,7 @@ async def asyncio_detailed(
     Args:
         playlist_id (str):
         item_id (str):
+        index_immediately (bool | Unset):
         body (PlaylistItemSchema):
 
     Raises:
@@ -184,6 +204,7 @@ async def asyncio_detailed(
         playlist_id=playlist_id,
         item_id=item_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -197,6 +218,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: PlaylistItemSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> (
     Any
     | PlaylistItemSchema
@@ -212,6 +234,7 @@ async def asyncio(
     Args:
         playlist_id (str):
         item_id (str):
+        index_immediately (bool | Unset):
         body (PlaylistItemSchema):
 
     Raises:
@@ -228,5 +251,6 @@ async def asyncio(
             item_id=item_id,
             client=client,
             body=body,
+            index_immediately=index_immediately,
         )
     ).parsed

@@ -9,21 +9,29 @@ from ...models.portal_schema import PortalSchema
 from ...models.put_portals_by_portal_id_response_default import (
     PutPortalsByPortalIdResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     portal_id: str,
     *,
     body: PortalSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/v1/portals/{portal_id}/".format(
             portal_id=quote(str(portal_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -75,6 +83,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PortalSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PortalSchema | PutPortalsByPortalIdResponseDefault]:
     """Update a portal
 
@@ -84,6 +93,7 @@ def sync_detailed(
 
     Args:
         portal_id (str):
+        low_priority_indexing (bool | Unset):
         body (PortalSchema):
 
     Raises:
@@ -97,6 +107,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         portal_id=portal_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -111,6 +122,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: PortalSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PortalSchema | PutPortalsByPortalIdResponseDefault | None:
     """Update a portal
 
@@ -120,6 +132,7 @@ def sync(
 
     Args:
         portal_id (str):
+        low_priority_indexing (bool | Unset):
         body (PortalSchema):
 
     Raises:
@@ -134,6 +147,7 @@ def sync(
         portal_id=portal_id,
         client=client,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -142,6 +156,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PortalSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PortalSchema | PutPortalsByPortalIdResponseDefault]:
     """Update a portal
 
@@ -151,6 +166,7 @@ async def asyncio_detailed(
 
     Args:
         portal_id (str):
+        low_priority_indexing (bool | Unset):
         body (PortalSchema):
 
     Raises:
@@ -164,6 +180,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         portal_id=portal_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -176,6 +193,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: PortalSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PortalSchema | PutPortalsByPortalIdResponseDefault | None:
     """Update a portal
 
@@ -185,6 +203,7 @@ async def asyncio(
 
     Args:
         portal_id (str):
+        low_priority_indexing (bool | Unset):
         body (PortalSchema):
 
     Raises:
@@ -200,5 +219,6 @@ async def asyncio(
             portal_id=portal_id,
             client=client,
             body=body,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

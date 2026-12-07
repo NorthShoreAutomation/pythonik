@@ -4,6 +4,7 @@ from typing import Any, cast
 import httpx
 
 from ...client import AuthenticatedClient, Client
+from ...models.job_create_schema import JobCreateSchema
 from ...models.job_schema import JobSchema
 from ...models.post_jobs_response_default import PostJobsResponseDefault
 from ...types import Response
@@ -11,7 +12,7 @@ from ...types import Response
 
 def _get_kwargs(
     *,
-    body: JobSchema,
+    body: JobCreateSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -44,6 +45,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = PostJobsResponseDefault.from_dict(response.json())
 
     return response_default
@@ -63,7 +68,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: JobSchema,
+    body: JobCreateSchema,
 ) -> Response[Any | JobSchema | PostJobsResponseDefault]:
     """Create a new job
 
@@ -72,7 +77,7 @@ def sync_detailed(
      - can_write_jobs
 
     Args:
-        body (JobSchema):
+        body (JobCreateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -96,7 +101,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    body: JobSchema,
+    body: JobCreateSchema,
 ) -> Any | JobSchema | PostJobsResponseDefault | None:
     """Create a new job
 
@@ -105,7 +110,7 @@ def sync(
      - can_write_jobs
 
     Args:
-        body (JobSchema):
+        body (JobCreateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -124,7 +129,7 @@ def sync(
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    body: JobSchema,
+    body: JobCreateSchema,
 ) -> Response[Any | JobSchema | PostJobsResponseDefault]:
     """Create a new job
 
@@ -133,7 +138,7 @@ async def asyncio_detailed(
      - can_write_jobs
 
     Args:
-        body (JobSchema):
+        body (JobCreateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -155,7 +160,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    body: JobSchema,
+    body: JobCreateSchema,
 ) -> Any | JobSchema | PostJobsResponseDefault | None:
     """Create a new job
 
@@ -164,7 +169,7 @@ async def asyncio(
      - can_write_jobs
 
     Args:
-        body (JobSchema):
+        body (JobCreateSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

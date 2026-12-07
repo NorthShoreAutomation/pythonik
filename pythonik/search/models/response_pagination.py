@@ -14,18 +14,15 @@ T = TypeVar("T", bound="ResponsePagination")
 
 @_attrs_define
 class ResponsePagination:
-    """Whether this answer can be paginated, and where in it we are.
+    """Whether the answer can be paginated (else :attr:`reason`), and where we are.
 
-    When ``supported`` is ``False``, :attr:`reason` says why and the answer is a
-    single page.
-
-        Attributes:
-            page (int | None | Unset):  Default: 1.
-            pages (int | None | Unset):  Default: 1.
-            per_page (int | None | Unset):  Default: 20.
-            reason (None | PaginationRefusal | Unset):
-            supported (bool | None | Unset):  Default: False.
-            total (int | None | Unset):
+    Attributes:
+        page (int | None | Unset):  Default: 1.
+        pages (int | None | Unset):  Default: 1.
+        per_page (int | None | Unset):  Default: 20.
+        reason (None | PaginationRefusal | Unset):
+        supported (bool | None | Unset):  Default: False.
+        total (int | None | Unset):
     """
 
     page: int | None | Unset = 1

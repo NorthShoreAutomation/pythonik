@@ -9,21 +9,29 @@ from ...models.patch_projects_by_project_id_response_default import (
     PatchProjectsByProjectIdResponseDefault,
 )
 from ...models.project_schema import ProjectSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     project_id: str,
     *,
     body: ProjectSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "patch",
         "url": "/v1/projects/{project_id}/".format(
             project_id=quote(str(project_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -49,6 +57,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if response.status_code == 404:
         response_404 = cast(Any, None)
@@ -77,6 +89,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ProjectSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PatchProjectsByProjectIdResponseDefault | ProjectSchema]:
     """Update project
 
@@ -86,6 +99,7 @@ def sync_detailed(
 
     Args:
         project_id (str):
+        low_priority_indexing (bool | Unset):
         body (ProjectSchema):
 
     Raises:
@@ -99,6 +113,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         project_id=project_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -113,6 +128,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ProjectSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PatchProjectsByProjectIdResponseDefault | ProjectSchema | None:
     """Update project
 
@@ -122,6 +138,7 @@ def sync(
 
     Args:
         project_id (str):
+        low_priority_indexing (bool | Unset):
         body (ProjectSchema):
 
     Raises:
@@ -136,6 +153,7 @@ def sync(
         project_id=project_id,
         client=client,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -144,6 +162,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ProjectSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PatchProjectsByProjectIdResponseDefault | ProjectSchema]:
     """Update project
 
@@ -153,6 +172,7 @@ async def asyncio_detailed(
 
     Args:
         project_id (str):
+        low_priority_indexing (bool | Unset):
         body (ProjectSchema):
 
     Raises:
@@ -166,6 +186,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         project_id=project_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -178,6 +199,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ProjectSchema,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PatchProjectsByProjectIdResponseDefault | ProjectSchema | None:
     """Update project
 
@@ -187,6 +209,7 @@ async def asyncio(
 
     Args:
         project_id (str):
+        low_priority_indexing (bool | Unset):
         body (ProjectSchema):
 
     Raises:
@@ -202,5 +225,6 @@ async def asyncio(
             project_id=project_id,
             client=client,
             body=body,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

@@ -61,7 +61,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | BillingRecipientsSchema | GetBillingRecipientsResponseDefault]:
-    """Updates Billing Recipients
+    """Returns Billing Recipients
 
 
     Required roles:
@@ -88,7 +88,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | BillingRecipientsSchema | GetBillingRecipientsResponseDefault | None:
-    """Updates Billing Recipients
+    """Returns Billing Recipients
 
 
     Required roles:
@@ -111,7 +111,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | BillingRecipientsSchema | GetBillingRecipientsResponseDefault]:
-    """Updates Billing Recipients
+    """Returns Billing Recipients
 
 
     Required roles:
@@ -136,7 +136,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | BillingRecipientsSchema | GetBillingRecipientsResponseDefault | None:
-    """Updates Billing Recipients
+    """Returns Billing Recipients
 
 
     Required roles:

@@ -39,10 +39,10 @@ def _get_kwargs(
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Any | ApprovalBySchema | PutByObjectTypeByObjectIdApprovalsResponseDefault:
-    if response.status_code == 200:
-        response_200 = ApprovalBySchema.from_dict(response.json())
+    if response.status_code == 201:
+        response_201 = ApprovalBySchema.from_dict(response.json())
 
-        return response_200
+        return response_201
 
     if response.status_code == 400:
         response_400 = cast(Any, None)
@@ -85,7 +85,7 @@ def sync_detailed(
 ) -> Response[
     Any | ApprovalBySchema | PutByObjectTypeByObjectIdApprovalsResponseDefault
 ]:
-    """Adds the approval by user and returns an objects approval status
+    """Adds the approval by user and returns an object's approval status
 
 
     Required roles:
@@ -124,7 +124,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: ApprovalBySchema,
 ) -> Any | ApprovalBySchema | PutByObjectTypeByObjectIdApprovalsResponseDefault | None:
-    """Adds the approval by user and returns an objects approval status
+    """Adds the approval by user and returns an object's approval status
 
 
     Required roles:
@@ -160,7 +160,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | ApprovalBySchema | PutByObjectTypeByObjectIdApprovalsResponseDefault
 ]:
-    """Adds the approval by user and returns an objects approval status
+    """Adds the approval by user and returns an object's approval status
 
 
     Required roles:
@@ -197,7 +197,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: ApprovalBySchema,
 ) -> Any | ApprovalBySchema | PutByObjectTypeByObjectIdApprovalsResponseDefault | None:
-    """Adds the approval by user and returns an objects approval status
+    """Adds the approval by user and returns an object's approval status
 
 
     Required roles:

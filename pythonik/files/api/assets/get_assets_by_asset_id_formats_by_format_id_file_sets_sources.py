@@ -78,7 +78,7 @@ def sync_detailed(
     | FileSetSourcesSchema
     | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesResponseDefault
 ]:
-    """Get all file sets with matching format and storage method
+    """Get all file sets with matching format
 
 
     Required roles:
@@ -119,7 +119,7 @@ def sync(
     | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesResponseDefault
     | None
 ):
-    """Get all file sets with matching format and storage method
+    """Get all file sets with matching format
 
 
     Required roles:
@@ -154,7 +154,7 @@ async def asyncio_detailed(
     | FileSetSourcesSchema
     | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesResponseDefault
 ]:
-    """Get all file sets with matching format and storage method
+    """Get all file sets with matching format
 
 
     Required roles:
@@ -193,7 +193,7 @@ async def asyncio(
     | GetAssetsByAssetIdFormatsByFormatIdFileSetsSourcesResponseDefault
     | None
 ):
-    """Get all file sets with matching format and storage method
+    """Get all file sets with matching format
 
 
     Required roles:

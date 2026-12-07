@@ -9,18 +9,27 @@ from ...models.get_assets_by_asset_id_shares_all_response_default import (
     GetAssetsByAssetIdSharesAllResponseDefault,
 )
 from ...models.shares_elastic_schema import SharesElasticSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     asset_id: str,
+    *,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["include_automatic_approval_share"] = include_automatic_approval_share
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/assets/{asset_id}/shares/all/".format(
             asset_id=quote(str(asset_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -68,6 +77,7 @@ def sync_detailed(
     asset_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> Response[Any | GetAssetsByAssetIdSharesAllResponseDefault | SharesElasticSchema]:
     """Get list of asset's shares including all direct and indirect shares that were made by sharing
 
@@ -77,6 +87,7 @@ def sync_detailed(
 
     Args:
         asset_id (str):
+        include_automatic_approval_share (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -88,6 +99,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         asset_id=asset_id,
+        include_automatic_approval_share=include_automatic_approval_share,
     )
 
     response = client.get_httpx_client().request(
@@ -101,6 +113,7 @@ def sync(
     asset_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> Any | GetAssetsByAssetIdSharesAllResponseDefault | SharesElasticSchema | None:
     """Get list of asset's shares including all direct and indirect shares that were made by sharing
 
@@ -110,6 +123,7 @@ def sync(
 
     Args:
         asset_id (str):
+        include_automatic_approval_share (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -122,6 +136,7 @@ def sync(
     return sync_detailed(
         asset_id=asset_id,
         client=client,
+        include_automatic_approval_share=include_automatic_approval_share,
     ).parsed
 
 
@@ -129,6 +144,7 @@ async def asyncio_detailed(
     asset_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> Response[Any | GetAssetsByAssetIdSharesAllResponseDefault | SharesElasticSchema]:
     """Get list of asset's shares including all direct and indirect shares that were made by sharing
 
@@ -138,6 +154,7 @@ async def asyncio_detailed(
 
     Args:
         asset_id (str):
+        include_automatic_approval_share (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -149,6 +166,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         asset_id=asset_id,
+        include_automatic_approval_share=include_automatic_approval_share,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -160,6 +178,7 @@ async def asyncio(
     asset_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> Any | GetAssetsByAssetIdSharesAllResponseDefault | SharesElasticSchema | None:
     """Get list of asset's shares including all direct and indirect shares that were made by sharing
 
@@ -169,6 +188,7 @@ async def asyncio(
 
     Args:
         asset_id (str):
+        include_automatic_approval_share (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -182,5 +202,6 @@ async def asyncio(
         await asyncio_detailed(
             asset_id=asset_id,
             client=client,
+            include_automatic_approval_share=include_automatic_approval_share,
         )
     ).parsed

@@ -8,13 +8,21 @@ from ...client import AuthenticatedClient, Client
 from ...models.post_search_saved_group_by_group_id_search_by_search_id_response_default import (
     PostSearchSavedGroupByGroupIdSearchBySearchIdResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     group_id: str,
     search_id: str,
+    *,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -22,6 +30,7 @@ def _get_kwargs(
             group_id=quote(str(group_id), safe=""),
             search_id=quote(str(search_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -71,6 +80,7 @@ def sync_detailed(
     search_id: str,
     *,
     client: AuthenticatedClient | Client,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostSearchSavedGroupByGroupIdSearchBySearchIdResponseDefault]:
     """Adds saved search to group
 
@@ -81,6 +91,7 @@ def sync_detailed(
     Args:
         group_id (str):
         search_id (str):
+        index_immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -93,6 +104,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         group_id=group_id,
         search_id=search_id,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -107,6 +119,7 @@ def sync(
     search_id: str,
     *,
     client: AuthenticatedClient | Client,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostSearchSavedGroupByGroupIdSearchBySearchIdResponseDefault | None:
     """Adds saved search to group
 
@@ -117,6 +130,7 @@ def sync(
     Args:
         group_id (str):
         search_id (str):
+        index_immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -130,6 +144,7 @@ def sync(
         group_id=group_id,
         search_id=search_id,
         client=client,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -138,6 +153,7 @@ async def asyncio_detailed(
     search_id: str,
     *,
     client: AuthenticatedClient | Client,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostSearchSavedGroupByGroupIdSearchBySearchIdResponseDefault]:
     """Adds saved search to group
 
@@ -148,6 +164,7 @@ async def asyncio_detailed(
     Args:
         group_id (str):
         search_id (str):
+        index_immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -160,6 +177,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         group_id=group_id,
         search_id=search_id,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -172,6 +190,7 @@ async def asyncio(
     search_id: str,
     *,
     client: AuthenticatedClient | Client,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostSearchSavedGroupByGroupIdSearchBySearchIdResponseDefault | None:
     """Adds saved search to group
 
@@ -182,6 +201,7 @@ async def asyncio(
     Args:
         group_id (str):
         search_id (str):
+        index_immediately (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -196,5 +216,6 @@ async def asyncio(
             group_id=group_id,
             search_id=search_id,
             client=client,
+            index_immediately=index_immediately,
         )
     ).parsed

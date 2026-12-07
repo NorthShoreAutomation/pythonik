@@ -5,6 +5,7 @@ class StorageSchemaMethod(str, Enum):
     AZURE = "AZURE"
     B2 = "B2"
     CUSTOM = "CUSTOM"
+    DROPBOX = "DROPBOX"
     FILE = "FILE"
     FTP = "FTP"
     GCS = "GCS"

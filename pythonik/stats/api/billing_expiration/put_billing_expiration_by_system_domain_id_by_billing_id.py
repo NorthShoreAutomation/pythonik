@@ -42,10 +42,10 @@ def _parse_response(
 ) -> (
     Any | BillingSchema | PutBillingExpirationBySystemDomainIdByBillingIdResponseDefault
 ):
-    if response.status_code == 200:
-        response_200 = BillingSchema.from_dict(response.json())
+    if response.status_code == 201:
+        response_201 = BillingSchema.from_dict(response.json())
 
-        return response_200
+        return response_201
 
     if response.status_code == 400:
         response_400 = cast(Any, None)
@@ -54,6 +54,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if response.status_code == 404:
         response_404 = cast(Any, None)

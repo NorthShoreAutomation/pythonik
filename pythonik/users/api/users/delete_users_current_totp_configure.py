@@ -45,6 +45,14 @@ def _parse_response(
         response_400 = cast(Any, None)
         return response_400
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = DeleteUsersCurrentTotpConfigureResponseDefault.from_dict(
         response.json()
     )
@@ -68,7 +76,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: OtpSchema,
 ) -> Response[Any | DeleteUsersCurrentTotpConfigureResponseDefault]:
-    """Delete totp confguration
+    """Delete totp configuration
 
     Args:
         body (OtpSchema):
@@ -97,7 +105,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: OtpSchema,
 ) -> Any | DeleteUsersCurrentTotpConfigureResponseDefault | None:
-    """Delete totp confguration
+    """Delete totp configuration
 
     Args:
         body (OtpSchema):
@@ -121,7 +129,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: OtpSchema,
 ) -> Response[Any | DeleteUsersCurrentTotpConfigureResponseDefault]:
-    """Delete totp confguration
+    """Delete totp configuration
 
     Args:
         body (OtpSchema):
@@ -148,7 +156,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: OtpSchema,
 ) -> Any | DeleteUsersCurrentTotpConfigureResponseDefault | None:
-    """Delete totp confguration
+    """Delete totp configuration
 
     Args:
         body (OtpSchema):

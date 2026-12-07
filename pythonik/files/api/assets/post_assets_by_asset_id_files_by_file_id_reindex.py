@@ -5,12 +5,10 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
-from ...models.post_assets_by_asset_id_files_by_file_id_reindex_body import (
-    PostAssetsByAssetIdFilesByFileIdReindexBody,
-)
 from ...models.post_assets_by_asset_id_files_by_file_id_reindex_response_default import (
     PostAssetsByAssetIdFilesByFileIdReindexResponseDefault,
 )
+from ...models.reindex_file_schema import ReindexFileSchema
 from ...types import Response
 
 
@@ -18,7 +16,7 @@ def _get_kwargs(
     asset_id: str,
     file_id: str,
     *,
-    body: PostAssetsByAssetIdFilesByFileIdReindexBody,
+    body: ReindexFileSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -45,9 +43,17 @@ def _parse_response(
         response_201 = cast(Any, None)
         return response_201
 
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
 
     response_default = PostAssetsByAssetIdFilesByFileIdReindexResponseDefault.from_dict(
         response.json()
@@ -72,7 +78,7 @@ def sync_detailed(
     file_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostAssetsByAssetIdFilesByFileIdReindexBody,
+    body: ReindexFileSchema,
 ) -> Response[Any | PostAssetsByAssetIdFilesByFileIdReindexResponseDefault]:
     """Trigger reindexing of a file
 
@@ -83,7 +89,7 @@ def sync_detailed(
     Args:
         asset_id (str):
         file_id (str):
-        body (PostAssetsByAssetIdFilesByFileIdReindexBody):
+        body (ReindexFileSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -111,7 +117,7 @@ def sync(
     file_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostAssetsByAssetIdFilesByFileIdReindexBody,
+    body: ReindexFileSchema,
 ) -> Any | PostAssetsByAssetIdFilesByFileIdReindexResponseDefault | None:
     """Trigger reindexing of a file
 
@@ -122,7 +128,7 @@ def sync(
     Args:
         asset_id (str):
         file_id (str):
-        body (PostAssetsByAssetIdFilesByFileIdReindexBody):
+        body (ReindexFileSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -145,7 +151,7 @@ async def asyncio_detailed(
     file_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostAssetsByAssetIdFilesByFileIdReindexBody,
+    body: ReindexFileSchema,
 ) -> Response[Any | PostAssetsByAssetIdFilesByFileIdReindexResponseDefault]:
     """Trigger reindexing of a file
 
@@ -156,7 +162,7 @@ async def asyncio_detailed(
     Args:
         asset_id (str):
         file_id (str):
-        body (PostAssetsByAssetIdFilesByFileIdReindexBody):
+        body (ReindexFileSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -182,7 +188,7 @@ async def asyncio(
     file_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: PostAssetsByAssetIdFilesByFileIdReindexBody,
+    body: ReindexFileSchema,
 ) -> Any | PostAssetsByAssetIdFilesByFileIdReindexResponseDefault | None:
     """Trigger reindexing of a file
 
@@ -193,7 +199,7 @@ async def asyncio(
     Args:
         asset_id (str):
         file_id (str):
-        body (PostAssetsByAssetIdFilesByFileIdReindexBody):
+        body (ReindexFileSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

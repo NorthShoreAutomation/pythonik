@@ -18,12 +18,18 @@ def _get_kwargs(
     *,
     body: CollectionInputSchema,
     change_parent_mode: str | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
+    copy_acl: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
     params: dict[str, Any] = {}
 
     params["change_parent_mode"] = change_parent_mode
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params["copy_acl"] = copy_acl
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -59,6 +65,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
@@ -87,6 +97,8 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: CollectionInputSchema,
     change_parent_mode: str | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
+    copy_acl: bool | Unset = UNSET,
 ) -> Response[Any | CollectionSchema | PutCollectionsByCollectionIdResponseDefault]:
     """Update collection
 
@@ -97,6 +109,8 @@ def sync_detailed(
     Args:
         collection_id (str):
         change_parent_mode (str | Unset):
+        low_priority_indexing (bool | Unset):
+        copy_acl (bool | Unset):
         body (CollectionInputSchema):
 
     Raises:
@@ -111,6 +125,8 @@ def sync_detailed(
         collection_id=collection_id,
         body=body,
         change_parent_mode=change_parent_mode,
+        low_priority_indexing=low_priority_indexing,
+        copy_acl=copy_acl,
     )
 
     response = client.get_httpx_client().request(
@@ -126,6 +142,8 @@ def sync(
     client: AuthenticatedClient | Client,
     body: CollectionInputSchema,
     change_parent_mode: str | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
+    copy_acl: bool | Unset = UNSET,
 ) -> Any | CollectionSchema | PutCollectionsByCollectionIdResponseDefault | None:
     """Update collection
 
@@ -136,6 +154,8 @@ def sync(
     Args:
         collection_id (str):
         change_parent_mode (str | Unset):
+        low_priority_indexing (bool | Unset):
+        copy_acl (bool | Unset):
         body (CollectionInputSchema):
 
     Raises:
@@ -151,6 +171,8 @@ def sync(
         client=client,
         body=body,
         change_parent_mode=change_parent_mode,
+        low_priority_indexing=low_priority_indexing,
+        copy_acl=copy_acl,
     ).parsed
 
 
@@ -160,6 +182,8 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: CollectionInputSchema,
     change_parent_mode: str | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
+    copy_acl: bool | Unset = UNSET,
 ) -> Response[Any | CollectionSchema | PutCollectionsByCollectionIdResponseDefault]:
     """Update collection
 
@@ -170,6 +194,8 @@ async def asyncio_detailed(
     Args:
         collection_id (str):
         change_parent_mode (str | Unset):
+        low_priority_indexing (bool | Unset):
+        copy_acl (bool | Unset):
         body (CollectionInputSchema):
 
     Raises:
@@ -184,6 +210,8 @@ async def asyncio_detailed(
         collection_id=collection_id,
         body=body,
         change_parent_mode=change_parent_mode,
+        low_priority_indexing=low_priority_indexing,
+        copy_acl=copy_acl,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -197,6 +225,8 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: CollectionInputSchema,
     change_parent_mode: str | Unset = UNSET,
+    low_priority_indexing: bool | Unset = UNSET,
+    copy_acl: bool | Unset = UNSET,
 ) -> Any | CollectionSchema | PutCollectionsByCollectionIdResponseDefault | None:
     """Update collection
 
@@ -207,6 +237,8 @@ async def asyncio(
     Args:
         collection_id (str):
         change_parent_mode (str | Unset):
+        low_priority_indexing (bool | Unset):
+        copy_acl (bool | Unset):
         body (CollectionInputSchema):
 
     Raises:
@@ -223,5 +255,7 @@ async def asyncio(
             client=client,
             body=body,
             change_parent_mode=change_parent_mode,
+            low_priority_indexing=low_priority_indexing,
+            copy_acl=copy_acl,
         )
     ).parsed

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 from uuid import UUID
@@ -8,6 +9,9 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
 from ..models.share_options_base_schema_drm import ShareOptionsBaseSchemaDrm
+from ..models.share_options_base_schema_schedule_status import (
+    ShareOptionsBaseSchemaScheduleStatus,
+)
 from ..models.share_options_base_schema_watermark import ShareOptionsBaseSchemaWatermark
 from ..types import UNSET, Unset
 
@@ -24,6 +28,7 @@ class ShareOptionsBaseSchema:
         allow_setting_approve_status (bool):
         allow_custom_actions (bool | None | Unset):
         allow_download_proxy (bool | None | Unset):
+        allow_extended_attachment_types (bool | None | Unset):
         allow_sync (bool | None | Unset):
         allow_upload (bool | None | Unset):
         allow_user_search_for_mentions (bool | None | Unset):
@@ -31,11 +36,14 @@ class ShareOptionsBaseSchema:
         allow_view_versions (bool | None | Unset):
         automatic_approval_share (bool | None | Unset):
         drm (None | ShareOptionsBaseSchemaDrm | Unset):
+        expires (datetime.datetime | None | Unset):
         is_approval (bool | None | Unset):
         metadata_views (list[str] | None | Unset):
         review_experience_public_beta (bool | None | Unset):
+        schedule_status (None | ShareOptionsBaseSchemaScheduleStatus | Unset):
         show_existing_comments (bool | None | Unset):
         show_watermark (bool | None | Unset):
+        starts (datetime.datetime | None | Unset): Date and time the share is scheduled to start (the embargo date)
         upload_storage_id (None | Unset | UUID):
         watermark (None | ShareOptionsBaseSchemaWatermark | Unset):
     """
@@ -46,6 +54,7 @@ class ShareOptionsBaseSchema:
     allow_setting_approve_status: bool
     allow_custom_actions: bool | None | Unset = UNSET
     allow_download_proxy: bool | None | Unset = UNSET
+    allow_extended_attachment_types: bool | None | Unset = UNSET
     allow_sync: bool | None | Unset = UNSET
     allow_upload: bool | None | Unset = UNSET
     allow_user_search_for_mentions: bool | None | Unset = UNSET
@@ -53,11 +62,14 @@ class ShareOptionsBaseSchema:
     allow_view_versions: bool | None | Unset = UNSET
     automatic_approval_share: bool | None | Unset = UNSET
     drm: None | ShareOptionsBaseSchemaDrm | Unset = UNSET
+    expires: datetime.datetime | None | Unset = UNSET
     is_approval: bool | None | Unset = UNSET
     metadata_views: list[str] | None | Unset = UNSET
     review_experience_public_beta: bool | None | Unset = UNSET
+    schedule_status: None | ShareOptionsBaseSchemaScheduleStatus | Unset = UNSET
     show_existing_comments: bool | None | Unset = UNSET
     show_watermark: bool | None | Unset = UNSET
+    starts: datetime.datetime | None | Unset = UNSET
     upload_storage_id: None | Unset | UUID = UNSET
     watermark: None | ShareOptionsBaseSchemaWatermark | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -82,6 +94,12 @@ class ShareOptionsBaseSchema:
             allow_download_proxy = UNSET
         else:
             allow_download_proxy = self.allow_download_proxy
+
+        allow_extended_attachment_types: bool | None | Unset
+        if isinstance(self.allow_extended_attachment_types, Unset):
+            allow_extended_attachment_types = UNSET
+        else:
+            allow_extended_attachment_types = self.allow_extended_attachment_types
 
         allow_sync: bool | None | Unset
         if isinstance(self.allow_sync, Unset):
@@ -127,6 +145,14 @@ class ShareOptionsBaseSchema:
         else:
             drm = self.drm
 
+        expires: None | str | Unset
+        if isinstance(self.expires, Unset):
+            expires = UNSET
+        elif isinstance(self.expires, datetime.datetime):
+            expires = self.expires.isoformat()
+        else:
+            expires = self.expires
+
         is_approval: bool | None | Unset
         if isinstance(self.is_approval, Unset):
             is_approval = UNSET
@@ -148,6 +174,14 @@ class ShareOptionsBaseSchema:
         else:
             review_experience_public_beta = self.review_experience_public_beta
 
+        schedule_status: None | str | Unset
+        if isinstance(self.schedule_status, Unset):
+            schedule_status = UNSET
+        elif isinstance(self.schedule_status, ShareOptionsBaseSchemaScheduleStatus):
+            schedule_status = self.schedule_status.value
+        else:
+            schedule_status = self.schedule_status
+
         show_existing_comments: bool | None | Unset
         if isinstance(self.show_existing_comments, Unset):
             show_existing_comments = UNSET
@@ -159,6 +193,14 @@ class ShareOptionsBaseSchema:
             show_watermark = UNSET
         else:
             show_watermark = self.show_watermark
+
+        starts: None | str | Unset
+        if isinstance(self.starts, Unset):
+            starts = UNSET
+        elif isinstance(self.starts, datetime.datetime):
+            starts = self.starts.isoformat()
+        else:
+            starts = self.starts
 
         upload_storage_id: None | str | Unset
         if isinstance(self.upload_storage_id, Unset):
@@ -190,6 +232,10 @@ class ShareOptionsBaseSchema:
             field_dict["allow_custom_actions"] = allow_custom_actions
         if allow_download_proxy is not UNSET:
             field_dict["allow_download_proxy"] = allow_download_proxy
+        if allow_extended_attachment_types is not UNSET:
+            field_dict["allow_extended_attachment_types"] = (
+                allow_extended_attachment_types
+            )
         if allow_sync is not UNSET:
             field_dict["allow_sync"] = allow_sync
         if allow_upload is not UNSET:
@@ -206,16 +252,22 @@ class ShareOptionsBaseSchema:
             field_dict["automatic_approval_share"] = automatic_approval_share
         if drm is not UNSET:
             field_dict["drm"] = drm
+        if expires is not UNSET:
+            field_dict["expires"] = expires
         if is_approval is not UNSET:
             field_dict["is_approval"] = is_approval
         if metadata_views is not UNSET:
             field_dict["metadata_views"] = metadata_views
         if review_experience_public_beta is not UNSET:
             field_dict["review_experience_public_beta"] = review_experience_public_beta
+        if schedule_status is not UNSET:
+            field_dict["schedule_status"] = schedule_status
         if show_existing_comments is not UNSET:
             field_dict["show_existing_comments"] = show_existing_comments
         if show_watermark is not UNSET:
             field_dict["show_watermark"] = show_watermark
+        if starts is not UNSET:
+            field_dict["starts"] = starts
         if upload_storage_id is not UNSET:
             field_dict["upload_storage_id"] = upload_storage_id
         if watermark is not UNSET:
@@ -254,6 +306,17 @@ class ShareOptionsBaseSchema:
 
         allow_download_proxy = _parse_allow_download_proxy(
             d.pop("allow_download_proxy", UNSET)
+        )
+
+        def _parse_allow_extended_attachment_types(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        allow_extended_attachment_types = _parse_allow_extended_attachment_types(
+            d.pop("allow_extended_attachment_types", UNSET)
         )
 
         def _parse_allow_sync(data: object) -> bool | None | Unset:
@@ -335,6 +398,23 @@ class ShareOptionsBaseSchema:
 
         drm = _parse_drm(d.pop("drm", UNSET))
 
+        def _parse_expires(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                expires_type_0 = datetime.datetime.fromisoformat(data)
+
+                return expires_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        expires = _parse_expires(d.pop("expires", UNSET))
+
         def _parse_is_approval(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -372,6 +452,25 @@ class ShareOptionsBaseSchema:
             d.pop("review_experience_public_beta", UNSET)
         )
 
+        def _parse_schedule_status(
+            data: object,
+        ) -> None | ShareOptionsBaseSchemaScheduleStatus | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                schedule_status_type_1 = ShareOptionsBaseSchemaScheduleStatus(data)
+
+                return schedule_status_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ShareOptionsBaseSchemaScheduleStatus | Unset, data)
+
+        schedule_status = _parse_schedule_status(d.pop("schedule_status", UNSET))
+
         def _parse_show_existing_comments(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -391,6 +490,23 @@ class ShareOptionsBaseSchema:
             return cast(bool | None | Unset, data)
 
         show_watermark = _parse_show_watermark(d.pop("show_watermark", UNSET))
+
+        def _parse_starts(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                starts_type_0 = datetime.datetime.fromisoformat(data)
+
+                return starts_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        starts = _parse_starts(d.pop("starts", UNSET))
 
         def _parse_upload_storage_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -435,6 +551,7 @@ class ShareOptionsBaseSchema:
             allow_setting_approve_status=allow_setting_approve_status,
             allow_custom_actions=allow_custom_actions,
             allow_download_proxy=allow_download_proxy,
+            allow_extended_attachment_types=allow_extended_attachment_types,
             allow_sync=allow_sync,
             allow_upload=allow_upload,
             allow_user_search_for_mentions=allow_user_search_for_mentions,
@@ -442,11 +559,14 @@ class ShareOptionsBaseSchema:
             allow_view_versions=allow_view_versions,
             automatic_approval_share=automatic_approval_share,
             drm=drm,
+            expires=expires,
             is_approval=is_approval,
             metadata_views=metadata_views,
             review_experience_public_beta=review_experience_public_beta,
+            schedule_status=schedule_status,
             show_existing_comments=show_existing_comments,
             show_watermark=show_watermark,
+            starts=starts,
             upload_storage_id=upload_storage_id,
             watermark=watermark,
         )

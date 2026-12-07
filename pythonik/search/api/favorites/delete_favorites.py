@@ -6,18 +6,26 @@ import httpx
 from ...client import AuthenticatedClient, Client
 from ...models.bulk_delete_from_favorites_schema import BulkDeleteFromFavoritesSchema
 from ...models.delete_favorites_response_default import DeleteFavoritesResponseDefault
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: BulkDeleteFromFavoritesSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
         "url": "/v1/favorites/",
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -48,6 +56,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
@@ -72,6 +84,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: BulkDeleteFromFavoritesSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | BulkDeleteFromFavoritesSchema | DeleteFavoritesResponseDefault]:
     """Deletes multiple saved searches from a list of favorites
 
@@ -80,6 +93,7 @@ def sync_detailed(
      - can_delete_favorites
 
     Args:
+        index_immediately (bool | Unset):
         body (BulkDeleteFromFavoritesSchema):
 
     Raises:
@@ -92,6 +106,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -105,6 +120,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: BulkDeleteFromFavoritesSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | BulkDeleteFromFavoritesSchema | DeleteFavoritesResponseDefault | None:
     """Deletes multiple saved searches from a list of favorites
 
@@ -113,6 +129,7 @@ def sync(
      - can_delete_favorites
 
     Args:
+        index_immediately (bool | Unset):
         body (BulkDeleteFromFavoritesSchema):
 
     Raises:
@@ -126,6 +143,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -133,6 +151,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: BulkDeleteFromFavoritesSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | BulkDeleteFromFavoritesSchema | DeleteFavoritesResponseDefault]:
     """Deletes multiple saved searches from a list of favorites
 
@@ -141,6 +160,7 @@ async def asyncio_detailed(
      - can_delete_favorites
 
     Args:
+        index_immediately (bool | Unset):
         body (BulkDeleteFromFavoritesSchema):
 
     Raises:
@@ -153,6 +173,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -164,6 +185,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: BulkDeleteFromFavoritesSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | BulkDeleteFromFavoritesSchema | DeleteFavoritesResponseDefault | None:
     """Deletes multiple saved searches from a list of favorites
 
@@ -172,6 +194,7 @@ async def asyncio(
      - can_delete_favorites
 
     Args:
+        index_immediately (bool | Unset):
         body (BulkDeleteFromFavoritesSchema):
 
     Raises:
@@ -186,5 +209,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            index_immediately=index_immediately,
         )
     ).parsed

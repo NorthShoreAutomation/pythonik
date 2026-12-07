@@ -18,6 +18,7 @@ def _get_kwargs(
     *,
     include_collections: bool | Unset = UNSET,
     include_users: bool | Unset = UNSET,
+    include_elastic_data: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -25,6 +26,8 @@ def _get_kwargs(
     params["include_collections"] = include_collections
 
     params["include_users"] = include_users
+
+    params["include_elastic_data"] = include_elastic_data
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -79,6 +82,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 425:
+        response_425 = cast(Any, None)
+        return response_425
+
     response_default = GetAssetsByAssetIdResponseDefault.from_dict(response.json())
 
     return response_default
@@ -101,6 +108,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     include_collections: bool | Unset = UNSET,
     include_users: bool | Unset = UNSET,
+    include_elastic_data: bool | Unset = UNSET,
 ) -> Response[Any | AssetPostSchema | AssetSchema | GetAssetsByAssetIdResponseDefault]:
     """Returns a particular asset by id
 
@@ -112,6 +120,7 @@ def sync_detailed(
         asset_id (str):
         include_collections (bool | Unset):
         include_users (bool | Unset):
+        include_elastic_data (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -125,6 +134,7 @@ def sync_detailed(
         asset_id=asset_id,
         include_collections=include_collections,
         include_users=include_users,
+        include_elastic_data=include_elastic_data,
     )
 
     response = client.get_httpx_client().request(
@@ -140,6 +150,7 @@ def sync(
     client: AuthenticatedClient | Client,
     include_collections: bool | Unset = UNSET,
     include_users: bool | Unset = UNSET,
+    include_elastic_data: bool | Unset = UNSET,
 ) -> Any | AssetPostSchema | AssetSchema | GetAssetsByAssetIdResponseDefault | None:
     """Returns a particular asset by id
 
@@ -151,6 +162,7 @@ def sync(
         asset_id (str):
         include_collections (bool | Unset):
         include_users (bool | Unset):
+        include_elastic_data (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -165,6 +177,7 @@ def sync(
         client=client,
         include_collections=include_collections,
         include_users=include_users,
+        include_elastic_data=include_elastic_data,
     ).parsed
 
 
@@ -174,6 +187,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     include_collections: bool | Unset = UNSET,
     include_users: bool | Unset = UNSET,
+    include_elastic_data: bool | Unset = UNSET,
 ) -> Response[Any | AssetPostSchema | AssetSchema | GetAssetsByAssetIdResponseDefault]:
     """Returns a particular asset by id
 
@@ -185,6 +199,7 @@ async def asyncio_detailed(
         asset_id (str):
         include_collections (bool | Unset):
         include_users (bool | Unset):
+        include_elastic_data (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -198,6 +213,7 @@ async def asyncio_detailed(
         asset_id=asset_id,
         include_collections=include_collections,
         include_users=include_users,
+        include_elastic_data=include_elastic_data,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -211,6 +227,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     include_collections: bool | Unset = UNSET,
     include_users: bool | Unset = UNSET,
+    include_elastic_data: bool | Unset = UNSET,
 ) -> Any | AssetPostSchema | AssetSchema | GetAssetsByAssetIdResponseDefault | None:
     """Returns a particular asset by id
 
@@ -222,6 +239,7 @@ async def asyncio(
         asset_id (str):
         include_collections (bool | Unset):
         include_users (bool | Unset):
+        include_elastic_data (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -237,5 +255,6 @@ async def asyncio(
             client=client,
             include_collections=include_collections,
             include_users=include_users,
+            include_elastic_data=include_elastic_data,
         )
     ).parsed

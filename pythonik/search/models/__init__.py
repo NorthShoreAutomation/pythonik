@@ -38,11 +38,28 @@ from .bulk_saved_search_objects_transfer_schema import (
     BulkSavedSearchObjectsTransferSchema,
 )
 from .bulk_saved_search_reindex_schema import BulkSavedSearchReindexSchema
+from .bulk_search_action_schema import BulkSearchActionSchema
+from .bulk_search_action_schema_doc_types_type_0_item import (
+    BulkSearchActionSchemaDocTypesType0Item,
+)
+from .bulk_search_files_delete_schema import BulkSearchFilesDeleteSchema
+from .bulk_search_files_delete_schema_doc_types_type_0_item import (
+    BulkSearchFilesDeleteSchemaDocTypesType0Item,
+)
+from .bulk_search_include_objects_schema import BulkSearchIncludeObjectsSchema
+from .bulk_search_include_objects_schema_doc_types_type_0_item import (
+    BulkSearchIncludeObjectsSchemaDocTypesType0Item,
+)
+from .bulk_search_reindex_schema import BulkSearchReindexSchema
+from .bulk_search_reindex_schema_doc_types_type_0_item import (
+    BulkSearchReindexSchemaDocTypesType0Item,
+)
 from .connection_test_schema import ConnectionTestSchema
 from .criteria_filter import CriteriaFilter
 from .criteria_filter_schema import CriteriaFilterSchema
 from .criteria_range_filter import CriteriaRangeFilter
 from .criteria_range_filter_schema import CriteriaRangeFilterSchema
+from .criteria_sort import CriteriaSort
 from .criteria_sort_schema import CriteriaSortSchema
 from .criteria_term import CriteriaTerm
 from .criteria_term_schema import CriteriaTermSchema
@@ -113,6 +130,7 @@ from .get_search_saved_response_default import GetSearchSavedResponseDefault
 from .get_views_by_view_id_response_default import GetViewsByViewIdResponseDefault
 from .get_views_response_default import GetViewsResponseDefault
 from .http_validation_error import HTTPValidationError
+from .interpretation_kind import InterpretationKind
 from .keyword_predicate import KeywordPredicate
 from .keyword_predicate_op import KeywordPredicateOp
 from .kind_descriptor_schema import KindDescriptorSchema
@@ -221,9 +239,6 @@ from .post_search_saved_group_by_group_id_search_by_search_id_response_default i
 )
 from .post_search_saved_group_response_default import (
     PostSearchSavedGroupResponseDefault,
-)
-from .post_search_saved_groups_by_group_id_reindex_body import (
-    PostSearchSavedGroupsByGroupIdReindexBody,
 )
 from .post_search_saved_groups_by_group_id_reindex_response_201 import (
     PostSearchSavedGroupsByGroupIdReindexResponse201,
@@ -409,11 +424,20 @@ __all__ = (
     "BulkSavedSearchObjectsTranscribeSchema",
     "BulkSavedSearchObjectsTransferSchema",
     "BulkSavedSearchReindexSchema",
+    "BulkSearchActionSchema",
+    "BulkSearchActionSchemaDocTypesType0Item",
+    "BulkSearchFilesDeleteSchema",
+    "BulkSearchFilesDeleteSchemaDocTypesType0Item",
+    "BulkSearchIncludeObjectsSchema",
+    "BulkSearchIncludeObjectsSchemaDocTypesType0Item",
+    "BulkSearchReindexSchema",
+    "BulkSearchReindexSchemaDocTypesType0Item",
     "ConnectionTestSchema",
     "CriteriaFilter",
     "CriteriaFilterSchema",
     "CriteriaRangeFilter",
     "CriteriaRangeFilterSchema",
+    "CriteriaSort",
     "CriteriaSortSchema",
     "CriteriaTerm",
     "CriteriaTermSchema",
@@ -456,6 +480,7 @@ __all__ = (
     "GetViewsByViewIdResponseDefault",
     "GetViewsResponseDefault",
     "HTTPValidationError",
+    "InterpretationKind",
     "KeywordPredicate",
     "KeywordPredicateOp",
     "KindDescriptorSchema",
@@ -527,7 +552,6 @@ __all__ = (
     "PostSearchSavedBySearchIdReindexResponseDefault",
     "PostSearchSavedGroupByGroupIdSearchBySearchIdResponseDefault",
     "PostSearchSavedGroupResponseDefault",
-    "PostSearchSavedGroupsByGroupIdReindexBody",
     "PostSearchSavedGroupsByGroupIdReindexResponse201",
     "PostSearchSavedGroupsByGroupIdReindexResponseDefault",
     "PostSearchSavedResponseDefault",

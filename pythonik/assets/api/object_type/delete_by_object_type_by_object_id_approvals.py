@@ -70,7 +70,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeleteByObjectTypeByObjectIdApprovalsResponseDefault]:
-    """Deletes an objects approval status
+    """Deletes an object's approval status
 
     Args:
         object_type (str):
@@ -102,7 +102,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteByObjectTypeByObjectIdApprovalsResponseDefault | None:
-    """Deletes an objects approval status
+    """Deletes an object's approval status
 
     Args:
         object_type (str):
@@ -129,7 +129,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeleteByObjectTypeByObjectIdApprovalsResponseDefault]:
-    """Deletes an objects approval status
+    """Deletes an object's approval status
 
     Args:
         object_type (str):
@@ -159,7 +159,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteByObjectTypeByObjectIdApprovalsResponseDefault | None:
-    """Deletes an objects approval status
+    """Deletes an object's approval status
 
     Args:
         object_type (str):

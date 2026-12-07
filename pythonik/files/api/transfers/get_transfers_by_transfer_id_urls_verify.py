@@ -48,6 +48,10 @@ def _parse_response(
         response_400 = cast(Any, None)
         return response_400
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     response_default = GetTransfersByTransferIdUrlsVerifyResponseDefault.from_dict(
         response.json()
     )

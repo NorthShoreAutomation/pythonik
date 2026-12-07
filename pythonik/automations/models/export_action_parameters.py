@@ -7,8 +7,8 @@ from uuid import UUID
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 
-from ..models.export_action_parameters_metadata_format import (
-    ExportActionParametersMetadataFormat,
+from ..models.export_action_parameters_metadata_format_type_1 import (
+    ExportActionParametersMetadataFormatType1,
 )
 from ..types import UNSET, Unset
 
@@ -24,7 +24,7 @@ class ExportActionParameters:
         export_to_asset_folder (bool | None | Unset):
         file_name (None | str | Unset):
         format_id (None | Unset | UUID):
-        metadata_format (ExportActionParametersMetadataFormat | None | Unset):
+        metadata_format (ExportActionParametersMetadataFormatType1 | None | Unset):
         metadata_view (None | Unset | UUID):
         overwrite (bool | None | Unset):
         preferred_original_storage_id (None | Unset | UUID):
@@ -36,7 +36,7 @@ class ExportActionParameters:
     export_to_asset_folder: bool | None | Unset = UNSET
     file_name: None | str | Unset = UNSET
     format_id: None | Unset | UUID = UNSET
-    metadata_format: ExportActionParametersMetadataFormat | None | Unset = UNSET
+    metadata_format: ExportActionParametersMetadataFormatType1 | None | Unset = UNSET
     metadata_view: None | Unset | UUID = UNSET
     overwrite: bool | None | Unset = UNSET
     preferred_original_storage_id: None | Unset | UUID = UNSET
@@ -75,7 +75,9 @@ class ExportActionParameters:
         metadata_format: None | str | Unset
         if isinstance(self.metadata_format, Unset):
             metadata_format = UNSET
-        elif isinstance(self.metadata_format, ExportActionParametersMetadataFormat):
+        elif isinstance(
+            self.metadata_format, ExportActionParametersMetadataFormatType1
+        ):
             metadata_format = self.metadata_format.value
         else:
             metadata_format = self.metadata_format
@@ -197,7 +199,7 @@ class ExportActionParameters:
 
         def _parse_metadata_format(
             data: object,
-        ) -> ExportActionParametersMetadataFormat | None | Unset:
+        ) -> ExportActionParametersMetadataFormatType1 | None | Unset:
             if data is None:
                 return data
             if isinstance(data, Unset):
@@ -205,12 +207,14 @@ class ExportActionParameters:
             try:
                 if not isinstance(data, str):
                     raise TypeError()
-                metadata_format_type_1 = ExportActionParametersMetadataFormat(data)
+                componentsschemas_export_action_parameters_metadata_format_type_1 = (
+                    ExportActionParametersMetadataFormatType1(data)
+                )
 
-                return metadata_format_type_1
+                return componentsschemas_export_action_parameters_metadata_format_type_1
             except (TypeError, ValueError, AttributeError, KeyError):
                 pass
-            return cast(ExportActionParametersMetadataFormat | None | Unset, data)
+            return cast(ExportActionParametersMetadataFormatType1 | None | Unset, data)
 
         metadata_format = _parse_metadata_format(d.pop("metadata_format", UNSET))
 

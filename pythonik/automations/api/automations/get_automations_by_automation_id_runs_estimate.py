@@ -79,7 +79,7 @@ def sync_detailed(
     | AutomationRunEstimateSchema
     | GetAutomationsByAutomationIdRunsEstimateResponseDefault
 ]:
-    """Get estimated number objects that might be affected by an automation run
+    """Get estimated number of objects that might be affected by an automation run
 
 
     Required roles:
@@ -117,7 +117,7 @@ def sync(
     | GetAutomationsByAutomationIdRunsEstimateResponseDefault
     | None
 ):
-    """Get estimated number objects that might be affected by an automation run
+    """Get estimated number of objects that might be affected by an automation run
 
 
     Required roles:
@@ -149,7 +149,7 @@ async def asyncio_detailed(
     | AutomationRunEstimateSchema
     | GetAutomationsByAutomationIdRunsEstimateResponseDefault
 ]:
-    """Get estimated number objects that might be affected by an automation run
+    """Get estimated number of objects that might be affected by an automation run
 
 
     Required roles:
@@ -185,7 +185,7 @@ async def asyncio(
     | GetAutomationsByAutomationIdRunsEstimateResponseDefault
     | None
 ):
-    """Get estimated number objects that might be affected by an automation run
+    """Get estimated number of objects that might be affected by an automation run
 
 
     Required roles:

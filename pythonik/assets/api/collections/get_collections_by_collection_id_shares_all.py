@@ -9,18 +9,27 @@ from ...models.get_collections_by_collection_id_shares_all_response_default impo
     GetCollectionsByCollectionIdSharesAllResponseDefault,
 )
 from ...models.shares_elastic_schema import SharesElasticSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     collection_id: str,
+    *,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> dict[str, Any]:
+
+    params: dict[str, Any] = {}
+
+    params["include_automatic_approval_share"] = include_automatic_approval_share
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "get",
         "url": "/v1/collections/{collection_id}/shares/all/".format(
             collection_id=quote(str(collection_id), safe=""),
         ),
+        "params": params,
     }
 
     return _kwargs
@@ -66,6 +75,7 @@ def sync_detailed(
     collection_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> Response[
     Any | GetCollectionsByCollectionIdSharesAllResponseDefault | SharesElasticSchema
 ]:
@@ -77,6 +87,7 @@ def sync_detailed(
 
     Args:
         collection_id (str):
+        include_automatic_approval_share (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -88,6 +99,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         collection_id=collection_id,
+        include_automatic_approval_share=include_automatic_approval_share,
     )
 
     response = client.get_httpx_client().request(
@@ -101,6 +113,7 @@ def sync(
     collection_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> (
     Any
     | GetCollectionsByCollectionIdSharesAllResponseDefault
@@ -115,6 +128,7 @@ def sync(
 
     Args:
         collection_id (str):
+        include_automatic_approval_share (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -127,6 +141,7 @@ def sync(
     return sync_detailed(
         collection_id=collection_id,
         client=client,
+        include_automatic_approval_share=include_automatic_approval_share,
     ).parsed
 
 
@@ -134,6 +149,7 @@ async def asyncio_detailed(
     collection_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> Response[
     Any | GetCollectionsByCollectionIdSharesAllResponseDefault | SharesElasticSchema
 ]:
@@ -145,6 +161,7 @@ async def asyncio_detailed(
 
     Args:
         collection_id (str):
+        include_automatic_approval_share (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,6 +173,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         collection_id=collection_id,
+        include_automatic_approval_share=include_automatic_approval_share,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -167,6 +185,7 @@ async def asyncio(
     collection_id: str,
     *,
     client: AuthenticatedClient | Client,
+    include_automatic_approval_share: bool | Unset = UNSET,
 ) -> (
     Any
     | GetCollectionsByCollectionIdSharesAllResponseDefault
@@ -181,6 +200,7 @@ async def asyncio(
 
     Args:
         collection_id (str):
+        include_automatic_approval_share (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -194,5 +214,6 @@ async def asyncio(
         await asyncio_detailed(
             collection_id=collection_id,
             client=client,
+            include_automatic_approval_share=include_automatic_approval_share,
         )
     ).parsed

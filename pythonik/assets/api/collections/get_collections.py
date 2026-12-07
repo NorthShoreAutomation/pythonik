@@ -20,6 +20,7 @@ def _get_kwargs(
     status: str | Unset = UNSET,
     favoured_by: str | Unset = UNSET,
     include_keyframes: bool | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -41,6 +42,8 @@ def _get_kwargs(
     params["favoured_by"] = favoured_by
 
     params["include_keyframes"] = include_keyframes
+
+    params["ids"] = ids
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -68,6 +71,10 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
 
     if response.status_code == 404:
         response_404 = cast(Any, None)
@@ -101,6 +108,7 @@ def sync_detailed(
     status: str | Unset = UNSET,
     favoured_by: str | Unset = UNSET,
     include_keyframes: bool | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Response[Any | CollectionsSchema | GetCollectionsResponseDefault]:
     """Get list of collections
 
@@ -118,6 +126,7 @@ def sync_detailed(
         status (str | Unset):
         favoured_by (str | Unset):
         include_keyframes (bool | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -137,6 +146,7 @@ def sync_detailed(
         status=status,
         favoured_by=favoured_by,
         include_keyframes=include_keyframes,
+        ids=ids,
     )
 
     response = client.get_httpx_client().request(
@@ -158,6 +168,7 @@ def sync(
     status: str | Unset = UNSET,
     favoured_by: str | Unset = UNSET,
     include_keyframes: bool | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Any | CollectionsSchema | GetCollectionsResponseDefault | None:
     """Get list of collections
 
@@ -175,6 +186,7 @@ def sync(
         status (str | Unset):
         favoured_by (str | Unset):
         include_keyframes (bool | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -195,6 +207,7 @@ def sync(
         status=status,
         favoured_by=favoured_by,
         include_keyframes=include_keyframes,
+        ids=ids,
     ).parsed
 
 
@@ -210,6 +223,7 @@ async def asyncio_detailed(
     status: str | Unset = UNSET,
     favoured_by: str | Unset = UNSET,
     include_keyframes: bool | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Response[Any | CollectionsSchema | GetCollectionsResponseDefault]:
     """Get list of collections
 
@@ -227,6 +241,7 @@ async def asyncio_detailed(
         status (str | Unset):
         favoured_by (str | Unset):
         include_keyframes (bool | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -246,6 +261,7 @@ async def asyncio_detailed(
         status=status,
         favoured_by=favoured_by,
         include_keyframes=include_keyframes,
+        ids=ids,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -265,6 +281,7 @@ async def asyncio(
     status: str | Unset = UNSET,
     favoured_by: str | Unset = UNSET,
     include_keyframes: bool | Unset = UNSET,
+    ids: str | Unset = UNSET,
 ) -> Any | CollectionsSchema | GetCollectionsResponseDefault | None:
     """Get list of collections
 
@@ -282,6 +299,7 @@ async def asyncio(
         status (str | Unset):
         favoured_by (str | Unset):
         include_keyframes (bool | Unset):
+        ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -303,5 +321,6 @@ async def asyncio(
             status=status,
             favoured_by=favoured_by,
             include_keyframes=include_keyframes,
+            ids=ids,
         )
     ).parsed

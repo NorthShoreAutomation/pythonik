@@ -9,21 +9,29 @@ from ...models.put_storages_by_storage_id_response_default import (
     PutStoragesByStorageIdResponseDefault,
 )
 from ...models.storage_schema import StorageSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     storage_id: str,
     *,
     body: StorageSchema,
+    send_storage_gateway_event: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["send_storage_gateway_event"] = send_storage_gateway_event
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/v1/storages/{storage_id}/".format(
             storage_id=quote(str(storage_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -50,6 +58,18 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
+
     response_default = PutStoragesByStorageIdResponseDefault.from_dict(response.json())
 
     return response_default
@@ -71,6 +91,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: StorageSchema,
+    send_storage_gateway_event: bool | Unset = UNSET,
 ) -> Response[Any | PutStoragesByStorageIdResponseDefault | StorageSchema]:
     """Update storage
 
@@ -80,6 +101,7 @@ def sync_detailed(
 
     Args:
         storage_id (str):
+        send_storage_gateway_event (bool | Unset):
         body (StorageSchema):
 
     Raises:
@@ -93,6 +115,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         storage_id=storage_id,
         body=body,
+        send_storage_gateway_event=send_storage_gateway_event,
     )
 
     response = client.get_httpx_client().request(
@@ -107,6 +130,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: StorageSchema,
+    send_storage_gateway_event: bool | Unset = UNSET,
 ) -> Any | PutStoragesByStorageIdResponseDefault | StorageSchema | None:
     """Update storage
 
@@ -116,6 +140,7 @@ def sync(
 
     Args:
         storage_id (str):
+        send_storage_gateway_event (bool | Unset):
         body (StorageSchema):
 
     Raises:
@@ -130,6 +155,7 @@ def sync(
         storage_id=storage_id,
         client=client,
         body=body,
+        send_storage_gateway_event=send_storage_gateway_event,
     ).parsed
 
 
@@ -138,6 +164,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: StorageSchema,
+    send_storage_gateway_event: bool | Unset = UNSET,
 ) -> Response[Any | PutStoragesByStorageIdResponseDefault | StorageSchema]:
     """Update storage
 
@@ -147,6 +174,7 @@ async def asyncio_detailed(
 
     Args:
         storage_id (str):
+        send_storage_gateway_event (bool | Unset):
         body (StorageSchema):
 
     Raises:
@@ -160,6 +188,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         storage_id=storage_id,
         body=body,
+        send_storage_gateway_event=send_storage_gateway_event,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -172,6 +201,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: StorageSchema,
+    send_storage_gateway_event: bool | Unset = UNSET,
 ) -> Any | PutStoragesByStorageIdResponseDefault | StorageSchema | None:
     """Update storage
 
@@ -181,6 +211,7 @@ async def asyncio(
 
     Args:
         storage_id (str):
+        send_storage_gateway_event (bool | Unset):
         body (StorageSchema):
 
     Raises:
@@ -196,5 +227,6 @@ async def asyncio(
             storage_id=storage_id,
             client=client,
             body=body,
+            send_storage_gateway_event=send_storage_gateway_event,
         )
     ).parsed

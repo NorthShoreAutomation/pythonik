@@ -4,7 +4,7 @@ A complete, generated Python SDK for the [iconik](https://app.iconik.io) media m
 
 - **15 services**, one subpackage each: `pythonik.acls`, `pythonik.assets`, `pythonik.auth`, `pythonik.automations`, `pythonik.files`, `pythonik.jobs`, `pythonik.metadata`, `pythonik.ml`, `pythonik.notifications`, `pythonik.search`, `pythonik.settings`, `pythonik.stats`, `pythonik.transcode`, `pythonik.users`, `pythonik.usersnotifications`
 - **Every operation in every service** — generated from iconik's published OpenAPI specs with [openapi-python-client](https://github.com/openapi-generators/openapi-python-client). Fully typed (attrs models, `py.typed`), sync and async for every endpoint (httpx).
-- **2.0 is a rewrite with a 1.x compatibility layer**: 1.x was hand-written and covered a subset of the API; 2.0 is generated and covers the complete API surface (1002 endpoints). The full 1.x interface (`pythonik.client.PythonikClient`, `pythonik.specs.*`, `pythonik.models.*`) still ships and works unchanged — see [COMPAT.md](COMPAT.md) for the short list of deviations.
+- **2.0 is a rewrite with a 1.x compatibility layer**: 1.x was hand-written and covered a subset of the API; 2.0 is generated and covers the complete API surface (1062 endpoints). The full 1.x interface (`pythonik.client.PythonikClient`, `pythonik.specs.*`, `pythonik.models.*`) still ships and works unchanged — see [COMPAT.md](COMPAT.md) for the short list of deviations.
 
 ## Install
 
@@ -44,7 +44,7 @@ All subpackages share one client implementation (`pythonik._base`) — a `Client
 
 ## Friendly client
 
-`pythonik.friendly.Iconik` gives every operation a human name — the same 1011 names the iconik CLI uses — with one client for all 15 services:
+`pythonik.friendly.Iconik` gives every operation a human name — the same 1071 names the iconik CLI uses — with one client for all 15 services:
 
 ```python
 from pythonik.friendly import Iconik

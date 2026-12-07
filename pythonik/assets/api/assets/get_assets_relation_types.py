@@ -57,7 +57,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | GetAssetsRelationTypesResponseDefault | RelationTypesSchema]:
-    """Create a new asset relation type
+    """Get list of asset relation types
 
 
     Required roles:
@@ -84,7 +84,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | GetAssetsRelationTypesResponseDefault | RelationTypesSchema | None:
-    """Create a new asset relation type
+    """Get list of asset relation types
 
 
     Required roles:
@@ -107,7 +107,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | GetAssetsRelationTypesResponseDefault | RelationTypesSchema]:
-    """Create a new asset relation type
+    """Get list of asset relation types
 
 
     Required roles:
@@ -132,7 +132,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | GetAssetsRelationTypesResponseDefault | RelationTypesSchema | None:
-    """Create a new asset relation type
+    """Get list of asset relation types
 
 
     Required roles:

@@ -25,7 +25,10 @@ class RoleCategories:
         metadata_admin (bool | None | Unset):
         organize (bool | None | Unset):
         others (bool | None | Unset):
+        portals (bool | None | Unset):
+        publish (bool | None | Unset):
         storage_admin (bool | None | Unset):
+        themes (bool | None | Unset):
         upload (bool | None | Unset):
         users_groups_admin (bool | None | Unset):
     """
@@ -40,7 +43,10 @@ class RoleCategories:
     metadata_admin: bool | None | Unset = UNSET
     organize: bool | None | Unset = UNSET
     others: bool | None | Unset = UNSET
+    portals: bool | None | Unset = UNSET
+    publish: bool | None | Unset = UNSET
     storage_admin: bool | None | Unset = UNSET
+    themes: bool | None | Unset = UNSET
     upload: bool | None | Unset = UNSET
     users_groups_admin: bool | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -106,11 +112,29 @@ class RoleCategories:
         else:
             others = self.others
 
+        portals: bool | None | Unset
+        if isinstance(self.portals, Unset):
+            portals = UNSET
+        else:
+            portals = self.portals
+
+        publish: bool | None | Unset
+        if isinstance(self.publish, Unset):
+            publish = UNSET
+        else:
+            publish = self.publish
+
         storage_admin: bool | None | Unset
         if isinstance(self.storage_admin, Unset):
             storage_admin = UNSET
         else:
             storage_admin = self.storage_admin
+
+        themes: bool | None | Unset
+        if isinstance(self.themes, Unset):
+            themes = UNSET
+        else:
+            themes = self.themes
 
         upload: bool | None | Unset
         if isinstance(self.upload, Unset):
@@ -147,8 +171,14 @@ class RoleCategories:
             field_dict["organize"] = organize
         if others is not UNSET:
             field_dict["others"] = others
+        if portals is not UNSET:
+            field_dict["portals"] = portals
+        if publish is not UNSET:
+            field_dict["publish"] = publish
         if storage_admin is not UNSET:
             field_dict["storage_admin"] = storage_admin
+        if themes is not UNSET:
+            field_dict["themes"] = themes
         if upload is not UNSET:
             field_dict["upload"] = upload
         if users_groups_admin is not UNSET:
@@ -252,6 +282,24 @@ class RoleCategories:
 
         others = _parse_others(d.pop("others", UNSET))
 
+        def _parse_portals(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        portals = _parse_portals(d.pop("portals", UNSET))
+
+        def _parse_publish(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        publish = _parse_publish(d.pop("publish", UNSET))
+
         def _parse_storage_admin(data: object) -> bool | None | Unset:
             if data is None:
                 return data
@@ -260,6 +308,15 @@ class RoleCategories:
             return cast(bool | None | Unset, data)
 
         storage_admin = _parse_storage_admin(d.pop("storage_admin", UNSET))
+
+        def _parse_themes(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        themes = _parse_themes(d.pop("themes", UNSET))
 
         def _parse_upload(data: object) -> bool | None | Unset:
             if data is None:
@@ -292,7 +349,10 @@ class RoleCategories:
             metadata_admin=metadata_admin,
             organize=organize,
             others=others,
+            portals=portals,
+            publish=publish,
             storage_admin=storage_admin,
+            themes=themes,
             upload=upload,
             users_groups_admin=users_groups_admin,
         )

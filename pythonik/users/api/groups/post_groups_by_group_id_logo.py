@@ -6,8 +6,8 @@ import httpx
 
 from ...client import AuthenticatedClient, Client
 from ...models.post_groups_by_group_id_logo_body import PostGroupsByGroupIdLogoBody
-from ...models.post_groups_by_group_id_logo_response_200 import (
-    PostGroupsByGroupIdLogoResponse200,
+from ...models.post_groups_by_group_id_logo_response_201 import (
+    PostGroupsByGroupIdLogoResponse201,
 )
 from ...models.post_groups_by_group_id_logo_response_default import (
     PostGroupsByGroupIdLogoResponseDefault,
@@ -38,11 +38,11 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | PostGroupsByGroupIdLogoResponse200 | PostGroupsByGroupIdLogoResponseDefault:
-    if response.status_code == 200:
-        response_200 = PostGroupsByGroupIdLogoResponse200.from_dict(response.json())
+) -> Any | PostGroupsByGroupIdLogoResponse201 | PostGroupsByGroupIdLogoResponseDefault:
+    if response.status_code == 201:
+        response_201 = PostGroupsByGroupIdLogoResponse201.from_dict(response.json())
 
-        return response_200
+        return response_201
 
     if response.status_code == 400:
         response_400 = cast(Any, None)
@@ -60,7 +60,7 @@ def _parse_response(
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
-    Any | PostGroupsByGroupIdLogoResponse200 | PostGroupsByGroupIdLogoResponseDefault
+    Any | PostGroupsByGroupIdLogoResponse201 | PostGroupsByGroupIdLogoResponseDefault
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -76,7 +76,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: PostGroupsByGroupIdLogoBody,
 ) -> Response[
-    Any | PostGroupsByGroupIdLogoResponse200 | PostGroupsByGroupIdLogoResponseDefault
+    Any | PostGroupsByGroupIdLogoResponse201 | PostGroupsByGroupIdLogoResponseDefault
 ]:
     """Upload group logo image
 
@@ -93,7 +93,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostGroupsByGroupIdLogoResponse200 | PostGroupsByGroupIdLogoResponseDefault]
+        Response[Any | PostGroupsByGroupIdLogoResponse201 | PostGroupsByGroupIdLogoResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -115,7 +115,7 @@ def sync(
     body: PostGroupsByGroupIdLogoBody,
 ) -> (
     Any
-    | PostGroupsByGroupIdLogoResponse200
+    | PostGroupsByGroupIdLogoResponse201
     | PostGroupsByGroupIdLogoResponseDefault
     | None
 ):
@@ -134,7 +134,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostGroupsByGroupIdLogoResponse200 | PostGroupsByGroupIdLogoResponseDefault
+        Any | PostGroupsByGroupIdLogoResponse201 | PostGroupsByGroupIdLogoResponseDefault
     """
 
     return sync_detailed(
@@ -150,7 +150,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: PostGroupsByGroupIdLogoBody,
 ) -> Response[
-    Any | PostGroupsByGroupIdLogoResponse200 | PostGroupsByGroupIdLogoResponseDefault
+    Any | PostGroupsByGroupIdLogoResponse201 | PostGroupsByGroupIdLogoResponseDefault
 ]:
     """Upload group logo image
 
@@ -167,7 +167,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostGroupsByGroupIdLogoResponse200 | PostGroupsByGroupIdLogoResponseDefault]
+        Response[Any | PostGroupsByGroupIdLogoResponse201 | PostGroupsByGroupIdLogoResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -187,7 +187,7 @@ async def asyncio(
     body: PostGroupsByGroupIdLogoBody,
 ) -> (
     Any
-    | PostGroupsByGroupIdLogoResponse200
+    | PostGroupsByGroupIdLogoResponse201
     | PostGroupsByGroupIdLogoResponseDefault
     | None
 ):
@@ -206,7 +206,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostGroupsByGroupIdLogoResponse200 | PostGroupsByGroupIdLogoResponseDefault
+        Any | PostGroupsByGroupIdLogoResponse201 | PostGroupsByGroupIdLogoResponseDefault
     """
 
     return (

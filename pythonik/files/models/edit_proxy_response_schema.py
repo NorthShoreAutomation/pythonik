@@ -23,6 +23,7 @@ class EditProxyResponseSchema:
         directory_path (None | str | Unset):
         file_set_id (None | Unset | UUID):
         format_id (None | Unset | UUID):
+        gop_length_seconds (float | None | Unset):
         height (int | None | Unset):
         id (None | Unset | UUID):
         name (None | str | Unset):
@@ -38,6 +39,7 @@ class EditProxyResponseSchema:
     directory_path: None | str | Unset = UNSET
     file_set_id: None | Unset | UUID = UNSET
     format_id: None | Unset | UUID = UNSET
+    gop_length_seconds: float | None | Unset = UNSET
     height: int | None | Unset = UNSET
     id: None | Unset | UUID = UNSET
     name: None | str | Unset = UNSET
@@ -92,6 +94,12 @@ class EditProxyResponseSchema:
             format_id = str(self.format_id)
         else:
             format_id = self.format_id
+
+        gop_length_seconds: float | None | Unset
+        if isinstance(self.gop_length_seconds, Unset):
+            gop_length_seconds = UNSET
+        else:
+            gop_length_seconds = self.gop_length_seconds
 
         height: int | None | Unset
         if isinstance(self.height, Unset):
@@ -150,6 +158,8 @@ class EditProxyResponseSchema:
             field_dict["file_set_id"] = file_set_id
         if format_id is not UNSET:
             field_dict["format_id"] = format_id
+        if gop_length_seconds is not UNSET:
+            field_dict["gop_length_seconds"] = gop_length_seconds
         if height is not UNSET:
             field_dict["height"] = height
         if id is not UNSET:
@@ -248,6 +258,17 @@ class EditProxyResponseSchema:
 
         format_id = _parse_format_id(d.pop("format_id", UNSET))
 
+        def _parse_gop_length_seconds(data: object) -> float | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(float | None | Unset, data)
+
+        gop_length_seconds = _parse_gop_length_seconds(
+            d.pop("gop_length_seconds", UNSET)
+        )
+
         def _parse_height(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -326,6 +347,7 @@ class EditProxyResponseSchema:
             directory_path=directory_path,
             file_set_id=file_set_id,
             format_id=format_id,
+            gop_length_seconds=gop_length_seconds,
             height=height,
             id=id,
             name=name,

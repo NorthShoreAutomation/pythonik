@@ -11,21 +11,29 @@ from ...models.post_collections_by_collection_id_reindex_contents_body import (
 from ...models.post_collections_by_collection_id_reindex_contents_response_default import (
     PostCollectionsByCollectionIdReindexContentsResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     collection_id: str,
     *,
     body: PostCollectionsByCollectionIdReindexContentsBody,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["low_priority_indexing"] = low_priority_indexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/collections/{collection_id}/reindex/contents/".format(
             collection_id=quote(str(collection_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -42,6 +50,10 @@ def _parse_response(
     if response.status_code == 201:
         response_201 = cast(Any, None)
         return response_201
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
 
     if response.status_code == 401:
         response_401 = cast(Any, None)
@@ -76,6 +88,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PostCollectionsByCollectionIdReindexContentsBody,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PostCollectionsByCollectionIdReindexContentsResponseDefault]:
     """Reindex collection and its content
 
@@ -85,6 +98,7 @@ def sync_detailed(
 
     Args:
         collection_id (str):
+        low_priority_indexing (bool | Unset):
         body (PostCollectionsByCollectionIdReindexContentsBody):
 
     Raises:
@@ -98,6 +112,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         collection_id=collection_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = client.get_httpx_client().request(
@@ -112,6 +127,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: PostCollectionsByCollectionIdReindexContentsBody,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PostCollectionsByCollectionIdReindexContentsResponseDefault | None:
     """Reindex collection and its content
 
@@ -121,6 +137,7 @@ def sync(
 
     Args:
         collection_id (str):
+        low_priority_indexing (bool | Unset):
         body (PostCollectionsByCollectionIdReindexContentsBody):
 
     Raises:
@@ -135,6 +152,7 @@ def sync(
         collection_id=collection_id,
         client=client,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     ).parsed
 
 
@@ -143,6 +161,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PostCollectionsByCollectionIdReindexContentsBody,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PostCollectionsByCollectionIdReindexContentsResponseDefault]:
     """Reindex collection and its content
 
@@ -152,6 +171,7 @@ async def asyncio_detailed(
 
     Args:
         collection_id (str):
+        low_priority_indexing (bool | Unset):
         body (PostCollectionsByCollectionIdReindexContentsBody):
 
     Raises:
@@ -165,6 +185,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         collection_id=collection_id,
         body=body,
+        low_priority_indexing=low_priority_indexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -177,6 +198,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: PostCollectionsByCollectionIdReindexContentsBody,
+    low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PostCollectionsByCollectionIdReindexContentsResponseDefault | None:
     """Reindex collection and its content
 
@@ -186,6 +208,7 @@ async def asyncio(
 
     Args:
         collection_id (str):
+        low_priority_indexing (bool | Unset):
         body (PostCollectionsByCollectionIdReindexContentsBody):
 
     Raises:
@@ -201,5 +224,6 @@ async def asyncio(
             collection_id=collection_id,
             client=client,
             body=body,
+            low_priority_indexing=low_priority_indexing,
         )
     ).parsed

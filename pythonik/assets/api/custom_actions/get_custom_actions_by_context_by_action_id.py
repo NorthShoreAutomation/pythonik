@@ -44,6 +44,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = GetCustomActionsByContextByActionIdResponseDefault.from_dict(
         response.json()
     )
@@ -72,7 +76,7 @@ def sync_detailed(
 ) -> Response[
     Any | CustomActionSchema | GetCustomActionsByContextByActionIdResponseDefault
 ]:
-    """Get an asset custom action
+    """Get a custom action
 
 
     Required roles:
@@ -110,7 +114,7 @@ def sync(
 ) -> (
     Any | CustomActionSchema | GetCustomActionsByContextByActionIdResponseDefault | None
 ):
-    """Get an asset custom action
+    """Get a custom action
 
 
     Required roles:
@@ -143,7 +147,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | CustomActionSchema | GetCustomActionsByContextByActionIdResponseDefault
 ]:
-    """Get an asset custom action
+    """Get a custom action
 
 
     Required roles:
@@ -179,7 +183,7 @@ async def asyncio(
 ) -> (
     Any | CustomActionSchema | GetCustomActionsByContextByActionIdResponseDefault | None
 ):
-    """Get an asset custom action
+    """Get a custom action
 
 
     Required roles:

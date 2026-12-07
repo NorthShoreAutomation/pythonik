@@ -15,20 +15,16 @@ T = TypeVar("T", bound="PublicationTemplate")
 class PublicationTemplate:
     """
     Attributes:
-        id (None | str | Unset):
+        id (str):
         name (None | str | Unset):
     """
 
-    id: None | str | Unset = UNSET
+    id: str
     name: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        id: None | str | Unset
-        if isinstance(self.id, Unset):
-            id = UNSET
-        else:
-            id = self.id
+        id = self.id
 
         name: None | str | Unset
         if isinstance(self.name, Unset):
@@ -38,9 +34,11 @@ class PublicationTemplate:
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
-        field_dict.update({})
-        if id is not UNSET:
-            field_dict["id"] = id
+        field_dict.update(
+            {
+                "id": id,
+            }
+        )
         if name is not UNSET:
             field_dict["name"] = name
 
@@ -49,15 +47,7 @@ class PublicationTemplate:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-
-        def _parse_id(data: object) -> None | str | Unset:
-            if data is None:
-                return data
-            if isinstance(data, Unset):
-                return data
-            return cast(None | str | Unset, data)
-
-        id = _parse_id(d.pop("id", UNSET))
+        id = d.pop("id")
 
         def _parse_name(data: object) -> None | str | Unset:
             if data is None:

@@ -44,6 +44,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
@@ -69,7 +73,7 @@ def sync_detailed(
     client: AuthenticatedClient | Client,
     body: BillingSchema,
 ) -> Response[Any | BillingSchema | PostBillingResponseDefault]:
-    """Updates Billing (Requires super admin access).
+    """Creates a billing record (Requires super admin access).
 
     Args:
         body (BillingSchema):
@@ -98,7 +102,7 @@ def sync(
     client: AuthenticatedClient | Client,
     body: BillingSchema,
 ) -> Any | BillingSchema | PostBillingResponseDefault | None:
-    """Updates Billing (Requires super admin access).
+    """Creates a billing record (Requires super admin access).
 
     Args:
         body (BillingSchema):
@@ -122,7 +126,7 @@ async def asyncio_detailed(
     client: AuthenticatedClient | Client,
     body: BillingSchema,
 ) -> Response[Any | BillingSchema | PostBillingResponseDefault]:
-    """Updates Billing (Requires super admin access).
+    """Creates a billing record (Requires super admin access).
 
     Args:
         body (BillingSchema):
@@ -149,7 +153,7 @@ async def asyncio(
     client: AuthenticatedClient | Client,
     body: BillingSchema,
 ) -> Any | BillingSchema | PostBillingResponseDefault | None:
-    """Updates Billing (Requires super admin access).
+    """Creates a billing record (Requires super admin access).
 
     Args:
         body (BillingSchema):

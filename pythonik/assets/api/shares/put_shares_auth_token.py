@@ -39,9 +39,17 @@ def _parse_response(
         response_400 = cast(Any, None)
         return response_400
 
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
+
+    if response.status_code == 423:
+        response_423 = cast(Any, None)
+        return response_423
 
     response_default = PutSharesAuthTokenResponseDefault.from_dict(response.json())
 

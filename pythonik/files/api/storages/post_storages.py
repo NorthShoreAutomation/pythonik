@@ -5,6 +5,7 @@ import httpx
 
 from ...client import AuthenticatedClient, Client
 from ...models.post_storages_response_default import PostStoragesResponseDefault
+from ...models.storage_read_schema import StorageReadSchema
 from ...models.storage_schema import StorageSchema
 from ...types import Response
 
@@ -30,9 +31,9 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Any | PostStoragesResponseDefault | StorageSchema:
+) -> Any | PostStoragesResponseDefault | StorageReadSchema:
     if response.status_code == 201:
-        response_201 = StorageSchema.from_dict(response.json())
+        response_201 = StorageReadSchema.from_dict(response.json())
 
         return response_201
 
@@ -44,6 +45,14 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
+
     response_default = PostStoragesResponseDefault.from_dict(response.json())
 
     return response_default
@@ -51,7 +60,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[Any | PostStoragesResponseDefault | StorageSchema]:
+) -> Response[Any | PostStoragesResponseDefault | StorageReadSchema]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -64,7 +73,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: StorageSchema,
-) -> Response[Any | PostStoragesResponseDefault | StorageSchema]:
+) -> Response[Any | PostStoragesResponseDefault | StorageReadSchema]:
     """Create a new storage
 
 
@@ -79,7 +88,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostStoragesResponseDefault | StorageSchema]
+        Response[Any | PostStoragesResponseDefault | StorageReadSchema]
     """
 
     kwargs = _get_kwargs(
@@ -97,7 +106,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: StorageSchema,
-) -> Any | PostStoragesResponseDefault | StorageSchema | None:
+) -> Any | PostStoragesResponseDefault | StorageReadSchema | None:
     """Create a new storage
 
 
@@ -112,7 +121,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostStoragesResponseDefault | StorageSchema
+        Any | PostStoragesResponseDefault | StorageReadSchema
     """
 
     return sync_detailed(
@@ -125,7 +134,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: StorageSchema,
-) -> Response[Any | PostStoragesResponseDefault | StorageSchema]:
+) -> Response[Any | PostStoragesResponseDefault | StorageReadSchema]:
     """Create a new storage
 
 
@@ -140,7 +149,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | PostStoragesResponseDefault | StorageSchema]
+        Response[Any | PostStoragesResponseDefault | StorageReadSchema]
     """
 
     kwargs = _get_kwargs(
@@ -156,7 +165,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: StorageSchema,
-) -> Any | PostStoragesResponseDefault | StorageSchema | None:
+) -> Any | PostStoragesResponseDefault | StorageReadSchema | None:
     """Create a new storage
 
 
@@ -171,7 +180,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | PostStoragesResponseDefault | StorageSchema
+        Any | PostStoragesResponseDefault | StorageReadSchema
     """
 
     return (

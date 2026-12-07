@@ -16,11 +16,14 @@ def _get_kwargs(
     keyframe_id: str,
     *,
     regenerate_keyframes: bool | Unset = UNSET,
+    update_playlist: bool | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
 
     params["regenerate_keyframes"] = regenerate_keyframes
+
+    params["update_playlist"] = update_playlist
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -81,6 +84,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     regenerate_keyframes: bool | Unset = UNSET,
+    update_playlist: bool | Unset = UNSET,
 ) -> Response[Any | DeletePlaylistsByPlaylistIdKeyframesByKeyframeIdResponseDefault]:
     """Delete playlist's keyframe
 
@@ -92,6 +96,7 @@ def sync_detailed(
         playlist_id (str):
         keyframe_id (str):
         regenerate_keyframes (bool | Unset):
+        update_playlist (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -105,6 +110,7 @@ def sync_detailed(
         playlist_id=playlist_id,
         keyframe_id=keyframe_id,
         regenerate_keyframes=regenerate_keyframes,
+        update_playlist=update_playlist,
     )
 
     response = client.get_httpx_client().request(
@@ -120,6 +126,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     regenerate_keyframes: bool | Unset = UNSET,
+    update_playlist: bool | Unset = UNSET,
 ) -> Any | DeletePlaylistsByPlaylistIdKeyframesByKeyframeIdResponseDefault | None:
     """Delete playlist's keyframe
 
@@ -131,6 +138,7 @@ def sync(
         playlist_id (str):
         keyframe_id (str):
         regenerate_keyframes (bool | Unset):
+        update_playlist (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -145,6 +153,7 @@ def sync(
         keyframe_id=keyframe_id,
         client=client,
         regenerate_keyframes=regenerate_keyframes,
+        update_playlist=update_playlist,
     ).parsed
 
 
@@ -154,6 +163,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     regenerate_keyframes: bool | Unset = UNSET,
+    update_playlist: bool | Unset = UNSET,
 ) -> Response[Any | DeletePlaylistsByPlaylistIdKeyframesByKeyframeIdResponseDefault]:
     """Delete playlist's keyframe
 
@@ -165,6 +175,7 @@ async def asyncio_detailed(
         playlist_id (str):
         keyframe_id (str):
         regenerate_keyframes (bool | Unset):
+        update_playlist (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -178,6 +189,7 @@ async def asyncio_detailed(
         playlist_id=playlist_id,
         keyframe_id=keyframe_id,
         regenerate_keyframes=regenerate_keyframes,
+        update_playlist=update_playlist,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -191,6 +203,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     regenerate_keyframes: bool | Unset = UNSET,
+    update_playlist: bool | Unset = UNSET,
 ) -> Any | DeletePlaylistsByPlaylistIdKeyframesByKeyframeIdResponseDefault | None:
     """Delete playlist's keyframe
 
@@ -202,6 +215,7 @@ async def asyncio(
         playlist_id (str):
         keyframe_id (str):
         regenerate_keyframes (bool | Unset):
+        update_playlist (bool | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -217,5 +231,6 @@ async def asyncio(
             keyframe_id=keyframe_id,
             client=client,
             regenerate_keyframes=regenerate_keyframes,
+            update_playlist=update_playlist,
         )
     ).parsed

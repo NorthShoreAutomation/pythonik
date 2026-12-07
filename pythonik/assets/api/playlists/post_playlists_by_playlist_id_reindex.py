@@ -9,21 +9,29 @@ from ...models.post_playlists_by_playlist_id_reindex_response_default import (
     PostPlaylistsByPlaylistIdReindexResponseDefault,
 )
 from ...models.reindex_playlist_schema import ReindexPlaylistSchema
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     playlist_id: str,
     *,
     body: ReindexPlaylistSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["index_immediately"] = index_immediately
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "post",
         "url": "/v1/playlists/{playlist_id}/reindex/".format(
             playlist_id=quote(str(playlist_id), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -76,6 +84,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexPlaylistSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostPlaylistsByPlaylistIdReindexResponseDefault]:
     """Reindex the playlist
 
@@ -85,6 +94,7 @@ def sync_detailed(
 
     Args:
         playlist_id (str):
+        index_immediately (bool | Unset):
         body (ReindexPlaylistSchema):
 
     Raises:
@@ -98,6 +108,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         playlist_id=playlist_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = client.get_httpx_client().request(
@@ -112,6 +123,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexPlaylistSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostPlaylistsByPlaylistIdReindexResponseDefault | None:
     """Reindex the playlist
 
@@ -121,6 +133,7 @@ def sync(
 
     Args:
         playlist_id (str):
+        index_immediately (bool | Unset):
         body (ReindexPlaylistSchema):
 
     Raises:
@@ -135,6 +148,7 @@ def sync(
         playlist_id=playlist_id,
         client=client,
         body=body,
+        index_immediately=index_immediately,
     ).parsed
 
 
@@ -143,6 +157,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexPlaylistSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Response[Any | PostPlaylistsByPlaylistIdReindexResponseDefault]:
     """Reindex the playlist
 
@@ -152,6 +167,7 @@ async def asyncio_detailed(
 
     Args:
         playlist_id (str):
+        index_immediately (bool | Unset):
         body (ReindexPlaylistSchema):
 
     Raises:
@@ -165,6 +181,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         playlist_id=playlist_id,
         body=body,
+        index_immediately=index_immediately,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -177,6 +194,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ReindexPlaylistSchema,
+    index_immediately: bool | Unset = UNSET,
 ) -> Any | PostPlaylistsByPlaylistIdReindexResponseDefault | None:
     """Reindex the playlist
 
@@ -186,6 +204,7 @@ async def asyncio(
 
     Args:
         playlist_id (str):
+        index_immediately (bool | Unset):
         body (ReindexPlaylistSchema):
 
     Raises:
@@ -201,5 +220,6 @@ async def asyncio(
             playlist_id=playlist_id,
             client=client,
             body=body,
+            index_immediately=index_immediately,
         )
     ).parsed

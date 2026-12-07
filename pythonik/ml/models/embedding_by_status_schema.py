@@ -22,6 +22,7 @@ class EmbeddingByStatusSchema:
         date_created (datetime.datetime | None | Unset):
         date_modified (datetime.datetime | None | Unset):
         embedding_vector (list[float] | None | Unset):
+        face_id (None | Unset | UUID):
         id (None | Unset | UUID):
         person_id (None | Unset | UUID):
         status (EmbeddingByStatusSchemaStatus | None | Unset):
@@ -32,6 +33,7 @@ class EmbeddingByStatusSchema:
     date_created: datetime.datetime | None | Unset = UNSET
     date_modified: datetime.datetime | None | Unset = UNSET
     embedding_vector: list[float] | None | Unset = UNSET
+    face_id: None | Unset | UUID = UNSET
     id: None | Unset | UUID = UNSET
     person_id: None | Unset | UUID = UNSET
     status: EmbeddingByStatusSchemaStatus | None | Unset = UNSET
@@ -64,6 +66,14 @@ class EmbeddingByStatusSchema:
 
         else:
             embedding_vector = self.embedding_vector
+
+        face_id: None | str | Unset
+        if isinstance(self.face_id, Unset):
+            face_id = UNSET
+        elif isinstance(self.face_id, UUID):
+            face_id = str(self.face_id)
+        else:
+            face_id = self.face_id
 
         id: None | str | Unset
         if isinstance(self.id, Unset):
@@ -114,6 +124,8 @@ class EmbeddingByStatusSchema:
             field_dict["date_modified"] = date_modified
         if embedding_vector is not UNSET:
             field_dict["embedding_vector"] = embedding_vector
+        if face_id is not UNSET:
+            field_dict["face_id"] = face_id
         if id is not UNSET:
             field_dict["id"] = id
         if person_id is not UNSET:
@@ -181,6 +193,23 @@ class EmbeddingByStatusSchema:
             return cast(list[float] | None | Unset, data)
 
         embedding_vector = _parse_embedding_vector(d.pop("embedding_vector", UNSET))
+
+        def _parse_face_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                face_id_type_0 = UUID(data)
+
+                return face_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        face_id = _parse_face_id(d.pop("face_id", UNSET))
 
         def _parse_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -271,6 +300,7 @@ class EmbeddingByStatusSchema:
             date_created=date_created,
             date_modified=date_modified,
             embedding_vector=embedding_vector,
+            face_id=face_id,
             id=id,
             person_id=person_id,
             status=status,

@@ -9,21 +9,29 @@ from ...models.create_bulk_ac_ls_schema import CreateBulkACLsSchema
 from ...models.put_acl_by_object_type_content_response_default import (
     PutAclByObjectTypeContentResponseDefault,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     object_type: str,
     *,
     body: CreateBulkACLsSchema,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+
+    params: dict[str, Any] = {}
+
+    params["ignore_reindexing"] = ignore_reindexing
+
+    params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
         "method": "put",
         "url": "/v1/acl/{object_type}/content/".format(
             object_type=quote(str(object_type), safe=""),
         ),
+        "params": params,
     }
 
     _kwargs["json"] = body.to_dict()
@@ -76,6 +84,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CreateBulkACLsSchema,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Response[Any | PutAclByObjectTypeContentResponseDefault]:
     """Create a new acl for content of multiple objects
 
@@ -85,6 +94,7 @@ def sync_detailed(
 
     Args:
         object_type (str):
+        ignore_reindexing (bool | Unset):
         body (CreateBulkACLsSchema):
 
     Raises:
@@ -98,6 +108,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         object_type=object_type,
         body=body,
+        ignore_reindexing=ignore_reindexing,
     )
 
     response = client.get_httpx_client().request(
@@ -112,6 +123,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: CreateBulkACLsSchema,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Any | PutAclByObjectTypeContentResponseDefault | None:
     """Create a new acl for content of multiple objects
 
@@ -121,6 +133,7 @@ def sync(
 
     Args:
         object_type (str):
+        ignore_reindexing (bool | Unset):
         body (CreateBulkACLsSchema):
 
     Raises:
@@ -135,6 +148,7 @@ def sync(
         object_type=object_type,
         client=client,
         body=body,
+        ignore_reindexing=ignore_reindexing,
     ).parsed
 
 
@@ -143,6 +157,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CreateBulkACLsSchema,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Response[Any | PutAclByObjectTypeContentResponseDefault]:
     """Create a new acl for content of multiple objects
 
@@ -152,6 +167,7 @@ async def asyncio_detailed(
 
     Args:
         object_type (str):
+        ignore_reindexing (bool | Unset):
         body (CreateBulkACLsSchema):
 
     Raises:
@@ -165,6 +181,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         object_type=object_type,
         body=body,
+        ignore_reindexing=ignore_reindexing,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -177,6 +194,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: CreateBulkACLsSchema,
+    ignore_reindexing: bool | Unset = UNSET,
 ) -> Any | PutAclByObjectTypeContentResponseDefault | None:
     """Create a new acl for content of multiple objects
 
@@ -186,6 +204,7 @@ async def asyncio(
 
     Args:
         object_type (str):
+        ignore_reindexing (bool | Unset):
         body (CreateBulkACLsSchema):
 
     Raises:
@@ -201,5 +220,6 @@ async def asyncio(
             object_type=object_type,
             client=client,
             body=body,
+            ignore_reindexing=ignore_reindexing,
         )
     ).parsed

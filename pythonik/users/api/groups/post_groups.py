@@ -44,6 +44,14 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 410:
+        response_410 = cast(Any, None)
+        return response_410
+
     response_default = PostGroupsResponseDefault.from_dict(response.json())
 
     return response_default

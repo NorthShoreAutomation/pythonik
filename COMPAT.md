@@ -40,4 +40,4 @@ parsing, exceptions (`pythonik.exceptions`), constants (`pythonik.constants`) �
 
 The compat layer is frozen at the 1.x surface for backwards compatibility. New code
 should use the generated per-service subpackages (`pythonik.assets`,
-`pythonik.files`, ...), which cover the full 953-endpoint iconik API — see README.md.
+`pythonik.files`, ...), which cover the full 1062-endpoint iconik API — see README.md.

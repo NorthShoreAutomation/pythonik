@@ -42,6 +42,14 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
     response_default = DeleteCustomActionsByContextByActionIdResponseDefault.from_dict(
         response.json()
     )
@@ -66,7 +74,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeleteCustomActionsByContextByActionIdResponseDefault]:
-    """Deletes an custom action
+    """Deletes a custom action
 
     Args:
         context (str):
@@ -98,7 +106,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteCustomActionsByContextByActionIdResponseDefault | None:
-    """Deletes an custom action
+    """Deletes a custom action
 
     Args:
         context (str):
@@ -125,7 +133,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeleteCustomActionsByContextByActionIdResponseDefault]:
-    """Deletes an custom action
+    """Deletes a custom action
 
     Args:
         context (str):
@@ -155,7 +163,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeleteCustomActionsByContextByActionIdResponseDefault | None:
-    """Deletes an custom action
+    """Deletes a custom action
 
     Args:
         context (str):

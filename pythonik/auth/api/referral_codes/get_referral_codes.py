@@ -37,6 +37,10 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     response_default = GetReferralCodesResponseDefault.from_dict(response.json())
 
     return response_default
@@ -57,7 +61,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | GetReferralCodesResponseDefault | ReferralCodesSchema]:
-    """Get all referral_codes
+    """Get all referral codes
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -80,7 +84,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | GetReferralCodesResponseDefault | ReferralCodesSchema | None:
-    """Get all referral_codes
+    """Get all referral codes
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -99,7 +103,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | GetReferralCodesResponseDefault | ReferralCodesSchema]:
-    """Get all referral_codes
+    """Get all referral codes
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -120,7 +124,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | GetReferralCodesResponseDefault | ReferralCodesSchema | None:
-    """Get all referral_codes
+    """Get all referral codes
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

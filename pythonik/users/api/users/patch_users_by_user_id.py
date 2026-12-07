@@ -8,6 +8,7 @@ from ...client import AuthenticatedClient, Client
 from ...models.patch_users_by_user_id_response_default import (
     PatchUsersByUserIdResponseDefault,
 )
+from ...models.user_edit_schema import UserEditSchema
 from ...models.user_schema import UserSchema
 from ...types import Response
 
@@ -15,7 +16,7 @@ from ...types import Response
 def _get_kwargs(
     user_id: str,
     *,
-    body: UserSchema,
+    body: UserEditSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -50,9 +51,17 @@ def _parse_response(
         response_401 = cast(Any, None)
         return response_401
 
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
+
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
 
     response_default = PatchUsersByUserIdResponseDefault.from_dict(response.json())
 
@@ -74,7 +83,7 @@ def sync_detailed(
     user_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: UserSchema,
+    body: UserEditSchema,
 ) -> Response[Any | PatchUsersByUserIdResponseDefault | UserSchema]:
     """Update user
 
@@ -84,7 +93,7 @@ def sync_detailed(
 
     Args:
         user_id (str):
-        body (UserSchema):
+        body (UserEditSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -110,7 +119,7 @@ def sync(
     user_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: UserSchema,
+    body: UserEditSchema,
 ) -> Any | PatchUsersByUserIdResponseDefault | UserSchema | None:
     """Update user
 
@@ -120,7 +129,7 @@ def sync(
 
     Args:
         user_id (str):
-        body (UserSchema):
+        body (UserEditSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -141,7 +150,7 @@ async def asyncio_detailed(
     user_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: UserSchema,
+    body: UserEditSchema,
 ) -> Response[Any | PatchUsersByUserIdResponseDefault | UserSchema]:
     """Update user
 
@@ -151,7 +160,7 @@ async def asyncio_detailed(
 
     Args:
         user_id (str):
-        body (UserSchema):
+        body (UserEditSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -175,7 +184,7 @@ async def asyncio(
     user_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: UserSchema,
+    body: UserEditSchema,
 ) -> Any | PatchUsersByUserIdResponseDefault | UserSchema | None:
     """Update user
 
@@ -185,7 +194,7 @@ async def asyncio(
 
     Args:
         user_id (str):
-        body (UserSchema):
+        body (UserEditSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

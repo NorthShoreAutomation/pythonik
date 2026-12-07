@@ -8,7 +8,6 @@ from ...client import AuthenticatedClient, Client
 from ...models.delete_by_object_type_by_object_id_subscriptions_all_response_default import (
     DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault,
 )
-from ...models.subscription_schema import SubscriptionSchema
 from ...types import Response
 
 
@@ -30,16 +29,7 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> (
-    Any
-    | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault
-    | SubscriptionSchema
-):
-    if response.status_code == 200:
-        response_200 = SubscriptionSchema.from_dict(response.json())
-
-        return response_200
-
+) -> Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault:
     if response.status_code == 204:
         response_204 = cast(Any, None)
         return response_204
@@ -67,11 +57,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[
-    Any
-    | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault
-    | SubscriptionSchema
-]:
+) -> Response[Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -85,11 +71,7 @@ def sync_detailed(
     object_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[
-    Any
-    | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault
-    | SubscriptionSchema
-]:
+) -> Response[Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault]:
     """Delete all user subscriptions for a specific object_type and object_id
 
 
@@ -105,7 +87,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault | SubscriptionSchema]
+        Response[Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -125,12 +107,7 @@ def sync(
     object_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> (
-    Any
-    | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault
-    | SubscriptionSchema
-    | None
-):
+) -> Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault | None:
     """Delete all user subscriptions for a specific object_type and object_id
 
 
@@ -146,7 +123,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault | SubscriptionSchema
+        Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault
     """
 
     return sync_detailed(
@@ -161,11 +138,7 @@ async def asyncio_detailed(
     object_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> Response[
-    Any
-    | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault
-    | SubscriptionSchema
-]:
+) -> Response[Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault]:
     """Delete all user subscriptions for a specific object_type and object_id
 
 
@@ -181,7 +154,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault | SubscriptionSchema]
+        Response[Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault]
     """
 
     kwargs = _get_kwargs(
@@ -199,12 +172,7 @@ async def asyncio(
     object_id: str,
     *,
     client: AuthenticatedClient | Client,
-) -> (
-    Any
-    | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault
-    | SubscriptionSchema
-    | None
-):
+) -> Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault | None:
     """Delete all user subscriptions for a specific object_type and object_id
 
 
@@ -220,7 +188,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault | SubscriptionSchema
+        Any | DeleteByObjectTypeByObjectIdSubscriptionsAllResponseDefault
     """
 
     return (

@@ -70,7 +70,7 @@ def sync_detailed(
 ) -> Response[
     Any | GetAuthSamlMetadataBySystemDomainIdByIdentityProviderIdResponseDefault
 ]:
-    """SAML Single Logout Service
+    """SAML Service Provider metadata
 
     Args:
         system_domain_id (str):
@@ -104,7 +104,7 @@ def sync(
 ) -> (
     Any | GetAuthSamlMetadataBySystemDomainIdByIdentityProviderIdResponseDefault | None
 ):
-    """SAML Single Logout Service
+    """SAML Service Provider metadata
 
     Args:
         system_domain_id (str):
@@ -133,7 +133,7 @@ async def asyncio_detailed(
 ) -> Response[
     Any | GetAuthSamlMetadataBySystemDomainIdByIdentityProviderIdResponseDefault
 ]:
-    """SAML Single Logout Service
+    """SAML Service Provider metadata
 
     Args:
         system_domain_id (str):
@@ -165,7 +165,7 @@ async def asyncio(
 ) -> (
     Any | GetAuthSamlMetadataBySystemDomainIdByIdentityProviderIdResponseDefault | None
 ):
-    """SAML Single Logout Service
+    """SAML Service Provider metadata
 
     Args:
         system_domain_id (str):

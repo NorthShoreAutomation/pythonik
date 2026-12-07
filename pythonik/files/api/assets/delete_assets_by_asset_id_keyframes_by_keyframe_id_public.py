@@ -35,10 +35,10 @@ def _parse_response(
     | DeleteAssetsByAssetIdKeyframesByKeyframeIdPublicResponseDefault
     | KeyframeSchema
 ):
-    if response.status_code == 201:
-        response_201 = KeyframeSchema.from_dict(response.json())
+    if response.status_code == 200:
+        response_200 = KeyframeSchema.from_dict(response.json())
 
-        return response_201
+        return response_200
 
     if response.status_code == 204:
         response_204 = cast(Any, None)
@@ -51,6 +51,14 @@ def _parse_response(
     if response.status_code == 401:
         response_401 = cast(Any, None)
         return response_401
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
+    if response.status_code == 501:
+        response_501 = cast(Any, None)
+        return response_501
 
     response_default = (
         DeleteAssetsByAssetIdKeyframesByKeyframeIdPublicResponseDefault.from_dict(

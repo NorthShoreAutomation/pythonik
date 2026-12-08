@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-08 "Workflows: Create Asset and Purge Asset" - version 2.5.0
+
+### Added
+- Workflows: one call that wraps several iconik calls. They live in `pythonik.workflows`.
+- `create_asset` makes an asset with its format, file sets, file records, collection and metadata. It writes records only and does not upload any bytes.
+- `purge_asset` deletes and purges an asset and its parts. It is safe to repeat.
+- Inputs are checked before any call is made. A failure names the step and the file, and can clean up the half-made asset.
+
+### Breaking
+- None. Nothing was removed.
+
 ## 2026-12-07 "Spec Drift: 61 New Operations, Metadata Filling Moves to ML" - version 2.4.0
 
 ### Added

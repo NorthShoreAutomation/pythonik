@@ -11,12 +11,20 @@
         metadata={"view_id": view_id, "values": {"Reporter": "Ada"}},
     )
     print(made.asset_id, made.file_ids, made.warnings)
+    whole = workflows.read_asset(ik, made.asset_id)
+    print(whole.asset["title"], len(whole.formats), whole.storages.keys())
+    found = workflows.find_asset(ik, storage_id=storage_id, path="media/2026/interview.mov")
+    print([match["asset_id"] for match in found.matches])
     workflows.purge_asset(ik, made.asset_id)
 
 `create_asset` makes an asset with its format, file sets, file records and
-metadata. `purge_asset` removes an asset and everything that belongs to it.
-Both take the friendly client, `pythonik.friendly.Iconik`, and return a
-`Result`.
+metadata. `purge_asset` removes an asset and its records from iconik and keeps
+its media on storage, unless it is called with `delete_source=True`.
+`read_asset` reads all of an asset back: the asset, its formats, file sets,
+files, storages and metadata. `find_asset` looks up the file records at one
+path on a storage, which answers "does this file already have an asset".
+All four take the friendly client, `pythonik.friendly.Iconik`. The first two
+return a `Result`, the others a `ReadResult` and a `FindResult`.
 
 Two things can go wrong, and they are different errors:
 
@@ -26,8 +34,9 @@ Two things can go wrong, and they are different errors:
 * `WorkflowError`: iconik refused a step, or did not answer. The workflow
   stopped there. `.result` holds every ID made before the failure, and those
   objects are still in iconik unless you asked for `clean_up_on_failure`.
+  For a read, `.result` holds what was read before the failure.
 
-What version 1 does not do:
+What `create_asset` and `purge_asset` do not do:
 
 * It never checks whether something already exists. Calling `create_asset`
   twice makes two assets, even with the same `external_id` and paths, and
@@ -42,16 +51,29 @@ What version 1 does not do:
 # and workflows/README.md in the iconik-sdk-generator repo. The Go, CLI and
 # TypeScript implementations follow the same contract and pass the same cases.
 
+import codecs
 import json
 import math
 import re
+import time
 from dataclasses import dataclass, field
 
 import httpx
 
 from .friendly import Iconik
 
-__all__ = ["create_asset", "purge_asset", "Result", "WorkflowError", "InputError", "STEPS"]
+__all__ = [
+    "create_asset",
+    "purge_asset",
+    "read_asset",
+    "find_asset",
+    "Result",
+    "ReadResult",
+    "FindResult",
+    "WorkflowError",
+    "InputError",
+    "STEPS",
+]
 
 # Step names, exactly as the contract spells them. They are what
 # `Result.steps_completed` and `WorkflowError.step` report.
@@ -60,8 +82,20 @@ CREATE_THE_FORMAT = "create-the-format"
 CREATE_THE_FILE_SET = "create-the-file-set"
 CREATE_THE_FILE_RECORD = "create-the-file-record"
 WRITE_THE_METADATA = "write-the-metadata"
+REMOVE_THE_FILE_SETS = "remove-the-file-sets"
+CONFIRM_THE_FILE_SETS_ARE_GONE = "confirm-the-file-sets-are-gone"
 DELETE_THE_ASSET = "delete-the-asset"
 PURGE_THE_ASSET = "purge-the-asset"
+READ_THE_ASSET = "read-the-asset"
+READ_THE_FORMATS = "read-the-formats"
+READ_THE_FILE_SETS = "read-the-file-sets"
+READ_THE_FILES = "read-the-files"
+READ_THE_STORAGES = "read-the-storages"
+READ_THE_METADATA = "read-the-metadata"
+READ_THE_METADATA_BY_VIEW = "read-the-metadata-by-view"
+READ_THE_PROXIES = "read-the-proxies"
+READ_THE_KEYFRAMES = "read-the-keyframes"
+FIND_THE_FILE_RECORDS = "find-the-file-records"
 
 #: workflow name -> the names of its steps, in the order they are defined
 STEPS = {
@@ -71,10 +105,29 @@ STEPS = {
         CREATE_THE_FILE_SET,
         CREATE_THE_FILE_RECORD,
         WRITE_THE_METADATA,
+        REMOVE_THE_FILE_SETS,
+        CONFIRM_THE_FILE_SETS_ARE_GONE,
         DELETE_THE_ASSET,
         PURGE_THE_ASSET,
     ],
-    "purge-asset": [DELETE_THE_ASSET, PURGE_THE_ASSET],
+    "purge-asset": [
+        REMOVE_THE_FILE_SETS,
+        CONFIRM_THE_FILE_SETS_ARE_GONE,
+        DELETE_THE_ASSET,
+        PURGE_THE_ASSET,
+    ],
+    "read-asset": [
+        READ_THE_ASSET,
+        READ_THE_FORMATS,
+        READ_THE_FILE_SETS,
+        READ_THE_FILES,
+        READ_THE_STORAGES,
+        READ_THE_METADATA,
+        READ_THE_METADATA_BY_VIEW,
+        READ_THE_PROXIES,
+        READ_THE_KEYFRAMES,
+    ],
+    "find-asset": [FIND_THE_FILE_RECORDS],
 }
 
 # a step that makes an object: an answer without the new id is a failure,
@@ -96,8 +149,25 @@ _UUID = re.compile(r"[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
 # characters the other languages do not
 _BLANK = " \t\n\r"
 _MAX_SIZE = 9007199254740991
+_INCLUDES = ("proxies", "keyframes")
+# iconik silently answers at most 100 objects a page, whatever is asked for
+_MAX_PAGE_SIZE = 100
+# how often, and how many seconds apart, iconik is asked whether an asset's file
+# records are gone before the asset is purged
+_CONFIRM_ROUNDS = 30
+_CONFIRM_WAIT = 2
+_STILL_LISTED = (
+    "the file records are still listed, so the asset was not purged and its media is untouched"
+)
 # httpx errors that are not a RequestError (StreamError is not an HTTPError)
-_HTTPX_ERRORS = (httpx.HTTPError, httpx.StreamError, httpx.InvalidURL)
+# UnicodeError: an ID iconik answered that cannot be written in a URL (a lone
+# surrogate), met while building the next request
+_HTTPX_ERRORS = (httpx.HTTPError, httpx.StreamError, httpx.InvalidURL, UnicodeError)
+
+
+def _not_strict_json(constant):
+    # NaN, Infinity and -Infinity are not JSON; the other languages refuse them
+    raise ValueError(f"{constant} is not JSON")
 
 
 @dataclass
@@ -127,6 +197,66 @@ class Result:
     file_set_ids: list = field(default_factory=list)
     file_ids: list = field(default_factory=list)
     warnings: list = field(default_factory=list)
+    steps_completed: list = field(default_factory=list)
+
+
+@dataclass
+class ReadResult:
+    """What `read_asset` read. On a failure it holds what was read so far.
+
+    Every object is the dict iconik answered: every field it sent, also the
+    ones the generated models do not know, with nothing renamed.
+
+    asset                 the asset. None only in a failure of read-the-asset
+    collection_ids        IDs of the collections the asset is in
+    formats               the formats, in iconik's order. Each has a
+                          `file_sets` list added, and each file set a `files`
+                          list
+    unattached_file_sets  file sets whose format is not in `formats`. Each has
+                          its `files` list, and a line in `warnings`
+    unattached_files      files whose file set was not read, each with a line
+                          in `warnings`
+    storages              storage ID -> the storage, for every storage a file
+                          set or a file is on. A storage that no longer exists
+                          is left out and gets a line in `warnings`
+    metadata              field name -> what iconik stores for it. {} when the
+                          asset has no metadata. None only in a failure before
+                          the metadata was read
+    proxies, keyframes    lists when asked for with `include`, otherwise None.
+                          Their objects carry signed download URLs that work
+                          for a limited time: do not log them
+    warnings              things that did not fail the call but that you
+                          should know
+    steps_completed       names of the steps that succeeded, once per call, in
+                          the order they ran. A failed step is never listed
+    """
+
+    asset: dict | None = None
+    collection_ids: list = field(default_factory=list)
+    formats: list = field(default_factory=list)
+    unattached_file_sets: list = field(default_factory=list)
+    unattached_files: list = field(default_factory=list)
+    storages: dict = field(default_factory=dict)
+    metadata: dict | None = None
+    proxies: list | None = None
+    keyframes: list | None = None
+    warnings: list = field(default_factory=list)
+    steps_completed: list = field(default_factory=list)
+
+
+@dataclass
+class FindResult:
+    """What `find_asset` found.
+
+    matches          one dict per file record at the path, in iconik's order:
+                     `asset_id`, `file_id`, `file_set_id`, `format_id` and
+                     `status` (the file record's status). Each is a str that
+                     is not empty, or None when the record has no such value.
+                     Empty when no file record is at the path, and in a failure
+    steps_completed  "find-the-file-records", once per page read
+    """
+
+    matches: list = field(default_factory=list)
     steps_completed: list = field(default_factory=list)
 
 
@@ -160,7 +290,9 @@ class WorkflowError(Exception):
                 JSON, or None when it is empty. With no answer, the error text
     file_index  position in `files` (from 0) of the file being made when a
                 file step failed, otherwise None. `file_path` is its path
-    result      the partial `Result`: every ID made before the failure
+    result      the partial `Result`: every ID made before the failure. For
+                `read_asset` and `find_asset`, the partial `ReadResult` or
+                `FindResult`: what was read before the failure
     cleaned_up  True when the half-made asset was deleted and purged
 
     `str(error)` says all of that in one line.
@@ -187,8 +319,11 @@ class WorkflowError(Exception):
             detail = self.detail if isinstance(self.detail, str) else json.dumps(self.detail)
             # an error page can be many kilobytes; `.detail` keeps all of it
             text += ": " + (detail if len(detail) <= 500 else detail[:500] + "...")
+        if not isinstance(self.result, Result):  # a read made nothing to report on
+            return text
         asset = self.result.asset_id
-        if self.step in (DELETE_THE_ASSET, PURGE_THE_ASSET):  # only purge_asset reports these
+        # only purge_asset reports these
+        if self.step in STEPS["purge-asset"]:
             return f"{text}; asset {asset} was not purged"
         if not asset:
             # no answer, or a 2xx answer with no id: iconik may have made it
@@ -238,6 +373,32 @@ def _split(path):
     return path[: max(cut, 0)], path[cut + 1 :]
 
 
+def _checked_path(where, path):
+    """(directory, file name) of a storage path that passed the checks."""
+    _string(where, path)
+    # catches "media\tapes" typed where "media\\tapes" was meant
+    if any(ord(c) < 0x20 or ord(c) == 0x7F for c in path):
+        _refuse(where, "contains a control character")
+    directory, name = _split(path)
+    # iconik answers an empty file name with a 500, after the asset and
+    # format exist
+    if not name.strip(_BLANK):
+        _refuse(where, f'"{path}" has no file name')
+    return directory, name
+
+
+def _checked_page_size(page_size):
+    if page_size is None:
+        return _MAX_PAGE_SIZE
+    if isinstance(page_size, bool) or not isinstance(page_size, int):
+        _refuse("page_size", "must be an integer")
+    if page_size < 1:
+        _refuse("page_size", "must not be less than 1")
+    if page_size > _MAX_PAGE_SIZE:
+        _refuse("page_size", f"must not be more than {_MAX_PAGE_SIZE}")
+    return page_size
+
+
 def _checked_files(files):
     """`files` as a list of (storage_id, path, directory, name, size, status)."""
     if files is None:
@@ -252,15 +413,7 @@ def _checked_files(files):
         _known(f"{at}.", file, ("storage_id", "path", "size", "status"))
         storage_id = _uuid(f"{at}.storage_id", file.get("storage_id"))
         path = file.get("path")
-        _string(f"{at}.path", path)
-        # catches "media\tapes" typed where "media\\tapes" was meant
-        if any(ord(c) < 0x20 or ord(c) == 0x7F for c in path):
-            _refuse(f"{at}.path", "contains a control character")
-        directory, name = _split(path)
-        # iconik answers an empty file name with a 500, after the asset and
-        # format exist
-        if not name.strip(_BLANK):
-            _refuse(f"{at}.path", f'"{path}" has no file name')
+        directory, name = _checked_path(f"{at}.path", path)
         size = file.get("size")
         size = 0 if size is None else size
         if isinstance(size, bool) or not isinstance(size, int):
@@ -351,8 +504,11 @@ def _answer_inside(exc):
     return None
 
 
-def _call(result, step, method, *args, **kwargs):
-    """Run one step's iconik call; return its JSON object answer or raise."""
+def _call(result, step, method, *args, _problem=None, **kwargs):
+    """Run one step's iconik call; return its JSON object answer or raise.
+
+    `_problem`, for a read step: given the decoded 2xx answer, the text of
+    what is wrong with it, or None. A problem fails the step."""
     try:
         response = method(*args, **kwargs)
     # network error or timeout: no answer
@@ -374,12 +530,17 @@ def _call(result, step, method, *args, **kwargs):
         content = response.content
     except httpx.StreamError as exc:  # the answer arrived, its body could not be read
         raise WorkflowError(step, status, f"{type(exc).__name__}: {exc}", result) from exc
+    # a byte-order mark is not part of the body, as JSON or as text
+    content = content.removeprefix(codecs.BOM_UTF8)
     try:
-        detail = json.loads(content) if content else None
+        detail = json.loads(content, parse_constant=_not_strict_json) if content else None
     except ValueError:
         detail = content.decode("utf-8", "replace")
     if not 200 <= status < 300:
         raise WorkflowError(step, status, detail, result)
+    problem = _problem(detail) if _problem else None
+    if problem:
+        raise WorkflowError(step, status, problem, result)
     if not isinstance(detail, dict):
         detail = {}
     # a number or an object is not an ID any later step could use
@@ -500,7 +661,46 @@ def _call_in_clean_up(result, step, method, *args, **kwargs):
         raise WorkflowError(step, None, f"{type(exc).__name__}: {exc}", result) from exc
 
 
-def _purge(ik, asset_id, result, _call=_call):
+def _objects_problem(answer):
+    if not isinstance(answer, dict):
+        return "the answer is not an object"
+    objects = answer.get("objects")
+    if not (isinstance(objects, list) and all(isinstance(o, dict) for o in objects)):
+        return "the answer has no list of objects"
+    return None
+
+
+def _purge(ik, asset_id, result, _call=_call, delete_source=False):
+    if not delete_source:
+        # iconik's purge deletes the real media of every file record the asset
+        # still has (tested live 2026-12-09). So the records go first, with the
+        # bytes kept, and nothing is purged until iconik lists none of them.
+        # Without immediately=True the removal lands seconds later, and a purge
+        # sent straight after it still deleted the bytes
+        _call(
+            result,
+            REMOVE_THE_FILE_SETS,
+            ik.delete_asset_versions_all_file_sets,
+            asset_id,
+            keep_source=True,
+            immediately=True,
+        )
+        for round_ in range(1, _CONFIRM_ROUNDS + 1):
+
+            def problem(answer):
+                found = _objects_problem(answer)
+                if not found and answer["objects"] and round_ == _CONFIRM_ROUNDS:
+                    return _STILL_LISTED
+                return found
+
+            # the files are only asked for once no file set is listed
+            if not any(
+                _call(result, CONFIRM_THE_FILE_SETS_ARE_GONE, method, asset_id,
+                      _problem=problem, per_page=1)["objects"]
+                for method in (ik.get_asset_file_sets, ik.get_asset_files)
+            ):
+                break
+            time.sleep(_CONFIRM_WAIT)
     try:
         _call(result, DELETE_THE_ASSET, ik.delete_asset, asset_id)
     except WorkflowError as error:
@@ -548,8 +748,11 @@ def create_asset(
                    str, an int, a float or a bool. Field names are
                    case-sensitive. With no values, nothing is written.
     clean_up_on_failure
-                   True: when a step fails, delete and purge the half-made
-                   asset before raising. Default False: leave it in place.
+                   True: when a step fails, remove the half-made asset before
+                   raising, the way `purge_asset` does by default: its file
+                   sets and file records are removed with the media kept, then
+                   it is deleted and purged. The clean up never deletes media.
+                   Default False: leave the asset in place.
 
     IDs are strings shaped like a UUID (8-4-4-4-12 hex digits). They are sent
     to iconik in lower case, whatever case you used.
@@ -580,7 +783,10 @@ def create_asset(
     made. Raises `WorkflowError` at the first step that fails. Everything made
     so far is then left in iconik and listed in the error's `.result`, unless
     `clean_up_on_failure` is true: then the asset is deleted and purged and the
-    error's `.cleaned_up` is True. A `collection_id` that does not exist fails
+    error's `.cleaned_up` is True. When the clean up cannot first remove the
+    file records with the media kept, it stops there: the asset is left in
+    place, `.cleaned_up` is False and a warning says where it stopped. A
+    `collection_id` that does not exist fails
     the first step, so nothing is made. A `view_id` that does not exist fails
     the last step, after the asset and its files exist. When create-the-asset
     gets no answer at all, the asset may exist in iconik without its ID being
@@ -627,25 +833,359 @@ def create_asset(
     return result
 
 
-def purge_asset(ik, asset_id):
-    """Remove an asset and everything that belongs to it.
+def purge_asset(ik, asset_id, *, delete_source=False):
+    """Remove an asset and its records from iconik. The media is kept.
 
-    Deleting alone only marks the asset DELETED and leaves its formats, file
-    sets and file records active. This deletes the asset and then purges it.
-    iconik removes the parts over a few seconds, so they disappear shortly
-    after this returns.
+    iconik's purge deletes the real media of every file record the asset has,
+    within about 30 seconds, also media that a file record was only registered
+    against (tested live 2026-12-09). So by default this takes four steps:
 
-    An asset that is already deleted is still purged: iconik
-    answers 400 to the delete, and the purge goes ahead. `steps_completed` is
-    then just ["purge-the-asset"]. An asset that does not exist, or was
-    already purged, raises `WorkflowError` at "delete-the-asset" with status
-    404.
+    1. remove-the-file-sets: remove the asset's file sets and file records
+       with the bytes kept
+    2. confirm-the-file-sets-are-gone: ask iconik until it lists no file set
+       and no file, at most 30 times, 2 seconds apart
+    3. delete-the-asset
+    4. purge-the-asset
+
+    When step 1 or 2 fails, the asset is neither deleted nor purged. File
+    records that are still listed after the last time raise `WorkflowError`
+    at "confirm-the-file-sets-are-gone" with the detail "the file records are
+    still listed, so the asset was not purged and its media is untouched".
+
+    WARNING: `delete_source=True` deletes the media. Steps 1 and 2 are skipped,
+    and iconik's purge deletes the real media of every file record the asset
+    has.
+
+    iconik removes the asset's parts over a few seconds, so they disappear
+    shortly after this returns. An asset that is already deleted is still
+    purged: iconik answers 400 to the delete, and the purge goes ahead.
+    "delete-the-asset" is then not in `steps_completed`. With
+    `delete_source=True`, an asset that does not exist, or was already
+    purged, raises `WorkflowError` at "delete-the-asset" with status 404. By
+    default it fails there too, with steps 1 and 2 completed: iconik answers
+    2xx to "remove-the-file-sets" and lists nothing for an asset that does not
+    exist, is already deleted, or has no file sets (tested live 2026-12-09).
 
     Returns a `Result` with `asset_id` and `steps_completed`. Raises
-    `InputError` when `asset_id` is not a UUID string, before any call.
+    `InputError` when `asset_id` is not a UUID string or `delete_source` is
+    not a bool, before any call.
     """
     _friendly(ik)
     asset_id = _uuid("asset_id", asset_id)
+    if delete_source is None:
+        delete_source = False
+    # "no" is truthy: a string here would delete the media the caller meant to keep
+    if not isinstance(delete_source, bool):
+        _refuse("delete_source", "must be a boolean")
     result = Result(asset_id=asset_id)
-    _purge(ik, asset_id, result)
+    _purge(ik, asset_id, result, delete_source=delete_source)
+    return result
+
+
+def _not_an_object(answer):
+    return None if isinstance(answer, dict) else "the answer is not an object"
+
+
+def _read_list(result, step, method, asset_id, page_size):
+    """Every object of one of an asset's lists, following the pages to the end."""
+    out, ends, query = [], set(), {"per_page": page_size}
+
+    def problem(answer):
+        found = _objects_problem(answer)
+        if found or not answer["objects"]:
+            return found
+        # the answer says nothing about a next page, so the last id is all
+        # there is to go on: without one, or with one that already ended a
+        # page, asking again would loop for ever or skip objects
+        last = answer["objects"][-1].get("id")
+        if not (isinstance(last, str) and last):
+            return "the answer's last object has no id"
+        if last in ends:
+            return f"the answer repeats the page that ends with {last}"
+        return None
+
+    while True:
+        page = _call(result, step, method, asset_id, _problem=problem, **query)["objects"]
+        # only an empty page ends a list. A short page does not: iconik cuts
+        # pages to its own cap without saying so, and that cap may be below
+        # page_size
+        if not page:
+            return out
+        out += page
+        ends.add(page[-1]["id"])
+        query["last_id"] = page[-1]["id"]
+
+
+def _id(thing):
+    return thing["id"] if isinstance(thing.get("id"), str) else "unknown"
+
+
+def _attach(result, children, parents, key, into, spare, warning):
+    """Put each child in the `into` list of the parent its `key` names, or in
+    `spare` with a warning when no parent read has that id."""
+    by_id = {}
+    for parent in parents:
+        if isinstance(parent.get("id"), str):
+            by_id.setdefault(parent["id"], parent)
+    for child in children:
+        parent = by_id.get(child.get(key)) if isinstance(child.get(key), str) else None
+        if parent is None:
+            spare.append(child)
+            result.warnings.append(warning.format(_id(child)))
+        else:
+            parent[into].append(child)
+
+
+def read_asset(ik, asset_id, *, metadata_view_id=None, include=(), page_size=100):
+    """Read all of an asset in one call: everything `create_asset` makes.
+
+    ik                the friendly client, `pythonik.friendly.Iconik`
+    asset_id          the asset to read
+    metadata_view_id  read the metadata through this view: the fields of the
+                      view, with their values. Left out (None or ""): every
+                      value stored on the asset, whatever view wrote it
+    include           a list of extras to read as well: "proxies",
+                      "keyframes". Each at most once
+    page_size         how many objects to ask iconik for at a time, 1 to 100
+                      (default 100, the most iconik gives). Every list is
+                      read until iconik answers an empty page, whatever the
+                      size, so each list costs one call more than it has pages
+
+    The steps, in order, all of them reads: read-the-asset, read-the-formats,
+    read-the-file-sets, read-the-files, read-the-storages (once per storage),
+    read-the-metadata or read-the-metadata-by-view, then read-the-proxies and
+    read-the-keyframes when asked for.
+
+    Returns a `ReadResult`. The objects are what iconik answered, with every
+    field it sent, grouped: each format holds its `file_sets`, each file set
+    its `files`. Every list is in the order iconik answered, with nothing
+    removed.
+
+    Not a failure:
+
+    * a deleted asset. It is returned like any other, with the asset's
+      `status` "DELETED". Its parts are still there until it is purged
+    * an asset with no metadata: `metadata` is {}. With `metadata_view_id`
+      iconik gives the same 404 for "no metadata" and for "no such view", so
+      `metadata` is {} and a warning says so
+    * a storage that no longer exists: it is left out of `storages` and gets
+      the warning `storage <id> does not exist`
+    * a file set whose format, or a file whose file set, was not read: it
+      goes to `unattached_file_sets` or `unattached_files`, with a warning
+
+    Raises `InputError` before any call when an argument is wrong. Raises
+    `WorkflowError` at the first step that fails; `.result` holds what was
+    read before it. An asset that does not exist fails read-the-asset with
+    status 404. Nothing is ever changed in iconik, and no request is resent.
+
+    Only the asset's current version is read: iconik lists the formats, file
+    sets and files of that version only.
+    """
+    _friendly(ik)
+    asset_id = _uuid("asset_id", asset_id)
+    view_id = None
+    if metadata_view_id is not None and metadata_view_id != "":
+        view_id = _uuid("metadata_view_id", metadata_view_id)
+    if include is None:
+        include = ()
+    if not isinstance(include, (list, tuple)):
+        _refuse("include", "must be a list")
+    for index, item in enumerate(include):
+        if not isinstance(item, str) or item not in _INCLUDES:
+            _refuse(f"include[{index}]", f"must be one of {', '.join(_INCLUDES)}")
+        if item in include[:index]:
+            _refuse(f"include[{index}]", f'"{item}" is listed twice')
+    page_size = _checked_page_size(page_size)
+
+    result = ReadResult()
+    result.asset = _call(
+        result,
+        READ_THE_ASSET,
+        ik.get_asset,
+        asset_id,
+        _problem=_not_an_object,
+        include_collections=True,
+    )
+    collections = result.asset.get("in_collections")
+    result.collection_ids = list(collections) if isinstance(collections, list) else []
+
+    # a list is added to the result only when all of its pages were read
+    formats = _read_list(result, READ_THE_FORMATS, ik.get_asset_formats, asset_id, page_size)
+    for format_ in formats:
+        format_["file_sets"] = []
+    result.formats = formats
+
+    file_sets = _read_list(result, READ_THE_FILE_SETS, ik.get_asset_file_sets, asset_id, page_size)
+    for file_set in file_sets:
+        file_set["files"] = []
+    _attach(
+        result,
+        file_sets,
+        formats,
+        "format_id",
+        "file_sets",
+        result.unattached_file_sets,
+        "file set {} is not in any format that was read",
+    )
+
+    files = _read_list(result, READ_THE_FILES, ik.get_asset_files, asset_id, page_size)
+    _attach(
+        result,
+        files,
+        file_sets,
+        "file_set_id",
+        "files",
+        result.unattached_files,
+        "file {} is not in any file set that was read",
+    )
+
+    asked = set()  # each storage is read once, the missing ones too
+    for thing in file_sets + files:
+        storage_id = thing.get("storage_id")
+        if not (isinstance(storage_id, str) and storage_id) or storage_id in asked:
+            continue
+        asked.add(storage_id)
+        try:
+            result.storages[storage_id] = _call(
+                result, READ_THE_STORAGES, ik.get_storage, storage_id, _problem=_not_an_object
+            )
+        except WorkflowError as error:
+            # seen on a real asset: a file set that points at a deleted storage
+            if error.status != 404:
+                raise
+            result.warnings.append(f"storage {storage_id} does not exist")
+
+    # iconik answers 404 for an asset that has no metadata at all, and the
+    # asset is known to exist by now
+    try:
+        if view_id:
+            answer = _call(
+                result,
+                READ_THE_METADATA_BY_VIEW,
+                ik.get_asset_metadata,
+                asset_id,
+                view_id,
+                _problem=_not_an_object,
+            )
+            values = answer.get("metadata_values")
+            result.metadata = values if isinstance(values, dict) else {}
+        else:
+            result.metadata = _call(
+                result,
+                READ_THE_METADATA,
+                ik.get_object_metadata_direct,
+                "assets",
+                asset_id,
+                _problem=_not_an_object,
+            )
+    except WorkflowError as error:
+        if error.status != 404:
+            raise
+        result.metadata = {}
+        if view_id:
+            result.warnings.append(
+                f"metadata view {view_id} answered 404: "
+                "the asset has no metadata, or the view does not exist"
+            )
+
+    if "proxies" in include:
+        result.proxies = _read_list(
+            result, READ_THE_PROXIES, ik.get_asset_proxies, asset_id, page_size
+        )
+    if "keyframes" in include:
+        result.keyframes = _read_list(
+            result, READ_THE_KEYFRAMES, ik.get_asset_keyframes, asset_id, page_size
+        )
+    return result
+
+
+def find_asset(ik, *, storage_id, path, page_size=100):
+    """Find the file records at one path on a storage, and so their assets.
+
+    This is the "does this file already have an asset" check to make before
+    `create_asset`, which never looks.
+
+    ik          the friendly client, `pythonik.friendly.Iconik`
+    storage_id  the storage the file is on
+    path        where the file is on that storage. It is split into a
+                directory and a file name exactly as `create_asset` splits a
+                file's path, and the same paths are refused
+    page_size   how many file records to ask iconik for at a time, 1 to 100
+                (default 100). Every page is read whatever the size
+
+    Returns a `FindResult`. `matches` has one dict per file record found, with
+    `asset_id`, `file_id`, `file_set_id`, `format_id` and `status`, in the
+    order iconik gave them. No file record at the path is not an error:
+    `matches` is then empty.
+
+    The match is exact. A different letter case finds nothing, and
+    "media/a.mov" does not find a record stored as "media\\a.mov": write the
+    path the way that storage stores it. A * or ? in the file name stands for
+    itself, never for a wildcard. A file record made a moment ago may not be
+    found for a second or so.
+
+    What is found is what iconik has, deleted things included. A file record
+    with status "DELETED" is a match. So is the file record of a deleted
+    asset, for as long as the asset is not purged, and its `status` does not
+    say that the asset is deleted: use `read_asset` to see that. The same path
+    registered twice gives two matches.
+
+    Raises `InputError` before any call when an argument is wrong, and
+    `WorkflowError` when iconik refuses the step or does not answer. A storage
+    that does not exist fails with status 404.
+    """
+    _friendly(ik)
+    storage_id = _uuid("storage_id", storage_id)
+    directory, name = _checked_path("path", path)
+    page_size = _checked_page_size(page_size)
+
+    def problem(answer):
+        found = _objects_problem(answer)
+        if found:
+            return found
+        # 2.0 is a whole number: JavaScript cannot tell it from 2. The range
+        # test is also false for infinity (1e400) and not-a-number
+        pages = answer.get("pages")
+        if (
+            isinstance(pages, bool)
+            or not isinstance(pages, (int, float))
+            or not (0 <= pages <= _MAX_SIZE and pages == pages // 1)
+        ):
+            return "the answer has no pages count"
+        return None
+
+    # iconik's name filter reads * and ? as wildcards and \\ as an escape
+    # (tested live 2026-12-08); its directory_path filter is exact as it is
+    wanted = re.sub(r"([\\*?])", r"\\\1", name)
+    result, records, page = FindResult(), [], 1
+    while True:
+        answer = _call(
+            result,
+            FIND_THE_FILE_RECORDS,
+            ik.get_storage_files,
+            storage_id,
+            _problem=problem,
+            directory_path=directory,
+            name=wanted,
+            per_page=page_size,
+            page=page,
+        )
+        records += answer["objects"]
+        # an empty page ends it too, whatever the count claims
+        if not answer["objects"] or page >= answer["pages"]:
+            break
+        page += 1
+    def text(value):
+        return value if isinstance(value, str) and value else None
+
+    result.matches = [
+        {
+            "asset_id": text(record.get("asset_id")),
+            "file_id": text(record.get("id")),
+            "file_set_id": text(record.get("file_set_id")),
+            "format_id": text(record.get("format_id")),
+            "status": text(record.get("status")),
+        }
+        for record in records
+    ]
     return result

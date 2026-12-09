@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-09 "Purge Keeps Media, Read Asset and Find Asset" - version 2.6.0
+
+### Fixed
+- `purge_asset` and the `create_asset` clean-up no longer delete media from storage. iconik's asset purge deletes the real media of every file record, also media a record was only registered against. `purge_asset` now removes the file records with the media kept, confirms iconik no longer lists them, and only then deletes and purges the asset. If either safety step fails, nothing is deleted or purged. **Do not use 2.5.0 for this reason.**
+
+### Added
+- `read_asset` returns an asset with its formats, file sets, file records, storages, metadata and collections in one call. Proxies and keyframes on request.
+- `find_asset` looks a file record up by storage and path. It escapes `*`, `?` and `\` in the file name, which iconik's name filter treats as wildcards.
+- `purge_asset(..., delete_source=True)` deletes the media as well, which is what 2.5.0 did.
+
+### Changed
+- The default `purge_asset` needs permission to read and delete file records, and takes about 15 to 20 seconds longer, because it waits for iconik to drop the file records.
+
+### Breaking
+- `purge_asset` keeps the media unless `delete_source=True` is passed.
+
 ## 2026-12-08 "Workflows: Create Asset and Purge Asset" - version 2.5.0
 
 ### Added

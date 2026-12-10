@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-10 "Purge Keeps Media, Read Asset and Find Asset" - version 2.7.0
+## 2026-12-10 "Workflows: Update Asset and Publish Asset, Failure Kinds" - version 2.7.0
 
 ### Added
 - Workflow `update_asset`: change any part of an asset in one call (asset fields, metadata, collections, format names, file sets, file records). Removals keep the media unless `delete_source` is true.

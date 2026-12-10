@@ -5,10 +5,10 @@ from urllib.parse import quote
 import httpx
 
 from ...client import AuthenticatedClient, Client
+from ...models.asset_keyframes_request_schema import AssetKeyframesRequestSchema
 from ...models.post_assets_by_asset_id_files_by_file_id_keyframes_response_default import (
     PostAssetsByAssetIdFilesByFileIdKeyframesResponseDefault,
 )
-from ...models.transcode_request_schema import TranscodeRequestSchema
 from ...models.transcode_response_schema import TranscodeResponseSchema
 from ...types import Response
 
@@ -17,7 +17,7 @@ def _get_kwargs(
     asset_id: str,
     file_id: str,
     *,
-    body: TranscodeRequestSchema,
+    body: AssetKeyframesRequestSchema,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
@@ -94,7 +94,7 @@ def sync_detailed(
     file_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: TranscodeRequestSchema,
+    body: AssetKeyframesRequestSchema,
 ) -> Response[
     Any
     | PostAssetsByAssetIdFilesByFileIdKeyframesResponseDefault
@@ -109,7 +109,7 @@ def sync_detailed(
     Args:
         asset_id (str):
         file_id (str):
-        body (TranscodeRequestSchema):
+        body (AssetKeyframesRequestSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -137,7 +137,7 @@ def sync(
     file_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: TranscodeRequestSchema,
+    body: AssetKeyframesRequestSchema,
 ) -> (
     Any
     | PostAssetsByAssetIdFilesByFileIdKeyframesResponseDefault
@@ -153,7 +153,7 @@ def sync(
     Args:
         asset_id (str):
         file_id (str):
-        body (TranscodeRequestSchema):
+        body (AssetKeyframesRequestSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -176,7 +176,7 @@ async def asyncio_detailed(
     file_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: TranscodeRequestSchema,
+    body: AssetKeyframesRequestSchema,
 ) -> Response[
     Any
     | PostAssetsByAssetIdFilesByFileIdKeyframesResponseDefault
@@ -191,7 +191,7 @@ async def asyncio_detailed(
     Args:
         asset_id (str):
         file_id (str):
-        body (TranscodeRequestSchema):
+        body (AssetKeyframesRequestSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -217,7 +217,7 @@ async def asyncio(
     file_id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: TranscodeRequestSchema,
+    body: AssetKeyframesRequestSchema,
 ) -> (
     Any
     | PostAssetsByAssetIdFilesByFileIdKeyframesResponseDefault
@@ -233,7 +233,7 @@ async def asyncio(
     Args:
         asset_id (str):
         file_id (str):
-        body (TranscodeRequestSchema):
+        body (AssetKeyframesRequestSchema):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

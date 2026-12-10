@@ -22,7 +22,8 @@ class IconikEdgeTranscoderSchema:
         max_transcoding_jobs (int | None | Unset):
         merge_multichannel_audio_tracks (bool | None | Unset):
         priority (int | None | Unset):
-        use_next_generation_transcoder (bool | None | Unset):
+        use_next_generation_transcoder (bool | None | Unset): Use the next-generation transcoder. Returned as false when
+            not available for the domain. Default: True.
     """
 
     enable_multi_channel_audio: bool | None | Unset = UNSET
@@ -32,7 +33,7 @@ class IconikEdgeTranscoderSchema:
     max_transcoding_jobs: int | None | Unset = UNSET
     merge_multichannel_audio_tracks: bool | None | Unset = UNSET
     priority: int | None | Unset = UNSET
-    use_next_generation_transcoder: bool | None | Unset = UNSET
+    use_next_generation_transcoder: bool | None | Unset = True
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:

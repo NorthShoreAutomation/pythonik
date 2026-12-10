@@ -18,6 +18,7 @@ def _get_kwargs(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     asset_id: str | Unset = UNSET,
+    asset_ids: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -27,6 +28,8 @@ def _get_kwargs(
     params["per_page"] = per_page
 
     params["asset_id"] = asset_id
+
+    params["asset_ids"] = asset_ids
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -80,6 +83,7 @@ def sync_detailed(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     asset_id: str | Unset = UNSET,
+    asset_ids: str | Unset = UNSET,
 ) -> Response[Any | AssetsSchema | GetPersonsByPersonIdResponseDefault]:
     """Get all assets containing a person_id or specific versions of an asset containing a person_id
 
@@ -88,6 +92,7 @@ def sync_detailed(
         page (int | Unset):
         per_page (int | Unset):
         asset_id (str | Unset):
+        asset_ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -102,6 +107,7 @@ def sync_detailed(
         page=page,
         per_page=per_page,
         asset_id=asset_id,
+        asset_ids=asset_ids,
     )
 
     response = client.get_httpx_client().request(
@@ -118,6 +124,7 @@ def sync(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     asset_id: str | Unset = UNSET,
+    asset_ids: str | Unset = UNSET,
 ) -> Any | AssetsSchema | GetPersonsByPersonIdResponseDefault | None:
     """Get all assets containing a person_id or specific versions of an asset containing a person_id
 
@@ -126,6 +133,7 @@ def sync(
         page (int | Unset):
         per_page (int | Unset):
         asset_id (str | Unset):
+        asset_ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -141,6 +149,7 @@ def sync(
         page=page,
         per_page=per_page,
         asset_id=asset_id,
+        asset_ids=asset_ids,
     ).parsed
 
 
@@ -151,6 +160,7 @@ async def asyncio_detailed(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     asset_id: str | Unset = UNSET,
+    asset_ids: str | Unset = UNSET,
 ) -> Response[Any | AssetsSchema | GetPersonsByPersonIdResponseDefault]:
     """Get all assets containing a person_id or specific versions of an asset containing a person_id
 
@@ -159,6 +169,7 @@ async def asyncio_detailed(
         page (int | Unset):
         per_page (int | Unset):
         asset_id (str | Unset):
+        asset_ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -173,6 +184,7 @@ async def asyncio_detailed(
         page=page,
         per_page=per_page,
         asset_id=asset_id,
+        asset_ids=asset_ids,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -187,6 +199,7 @@ async def asyncio(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     asset_id: str | Unset = UNSET,
+    asset_ids: str | Unset = UNSET,
 ) -> Any | AssetsSchema | GetPersonsByPersonIdResponseDefault | None:
     """Get all assets containing a person_id or specific versions of an asset containing a person_id
 
@@ -195,6 +208,7 @@ async def asyncio(
         page (int | Unset):
         per_page (int | Unset):
         asset_id (str | Unset):
+        asset_ids (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -211,5 +225,6 @@ async def asyncio(
             page=page,
             per_page=per_page,
             asset_id=asset_id,
+            asset_ids=asset_ids,
         )
     ).parsed

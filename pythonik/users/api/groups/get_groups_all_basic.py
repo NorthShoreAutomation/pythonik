@@ -16,12 +16,12 @@ def _get_kwargs(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
+    query: str | Unset = UNSET,
     ids: str | Unset = UNSET,
     alias: str | Unset = UNSET,
     description: str | Unset = UNSET,
     name: str | Unset = UNSET,
     group_type: str | Unset = UNSET,
-    query: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -32,6 +32,8 @@ def _get_kwargs(
 
     params["sort"] = sort
 
+    params["query"] = query
+
     params["ids"] = ids
 
     params["alias"] = alias
@@ -41,8 +43,6 @@ def _get_kwargs(
     params["name"] = name
 
     params["group_type"] = group_type
-
-    params["query"] = query
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -101,12 +101,12 @@ def sync_detailed(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
+    query: str | Unset = UNSET,
     ids: str | Unset = UNSET,
     alias: str | Unset = UNSET,
     description: str | Unset = UNSET,
     name: str | Unset = UNSET,
     group_type: str | Unset = UNSET,
-    query: str | Unset = UNSET,
 ) -> Response[Any | GetGroupsAllBasicResponseDefault | GroupsSchema]:
     """List all groups without details
 
@@ -114,12 +114,12 @@ def sync_detailed(
         page (int | Unset):
         per_page (int | Unset):
         sort (str | Unset):
+        query (str | Unset):
         ids (str | Unset):
         alias (str | Unset):
         description (str | Unset):
         name (str | Unset):
         group_type (str | Unset):
-        query (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -133,12 +133,12 @@ def sync_detailed(
         page=page,
         per_page=per_page,
         sort=sort,
+        query=query,
         ids=ids,
         alias=alias,
         description=description,
         name=name,
         group_type=group_type,
-        query=query,
     )
 
     response = client.get_httpx_client().request(
@@ -154,12 +154,12 @@ def sync(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
+    query: str | Unset = UNSET,
     ids: str | Unset = UNSET,
     alias: str | Unset = UNSET,
     description: str | Unset = UNSET,
     name: str | Unset = UNSET,
     group_type: str | Unset = UNSET,
-    query: str | Unset = UNSET,
 ) -> Any | GetGroupsAllBasicResponseDefault | GroupsSchema | None:
     """List all groups without details
 
@@ -167,12 +167,12 @@ def sync(
         page (int | Unset):
         per_page (int | Unset):
         sort (str | Unset):
+        query (str | Unset):
         ids (str | Unset):
         alias (str | Unset):
         description (str | Unset):
         name (str | Unset):
         group_type (str | Unset):
-        query (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -187,12 +187,12 @@ def sync(
         page=page,
         per_page=per_page,
         sort=sort,
+        query=query,
         ids=ids,
         alias=alias,
         description=description,
         name=name,
         group_type=group_type,
-        query=query,
     ).parsed
 
 
@@ -202,12 +202,12 @@ async def asyncio_detailed(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
+    query: str | Unset = UNSET,
     ids: str | Unset = UNSET,
     alias: str | Unset = UNSET,
     description: str | Unset = UNSET,
     name: str | Unset = UNSET,
     group_type: str | Unset = UNSET,
-    query: str | Unset = UNSET,
 ) -> Response[Any | GetGroupsAllBasicResponseDefault | GroupsSchema]:
     """List all groups without details
 
@@ -215,12 +215,12 @@ async def asyncio_detailed(
         page (int | Unset):
         per_page (int | Unset):
         sort (str | Unset):
+        query (str | Unset):
         ids (str | Unset):
         alias (str | Unset):
         description (str | Unset):
         name (str | Unset):
         group_type (str | Unset):
-        query (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -234,12 +234,12 @@ async def asyncio_detailed(
         page=page,
         per_page=per_page,
         sort=sort,
+        query=query,
         ids=ids,
         alias=alias,
         description=description,
         name=name,
         group_type=group_type,
-        query=query,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -253,12 +253,12 @@ async def asyncio(
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
     sort: str | Unset = UNSET,
+    query: str | Unset = UNSET,
     ids: str | Unset = UNSET,
     alias: str | Unset = UNSET,
     description: str | Unset = UNSET,
     name: str | Unset = UNSET,
     group_type: str | Unset = UNSET,
-    query: str | Unset = UNSET,
 ) -> Any | GetGroupsAllBasicResponseDefault | GroupsSchema | None:
     """List all groups without details
 
@@ -266,12 +266,12 @@ async def asyncio(
         page (int | Unset):
         per_page (int | Unset):
         sort (str | Unset):
+        query (str | Unset):
         ids (str | Unset):
         alias (str | Unset):
         description (str | Unset):
         name (str | Unset):
         group_type (str | Unset):
-        query (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -287,11 +287,11 @@ async def asyncio(
             page=page,
             per_page=per_page,
             sort=sort,
+            query=query,
             ids=ids,
             alias=alias,
             description=description,
             name=name,
             group_type=group_type,
-            query=query,
         )
     ).parsed

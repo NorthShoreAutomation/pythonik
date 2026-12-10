@@ -16,9 +16,11 @@ class UserSystemMetadata:
     """
     Attributes:
         saml_created (bool | None | Unset):
+        scim_external_id (None | str | Unset):
     """
 
     saml_created: bool | None | Unset = UNSET
+    scim_external_id: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -28,11 +30,19 @@ class UserSystemMetadata:
         else:
             saml_created = self.saml_created
 
+        scim_external_id: None | str | Unset
+        if isinstance(self.scim_external_id, Unset):
+            scim_external_id = UNSET
+        else:
+            scim_external_id = self.scim_external_id
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
         if saml_created is not UNSET:
             field_dict["saml_created"] = saml_created
+        if scim_external_id is not UNSET:
+            field_dict["scim_external_id"] = scim_external_id
 
         return field_dict
 
@@ -49,8 +59,18 @@ class UserSystemMetadata:
 
         saml_created = _parse_saml_created(d.pop("saml_created", UNSET))
 
+        def _parse_scim_external_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        scim_external_id = _parse_scim_external_id(d.pop("scim_external_id", UNSET))
+
         user_system_metadata = cls(
             saml_created=saml_created,
+            scim_external_id=scim_external_id,
         )
 
         user_system_metadata.additional_properties = d

@@ -18,6 +18,7 @@ def _get_kwargs(
     per_page: int | Unset = UNSET,
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
+    include_filename: bool | Unset = UNSET,
     last_id: str | Unset = UNSET,
     bypass_url_cache: bool | Unset = UNSET,
     include_all_versions: bool | Unset = UNSET,
@@ -30,6 +31,8 @@ def _get_kwargs(
     params["generate_signed_url"] = generate_signed_url
 
     params["content_disposition"] = content_disposition
+
+    params["include_filename"] = include_filename
 
     params["last_id"] = last_id
 
@@ -95,6 +98,7 @@ def sync_detailed(
     per_page: int | Unset = UNSET,
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
+    include_filename: bool | Unset = UNSET,
     last_id: str | Unset = UNSET,
     bypass_url_cache: bool | Unset = UNSET,
     include_all_versions: bool | Unset = UNSET,
@@ -110,6 +114,7 @@ def sync_detailed(
         per_page (int | Unset):
         generate_signed_url (bool | Unset):
         content_disposition (str | Unset):
+        include_filename (bool | Unset):
         last_id (str | Unset):
         bypass_url_cache (bool | Unset):
         include_all_versions (bool | Unset):
@@ -127,6 +132,7 @@ def sync_detailed(
         per_page=per_page,
         generate_signed_url=generate_signed_url,
         content_disposition=content_disposition,
+        include_filename=include_filename,
         last_id=last_id,
         bypass_url_cache=bypass_url_cache,
         include_all_versions=include_all_versions,
@@ -146,6 +152,7 @@ def sync(
     per_page: int | Unset = UNSET,
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
+    include_filename: bool | Unset = UNSET,
     last_id: str | Unset = UNSET,
     bypass_url_cache: bool | Unset = UNSET,
     include_all_versions: bool | Unset = UNSET,
@@ -161,6 +168,7 @@ def sync(
         per_page (int | Unset):
         generate_signed_url (bool | Unset):
         content_disposition (str | Unset):
+        include_filename (bool | Unset):
         last_id (str | Unset):
         bypass_url_cache (bool | Unset):
         include_all_versions (bool | Unset):
@@ -179,6 +187,7 @@ def sync(
         per_page=per_page,
         generate_signed_url=generate_signed_url,
         content_disposition=content_disposition,
+        include_filename=include_filename,
         last_id=last_id,
         bypass_url_cache=bypass_url_cache,
         include_all_versions=include_all_versions,
@@ -192,6 +201,7 @@ async def asyncio_detailed(
     per_page: int | Unset = UNSET,
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
+    include_filename: bool | Unset = UNSET,
     last_id: str | Unset = UNSET,
     bypass_url_cache: bool | Unset = UNSET,
     include_all_versions: bool | Unset = UNSET,
@@ -207,6 +217,7 @@ async def asyncio_detailed(
         per_page (int | Unset):
         generate_signed_url (bool | Unset):
         content_disposition (str | Unset):
+        include_filename (bool | Unset):
         last_id (str | Unset):
         bypass_url_cache (bool | Unset):
         include_all_versions (bool | Unset):
@@ -224,6 +235,7 @@ async def asyncio_detailed(
         per_page=per_page,
         generate_signed_url=generate_signed_url,
         content_disposition=content_disposition,
+        include_filename=include_filename,
         last_id=last_id,
         bypass_url_cache=bypass_url_cache,
         include_all_versions=include_all_versions,
@@ -241,6 +253,7 @@ async def asyncio(
     per_page: int | Unset = UNSET,
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
+    include_filename: bool | Unset = UNSET,
     last_id: str | Unset = UNSET,
     bypass_url_cache: bool | Unset = UNSET,
     include_all_versions: bool | Unset = UNSET,
@@ -256,6 +269,7 @@ async def asyncio(
         per_page (int | Unset):
         generate_signed_url (bool | Unset):
         content_disposition (str | Unset):
+        include_filename (bool | Unset):
         last_id (str | Unset):
         bypass_url_cache (bool | Unset):
         include_all_versions (bool | Unset):
@@ -275,6 +289,7 @@ async def asyncio(
             per_page=per_page,
             generate_signed_url=generate_signed_url,
             content_disposition=content_disposition,
+            include_filename=include_filename,
             last_id=last_id,
             bypass_url_cache=bypass_url_cache,
             include_all_versions=include_all_versions,

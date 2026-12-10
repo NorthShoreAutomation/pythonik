@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from typing import Any, TypeVar, cast
+from uuid import UUID
 
 from attrs import define as _attrs_define
 from attrs import field as _attrs_field
@@ -17,6 +18,7 @@ class PortalsQueryParamsSchema:
     Attributes:
         ids (None | str | Unset): A comma separated list of portal IDs to filter by
         page (int | None | Unset): Which page number to fetch Default: 1.
+        parent_id (None | Unset | UUID): Only return direct children of this portal. Top level portals by default
         per_page (int | None | Unset): The number of items for each page Default: 10.
         query (None | str | Unset): Free text search over the portal name, with wildcard (`*`) support
         sort (None | str | Unset): A comma separated list of fieldnames with order (asc/desc)
@@ -24,6 +26,7 @@ class PortalsQueryParamsSchema:
 
     ids: None | str | Unset = UNSET
     page: int | None | Unset = 1
+    parent_id: None | Unset | UUID = UNSET
     per_page: int | None | Unset = 10
     query: None | str | Unset = UNSET
     sort: None | str | Unset = UNSET
@@ -41,6 +44,14 @@ class PortalsQueryParamsSchema:
             page = UNSET
         else:
             page = self.page
+
+        parent_id: None | str | Unset
+        if isinstance(self.parent_id, Unset):
+            parent_id = UNSET
+        elif isinstance(self.parent_id, UUID):
+            parent_id = str(self.parent_id)
+        else:
+            parent_id = self.parent_id
 
         per_page: int | None | Unset
         if isinstance(self.per_page, Unset):
@@ -67,6 +78,8 @@ class PortalsQueryParamsSchema:
             field_dict["ids"] = ids
         if page is not UNSET:
             field_dict["page"] = page
+        if parent_id is not UNSET:
+            field_dict["parent_id"] = parent_id
         if per_page is not UNSET:
             field_dict["per_page"] = per_page
         if query is not UNSET:
@@ -98,6 +111,23 @@ class PortalsQueryParamsSchema:
 
         page = _parse_page(d.pop("page", UNSET))
 
+        def _parse_parent_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                parent_id_type_0 = UUID(data)
+
+                return parent_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        parent_id = _parse_parent_id(d.pop("parent_id", UNSET))
+
         def _parse_per_page(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -128,6 +158,7 @@ class PortalsQueryParamsSchema:
         portals_query_params_schema = cls(
             ids=ids,
             page=page,
+            parent_id=parent_id,
             per_page=per_page,
             query=query,
             sort=sort,

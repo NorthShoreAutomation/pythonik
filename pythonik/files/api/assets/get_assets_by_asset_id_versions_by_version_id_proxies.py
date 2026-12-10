@@ -19,6 +19,7 @@ def _get_kwargs(
     per_page: int | Unset = UNSET,
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
+    include_filename: bool | Unset = UNSET,
     last_id: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
@@ -29,6 +30,8 @@ def _get_kwargs(
     params["generate_signed_url"] = generate_signed_url
 
     params["content_disposition"] = content_disposition
+
+    params["include_filename"] = include_filename
 
     params["last_id"] = last_id
 
@@ -96,6 +99,7 @@ def sync_detailed(
     per_page: int | Unset = UNSET,
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
+    include_filename: bool | Unset = UNSET,
     last_id: str | Unset = UNSET,
 ) -> Response[
     Any | GetAssetsByAssetIdVersionsByVersionIdProxiesResponseDefault | ProxiesSchema
@@ -112,6 +116,7 @@ def sync_detailed(
         per_page (int | Unset):
         generate_signed_url (bool | Unset):
         content_disposition (str | Unset):
+        include_filename (bool | Unset):
         last_id (str | Unset):
 
     Raises:
@@ -128,6 +133,7 @@ def sync_detailed(
         per_page=per_page,
         generate_signed_url=generate_signed_url,
         content_disposition=content_disposition,
+        include_filename=include_filename,
         last_id=last_id,
     )
 
@@ -146,6 +152,7 @@ def sync(
     per_page: int | Unset = UNSET,
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
+    include_filename: bool | Unset = UNSET,
     last_id: str | Unset = UNSET,
 ) -> (
     Any
@@ -165,6 +172,7 @@ def sync(
         per_page (int | Unset):
         generate_signed_url (bool | Unset):
         content_disposition (str | Unset):
+        include_filename (bool | Unset):
         last_id (str | Unset):
 
     Raises:
@@ -182,6 +190,7 @@ def sync(
         per_page=per_page,
         generate_signed_url=generate_signed_url,
         content_disposition=content_disposition,
+        include_filename=include_filename,
         last_id=last_id,
     ).parsed
 
@@ -194,6 +203,7 @@ async def asyncio_detailed(
     per_page: int | Unset = UNSET,
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
+    include_filename: bool | Unset = UNSET,
     last_id: str | Unset = UNSET,
 ) -> Response[
     Any | GetAssetsByAssetIdVersionsByVersionIdProxiesResponseDefault | ProxiesSchema
@@ -210,6 +220,7 @@ async def asyncio_detailed(
         per_page (int | Unset):
         generate_signed_url (bool | Unset):
         content_disposition (str | Unset):
+        include_filename (bool | Unset):
         last_id (str | Unset):
 
     Raises:
@@ -226,6 +237,7 @@ async def asyncio_detailed(
         per_page=per_page,
         generate_signed_url=generate_signed_url,
         content_disposition=content_disposition,
+        include_filename=include_filename,
         last_id=last_id,
     )
 
@@ -242,6 +254,7 @@ async def asyncio(
     per_page: int | Unset = UNSET,
     generate_signed_url: bool | Unset = UNSET,
     content_disposition: str | Unset = UNSET,
+    include_filename: bool | Unset = UNSET,
     last_id: str | Unset = UNSET,
 ) -> (
     Any
@@ -261,6 +274,7 @@ async def asyncio(
         per_page (int | Unset):
         generate_signed_url (bool | Unset):
         content_disposition (str | Unset):
+        include_filename (bool | Unset):
         last_id (str | Unset):
 
     Raises:
@@ -279,6 +293,7 @@ async def asyncio(
             per_page=per_page,
             generate_signed_url=generate_signed_url,
             content_disposition=content_disposition,
+            include_filename=include_filename,
             last_id=last_id,
         )
     ).parsed

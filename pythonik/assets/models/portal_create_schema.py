@@ -36,6 +36,9 @@ class PortalCreateSchema:
         keyframes (list[PortalCreateSchemaKeyframesType0Item] | None | Unset):
         logo (None | str | Unset):
         logo_storage_id (None | Unset | UUID):
+        parent_id (None | Unset | UUID):
+        parents (list[str] | None | Unset):
+        root_portal_id (None | Unset | UUID):
         status (None | PortalCreateSchemaStatus | Unset):
         system_domain_id (None | Unset | UUID):
     """
@@ -51,6 +54,9 @@ class PortalCreateSchema:
     keyframes: list[PortalCreateSchemaKeyframesType0Item] | None | Unset = UNSET
     logo: None | str | Unset = UNSET
     logo_storage_id: None | Unset | UUID = UNSET
+    parent_id: None | Unset | UUID = UNSET
+    parents: list[str] | None | Unset = UNSET
+    root_portal_id: None | Unset | UUID = UNSET
     status: None | PortalCreateSchemaStatus | Unset = UNSET
     system_domain_id: None | Unset | UUID = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -134,6 +140,31 @@ class PortalCreateSchema:
         else:
             logo_storage_id = self.logo_storage_id
 
+        parent_id: None | str | Unset
+        if isinstance(self.parent_id, Unset):
+            parent_id = UNSET
+        elif isinstance(self.parent_id, UUID):
+            parent_id = str(self.parent_id)
+        else:
+            parent_id = self.parent_id
+
+        parents: list[str] | None | Unset
+        if isinstance(self.parents, Unset):
+            parents = UNSET
+        elif isinstance(self.parents, list):
+            parents = self.parents
+
+        else:
+            parents = self.parents
+
+        root_portal_id: None | str | Unset
+        if isinstance(self.root_portal_id, Unset):
+            root_portal_id = UNSET
+        elif isinstance(self.root_portal_id, UUID):
+            root_portal_id = str(self.root_portal_id)
+        else:
+            root_portal_id = self.root_portal_id
+
         status: None | str | Unset
         if isinstance(self.status, Unset):
             status = UNSET
@@ -176,6 +207,12 @@ class PortalCreateSchema:
             field_dict["logo"] = logo
         if logo_storage_id is not UNSET:
             field_dict["logo_storage_id"] = logo_storage_id
+        if parent_id is not UNSET:
+            field_dict["parent_id"] = parent_id
+        if parents is not UNSET:
+            field_dict["parents"] = parents
+        if root_portal_id is not UNSET:
+            field_dict["root_portal_id"] = root_portal_id
         if status is not UNSET:
             field_dict["status"] = status
         if system_domain_id is not UNSET:
@@ -343,6 +380,57 @@ class PortalCreateSchema:
 
         logo_storage_id = _parse_logo_storage_id(d.pop("logo_storage_id", UNSET))
 
+        def _parse_parent_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                parent_id_type_0 = UUID(data)
+
+                return parent_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        parent_id = _parse_parent_id(d.pop("parent_id", UNSET))
+
+        def _parse_parents(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                parents_type_0 = cast(list[str], data)
+
+                return parents_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        parents = _parse_parents(d.pop("parents", UNSET))
+
+        def _parse_root_portal_id(data: object) -> None | Unset | UUID:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                root_portal_id_type_0 = UUID(data)
+
+                return root_portal_id_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UUID, data)
+
+        root_portal_id = _parse_root_portal_id(d.pop("root_portal_id", UNSET))
+
         def _parse_status(data: object) -> None | PortalCreateSchemaStatus | Unset:
             if data is None:
                 return data
@@ -389,6 +477,9 @@ class PortalCreateSchema:
             keyframes=keyframes,
             logo=logo,
             logo_storage_id=logo_storage_id,
+            parent_id=parent_id,
+            parents=parents,
+            root_portal_id=root_portal_id,
             status=status,
             system_domain_id=system_domain_id,
         )

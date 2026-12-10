@@ -474,6 +474,9 @@ from .delete_by_object_type_by_object_id_approvals_response_default import (
 from .delete_by_object_type_by_object_id_approvals_user_by_user_id_response_default import (
     DeleteByObjectTypeByObjectIdApprovalsUserByUserIdResponseDefault,
 )
+from .delete_by_object_type_by_object_id_rights_by_right_id_assignments_response_default import (
+    DeleteByObjectTypeByObjectIdRightsByRightIdAssignmentsResponseDefault,
+)
 from .delete_by_object_type_by_object_id_shares_by_share_id_response_default import (
     DeleteByObjectTypeByObjectIdSharesByShareIdResponseDefault,
 )
@@ -507,6 +510,9 @@ from .delete_favourites_all_response_default import DeleteFavouritesAllResponseD
 from .delete_playlists_by_playlist_id_items_by_item_id_response_default import (
     DeletePlaylistsByPlaylistIdItemsByItemIdResponseDefault,
 )
+from .delete_playlists_by_playlist_id_items_response_default import (
+    DeletePlaylistsByPlaylistIdItemsResponseDefault,
+)
 from .delete_playlists_by_playlist_id_response_default import (
     DeletePlaylistsByPlaylistIdResponseDefault,
 )
@@ -533,6 +539,12 @@ from .delete_queue_collections_query_params_schema import (
     DeleteQueueCollectionsQueryParamsSchema,
 )
 from .delete_queue_schema import DeleteQueueSchema
+from .delete_rights_by_right_id_response_default import (
+    DeleteRightsByRightIdResponseDefault,
+)
+from .delete_rights_usage_terms_by_usage_term_id_response_default import (
+    DeleteRightsUsageTermsByUsageTermIdResponseDefault,
+)
 from .delete_segments_schema import DeleteSegmentsSchema
 from .delete_segments_schema_segment_type import DeleteSegmentsSchemaSegmentType
 from .delete_sequences_by_sequence_id_items_by_item_id_response_default import (
@@ -678,6 +690,12 @@ from .get_by_object_type_by_object_id_approvals_request_response_default import 
 from .get_by_object_type_by_object_id_approvals_response_default import (
     GetByObjectTypeByObjectIdApprovalsResponseDefault,
 )
+from .get_by_object_type_by_object_id_rights_by_right_id_response_default import (
+    GetByObjectTypeByObjectIdRightsByRightIdResponseDefault,
+)
+from .get_by_object_type_by_object_id_rights_response_default import (
+    GetByObjectTypeByObjectIdRightsResponseDefault,
+)
 from .get_by_object_type_by_object_id_shares_by_share_id_response_default import (
     GetByObjectTypeByObjectIdSharesByShareIdResponseDefault,
 )
@@ -743,6 +761,9 @@ from .get_playlists_by_playlist_id_response_default import (
     GetPlaylistsByPlaylistIdResponseDefault,
 )
 from .get_playlists_response_default import GetPlaylistsResponseDefault
+from .get_portals_by_portal_id_contents_response_default import (
+    GetPortalsByPortalIdContentsResponseDefault,
+)
 from .get_portals_by_portal_id_response_default import (
     GetPortalsByPortalIdResponseDefault,
 )
@@ -776,6 +797,11 @@ from .get_publications_templates_response_default import (
     GetPublicationsTemplatesResponseDefault,
 )
 from .get_publications_token_response_default import GetPublicationsTokenResponseDefault
+from .get_rights_by_right_id_objects_response_default import (
+    GetRightsByRightIdObjectsResponseDefault,
+)
+from .get_rights_by_right_id_response_default import GetRightsByRightIdResponseDefault
+from .get_rights_usage_terms_response_default import GetRightsUsageTermsResponseDefault
 from .get_sequences_by_sequence_id_items_response_default import (
     GetSequencesBySequenceIdItemsResponseDefault,
 )
@@ -821,6 +847,12 @@ from .metadata_field_value_schema import MetadataFieldValueSchema
 from .metadata_field_value_schema_field_values_type_0_item import (
     MetadataFieldValueSchemaFieldValuesType0Item,
 )
+from .object_rights_schema import ObjectRightsSchema
+from .object_rights_schema_allowed_actions_type_0_item import (
+    ObjectRightsSchemaAllowedActionsType0Item,
+)
+from .object_rights_schema_next_status import ObjectRightsSchemaNextStatus
+from .object_rights_schema_status import ObjectRightsSchemaStatus
 from .patch_assets_by_asset_id_response_default import (
     PatchAssetsByAssetIdResponseDefault,
 )
@@ -864,12 +896,16 @@ from .patch_projects_by_project_id_response_default import (
 from .patch_publications_drafts_sync_by_draft_id_response_default import (
     PatchPublicationsDraftsSyncByDraftIdResponseDefault,
 )
+from .patch_rights_by_right_id_response_default import (
+    PatchRightsByRightIdResponseDefault,
+)
 from .patch_sequences_by_sequence_id_response_default import (
     PatchSequencesBySequenceIdResponseDefault,
 )
 from .patch_sync_sessions_by_sync_session_id_response_default import (
     PatchSyncSessionsBySyncSessionIdResponseDefault,
 )
+from .person_assets_query_params_schema import PersonAssetsQueryParamsSchema
 from .playlist import Playlist
 from .playlist_base_schema import PlaylistBaseSchema
 from .playlist_base_schema_keyframes_type_0_item import (
@@ -913,6 +949,12 @@ from .playlist_item_object_type import PlaylistItemObjectType
 from .playlist_item_schema import PlaylistItemSchema
 from .playlist_item_schema_object_type import PlaylistItemSchemaObjectType
 from .playlist_item_update_position_schema import PlaylistItemUpdatePositionSchema
+from .playlist_items_of_object_query_params_schema import (
+    PlaylistItemsOfObjectQueryParamsSchema,
+)
+from .playlist_items_of_object_query_params_schema_object_type import (
+    PlaylistItemsOfObjectQueryParamsSchemaObjectType,
+)
 from .playlist_items_query_params_schema import PlaylistItemsQueryParamsSchema
 from .playlist_items_schema import PlaylistItemsSchema
 from .playlist_keyframes_type_0_item import PlaylistKeyframesType0Item
@@ -999,6 +1041,15 @@ from .post_assets_segments_reindex_response_default import (
 )
 from .post_by_object_type_by_object_id_approvals_request_response_default import (
     PostByObjectTypeByObjectIdApprovalsRequestResponseDefault,
+)
+from .post_by_object_type_by_object_id_rights_by_right_id_assignments_response_default import (
+    PostByObjectTypeByObjectIdRightsByRightIdAssignmentsResponseDefault,
+)
+from .post_by_object_type_by_object_id_rights_by_right_id_copy_response_default import (
+    PostByObjectTypeByObjectIdRightsByRightIdCopyResponseDefault,
+)
+from .post_by_object_type_by_object_id_rights_response_default import (
+    PostByObjectTypeByObjectIdRightsResponseDefault,
 )
 from .post_by_object_type_by_object_id_shares_by_share_id_reindex_response_default import (
     PostByObjectTypeByObjectIdSharesByShareIdReindexResponseDefault,
@@ -1117,6 +1168,13 @@ from .post_publications_drafts_sync_response_default import (
 )
 from .post_publications_jobs_response_default import PostPublicationsJobsResponseDefault
 from .post_reindex_bulk_response_default import PostReindexBulkResponseDefault
+from .post_rights_by_right_id_assignments_bulk_response_default import (
+    PostRightsByRightIdAssignmentsBulkResponseDefault,
+)
+from .post_rights_response_default import PostRightsResponseDefault
+from .post_rights_usage_terms_response_default import (
+    PostRightsUsageTermsResponseDefault,
+)
 from .post_search_criteria_approvals_bulk_remove_response_default import (
     PostSearchCriteriaApprovalsBulkRemoveResponseDefault,
 )
@@ -1323,6 +1381,37 @@ from .request_analytics import RequestAnalytics
 from .request_analytics_schema import RequestAnalyticsSchema
 from .request_analytics_schema_source import RequestAnalyticsSchemaSource
 from .request_analytics_source import RequestAnalyticsSource
+from .right import Right
+from .right_after_end_status import RightAfterEndStatus
+from .right_schema import RightSchema
+from .right_schema_after_end_status import RightSchemaAfterEndStatus
+from .right_schema_status import RightSchemaStatus
+from .right_status import RightStatus
+from .rights_allowed_actions_schema import RightsAllowedActionsSchema
+from .rights_allowed_actions_schema_allowed_actions_type_0_item import (
+    RightsAllowedActionsSchemaAllowedActionsType0Item,
+)
+from .rights_bulk_assignment_result_schema import RightsBulkAssignmentResultSchema
+from .rights_bulk_assignment_schema import RightsBulkAssignmentSchema
+from .rights_bulk_assignment_schema_action import RightsBulkAssignmentSchemaAction
+from .rights_bulk_assignment_schema_object_type import (
+    RightsBulkAssignmentSchemaObjectType,
+)
+from .rights_domain_schema import RightsDomainSchema
+from .rights_skipped_object import RightsSkippedObject
+from .rights_skipped_object_reason import RightsSkippedObjectReason
+from .rights_skipped_object_schema import RightsSkippedObjectSchema
+from .rights_skipped_object_schema_reason import RightsSkippedObjectSchemaReason
+from .rights_summary import RightsSummary
+from .rights_summary_next_status import RightsSummaryNextStatus
+from .rights_summary_schema import RightsSummarySchema
+from .rights_summary_schema_next_status import RightsSummarySchemaNextStatus
+from .rights_summary_schema_status import RightsSummarySchemaStatus
+from .rights_summary_status import RightsSummaryStatus
+from .rights_usage_term_ref import RightsUsageTermRef
+from .rights_usage_term_ref_schema import RightsUsageTermRefSchema
+from .rights_usage_term_schema import RightsUsageTermSchema
+from .rights_usage_terms_schema import RightsUsageTermsSchema
 from .schedule_person_action_schema import SchedulePersonActionSchema
 from .schedule_sync_person_to_versions_schema import ScheduleSyncPersonToVersionsSchema
 from .search_bulk_delete_schema import SearchBulkDeleteSchema
@@ -1373,7 +1462,9 @@ from .semantic_transcription_entity import SemanticTranscriptionEntity
 from .semantic_transcription_entity_schema import SemanticTranscriptionEntitySchema
 from .semantic_transcription_schema import SemanticTranscriptionSchema
 from .semantic_visual import SemanticVisual
+from .semantic_visual_analysis_type_0 import SemanticVisualAnalysisType0
 from .semantic_visual_schema import SemanticVisualSchema
+from .semantic_visual_schema_analysis_type_0 import SemanticVisualSchemaAnalysisType0
 from .sequence_base_schema import SequenceBaseSchema
 from .sequence_create_schema import SequenceCreateSchema
 from .sequence_item_schema import SequenceItemSchema
@@ -1749,6 +1840,7 @@ __all__ = (
     "DeleteByObjectTypeByObjectIdApprovalsRequestResponseDefault",
     "DeleteByObjectTypeByObjectIdApprovalsResponseDefault",
     "DeleteByObjectTypeByObjectIdApprovalsUserByUserIdResponseDefault",
+    "DeleteByObjectTypeByObjectIdRightsByRightIdAssignmentsResponseDefault",
     "DeleteByObjectTypeByObjectIdSharesByShareIdResponseDefault",
     "DeleteByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdResponseDefault",
     "DeleteCollectionsByCollectionIdContentsByObjectTypeByObjectIdResponseDefault",
@@ -1762,6 +1854,7 @@ __all__ = (
     "DeleteFavoritesResponseDefault",
     "DeleteFavouritesAllResponseDefault",
     "DeletePlaylistsByPlaylistIdItemsByItemIdResponseDefault",
+    "DeletePlaylistsByPlaylistIdItemsResponseDefault",
     "DeletePlaylistsByPlaylistIdResponseDefault",
     "DeletePortalsByPortalIdLogoResponseDefault",
     "DeletePortalsByPortalIdResponseDefault",
@@ -1772,6 +1865,8 @@ __all__ = (
     "DeleteQueueAssetsQueryParamsSchema",
     "DeleteQueueCollectionsQueryParamsSchema",
     "DeleteQueueSchema",
+    "DeleteRightsByRightIdResponseDefault",
+    "DeleteRightsUsageTermsByUsageTermIdResponseDefault",
     "DeleteSegmentsSchema",
     "DeleteSegmentsSchemaSegmentType",
     "DeleteSequencesBySequenceIdItemsByItemIdResponseDefault",
@@ -1855,6 +1950,8 @@ __all__ = (
     "GetAssetsVersionsMetadataSchema",
     "GetByObjectTypeByObjectIdApprovalsRequestResponseDefault",
     "GetByObjectTypeByObjectIdApprovalsResponseDefault",
+    "GetByObjectTypeByObjectIdRightsByRightIdResponseDefault",
+    "GetByObjectTypeByObjectIdRightsResponseDefault",
     "GetByObjectTypeByObjectIdSharesByShareIdResponseDefault",
     "GetByObjectTypeByObjectIdSharesByShareIdUsersByShareUserIdResponseDefault",
     "GetByObjectTypeByObjectIdSharesByShareIdUsersResponseDefault",
@@ -1880,6 +1977,7 @@ __all__ = (
     "GetPlaylistsByPlaylistIdItemsResponseDefault",
     "GetPlaylistsByPlaylistIdResponseDefault",
     "GetPlaylistsResponseDefault",
+    "GetPortalsByPortalIdContentsResponseDefault",
     "GetPortalsByPortalIdResponseDefault",
     "GetPortalsResponseDefault",
     "GetProjectsByProjectIdMembersByMemberIdResponseDefault",
@@ -1893,6 +1991,9 @@ __all__ = (
     "GetPublicationsDraftsResponseDefault",
     "GetPublicationsTemplatesResponseDefault",
     "GetPublicationsTokenResponseDefault",
+    "GetRightsByRightIdObjectsResponseDefault",
+    "GetRightsByRightIdResponseDefault",
+    "GetRightsUsageTermsResponseDefault",
     "GetSequencesBySequenceIdItemsResponseDefault",
     "GetSequencesBySequenceIdResponseDefault",
     "GetSequencesResponseDefault",
@@ -1920,6 +2021,10 @@ __all__ = (
     "MagicLinkValidateSchema",
     "MetadataFieldValueSchema",
     "MetadataFieldValueSchemaFieldValuesType0Item",
+    "ObjectRightsSchema",
+    "ObjectRightsSchemaAllowedActionsType0Item",
+    "ObjectRightsSchemaNextStatus",
+    "ObjectRightsSchemaStatus",
     "PatchAssetsByAssetIdResponseDefault",
     "PatchAssetsByAssetIdSegmentsBySegmentIdResponseDefault",
     "PatchAssetsByAssetIdVersionsByVersionIdResponseDefault",
@@ -1935,8 +2040,10 @@ __all__ = (
     "PatchPortalsByPortalIdResponseDefault",
     "PatchProjectsByProjectIdResponseDefault",
     "PatchPublicationsDraftsSyncByDraftIdResponseDefault",
+    "PatchRightsByRightIdResponseDefault",
     "PatchSequencesBySequenceIdResponseDefault",
     "PatchSyncSessionsBySyncSessionIdResponseDefault",
+    "PersonAssetsQueryParamsSchema",
     "Playlist",
     "PlaylistBaseSchema",
     "PlaylistBaseSchemaKeyframesType0Item",
@@ -1959,6 +2066,8 @@ __all__ = (
     "PlaylistItemObjectType",
     "PlaylistItemSchema",
     "PlaylistItemSchemaObjectType",
+    "PlaylistItemsOfObjectQueryParamsSchema",
+    "PlaylistItemsOfObjectQueryParamsSchemaObjectType",
     "PlaylistItemsQueryParamsSchema",
     "PlaylistItemsSchema",
     "PlaylistItemUpdatePositionSchema",
@@ -2005,6 +2114,9 @@ __all__ = (
     "PostAssetsResponseDefault",
     "PostAssetsSegmentsReindexResponseDefault",
     "PostByObjectTypeByObjectIdApprovalsRequestResponseDefault",
+    "PostByObjectTypeByObjectIdRightsByRightIdAssignmentsResponseDefault",
+    "PostByObjectTypeByObjectIdRightsByRightIdCopyResponseDefault",
+    "PostByObjectTypeByObjectIdRightsResponseDefault",
     "PostByObjectTypeByObjectIdSharesByShareIdReindexResponseDefault",
     "PostByObjectTypeByObjectIdSharesByShareIdUsersResponseDefault",
     "PostByObjectTypeByObjectIdSharesResponseDefault",
@@ -2050,6 +2162,9 @@ __all__ = (
     "PostPublicationsDraftsSyncResponseDefault",
     "PostPublicationsJobsResponseDefault",
     "PostReindexBulkResponseDefault",
+    "PostRightsByRightIdAssignmentsBulkResponseDefault",
+    "PostRightsResponseDefault",
+    "PostRightsUsageTermsResponseDefault",
     "PostSearchCriteriaApprovalsBulkRemoveResponseDefault",
     "PostSearchCriteriaApprovalsBulkResponseDefault",
     "PostSearchCriteriaDeleteQueueBulkResponseDefault",
@@ -2164,6 +2279,33 @@ __all__ = (
     "RequestAnalyticsSchema",
     "RequestAnalyticsSchemaSource",
     "RequestAnalyticsSource",
+    "Right",
+    "RightAfterEndStatus",
+    "RightsAllowedActionsSchema",
+    "RightsAllowedActionsSchemaAllowedActionsType0Item",
+    "RightsBulkAssignmentResultSchema",
+    "RightsBulkAssignmentSchema",
+    "RightsBulkAssignmentSchemaAction",
+    "RightsBulkAssignmentSchemaObjectType",
+    "RightSchema",
+    "RightSchemaAfterEndStatus",
+    "RightSchemaStatus",
+    "RightsDomainSchema",
+    "RightsSkippedObject",
+    "RightsSkippedObjectReason",
+    "RightsSkippedObjectSchema",
+    "RightsSkippedObjectSchemaReason",
+    "RightsSummary",
+    "RightsSummaryNextStatus",
+    "RightsSummarySchema",
+    "RightsSummarySchemaNextStatus",
+    "RightsSummarySchemaStatus",
+    "RightsSummaryStatus",
+    "RightStatus",
+    "RightsUsageTermRef",
+    "RightsUsageTermRefSchema",
+    "RightsUsageTermSchema",
+    "RightsUsageTermsSchema",
     "SchedulePersonActionSchema",
     "ScheduleSyncPersonToVersionsSchema",
     "SearchBulkDeleteSchema",
@@ -2204,7 +2346,9 @@ __all__ = (
     "SemanticTranscriptionEntitySchema",
     "SemanticTranscriptionSchema",
     "SemanticVisual",
+    "SemanticVisualAnalysisType0",
     "SemanticVisualSchema",
+    "SemanticVisualSchemaAnalysisType0",
     "SequenceBaseSchema",
     "SequenceCreateSchema",
     "SequenceItemSchema",

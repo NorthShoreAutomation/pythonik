@@ -70,6 +70,10 @@ from .asset_export_schema import AssetExportSchema
 from .asset_export_schema_metadata_format_type_1 import (
     AssetExportSchemaMetadataFormatType1,
 )
+from .asset_keyframes_request_schema import AssetKeyframesRequestSchema
+from .asset_keyframes_request_schema_profile_selection_type_0_item import (
+    AssetKeyframesRequestSchemaProfileSelectionType0Item,
+)
 from .asset_link_proxy_schema import AssetLinkProxySchema
 from .asset_subclip_keyframes_schema import AssetSubclipKeyframesSchema
 from .asset_version_keyframes_schema import AssetVersionKeyframesSchema
@@ -132,6 +136,9 @@ from .bulk_transcode_schema import BulkTranscodeSchema
 from .bulk_transcode_schema_object_type import BulkTranscodeSchemaObjectType
 from .bulk_transcode_schema_preferred_storage_method import (
     BulkTranscodeSchemaPreferredStorageMethod,
+)
+from .bulk_transcode_schema_profile_selection_type_0_item import (
+    BulkTranscodeSchemaProfileSelectionType0Item,
 )
 from .bulk_transfer_asset_request_schema import BulkTransferAssetRequestSchema
 from .bulk_transfer_asset_to_storage_schema import BulkTransferAssetToStorageSchema
@@ -865,6 +872,7 @@ from .keyframe_upload_headers_type_0 import KeyframeUploadHeadersType0
 from .keyframes_schema import KeyframesSchema
 from .libre_office_settings_schema import LibreOfficeSettingsSchema
 from .list_objects_schema import ListObjectsSchema
+from .local_s3_settings_schema import LocalS3SettingsSchema
 from .logo_create_schema import LogoCreateSchema
 from .logo_create_schema_upload_credentials_type_0 import (
     LogoCreateSchemaUploadCredentialsType0,
@@ -1448,6 +1456,7 @@ from .restore_saved_search_to_storage_request_schema import (
 from .restore_saved_search_to_storage_request_schema_restore_priority_type_1 import (
     RestoreSavedSearchToStorageRequestSchemaRestorePriorityType1,
 )
+from .s3_settings_base_schema import S3SettingsBaseSchema
 from .s3_settings_schema import S3SettingsSchema
 from .search_bulk_fileset_archive_schema import SearchBulkFilesetArchiveSchema
 from .search_bulk_fileset_archive_schema_search_criteria import (
@@ -1460,6 +1469,9 @@ from .search_bulk_fileset_restore_schema_search_criteria import (
 from .search_bulk_transcode_schema import SearchBulkTranscodeSchema
 from .search_bulk_transcode_schema_preferred_storage_method import (
     SearchBulkTranscodeSchemaPreferredStorageMethod,
+)
+from .search_bulk_transcode_schema_profile_selection_type_0_item import (
+    SearchBulkTranscodeSchemaProfileSelectionType0Item,
 )
 from .search_bulk_transcode_schema_search_criteria import (
     SearchBulkTranscodeSchemaSearchCriteria,
@@ -1696,6 +1708,8 @@ __all__ = (
     "AssetBatchExportSchemaMetadataFormatType1",
     "AssetExportSchema",
     "AssetExportSchemaMetadataFormatType1",
+    "AssetKeyframesRequestSchema",
+    "AssetKeyframesRequestSchemaProfileSelectionType0Item",
     "AssetLinkProxySchema",
     "AssetSubclipKeyframesSchema",
     "AssetVersionKeyframesSchema",
@@ -1743,6 +1757,7 @@ __all__ = (
     "BulkTranscodeSchema",
     "BulkTranscodeSchemaObjectType",
     "BulkTranscodeSchemaPreferredStorageMethod",
+    "BulkTranscodeSchemaProfileSelectionType0Item",
     "BulkTransferAssetRequestSchema",
     "BulkTransferAssetToStorageSchema",
     "BulkTransferCollectionRequestSchema",
@@ -2095,6 +2110,7 @@ __all__ = (
     "KeyframeUploadHeadersType0",
     "LibreOfficeSettingsSchema",
     "ListObjectsSchema",
+    "LocalS3SettingsSchema",
     "LogoCreateSchema",
     "LogoCreateSchemaUploadCredentialsType0",
     "LogoCreateSchemaUploadHeadersType0",
@@ -2348,6 +2364,7 @@ __all__ = (
     "RestoreSavedSearchToStorageRequestRestorePriorityType1",
     "RestoreSavedSearchToStorageRequestSchema",
     "RestoreSavedSearchToStorageRequestSchemaRestorePriorityType1",
+    "S3SettingsBaseSchema",
     "S3SettingsSchema",
     "SearchBulkFilesetArchiveSchema",
     "SearchBulkFilesetArchiveSchemaSearchCriteria",
@@ -2355,6 +2372,7 @@ __all__ = (
     "SearchBulkFilesetRestoreSchemaSearchCriteria",
     "SearchBulkTranscodeSchema",
     "SearchBulkTranscodeSchemaPreferredStorageMethod",
+    "SearchBulkTranscodeSchemaProfileSelectionType0Item",
     "SearchBulkTranscodeSchemaSearchCriteria",
     "SearchBulkTransferSchema",
     "SearchBulkTransferSchemaSearchCriteria",

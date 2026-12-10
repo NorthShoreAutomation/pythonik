@@ -59,6 +59,7 @@ class UserSamlCreateSchema:
         photo_big (None | str | Unset):
         photo_small (None | str | Unset):
         primary_group (None | Unset | UUID):
+        scim_external_id (None | str | Unset):
         status (None | Unset | UserSamlCreateSchemaStatus):
         system_domain_id (None | Unset | UUID):
         system_domains (list[UUID] | None | Unset):
@@ -100,6 +101,7 @@ class UserSamlCreateSchema:
     photo_big: None | str | Unset = UNSET
     photo_small: None | str | Unset = UNSET
     primary_group: None | Unset | UUID = UNSET
+    scim_external_id: None | str | Unset = UNSET
     status: None | Unset | UserSamlCreateSchemaStatus = UNSET
     system_domain_id: None | Unset | UUID = UNSET
     system_domains: list[UUID] | None | Unset = UNSET
@@ -342,6 +344,12 @@ class UserSamlCreateSchema:
         else:
             primary_group = self.primary_group
 
+        scim_external_id: None | str | Unset
+        if isinstance(self.scim_external_id, Unset):
+            scim_external_id = UNSET
+        else:
+            scim_external_id = self.scim_external_id
+
         status: None | str | Unset
         if isinstance(self.status, Unset):
             status = UNSET
@@ -463,6 +471,8 @@ class UserSamlCreateSchema:
             field_dict["photo_small"] = photo_small
         if primary_group is not UNSET:
             field_dict["primary_group"] = primary_group
+        if scim_external_id is not UNSET:
+            field_dict["scim_external_id"] = scim_external_id
         if status is not UNSET:
             field_dict["status"] = status
         if system_domain_id is not UNSET:
@@ -947,6 +957,15 @@ class UserSamlCreateSchema:
 
         primary_group = _parse_primary_group(d.pop("primary_group", UNSET))
 
+        def _parse_scim_external_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        scim_external_id = _parse_scim_external_id(d.pop("scim_external_id", UNSET))
+
         def _parse_status(data: object) -> None | Unset | UserSamlCreateSchemaStatus:
             if data is None:
                 return data
@@ -1080,6 +1099,7 @@ class UserSamlCreateSchema:
             photo_big=photo_big,
             photo_small=photo_small,
             primary_group=primary_group,
+            scim_external_id=scim_external_id,
             status=status,
             system_domain_id=system_domain_id,
             system_domains=system_domains,

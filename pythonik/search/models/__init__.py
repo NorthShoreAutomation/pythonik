@@ -7,6 +7,11 @@ from .automation_search_criteria_schema_doc_types_type_0_item import (
 from .base_query_params_schema import BaseQueryParamsSchema
 from .bulk_add_to_favorites_schema import BulkAddToFavoritesSchema
 from .bulk_delete_from_favorites_schema import BulkDeleteFromFavoritesSchema
+from .bulk_index_assets_schema import BulkIndexAssetsSchema
+from .bulk_index_collections_queued_schema import BulkIndexCollectionsQueuedSchema
+from .bulk_index_collections_schema import BulkIndexCollectionsSchema
+from .bulk_index_queued_schema import BulkIndexQueuedSchema
+from .bulk_object_schema import BulkObjectSchema
 from .bulk_saved_search_action_schema import BulkSavedSearchActionSchema
 from .bulk_saved_search_face_extraction_schema import (
     BulkSavedSearchFaceExtractionSchema,
@@ -96,7 +101,6 @@ from .evidence_kind import EvidenceKind
 from .facet_filter import FacetFilter
 from .facet_filter_schema import FacetFilterSchema
 from .filter_disposition import FilterDisposition
-from .filter_modifier import FilterModifier
 from .filter_role import FilterRole
 from .get_discovery_default_entities_admin_response_default import (
     GetDiscoveryDefaultEntitiesAdminResponseDefault,
@@ -130,6 +134,9 @@ from .get_search_saved_response_default import GetSearchSavedResponseDefault
 from .get_views_by_view_id_response_default import GetViewsByViewIdResponseDefault
 from .get_views_response_default import GetViewsResponseDefault
 from .http_validation_error import HTTPValidationError
+from .index_queued_schema import IndexQueuedSchema
+from .indexable_backend_schema import IndexableBackendSchema
+from .indexable_backends_list_schema import IndexableBackendsListSchema
 from .interpretation_kind import InterpretationKind
 from .keyword_predicate import KeywordPredicate
 from .keyword_predicate_op import KeywordPredicateOp
@@ -141,11 +148,6 @@ from .match_assessment import MatchAssessment
 from .match_assessment_basis import MatchAssessmentBasis
 from .match_assessment_quality import MatchAssessmentQuality
 from .modality import Modality
-from .multi_select_filter_group import MultiSelectFilterGroup
-from .multi_select_filter_group_schema import MultiSelectFilterGroupSchema
-from .multi_select_filter_group_schema_modifier import (
-    MultiSelectFilterGroupSchemaModifier,
-)
 from .natural_search_document import NaturalSearchDocument
 from .natural_search_document_metadata_type_0 import NaturalSearchDocumentMetadataType0
 from .natural_search_image import NaturalSearchImage
@@ -161,44 +163,6 @@ from .natural_search_response_assets_type_0 import NaturalSearchResponseAssetsTy
 from .natural_search_response_facets_type_0 import NaturalSearchResponseFacetsType0
 from .natural_search_response_match_quality import NaturalSearchResponseMatchQuality
 from .natural_search_segment import NaturalSearchSegment
-from .nltf_context import NltfContext
-from .nltf_context_schema import NltfContextSchema
-from .nltf_displayed_filters import NltfDisplayedFilters
-from .nltf_displayed_filters_facets_type_0 import NltfDisplayedFiltersFacetsType0
-from .nltf_displayed_filters_filters_type_0 import NltfDisplayedFiltersFiltersType0
-from .nltf_displayed_filters_schema import NltfDisplayedFiltersSchema
-from .nltf_displayed_filters_schema_facets_type_0 import (
-    NltfDisplayedFiltersSchemaFacetsType0,
-)
-from .nltf_displayed_filters_schema_filters_type_0 import (
-    NltfDisplayedFiltersSchemaFiltersType0,
-)
-from .nltf_parse_metadata import NltfParseMetadata
-from .nltf_parse_metadata_schema import NltfParseMetadataSchema
-from .nltf_parse_request import NltfParseRequest
-from .nltf_parse_request_schema import NltfParseRequestSchema
-from .nltf_parse_response import NltfParseResponse
-from .nltf_parse_response_schema import NltfParseResponseSchema
-from .nltf_parse_result import NltfParseResult
-from .nltf_parse_result_facets_filters_type_0 import NltfParseResultFacetsFiltersType0
-from .nltf_parse_result_field_types_type_0 import NltfParseResultFieldTypesType0
-from .nltf_parse_result_filter_options_type_0 import NltfParseResultFilterOptionsType0
-from .nltf_parse_result_filter_type_0 import NltfParseResultFilterType0
-from .nltf_parse_result_query_mapping_type_0 import NltfParseResultQueryMappingType0
-from .nltf_parse_result_schema import NltfParseResultSchema
-from .nltf_parse_result_schema_facets_filters_type_0 import (
-    NltfParseResultSchemaFacetsFiltersType0,
-)
-from .nltf_parse_result_schema_field_types_type_0 import (
-    NltfParseResultSchemaFieldTypesType0,
-)
-from .nltf_parse_result_schema_filter_options_type_0 import (
-    NltfParseResultSchemaFilterOptionsType0,
-)
-from .nltf_parse_result_schema_filter_type_0 import NltfParseResultSchemaFilterType0
-from .nltf_parse_result_schema_query_mapping_type_0 import (
-    NltfParseResultSchemaQueryMappingType0,
-)
 from .pagination_refusal import PaginationRefusal
 from .patch_discovery_default_entities_by_entity_id_response_default import (
     PatchDiscoveryDefaultEntitiesByEntityIdResponseDefault,
@@ -217,7 +181,6 @@ from .post_discovery_default_entities_response_default import (
     PostDiscoveryDefaultEntitiesResponseDefault,
 )
 from .post_favorites_response_default import PostFavoritesResponseDefault
-from .post_nltf_parse_response_default import PostNltfParseResponseDefault
 from .post_search_content_info_response_default import (
     PostSearchContentInfoResponseDefault,
 )
@@ -411,6 +374,11 @@ __all__ = (
     "BaseQueryParamsSchema",
     "BulkAddToFavoritesSchema",
     "BulkDeleteFromFavoritesSchema",
+    "BulkIndexAssetsSchema",
+    "BulkIndexCollectionsQueuedSchema",
+    "BulkIndexCollectionsSchema",
+    "BulkIndexQueuedSchema",
+    "BulkObjectSchema",
     "BulkSavedSearchActionSchema",
     "BulkSavedSearchFaceExtractionSchema",
     "BulkSavedSearchFilesDeleteSchema",
@@ -464,7 +432,6 @@ __all__ = (
     "FacetFilter",
     "FacetFilterSchema",
     "FilterDisposition",
-    "FilterModifier",
     "FilterRole",
     "GetDiscoveryDefaultEntitiesAdminResponseDefault",
     "GetDiscoveryDefaultEntitiesByEntityIdResponseDefault",
@@ -480,6 +447,9 @@ __all__ = (
     "GetViewsByViewIdResponseDefault",
     "GetViewsResponseDefault",
     "HTTPValidationError",
+    "IndexableBackendSchema",
+    "IndexableBackendsListSchema",
+    "IndexQueuedSchema",
     "InterpretationKind",
     "KeywordPredicate",
     "KeywordPredicateOp",
@@ -491,9 +461,6 @@ __all__ = (
     "MatchAssessmentBasis",
     "MatchAssessmentQuality",
     "Modality",
-    "MultiSelectFilterGroup",
-    "MultiSelectFilterGroupSchema",
-    "MultiSelectFilterGroupSchemaModifier",
     "NaturalSearchDocument",
     "NaturalSearchDocumentMetadataType0",
     "NaturalSearchImage",
@@ -509,32 +476,6 @@ __all__ = (
     "NaturalSearchResponseFacetsType0",
     "NaturalSearchResponseMatchQuality",
     "NaturalSearchSegment",
-    "NltfContext",
-    "NltfContextSchema",
-    "NltfDisplayedFilters",
-    "NltfDisplayedFiltersFacetsType0",
-    "NltfDisplayedFiltersFiltersType0",
-    "NltfDisplayedFiltersSchema",
-    "NltfDisplayedFiltersSchemaFacetsType0",
-    "NltfDisplayedFiltersSchemaFiltersType0",
-    "NltfParseMetadata",
-    "NltfParseMetadataSchema",
-    "NltfParseRequest",
-    "NltfParseRequestSchema",
-    "NltfParseResponse",
-    "NltfParseResponseSchema",
-    "NltfParseResult",
-    "NltfParseResultFacetsFiltersType0",
-    "NltfParseResultFieldTypesType0",
-    "NltfParseResultFilterOptionsType0",
-    "NltfParseResultFilterType0",
-    "NltfParseResultQueryMappingType0",
-    "NltfParseResultSchema",
-    "NltfParseResultSchemaFacetsFiltersType0",
-    "NltfParseResultSchemaFieldTypesType0",
-    "NltfParseResultSchemaFilterOptionsType0",
-    "NltfParseResultSchemaFilterType0",
-    "NltfParseResultSchemaQueryMappingType0",
     "PaginationRefusal",
     "PatchDiscoveryDefaultEntitiesByEntityIdResponseDefault",
     "PatchDiscoveryEntitiesByObjectTypeByObjectIdResponseDefault",
@@ -543,7 +484,6 @@ __all__ = (
     "PingResponse",
     "PostDiscoveryDefaultEntitiesResponseDefault",
     "PostFavoritesResponseDefault",
-    "PostNltfParseResponseDefault",
     "PostSearchContentInfoResponseDefault",
     "PostSearchConvertToCollectionResponseDefault",
     "PostSearchResponseDefault",

@@ -17,6 +17,9 @@ if TYPE_CHECKING:
     from ..models.metadata_filling_playground_run_schema_selected_context_parts_type_0 import (
         MetadataFillingPlaygroundRunSchemaSelectedContextPartsType0,
     )
+    from ..models.metadata_filling_playground_run_schema_unknown_reasons_type_0 import (
+        MetadataFillingPlaygroundRunSchemaUnknownReasonsType0,
+    )
 
 
 T = TypeVar("T", bound="MetadataFillingPlaygroundRunSchema")
@@ -39,6 +42,7 @@ class MetadataFillingPlaygroundRunSchema:
         selected_context_parts (MetadataFillingPlaygroundRunSchemaSelectedContextPartsType0 | None | Unset):
         skipped_fields (list[str] | None | Unset):
         status (MetadataFillingPlaygroundRunSchemaStatus | None | Unset):
+        unknown_reasons (MetadataFillingPlaygroundRunSchemaUnknownReasonsType0 | None | Unset):
         version_id (None | Unset | UUID):
         view_id (None | Unset | UUID):
         warnings (list[str] | None | Unset):
@@ -59,6 +63,9 @@ class MetadataFillingPlaygroundRunSchema:
     ) = UNSET
     skipped_fields: list[str] | None | Unset = UNSET
     status: MetadataFillingPlaygroundRunSchemaStatus | None | Unset = UNSET
+    unknown_reasons: (
+        MetadataFillingPlaygroundRunSchemaUnknownReasonsType0 | None | Unset
+    ) = UNSET
     version_id: None | Unset | UUID = UNSET
     view_id: None | Unset | UUID = UNSET
     warnings: list[str] | None | Unset = UNSET
@@ -67,6 +74,9 @@ class MetadataFillingPlaygroundRunSchema:
     def to_dict(self) -> dict[str, Any]:
         from ..models.metadata_filling_playground_run_schema_selected_context_parts_type_0 import (
             MetadataFillingPlaygroundRunSchemaSelectedContextPartsType0,
+        )
+        from ..models.metadata_filling_playground_run_schema_unknown_reasons_type_0 import (
+            MetadataFillingPlaygroundRunSchemaUnknownReasonsType0,
         )
 
         asset_id: None | str | Unset
@@ -169,6 +179,16 @@ class MetadataFillingPlaygroundRunSchema:
         else:
             status = self.status
 
+        unknown_reasons: dict[str, Any] | None | Unset
+        if isinstance(self.unknown_reasons, Unset):
+            unknown_reasons = UNSET
+        elif isinstance(
+            self.unknown_reasons, MetadataFillingPlaygroundRunSchemaUnknownReasonsType0
+        ):
+            unknown_reasons = self.unknown_reasons.to_dict()
+        else:
+            unknown_reasons = self.unknown_reasons
+
         version_id: None | str | Unset
         if isinstance(self.version_id, Unset):
             version_id = UNSET
@@ -223,6 +243,8 @@ class MetadataFillingPlaygroundRunSchema:
             field_dict["skipped_fields"] = skipped_fields
         if status is not UNSET:
             field_dict["status"] = status
+        if unknown_reasons is not UNSET:
+            field_dict["unknown_reasons"] = unknown_reasons
         if version_id is not UNSET:
             field_dict["version_id"] = version_id
         if view_id is not UNSET:
@@ -236,6 +258,9 @@ class MetadataFillingPlaygroundRunSchema:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.metadata_filling_playground_run_schema_selected_context_parts_type_0 import (
             MetadataFillingPlaygroundRunSchemaSelectedContextPartsType0,
+        )
+        from ..models.metadata_filling_playground_run_schema_unknown_reasons_type_0 import (
+            MetadataFillingPlaygroundRunSchemaUnknownReasonsType0,
         )
 
         d = dict(src_dict)
@@ -443,6 +468,32 @@ class MetadataFillingPlaygroundRunSchema:
 
         status = _parse_status(d.pop("status", UNSET))
 
+        def _parse_unknown_reasons(
+            data: object,
+        ) -> MetadataFillingPlaygroundRunSchemaUnknownReasonsType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                unknown_reasons_type_0 = (
+                    MetadataFillingPlaygroundRunSchemaUnknownReasonsType0.from_dict(
+                        data
+                    )
+                )
+
+                return unknown_reasons_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                MetadataFillingPlaygroundRunSchemaUnknownReasonsType0 | None | Unset,
+                data,
+            )
+
+        unknown_reasons = _parse_unknown_reasons(d.pop("unknown_reasons", UNSET))
+
         def _parse_version_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
@@ -508,6 +559,7 @@ class MetadataFillingPlaygroundRunSchema:
             selected_context_parts=selected_context_parts,
             skipped_fields=skipped_fields,
             status=status,
+            unknown_reasons=unknown_reasons,
             version_id=version_id,
             view_id=view_id,
             warnings=warnings,

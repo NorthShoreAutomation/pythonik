@@ -18,6 +18,7 @@ from ..models.asset_base_schema_type import AssetBaseSchemaType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.rights_summary import RightsSummary
     from ..models.user import User
 
 
@@ -58,6 +59,7 @@ class AssetBaseSchema:
         original_segment_id (None | Unset | UUID):
         original_version_id (None | Unset | UUID):
         person_ids (list[UUID] | None | Unset):
+        rights (None | RightsSummary | Unset):
         site_name (None | str | Unset):
         status (AssetBaseSchemaStatus | None | Unset):
         time_end_milliseconds (int | None | Unset):
@@ -66,6 +68,7 @@ class AssetBaseSchema:
         updated_by_user (None | Unset | UUID):
         updated_by_user_info (None | Unset | User):
         warning (None | str | Unset):
+        warning_color (None | str | Unset):
     """
 
     title: str
@@ -98,6 +101,7 @@ class AssetBaseSchema:
     original_segment_id: None | Unset | UUID = UNSET
     original_version_id: None | Unset | UUID = UNSET
     person_ids: list[UUID] | None | Unset = UNSET
+    rights: None | RightsSummary | Unset = UNSET
     site_name: None | str | Unset = UNSET
     status: AssetBaseSchemaStatus | None | Unset = UNSET
     time_end_milliseconds: int | None | Unset = UNSET
@@ -106,9 +110,11 @@ class AssetBaseSchema:
     updated_by_user: None | Unset | UUID = UNSET
     updated_by_user_info: None | Unset | User = UNSET
     warning: None | str | Unset = UNSET
+    warning_color: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.rights_summary import RightsSummary
         from ..models.user import User
 
         title = self.title
@@ -343,6 +349,14 @@ class AssetBaseSchema:
         else:
             person_ids = self.person_ids
 
+        rights: dict[str, Any] | None | Unset
+        if isinstance(self.rights, Unset):
+            rights = UNSET
+        elif isinstance(self.rights, RightsSummary):
+            rights = self.rights.to_dict()
+        else:
+            rights = self.rights
+
         site_name: None | str | Unset
         if isinstance(self.site_name, Unset):
             site_name = UNSET
@@ -398,6 +412,12 @@ class AssetBaseSchema:
             warning = UNSET
         else:
             warning = self.warning
+
+        warning_color: None | str | Unset
+        if isinstance(self.warning_color, Unset):
+            warning_color = UNSET
+        else:
+            warning_color = self.warning_color
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -464,6 +484,8 @@ class AssetBaseSchema:
             field_dict["original_version_id"] = original_version_id
         if person_ids is not UNSET:
             field_dict["person_ids"] = person_ids
+        if rights is not UNSET:
+            field_dict["rights"] = rights
         if site_name is not UNSET:
             field_dict["site_name"] = site_name
         if status is not UNSET:
@@ -480,11 +502,14 @@ class AssetBaseSchema:
             field_dict["updated_by_user_info"] = updated_by_user_info
         if warning is not UNSET:
             field_dict["warning"] = warning
+        if warning_color is not UNSET:
+            field_dict["warning_color"] = warning_color
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.rights_summary import RightsSummary
         from ..models.user import User
 
         d = dict(src_dict)
@@ -961,6 +986,23 @@ class AssetBaseSchema:
 
         person_ids = _parse_person_ids(d.pop("person_ids", UNSET))
 
+        def _parse_rights(data: object) -> None | RightsSummary | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                rights_type_1 = RightsSummary.from_dict(data)
+
+                return rights_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RightsSummary | Unset, data)
+
+        rights = _parse_rights(d.pop("rights", UNSET))
+
         def _parse_site_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -1071,6 +1113,15 @@ class AssetBaseSchema:
 
         warning = _parse_warning(d.pop("warning", UNSET))
 
+        def _parse_warning_color(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        warning_color = _parse_warning_color(d.pop("warning_color", UNSET))
+
         asset_base_schema = cls(
             title=title,
             analyze_status=analyze_status,
@@ -1102,6 +1153,7 @@ class AssetBaseSchema:
             original_segment_id=original_segment_id,
             original_version_id=original_version_id,
             person_ids=person_ids,
+            rights=rights,
             site_name=site_name,
             status=status,
             time_end_milliseconds=time_end_milliseconds,
@@ -1110,6 +1162,7 @@ class AssetBaseSchema:
             updated_by_user=updated_by_user,
             updated_by_user_info=updated_by_user_info,
             warning=warning,
+            warning_color=warning_color,
         )
 
         asset_base_schema.additional_properties = d

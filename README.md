@@ -4,7 +4,7 @@ A complete, generated Python SDK for the [iconik](https://app.iconik.io) media m
 
 - **15 services**, one subpackage each: `pythonik.acls`, `pythonik.assets`, `pythonik.auth`, `pythonik.automations`, `pythonik.files`, `pythonik.jobs`, `pythonik.metadata`, `pythonik.ml`, `pythonik.notifications`, `pythonik.search`, `pythonik.settings`, `pythonik.stats`, `pythonik.transcode`, `pythonik.users`, `pythonik.usersnotifications`
 - **Every operation in every service** — generated from iconik's published OpenAPI specs with [openapi-python-client](https://github.com/openapi-generators/openapi-python-client). Fully typed (attrs models, `py.typed`), sync and async for every endpoint (httpx).
-- **2.0 is a rewrite with a 1.x compatibility layer**: 1.x was hand-written and covered a subset of the API; 2.0 is generated and covers the complete API surface (1062 endpoints). The full 1.x interface (`pythonik.client.PythonikClient`, `pythonik.specs.*`, `pythonik.models.*`) still ships and works unchanged — see [COMPAT.md](COMPAT.md) for the short list of deviations.
+- **2.0 is a rewrite with a 1.x compatibility layer**: 1.x was hand-written and covered a subset of the API; 2.0 is generated and covers the complete API surface (1109 endpoints). The full 1.x interface (`pythonik.client.PythonikClient`, `pythonik.specs.*`, `pythonik.models.*`) still ships and works unchanged — see [COMPAT.md](COMPAT.md) for the short list of deviations.
 
 ## Install
 
@@ -46,7 +46,7 @@ All subpackages share one client implementation (`pythonik._base`) — a `Client
 
 ## Friendly client
 
-`pythonik.friendly.Iconik` gives every operation a human name — the same 1071 names the iconik CLI uses — with one client for all 15 services:
+`pythonik.friendly.Iconik` gives every operation a human name — the same 1118 names the iconik CLI uses — with one client for all 15 services:
 
 ```python
 from pythonik.friendly import Iconik
@@ -70,7 +70,7 @@ One known gap: `post_auth_saml_idp` is unusable. Its spec declares two request c
 
 ## Workflows
 
-A workflow does one real task that takes several iconik calls. There are four: `create_asset` and `purge_asset`, which change things, and `read_asset` and `find_asset`, which only read. All take the friendly client.
+A workflow does one real task that takes several iconik calls. There are six: `create_asset`, `update_asset`, `publish_asset` and `purge_asset`, which change things, and `read_asset` and `find_asset`, which only read. All take the friendly client.
 
 ```python
 from pythonik import workflows
@@ -93,6 +93,8 @@ print(whole.asset["title"], [f["name"] for f in whole.formats], whole.metadata)
 found = workflows.find_asset(ik, storage_id=storage_id, path="media/2026/interview.mov")
 print([match["asset_id"] for match in found.matches])
 
+workflows.update_asset(ik, made.asset_id, title="Interview, final cut", collections={"add": [other_collection_id]})
+
 workflows.purge_asset(ik, made.asset_id)
 ```
 
@@ -100,10 +102,13 @@ The first argument must be a `pythonik.friendly.Iconik`. The 1.x `PythonikClient
 
 ### What `create_asset` and `purge_asset` do not do
 
-- It never checks whether something already exists. Calling `create_asset` twice makes two assets, even with the same `external_id` and the same paths. The same file listed twice makes two file sets and two file records.
+- It never checks whether the asset or a file already exists. Calling `create_asset` twice makes two assets, even with the same `external_id` and the same paths. The same file listed twice makes two file sets and two file records.
+- What it does read first is what you named by ID: the metadata view (when `metadata` has values), the collection, and each storage the files name, once. One that does not exist fails its check (`check-the-view-exists`, `check-the-collection-exists`, `check-the-storage-exists`) with status 404 before anything is made, and `error.safe_to_run_again` is `True`. For a storage, `error.file_index` is the first file that names it. Tested 2026-12-10 in the NSA DEMO domain: each of the three reads answers 200 for an ID that exists and 404 for a well-formed one that does not.
+- Those checks cost one read call each, and you need permission to read views, collections and storages: without it the check is answered 403 and nothing is made.
+- A check only looks at the status of the answer. A collection whose status is `DELETED`, a storage that is not active, and a view that lacks the fields you give all pass.
 - It uploads no bytes. It only records where the files are, so they must already be on the storage, or arrive later (status `AWAITED`).
 - It never resends a request. A step that got no answer is not tried again, because iconik may already have made the object.
-- When `create-the-asset` gets no answer at all, the asset may still exist in iconik without its ID being known. `error.result.asset_id` is then `None` and nothing can be cleaned up.
+- When a create step gets no answer at all (`error.kind` is `"no-answer"`), what it was making may still exist in iconik without its ID being known: the asset, the format, a file set or a file record. It is then not in `error.result`. After `create-the-asset`, `error.result.asset_id` is `None` and nothing can be cleaned up; after the other steps, purging the asset removes the lost part with it.
 - The UUID version is not checked, so a well-shaped but invalid ID passes the local check and iconik refuses it.
 - Whitespace means only space, tab, line feed and carriage return, so a title made only of other Unicode spaces is accepted.
 - A purge repeated within a few seconds of the first can fail at `purge-the-asset` with 404 while iconik is still removing the parts.
@@ -133,7 +138,7 @@ Each file is a dict with these keys:
 | `size` | Size in bytes: an `int` from `0` to `9007199254740991`. Default `0`. A float, a bool or a string is refused. |
 | `status` | The file record's status. Default `"CLOSED"` (the file is complete on the storage). Use `"AWAITED"` for a file that will arrive later. The full list: `OPEN`, `GROWING`, `AWAITED`, `CLOSED`, `FAILED`, `ARCHIVED`, `MISSING`, `REDISCOVERED`, `DELETED`, in exact upper case. |
 
-**Paths.** The path is split into a directory and a file name. Leading `/` and `\` are dropped, so you do not need a leading slash. If the path has a `/`, it is cut at the last `/`. A path with no `/` at all is cut at the last `\`, which is what a Windows storage needs. With neither, the file is at the storage root. The directory is sent exactly as given: no slash conversion, no case change, `//` and `..` are not collapsed.
+**Paths.** The path is split into a directory and a file name. Leading `/` and `\` are dropped, so you do not need a leading slash. If the path has a `/`, it is cut at the last `/`. A path with no `/` at all is cut at the last `\`, which is what a Windows storage needs. With neither, the file is at the storage root. The directory is sent as given: no slash conversion, no case change, `//` and `..` are not collapsed. Only the `/` and `\` the directory ends in are dropped, every one and of either kind (`D//two//f.mov` gives `D//two`, `D/odd\/f.mov` gives `D/odd`), because iconik drops them when it stores the directory and then does not find it with them.
 
 | `path` | Directory | File name |
 |---|---|---|
@@ -157,7 +162,8 @@ Write Windows paths as raw strings (`r"..."`) or double the backslashes. In a no
 | `file_set_ids` | One file set ID per file, in the order of `files`. |
 | `file_ids` | One file record ID per file, in the order of `files`. |
 | `warnings` | Things that did not fail the call but that you should know: metadata fields that were not saved (sorted by name), and a clean up that failed. |
-| `steps_completed` | The names of the steps that succeeded, in the order they ran: `create-the-asset`, `create-the-format`, then `create-the-file-set` and `create-the-file-record` once per file, then `write-the-metadata`. Clean up steps (`remove-the-file-sets`, `confirm-the-file-sets-are-gone` once per call, `delete-the-asset`, `purge-the-asset`) are listed too when they ran and succeeded. A failed step is never listed. |
+| `metadata_not_saved` | The names of the metadata fields iconik did not save, sorted. Empty when all were saved. Each also has a line in `warnings`. |
+| `steps_completed` | One name per call that succeeded, not per distinct step, in the order they ran: the checks (`check-the-view-exists`, `check-the-collection-exists`, `check-the-storage-exists` once per storage), `create-the-asset`, `create-the-format`, then `create-the-file-set` and `create-the-file-record` once per file, then `write-the-metadata`. Clean up steps (`remove-the-file-sets`, `confirm-the-file-sets-are-gone` once per call, `delete-the-asset`, `purge-the-asset`) are listed too when they ran and succeeded. A failed step is never listed. |
 
 ### `purge_asset(ik, asset_id, *, delete_source=False)`
 
@@ -170,7 +176,7 @@ Why it is more than a delete and a purge: iconik's purge deletes the real media 
 3. `delete-the-asset`.
 4. `purge-the-asset`. iconik removes the asset's parts over the few seconds after this.
 
-If step 1 or 2 fails, the asset is neither deleted nor purged, so the media is not at risk. File records that are still listed after the last time raise `WorkflowError` at `confirm-the-file-sets-are-gone` with the detail `the file records are still listed, so the asset was not purged and its media is untouched`. The media is then untouched, but the file records were already removed for good, so the asset stays in iconik with no file records. Calling `purge_asset` again finishes the purge.
+If step 1 or 2 fails, the asset is neither deleted nor purged, so the media is not at risk. File records that are still listed after the last time raise `WorkflowError` at `confirm-the-file-sets-are-gone` with the kind `"file-records-still-listed"`, no status, and the detail `the file records are still listed, so the asset was not purged and its media is untouched`. The media is then untouched, but the file records were already removed for good, so the asset stays in iconik with no file records. Calling `purge_asset` again finishes the purge.
 
 Known limits: a file record added to the asset between the last empty listing and the purge (for example by a storage scan) would have its media deleted. Whether iconik's file listing covers older versions of the asset was not verified.
 
@@ -261,6 +267,141 @@ The `path` is split into a directory and a file name exactly as `create_asset` s
 - **A path registered twice gives two matches**, in the order iconik gives them.
 - A storage that does not exist raises `WorkflowError` with status 404.
 
+### `update_asset(ik, asset_id, *, title=None, external_id=None, metadata=None, collections=None, formats=None, file_sets=None, files=None, delete_source=False)`
+
+It changes an existing asset and any of its parts. Only what you give is touched: each change is a partial PATCH holding only the fields you gave. Only `asset_id` is required, and at least one thing to change must be given. Every ID you give is sent in lower case; an ID iconik answers is used exactly as answered.
+
+What is the same as leaving something out:
+
+- `None`, for every argument but `asset_id`, and for every key of an entry but its `id`.
+- `""` for `title` and `external_id`, and for the `name`, `base_dir`, `status` and `path` of an entry.
+- `{}` for `collections`, `formats`, `file_sets` and `files`.
+- `[]` for an `add`, `change` or `remove` list.
+- `metadata` whose `values` is missing, `None` or `{}`: nothing is written, and it does not count as something to change.
+
+Nothing else is. `metadata` must always have a valid `view_id`, so `metadata={}` raises `InputError` (`metadata.view_id is required`). A `size` of `0` is a value and is sent. `delete_source` must be a `bool` or `None`. A string made only of spaces is a value too: it is sent as given, except for `title`, which is refused.
+
+```python
+done = workflows.update_asset(
+    ik,
+    asset_id,
+    title="Interview, final cut",
+    metadata={"view_id": view_id, "values": {"Reporter": "Ada", "Notes": []}},  # [] clears Notes
+    collections={"add": [new_collection_id], "remove": [old_collection_id]},
+    formats={"change": [{"id": format_id, "name": "MASTER"}]},
+    file_sets={"change": [{"id": file_set_id, "base_dir": "media/2027"}], "remove": [old_file_set_id]},
+    files={
+        "add": [{"storage_id": storage_id, "path": "media/2027/b-roll.mov", "size": 2048}],
+        "change": [{"id": file_id, "status": "CLOSED", "path": "media/2027/interview.mov"}],
+        "remove": [stale_file_id],
+    },
+)
+print(done.file_ids, done.warnings, done.steps_completed)
+```
+
+| Argument | Meaning |
+|---|---|
+| `asset_id` | The asset to change. |
+| `title` | A new title. Not only whitespace. `""` is the same as leaving it out. |
+| `external_id` | A new ID from another system, sent as given. `""` is the same as leaving it out, so it cannot be emptied here. |
+| `metadata` | `{"view_id": ..., "values": {...}}`, as `create_asset` takes it. `view_id` is required, also when there are no values. iconik merges by field: a field you give is replaced, the others keep their values. A field given as `[]` is cleared. A field the view does not have is not saved and gets a line in `warnings`. |
+| `collections` | `{"add": [collection IDs], "remove": [collection IDs]}`. Adding to a collection the asset is already in is harmless. Removing from one it is not in is a warning, not a failure, and so is a collection ID that does not exist: it only gives that warning. |
+| `formats` | `{"change": [{"id": format_id, "name": "..."}]}`. Only the name can be changed. Formats cannot be removed here. |
+| `file_sets` | `{"change": [{"id": ..., "name": ..., "base_dir": ...}], "remove": [file set IDs]}`. A removed file set goes with its file records, and its media is kept. One that is not on the asset is a warning, not a failure. |
+| `files` | `{"add": [...], "change": [...], "remove": [file record IDs]}`. See below. |
+| `delete_source` | **WARNING: `delete_source=True` deletes the media** of every file set in `file_sets["remove"]`: each is deleted and then purged, and iconik deletes its media within about 10 seconds. A file set that is not on the asset is not purged. Default `False`: the media is kept. It affects nothing else. |
+
+**`files`.**
+
+- `add`: the dicts `create_asset` takes in `files`, checked the same way. Each gets one new file set and one new file record, made as `create_asset` makes them, under the asset's format named `ORIGINAL`. That format is looked for first (the first one named exactly `ORIGINAL` that is not deleted) and made when there is none. Nothing else is looked up: a file that is already registered is registered again.
+- `change`: `{"id": file_record_id, "status": ..., "size": ..., "path": ...}`. A `path` is split as `create_asset` splits it and sent as `directory_path`, `name` and `original_name`. Only the file record changes: its file set keeps its name and `base_dir` (use `file_sets["change"]`), and no bytes are moved.
+- `remove`: removes the file record only. It never deletes the media, and the file set stays, also when it is left empty. To remove a file together with its file set, use `file_sets["remove"]`. A file record that is not on the asset is a warning, not a failure.
+
+An entry of a `change` list needs its `id` and at least one other key. An ID may be in a list once, and not in both `change` and `remove` of the same part, or in both `add` and `remove` of `collections`.
+
+**The order is fixed**, whatever order you write the arguments in: `read-the-asset`, `check-the-view-exists`, `check-the-collection-exists` (once per collection in `collections["add"]`), `check-the-storage-exists` (once per storage the files in `files["add"]` name), `change-the-asset`, `change-the-format`, `change-the-file-set`, `change-the-file-record`, `read-the-formats` (and `create-the-format` when needed), `create-the-file-set` and `create-the-file-record` for each added file, `remove-the-file-record`, `remove-the-file-set` (each followed by `purge-the-file-set` with `delete_source=True`), `write-the-metadata`, `add-to-collection`, `remove-from-collection`. A step runs once per entry, and only when it has something to do.
+
+**The result** is a `workflows.Result`. `asset_id` is the asset. `format_id` and `version_id` are those of the `ORIGINAL` format the added files were put under, found or made, and `None` when no files were added. `file_set_ids` and `file_ids` hold what was made for `files["add"]`, in order. `metadata_not_saved` names the metadata fields iconik did not save. `warnings` holds, in this order: `file record <id> is not on the asset, so there was nothing to remove`, `file set <id> is not on the asset, so there was nothing to remove`, metadata fields that were not saved, and `the asset is not in collection <id>, so there was nothing to remove`. `steps_completed` has one entry per call that succeeded; a removal that only gave a warning is not in it.
+
+**When it fails.** It stops at the first step that fails and raises `WorkflowError`. **Nothing is undone**, and `cleaned_up` is always `False`: `error.result.steps_completed` lists every call that was made. `error.file_list` names the list the failed step was working through, such as `"file_sets.remove"`, and `error.file_index` the position in it.
+
+- An asset that does not exist fails `read-the-asset` with status 404.
+- A metadata view, a collection in `collections["add"]` or a storage in `files["add"]` that does not exist fails its check with status 404, right after the asset is read and before anything is changed. `error.file_list` and `error.file_index` name the entry: the position in `collections.add`, or in `files.add` the first file that names the storage (with `error.file_path`). `error.safe_to_run_again` is `True`.
+- A deleted asset fails `read-the-asset` with the kind `"asset-is-deleted"`, no status, and the detail `the asset is deleted`, and nothing is changed. iconik itself would have accepted the changes, which is why the asset is read first.
+- A failed update can be run again, with one caveat. Entries of `files["add"]` that already succeeded would be added a second time: take out the first `len(error.result.file_ids)` entries first. Everything else can be sent again: a removal that was already made gives a warning, and changes, metadata and collection adds are harmless to repeat. `error.safe_to_run_again` is `False` exactly when that caveat applies.
+- When `error.result.file_set_ids` is longer than `file_ids`, the last file set has no file record. Running the update again makes a file set for that file again; the first one stays on the asset, empty.
+
+**Limits of `update_asset`.** Lines marked tested were tested against a live domain on 2026-12-09; the others were not tested live.
+
+- Only what you give is touched: a PATCH with one field leaves the others as they are (tested on the asset, a format, a file set and a file record).
+- iconik silently ignores a field it does not know in a PATCH of an asset (tested). `update_asset` only sends `title` and `external_id`.
+- iconik's spec marks every field of these PATCH bodies as required, though iconik accepts a partial body (tested), so the bodies are sent as raw JSON.
+- A deleted asset is not changed. iconik answers 200 to a PATCH of a deleted asset (tested), so the asset is read first, which costs one GET on every update.
+- The asset is checked once. One that is deleted after that read, while the update runs, is still changed.
+- Nothing is undone and there is no clean up. `steps_completed` and the IDs in the partial result say what was done.
+- A file record or file set to remove that is not on the asset is a warning, not a failure. iconik answers 404 both for one that is already gone and for one that belongs to another asset, and the two cannot be told apart. So a wrong ID in `files["remove"]` or `file_sets["remove"]` only gives a warning. Tested: removing the same file set, or the same file record, twice answers 204, then 404.
+- An ID that belongs to another asset never changes that asset: iconik answers 404 to changing a format, file set or file record, to removing a file record or file set (with and without `delete_source`), and to the file set purge, and the other asset is untouched (tested). In a `change` list that 404 fails the step.
+- With `delete_source=True`, a file set whose delete is answered 404 is not purged. When a file set's delete succeeded and its purge failed, running the update again finishes the job: iconik answers 200 to the second delete, and the purge then goes through (tested).
+- A 404 from `purge-the-file-set` is a failure.
+- Whether a file is already registered is not looked up before `files["add"]`: one that is, is registered again. Its storage is read first, and so is the `ORIGINAL` format: the first named exactly `ORIGINAL` whose status is not `DELETED`. Every page of formats is read, so adding files costs at least three GETs.
+- The checks cost read calls: one for the view when `metadata` has values, one per collection in `collections["add"]`, one per distinct storage in `files["add"]`. You need permission to read views, collections and storages; without it the check is answered 403 and nothing is changed. Tested 2026-12-10 in the NSA DEMO domain: each of the three reads answers 200 for an ID that exists and 404 for a well-formed one that does not.
+- A check only looks at the status of the answer: a collection whose status is `DELETED` and a storage that is not active pass. The collections in `collections["remove"]` are not checked, because one that does not exist is already a warning.
+- `files["change"]` with a `path` changes the file record only. Its file set keeps its `name` and `base_dir`, and no bytes are moved.
+- `files["remove"]` removes the file record only: never the media, and the file set stays, also when it is left empty (tested 2026-12-10 in the NSA DEMO domain: the bytes of a real file were still downloadable 95 seconds after its file record was deleted, and the file set stayed listed).
+- `file_sets["remove"]` keeps the media by default: the file set and its file records are gone for good within seconds, and the media stays (tested).
+- **WARNING: `delete_source=True` deletes the media of every file set in `file_sets["remove"]`.** The delete marks the file set `DELETED`, and the file set purge deletes the media within about 10 seconds (tested).
+- Formats cannot be removed: deleting a format leaves its file sets active (tested), so that needs its own rules. Only a format's `name` can be changed.
+- Metadata is merged by field: a field you give is replaced, the others keep their values, and a field given as `[]` is cleared (tested). A field the view does not have is dropped by iconik, which is a warning.
+- An `external_id` and a `title` cannot be emptied, because `""` is the same as leaving it out. Only `title` is refused when blank: an `external_id`, a format `name`, and a file set `name` or `base_dir` made only of spaces are sent as given.
+- Adding the asset to a collection it is already in is answered 2xx and is harmless (tested: two adds in a row both succeeded).
+- Taking the asset out of a collection it is not in is a warning: iconik answers 204 to a removal and 404 to the second one (tested). A collection ID in `collections["remove"]` that does not exist gives that warning too: iconik answers 404, `Collection <id> doesn't exist` (tested).
+- A storage ID that does not exist is answered 404 (tested), which fails the step. It is not checked first.
+- No bytes are moved or uploaded, and no request is ever resent.
+
+### `publish_asset(ik, *, asset_id=None, title=None, external_id=None, collection_id=None, files=None, metadata=None, clean_up_on_failure=False)`
+
+Creates the asset when it does not exist yet and updates it when it does, so the same call can be run again. It takes what `create_asset` takes, plus `asset_id`.
+
+```python
+done = workflows.publish_asset(
+    ik,
+    title="Interview",
+    files=[{"storage_id": storage_id, "path": "media/2026/interview.mov"}],
+    metadata={"view_id": view_id, "values": {"Reporter": "Ada"}},
+)
+print(done.action, done.asset_id)  # "created" the first time, "updated" after that
+```
+
+Which asset is updated:
+
+1. `asset_id` is given: that asset. The files are still looked up first. A file that has a file record on another asset and none on this one: `WorkflowError` at `find-the-file-records` with the kind `"files-on-another-asset"`, the other asset IDs in `error.asset_ids`, and the detail `the files are already on another asset: <those IDs>`, before anything is changed.
+2. Otherwise each file is looked up by storage and path, exactly as `find_asset` does. No file record anywhere: a new asset is made, as `create_asset` makes it. File records on one asset: that asset is updated. File records on more than one asset: `WorkflowError` at `find-the-file-records` with the kind `"files-on-several-assets"`, the asset IDs in `error.asset_ids`, and the detail `the files are on more than one asset: <those IDs>`, before anything is changed.
+3. No `asset_id` and no files: a new asset is made.
+
+On an update, `title` and `external_id` replace the asset's, metadata is merged by field, the asset is added to `collection_id`, and only the files that have no file record on the asset yet are added. When there is nothing to change, the asset is only read, and that is a success. `title` is required unless `asset_id` is given.
+
+It returns a `workflows.PublishResult`: a `Result` with one more field, `action`, which is `"created"` or `"updated"`. `file_set_ids` and `file_ids` have one entry per file, in the order of `files`, also after an update: the new ID of a file that was added, and for a file that was already on the asset the IDs of its first file record there, in iconik's order (an empty string if that record has none). `format_id` is then the format of the added files, or of the first file found on the asset when none was added. In a failed update the lists stop at the file that failed. In a `WorkflowError`, `file_index` is always a position in `files`, and `result.action` is `None` when the failure came while the files were looked up.
+
+**Limits of `publish_asset`.** It is built from `find_asset`, `create_asset` and `update_asset`, so their limits hold too. None of this was tested against a live domain as a publish.
+
+- Without files and without an `asset_id` it cannot recognise an existing asset: calling it twice that way makes two assets. An `external_id` or a title is never used to find an asset.
+- Looking first and creating after cannot fully prevent duplicates: two publishes of the same new file running at the same time can both find nothing and both make an asset, and a file record made a moment ago may not be found for a second or so.
+- The path match is exact: letter case, slash style and every character, as in `find_asset`.
+- A file record with status `DELETED` is a match like any other. A file record that was removed is not: tested 2026-12-10 in the NSA DEMO domain, a file record removed with `update_asset`'s `files["remove"]` stops appearing in the path lookup within 3 seconds. Only a record whose status was set to `DELETED` by hand still matches.
+- An asset that is deleted but not purged still owns its file records, so its files find it. The publish then fails at `read-the-asset` with `the asset is deleted` and changes nothing. It does not make a new asset beside the deleted one: both would point at the same media, and iconik's own purge of the deleted asset deletes that media. Purge it with `purge_asset` (which keeps the media) or restore it, then publish again.
+- A file is never put on a second asset. With `asset_id` given, a file that has a file record on another asset and none on the asset given fails the publish before anything is changed, and the error's detail lists the other assets. Two assets pointing at the same media is unsafe: iconik's own purge of one deletes the media under the other. Free the file from the other asset first (`update_asset` with `file_sets["remove"]` removes its file set and file records there and keeps the media by default), or leave the file out. A file that is on the asset given and on another asset is left exactly as it is.
+- Passing `asset_id` does not get past files that are on more than one asset, unless every file is on that asset already.
+- A file that already has a file record on the asset is left exactly as it is: its `size` and `status` are not sent. Use `update_asset` with `files["change"]` for that.
+- On an update, a `title` or `external_id` you give is sent every time, without comparing it with what the asset has.
+- Nothing is ever removed: no file record, file set, collection membership or media. A file left out of `files` stays on the asset.
+- `clean_up_on_failure` works only while a new asset is being made. A failed update is never cleaned up or undone.
+- A new asset that failed without clean up before any of its files was registered, or that has no files, is not found by the next run, which makes another.
+- The same file listed twice is looked up twice and, when it is missing, added twice.
+- The checks of `create_asset` and `update_asset` are made once, by whichever of the two runs, after the files were looked up: they cost the same read calls and need the same permission to read views, collections and storages. On an update only the storages of the files that will be added are checked. A deleted collection or an inactive storage passes, as there.
+- A failed publish can be run again when `error.safe_to_run_again` is `True`. On an update that is always, also after files were added (the next run finds them and does not add them again), with one exception: a file set that was left, or may have been left, without its file record.
+- When `error.result.file_set_ids` is longer than `file_ids`, the last file set has no file record. The lookup searches file records, so the next run makes a file set for that file again. `error.safe_to_run_again` is then `False`.
+- No request is ever resent.
+
 ### When an argument is wrong: `InputError`
 
 Arguments are checked before any call to iconik. A wrong one raises `workflows.InputError`, a `ValueError`. Nothing was made, so there is nothing to clean up.
@@ -273,20 +414,53 @@ except workflows.InputError as error:
     print(error)        # files[0].path "dir/" has no file name
 ```
 
-`error.input` names the argument the way you wrote it (`title`, `files[1].path`, `metadata.values.Reporter`, `include[0]`). Only the first problem found is reported. An argument name that does not exist is a `TypeError`, as for any Python function.
+`error.input` names the argument the way you wrote it (`title`, `files[1].path`, `metadata.values.Reporter`, `include[0]`, `files.change[0].size`). `update_asset` called with nothing to change raises it with the message `nothing to update: give at least one of title, external_id, metadata, collections, formats, file_sets, files` and `asset_id` as its `input`. Only the first problem found is reported. An argument name that does not exist is a `TypeError`, as for any Python function.
 
 ### When a step fails: `WorkflowError`
 
-A workflow stops at the first step that iconik does not answer with a 2xx status, or does not answer at all, and raises `workflows.WorkflowError`:
+A workflow stops at the first step that fails and raises `workflows.WorkflowError`:
 
 | Attribute | Meaning |
 |---|---|
 | `step` | The step that failed, for example `"create-the-file-record"`. |
-| `status` | The HTTP status iconik answered, also when the answer was not JSON, such as a 502 page. `None` when no answer arrived at all (network error, timeout); `error.__cause__` is then the `httpx` error. |
-| `detail` | The answer's body: decoded JSON, or the text when it is not JSON, or `None` when it is empty. With no answer, the error text. When a create step is answered 2xx without an `id` that is a non-empty string, it is `the answer has no id`. A read that is answered 2xx with something it cannot use gets a text that starts with `the answer`, such as `the answer has no list of objects`. |
-| `file_index` | The position in `files`, from 0, of the file being made when a file step failed. Otherwise `None`. `file_path` is that file's path. |
+| `kind` | Why it failed. `"iconik-refused"`: iconik answered with an error status. `"no-answer"`: no answer arrived (network error, timeout); a create step may still have made its object. `"bad-answer"`: iconik answered 2xx with something that cannot be used. `"asset-is-deleted"`, `"files-on-several-assets"`, `"files-on-another-asset"`, `"file-records-still-listed"`: the workflow itself decided to stop. `"cancelled"`: only on a `WorkflowCancelled`, after Ctrl-C (see below). |
+| `status` | The HTTP status iconik answered, also when the answer was not JSON, such as a 502 page. `None` for `"no-answer"` (`error.__cause__` is then the `httpx` error), for the workflow's own stops and for `"cancelled"`. |
+| `detail` | The answer's body: decoded JSON, or the text when it is not JSON, or `None` when it is empty. With no answer, the error text. For `"bad-answer"` a fixed text such as `the answer has no id` or `the answer has no list of objects`; for the workflow's own stops their fixed text. |
+| `file_index` | The position, from 0, of the entry being processed in the list `file_list` names. At `check-the-storage-exists`: the first entry that names the storage. `None` when the step works through no list. |
+| `file_list` | `"files"` in `create_asset` and `publish_asset`; in `update_asset` the list the step was working through, such as `"file_sets.remove"`. `None` when `file_index` is `None`. |
+| `file_path` | That file's path as you gave it, when `file_list` is `"files"` or `"files.add"`. Otherwise `None`. |
+| `asset_ids` | The asset IDs the detail names, lower case and sorted, for `"files-on-several-assets"` and `"files-on-another-asset"`. Otherwise `[]`. |
 | `result` | A `Result` with every ID made before the failure. For `read_asset`, a `ReadResult` with what was read before the failure. For `find_asset`, a `FindResult` whose `matches` is always empty, also when earlier pages were read. |
 | `cleaned_up` | `True` when the half-made asset was deleted and purged. `False` when the clean up stopped, also when it stopped before the delete and left the asset in place. |
+| `clean_up_stopped_at` | The clean up step that failed, when a clean up started and did not finish. `purge_asset` on `error.result.asset_id` finishes it, and keeps the media. Otherwise `None`. |
+| `safe_to_run_again` | `True` when the same call can be made again without making anything twice. Always `True` for `purge_asset`, `read_asset` and `find_asset`. `create_asset`: only when nothing was made (a check failed, or iconik refused `create-the-asset`), or it was cleaned up. `update_asset`: `False` once a file set was made for `files["add"]`, or may have been. `publish_asset`: `True` while it was looking the files up; then as `create_asset` when it was making a new asset; on an update `False` only when a file set was left, or may have been left, without its file record (`result.file_set_ids` longer than `result.file_ids`, or `create-the-file-set` or `create-the-file-record` failed with a kind other than `"iconik-refused"`). |
+
+```python
+try:
+    done = workflows.publish_asset(ik, title="Interview", files=files)
+except workflows.WorkflowError as error:
+    if error.kind in ("files-on-several-assets", "files-on-another-asset"):
+        print("these assets already have the files:", error.asset_ids)
+    elif error.safe_to_run_again and (error.kind == "no-answer" or (error.status or 0) >= 500):
+        ...  # try again later
+    raise
+```
+
+An answer whose body is cut off after its status arrived is `"no-answer"` with `status` `None` here, because `httpx` raises the read error itself; the Go and TypeScript libraries keep the status and report `"bad-answer"` or `"iconik-refused"`. For a create step `safe_to_run_again` is `False` either way when the cut answer was a 2xx; when it was not, it stays `False` here, where the others can say true.
+
+**Ctrl-C: `WorkflowCancelled`.** A Ctrl-C during a call, or while a purge waits, raises `workflows.WorkflowCancelled`. It is a `KeyboardInterrupt` and not a `WorkflowError`, so `except WorkflowError` and `except Exception` do not catch it and a loop over many assets stops. It has every attribute of the table above, with the kind `"cancelled"` and `status` `None`, so you still get `error.result`; `error.__cause__` is the interrupt. With `clean_up_on_failure=True` the clean up runs first, with no time limit of its own, and `cleaned_up`, `clean_up_stopped_at` and `safe_to_run_again` say how it went. A second Ctrl-C stops the clean up, and the first `WorkflowCancelled` is still what is raised. A Ctrl-C during the clean up of a step that failed for another reason stops the clean up and is raised as a `WorkflowCancelled` too: its `step` is the clean up step and its `__cause__` is the `WorkflowError` of the step that failed.
+
+```python
+for asset_id in asset_ids:
+    try:
+        workflows.purge_asset(ik, asset_id)
+    except workflows.WorkflowError as error:
+        print("skipped:", error)  # Ctrl-C is not caught here: the loop stops
+```
+
+Known gap: an interrupt that lands after an answer arrives but before its ID is saved escapes as a bare `KeyboardInterrupt`. If that answer was `create-the-asset`, the asset is left behind with its ID lost and no clean up runs.
+
+Changed since 2.6.0, where Ctrl-C came through as a bare `KeyboardInterrupt` at once, with no clean up.
 
 `str(error)` says all of it in one line, so logging the message is enough:
 
@@ -300,16 +474,16 @@ Without `clean_up_on_failure=True`, clean up by hand, or keep the asset and fix 
 try:
     made = workflows.create_asset(ik, title="Interview", files=files)
 except workflows.WorkflowError as error:
-    if error.status is None or error.status >= 500:
+    if error.kind == "no-answer" or (error.status or 0) >= 500:
         print("iconik did not answer or is having trouble, try again later:", error)
     if error.result.asset_id:  # None when create-the-asset failed or got no answer
         workflows.purge_asset(ik, error.result.asset_id)
     raise
 ```
 
-With `clean_up_on_failure=True` the workflow does that purge itself and sets `error.cleaned_up`. The clean up always keeps the media: it takes the same four steps as `purge_asset` without `delete_source`. If the clean up fails too, the error raised is still the original one, `error.cleaned_up` is `False`, and `error.result.warnings` holds a line such as `clean up failed at purge-the-asset with status 500`. When it fails at `remove-the-file-sets` or `confirm-the-file-sets-are-gone`, the asset is left in place, neither deleted nor purged.
+With `clean_up_on_failure=True` the workflow does that purge itself and sets `error.cleaned_up`. The clean up always keeps the media: it takes the same four steps as `purge_asset` without `delete_source`. If the clean up fails too, the error raised is still the original one, `error.cleaned_up` is `False`, `error.clean_up_stopped_at` names the step it stopped at, and `error.result.warnings` holds a line such as `clean up failed at purge-the-asset with status 500`. When it fails at `remove-the-file-sets` or `confirm-the-file-sets-are-gone`, the asset is left in place, neither deleted nor purged.
 
-Which step fails for a wrong ID: a `collection_id` that does not exist fails `create-the-asset`, the first step, so nothing is made. A `view_id` that does not exist fails `write-the-metadata`, the last step, after the asset and its files exist.
+Which step fails for a wrong ID: a view, a collection or a storage that does not exist fails its check (`check-the-view-exists`, `check-the-collection-exists`, `check-the-storage-exists`) before anything is made or changed.
 
 Both error types can be pickled.
 

@@ -1,0 +1,215 @@
+from http import HTTPStatus
+from typing import Any, cast
+from urllib.parse import quote
+
+import httpx
+
+from ...client import AuthenticatedClient, Client
+from ...models.put_scim_groups_by_group_id_body import PutScimGroupsByGroupIdBody
+from ...models.put_scim_groups_by_group_id_response_200 import (
+    PutScimGroupsByGroupIdResponse200,
+)
+from ...models.put_scim_groups_by_group_id_response_default import (
+    PutScimGroupsByGroupIdResponseDefault,
+)
+from ...types import Response
+
+
+def _get_kwargs(
+    group_id: str,
+    *,
+    body: PutScimGroupsByGroupIdBody,
+) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+
+    _kwargs: dict[str, Any] = {
+        "method": "put",
+        "url": "/v1/scim/v2/Groups/{group_id}/".format(
+            group_id=quote(str(group_id), safe=""),
+        ),
+    }
+
+    _kwargs["json"] = body.to_dict()
+
+    headers["Content-Type"] = "application/json"
+
+    _kwargs["headers"] = headers
+    return _kwargs
+
+
+def _parse_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Any | PutScimGroupsByGroupIdResponse200 | PutScimGroupsByGroupIdResponseDefault:
+    if response.status_code == 200:
+        response_200 = PutScimGroupsByGroupIdResponse200.from_dict(response.json())
+
+        return response_200
+
+    if response.status_code == 400:
+        response_400 = cast(Any, None)
+        return response_400
+
+    if response.status_code == 401:
+        response_401 = cast(Any, None)
+        return response_401
+
+    if response.status_code == 403:
+        response_403 = cast(Any, None)
+        return response_403
+
+    if response.status_code == 404:
+        response_404 = cast(Any, None)
+        return response_404
+
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
+
+    response_default = PutScimGroupsByGroupIdResponseDefault.from_dict(response.json())
+
+    return response_default
+
+
+def _build_response(
+    *, client: AuthenticatedClient | Client, response: httpx.Response
+) -> Response[
+    Any | PutScimGroupsByGroupIdResponse200 | PutScimGroupsByGroupIdResponseDefault
+]:
+    return Response(
+        status_code=HTTPStatus(response.status_code),
+        content=response.content,
+        headers=response.headers,
+        parsed=_parse_response(client=client, response=response),
+    )
+
+
+def sync_detailed(
+    group_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+    body: PutScimGroupsByGroupIdBody,
+) -> Response[
+    Any | PutScimGroupsByGroupIdResponse200 | PutScimGroupsByGroupIdResponseDefault
+]:
+    """Replace a SCIM Group (displayName, externalId and the full member list)
+
+    Args:
+        group_id (str):
+        body (PutScimGroupsByGroupIdBody):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any | PutScimGroupsByGroupIdResponse200 | PutScimGroupsByGroupIdResponseDefault]
+    """
+
+    kwargs = _get_kwargs(
+        group_id=group_id,
+        body=body,
+    )
+
+    response = client.get_httpx_client().request(
+        **kwargs,
+    )
+
+    return _build_response(client=client, response=response)
+
+
+def sync(
+    group_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+    body: PutScimGroupsByGroupIdBody,
+) -> (
+    Any
+    | PutScimGroupsByGroupIdResponse200
+    | PutScimGroupsByGroupIdResponseDefault
+    | None
+):
+    """Replace a SCIM Group (displayName, externalId and the full member list)
+
+    Args:
+        group_id (str):
+        body (PutScimGroupsByGroupIdBody):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Any | PutScimGroupsByGroupIdResponse200 | PutScimGroupsByGroupIdResponseDefault
+    """
+
+    return sync_detailed(
+        group_id=group_id,
+        client=client,
+        body=body,
+    ).parsed
+
+
+async def asyncio_detailed(
+    group_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+    body: PutScimGroupsByGroupIdBody,
+) -> Response[
+    Any | PutScimGroupsByGroupIdResponse200 | PutScimGroupsByGroupIdResponseDefault
+]:
+    """Replace a SCIM Group (displayName, externalId and the full member list)
+
+    Args:
+        group_id (str):
+        body (PutScimGroupsByGroupIdBody):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Response[Any | PutScimGroupsByGroupIdResponse200 | PutScimGroupsByGroupIdResponseDefault]
+    """
+
+    kwargs = _get_kwargs(
+        group_id=group_id,
+        body=body,
+    )
+
+    response = await client.get_async_httpx_client().request(**kwargs)
+
+    return _build_response(client=client, response=response)
+
+
+async def asyncio(
+    group_id: str,
+    *,
+    client: AuthenticatedClient | Client,
+    body: PutScimGroupsByGroupIdBody,
+) -> (
+    Any
+    | PutScimGroupsByGroupIdResponse200
+    | PutScimGroupsByGroupIdResponseDefault
+    | None
+):
+    """Replace a SCIM Group (displayName, externalId and the full member list)
+
+    Args:
+        group_id (str):
+        body (PutScimGroupsByGroupIdBody):
+
+    Raises:
+        errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
+        httpx.TimeoutException: If the request takes longer than Client.timeout.
+
+    Returns:
+        Any | PutScimGroupsByGroupIdResponse200 | PutScimGroupsByGroupIdResponseDefault
+    """
+
+    return (
+        await asyncio_detailed(
+            group_id=group_id,
+            client=client,
+            body=body,
+        )
+    ).parsed

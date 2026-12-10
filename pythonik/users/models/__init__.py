@@ -101,6 +101,8 @@ from .group_mappings_schema import GroupMappingsSchema
 from .group_schema import GroupSchema
 from .group_schema_default_user_type import GroupSchemaDefaultUserType
 from .group_schema_group_type import GroupSchemaGroupType
+from .group_system_metadata import GroupSystemMetadata
+from .group_system_metadata_schema import GroupSystemMetadataSchema
 from .group_with_roles_base_schema import GroupWithRolesBaseSchema
 from .group_with_roles_base_schema_default_user_type import (
     GroupWithRolesBaseSchemaDefaultUserType,
@@ -245,6 +247,7 @@ from .user_by_email_and_login_type_schema_login_type import (
     UserByEmailAndLoginTypeSchemaLoginType,
 )
 from .user_by_email_schema import UserByEmailSchema
+from .user_by_external_id_schema import UserByExternalIdSchema
 from .user_create_schema import UserCreateSchema
 from .user_create_schema_onboarding_goal import UserCreateSchemaOnboardingGoal
 from .user_create_schema_status import UserCreateSchemaStatus
@@ -284,6 +287,7 @@ from .user_schema import UserSchema
 from .user_schema_onboarding_goal import UserSchemaOnboardingGoal
 from .user_schema_status import UserSchemaStatus
 from .user_schema_type import UserSchemaType
+from .user_scim_update_schema import UserScimUpdateSchema
 from .user_system_metadata import UserSystemMetadata
 from .user_system_metadata_schema import UserSystemMetadataSchema
 from .user_type_counts_schema import UserTypeCountsSchema
@@ -361,6 +365,8 @@ __all__ = (
     "GroupsQueryParamsSchema",
     "GroupsSchema",
     "GroupsSchemaFacetsType0",
+    "GroupSystemMetadata",
+    "GroupSystemMetadataSchema",
     "GroupWithRolesBaseSchema",
     "GroupWithRolesBaseSchemaDefaultUserType",
     "GroupWithRolesBaseSchemaGroupType",
@@ -446,6 +452,7 @@ __all__ = (
     "UserByEmailAndLoginTypeSchema",
     "UserByEmailAndLoginTypeSchemaLoginType",
     "UserByEmailSchema",
+    "UserByExternalIdSchema",
     "UserCreateSchema",
     "UserCreateSchemaOnboardingGoal",
     "UserCreateSchemaStatus",
@@ -486,6 +493,7 @@ __all__ = (
     "UserSchemaOnboardingGoal",
     "UserSchemaStatus",
     "UserSchemaType",
+    "UserScimUpdateSchema",
     "UsersQueryParamsSchema",
     "UsersSchema",
     "UsersSchemaFacetsType0",

@@ -16,6 +16,7 @@ T = TypeVar("T", bound="PersonInstancesQueryParamsSchema")
 class PersonInstancesQueryParamsSchema:
     """
     Attributes:
+        confirmed_by_user (bool | None | Unset):
         include_admin_details (bool | None | Unset):  Default: True.
         page (int | None | Unset): Which page number to fetch Default: 1.
         per_page (int | None | Unset): The number of items for each page Default: 10.
@@ -26,6 +27,7 @@ class PersonInstancesQueryParamsSchema:
         use_instance_as_main_face (bool | None | Unset):  Default: True.
     """
 
+    confirmed_by_user: bool | None | Unset = UNSET
     include_admin_details: bool | None | Unset = True
     page: int | None | Unset = 1
     per_page: int | None | Unset = 10
@@ -37,6 +39,12 @@ class PersonInstancesQueryParamsSchema:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        confirmed_by_user: bool | None | Unset
+        if isinstance(self.confirmed_by_user, Unset):
+            confirmed_by_user = UNSET
+        else:
+            confirmed_by_user = self.confirmed_by_user
+
         include_admin_details: bool | None | Unset
         if isinstance(self.include_admin_details, Unset):
             include_admin_details = UNSET
@@ -90,6 +98,8 @@ class PersonInstancesQueryParamsSchema:
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update({})
+        if confirmed_by_user is not UNSET:
+            field_dict["confirmed_by_user"] = confirmed_by_user
         if include_admin_details is not UNSET:
             field_dict["include_admin_details"] = include_admin_details
         if page is not UNSET:
@@ -112,6 +122,15 @@ class PersonInstancesQueryParamsSchema:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
+
+        def _parse_confirmed_by_user(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        confirmed_by_user = _parse_confirmed_by_user(d.pop("confirmed_by_user", UNSET))
 
         def _parse_include_admin_details(data: object) -> bool | None | Unset:
             if data is None:
@@ -198,6 +217,7 @@ class PersonInstancesQueryParamsSchema:
         )
 
         person_instances_query_params_schema = cls(
+            confirmed_by_user=confirmed_by_user,
             include_admin_details=include_admin_details,
             page=page,
             per_page=per_page,

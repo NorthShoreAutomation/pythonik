@@ -65,7 +65,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeletePortalsByPortalIdResponseDefault]:
-    """Delete a particular portal by id
+    """Delete a particular portal by id, together with every portal below it
 
 
     Required roles:
@@ -98,7 +98,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeletePortalsByPortalIdResponseDefault | None:
-    """Delete a particular portal by id
+    """Delete a particular portal by id, together with every portal below it
 
 
     Required roles:
@@ -126,7 +126,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
 ) -> Response[Any | DeletePortalsByPortalIdResponseDefault]:
-    """Delete a particular portal by id
+    """Delete a particular portal by id, together with every portal below it
 
 
     Required roles:
@@ -157,7 +157,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
 ) -> Any | DeletePortalsByPortalIdResponseDefault | None:
-    """Delete a particular portal by id
+    """Delete a particular portal by id, together with every portal below it
 
 
     Required roles:

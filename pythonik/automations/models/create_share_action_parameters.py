@@ -24,6 +24,8 @@ class CreateShareActionParameters:
         user_id (UUID):
         allow_custom_actions (bool | None | Unset):
         allow_download_proxy (bool | None | Unset):
+        allow_extended_attachment_types (bool | None | Unset):
+        allow_sync (bool | None | Unset):
         allow_upload (bool | None | Unset):
         allow_user_search_for_mentions (bool | None | Unset):
         allow_view_transcriptions (bool | None | Unset):
@@ -46,6 +48,8 @@ class CreateShareActionParameters:
     user_id: UUID
     allow_custom_actions: bool | None | Unset = UNSET
     allow_download_proxy: bool | None | Unset = UNSET
+    allow_extended_attachment_types: bool | None | Unset = UNSET
+    allow_sync: bool | None | Unset = UNSET
     allow_upload: bool | None | Unset = UNSET
     allow_user_search_for_mentions: bool | None | Unset = UNSET
     allow_view_transcriptions: bool | None | Unset = UNSET
@@ -84,6 +88,18 @@ class CreateShareActionParameters:
             allow_download_proxy = UNSET
         else:
             allow_download_proxy = self.allow_download_proxy
+
+        allow_extended_attachment_types: bool | None | Unset
+        if isinstance(self.allow_extended_attachment_types, Unset):
+            allow_extended_attachment_types = UNSET
+        else:
+            allow_extended_attachment_types = self.allow_extended_attachment_types
+
+        allow_sync: bool | None | Unset
+        if isinstance(self.allow_sync, Unset):
+            allow_sync = UNSET
+        else:
+            allow_sync = self.allow_sync
 
         allow_upload: bool | None | Unset
         if isinstance(self.allow_upload, Unset):
@@ -174,6 +190,12 @@ class CreateShareActionParameters:
             field_dict["allow_custom_actions"] = allow_custom_actions
         if allow_download_proxy is not UNSET:
             field_dict["allow_download_proxy"] = allow_download_proxy
+        if allow_extended_attachment_types is not UNSET:
+            field_dict["allow_extended_attachment_types"] = (
+                allow_extended_attachment_types
+            )
+        if allow_sync is not UNSET:
+            field_dict["allow_sync"] = allow_sync
         if allow_upload is not UNSET:
             field_dict["allow_upload"] = allow_upload
         if allow_user_search_for_mentions is not UNSET:
@@ -239,6 +261,26 @@ class CreateShareActionParameters:
         allow_download_proxy = _parse_allow_download_proxy(
             d.pop("allow_download_proxy", UNSET)
         )
+
+        def _parse_allow_extended_attachment_types(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        allow_extended_attachment_types = _parse_allow_extended_attachment_types(
+            d.pop("allow_extended_attachment_types", UNSET)
+        )
+
+        def _parse_allow_sync(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        allow_sync = _parse_allow_sync(d.pop("allow_sync", UNSET))
 
         def _parse_allow_upload(data: object) -> bool | None | Unset:
             if data is None:
@@ -372,6 +414,8 @@ class CreateShareActionParameters:
             user_id=user_id,
             allow_custom_actions=allow_custom_actions,
             allow_download_proxy=allow_download_proxy,
+            allow_extended_attachment_types=allow_extended_attachment_types,
+            allow_sync=allow_sync,
             allow_upload=allow_upload,
             allow_user_search_for_mentions=allow_user_search_for_mentions,
             allow_view_transcriptions=allow_view_transcriptions,

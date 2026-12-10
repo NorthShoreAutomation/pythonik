@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-12-10 "Workflows: Update Asset and Publish Asset, Failure Kinds" - version 2.7.0
+
+### Added
+- Workflow `update_asset`: change any part of an asset in one call (asset fields, metadata, collections, format names, file sets, file records). Removals keep the media unless `delete_source` is true.
+- Workflow `publish_asset`: creates the asset when it does not exist and updates it when it does, matched by `asset_id` or by its files' storage and path. Files that are on more than one asset stop it before any change.
+- Every workflow failure now carries `kind` (who refused and why), `safe_to_run_again`, `asset_ids` and `clean_up_stopped_at`. Results of create, update and publish carry `metadata_not_saved`.
+- create, update and publish check that the metadata view, the collection and the storages exist before the first change, so a wrong ID fails with nothing made.
+- Cancelling a workflow is reported as kind `cancelled`, keeps the partial result, and still runs a clean-up that was asked for.
+- 49 new iconik operations (rights management, SCIM configuration and SCIM v2, search backends), from iconik's API of 2026-12-10.
+
+### Changed
+- A failure's `status` is only set when iconik's answer was the failure. `purge-asset`'s "file records are still listed" failure had status 200 and now has none; the matching clean-up warning ends with the kind instead of "with status 200".
+- `create-asset` makes a few read calls first, so the caller needs read permission on metadata views, collections and storages.
+- A file's directory is registered and looked up without trailing `/` or `\`, as iconik stores it.
+
+### Fixed
+- A path with doubled backslashes, or a directory ending in a backslash, was not found again by `find-asset`, so it would have been registered a second time.
+
+### Removed
+- `post-nltf-parse` and `post-nltf-parse-v2`, which iconik removed.
+
+
+- Python: Ctrl-C inside a workflow raises `WorkflowCancelled` (a `KeyboardInterrupt`) after any clean-up, with the partial result.
+
 ## 2026-12-09 "Purge Keeps Media, Read Asset and Find Asset" - version 2.6.0
 
 ### Fixed

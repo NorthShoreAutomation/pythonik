@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -11,6 +11,10 @@ from attrs import field as _attrs_field
 from ..models.team_schema_default_user_type import TeamSchemaDefaultUserType
 from ..models.team_schema_group_type import TeamSchemaGroupType
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.group_system_metadata_schema import GroupSystemMetadataSchema
+
 
 T = TypeVar("T", bound="TeamSchema")
 
@@ -32,6 +36,7 @@ class TeamSchema:
         is_saml_group (bool | None | Unset):
         logo (None | str | Unset):
         saml_primary_group_priority (int | None | Unset):
+        system_metadata (GroupSystemMetadataSchema | None | Unset):
     """
 
     name: str
@@ -47,9 +52,12 @@ class TeamSchema:
     is_saml_group: bool | None | Unset = UNSET
     logo: None | str | Unset = UNSET
     saml_primary_group_priority: int | None | Unset = UNSET
+    system_metadata: GroupSystemMetadataSchema | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.group_system_metadata_schema import GroupSystemMetadataSchema
+
         name = self.name
 
         alias: None | str | Unset
@@ -134,6 +142,14 @@ class TeamSchema:
         else:
             saml_primary_group_priority = self.saml_primary_group_priority
 
+        system_metadata: dict[str, Any] | None | Unset
+        if isinstance(self.system_metadata, Unset):
+            system_metadata = UNSET
+        elif isinstance(self.system_metadata, GroupSystemMetadataSchema):
+            system_metadata = self.system_metadata.to_dict()
+        else:
+            system_metadata = self.system_metadata
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -165,11 +181,15 @@ class TeamSchema:
             field_dict["logo"] = logo
         if saml_primary_group_priority is not UNSET:
             field_dict["saml_primary_group_priority"] = saml_primary_group_priority
+        if system_metadata is not UNSET:
+            field_dict["system_metadata"] = system_metadata
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.group_system_metadata_schema import GroupSystemMetadataSchema
+
         d = dict(src_dict)
         name = d.pop("name")
 
@@ -327,6 +347,25 @@ class TeamSchema:
             d.pop("saml_primary_group_priority", UNSET)
         )
 
+        def _parse_system_metadata(
+            data: object,
+        ) -> GroupSystemMetadataSchema | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                system_metadata_type_1 = GroupSystemMetadataSchema.from_dict(data)
+
+                return system_metadata_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GroupSystemMetadataSchema | None | Unset, data)
+
+        system_metadata = _parse_system_metadata(d.pop("system_metadata", UNSET))
+
         team_schema = cls(
             name=name,
             alias=alias,
@@ -341,6 +380,7 @@ class TeamSchema:
             is_saml_group=is_saml_group,
             logo=logo,
             saml_primary_group_priority=saml_primary_group_priority,
+            system_metadata=system_metadata,
         )
 
         team_schema.additional_properties = d

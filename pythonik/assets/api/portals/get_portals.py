@@ -19,6 +19,7 @@ def _get_kwargs(
     status: str | Unset = UNSET,
     ids: str | Unset = UNSET,
     query: str | Unset = UNSET,
+    parent_id: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
     params: dict[str, Any] = {}
@@ -38,6 +39,8 @@ def _get_kwargs(
     params["ids"] = ids
 
     params["query"] = query
+
+    params["parent_id"] = parent_id
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -97,6 +100,7 @@ def sync_detailed(
     status: str | Unset = UNSET,
     ids: str | Unset = UNSET,
     query: str | Unset = UNSET,
+    parent_id: str | Unset = UNSET,
 ) -> Response[Any | GetPortalsResponseDefault | PortalsSchema]:
     """Get list of portals
 
@@ -113,6 +117,7 @@ def sync_detailed(
         status (str | Unset):
         ids (str | Unset):
         query (str | Unset):
+        parent_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -131,6 +136,7 @@ def sync_detailed(
         status=status,
         ids=ids,
         query=query,
+        parent_id=parent_id,
     )
 
     response = client.get_httpx_client().request(
@@ -151,6 +157,7 @@ def sync(
     status: str | Unset = UNSET,
     ids: str | Unset = UNSET,
     query: str | Unset = UNSET,
+    parent_id: str | Unset = UNSET,
 ) -> Any | GetPortalsResponseDefault | PortalsSchema | None:
     """Get list of portals
 
@@ -167,6 +174,7 @@ def sync(
         status (str | Unset):
         ids (str | Unset):
         query (str | Unset):
+        parent_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -186,6 +194,7 @@ def sync(
         status=status,
         ids=ids,
         query=query,
+        parent_id=parent_id,
     ).parsed
 
 
@@ -200,6 +209,7 @@ async def asyncio_detailed(
     status: str | Unset = UNSET,
     ids: str | Unset = UNSET,
     query: str | Unset = UNSET,
+    parent_id: str | Unset = UNSET,
 ) -> Response[Any | GetPortalsResponseDefault | PortalsSchema]:
     """Get list of portals
 
@@ -216,6 +226,7 @@ async def asyncio_detailed(
         status (str | Unset):
         ids (str | Unset):
         query (str | Unset):
+        parent_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -234,6 +245,7 @@ async def asyncio_detailed(
         status=status,
         ids=ids,
         query=query,
+        parent_id=parent_id,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -252,6 +264,7 @@ async def asyncio(
     status: str | Unset = UNSET,
     ids: str | Unset = UNSET,
     query: str | Unset = UNSET,
+    parent_id: str | Unset = UNSET,
 ) -> Any | GetPortalsResponseDefault | PortalsSchema | None:
     """Get list of portals
 
@@ -268,6 +281,7 @@ async def asyncio(
         status (str | Unset):
         ids (str | Unset):
         query (str | Unset):
+        parent_id (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -288,5 +302,6 @@ async def asyncio(
             status=status,
             ids=ids,
             query=query,
+            parent_id=parent_id,
         )
     ).parsed

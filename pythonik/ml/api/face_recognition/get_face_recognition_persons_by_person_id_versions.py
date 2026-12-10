@@ -20,6 +20,7 @@ def _get_kwargs(
     include_admin_details: bool | Unset = UNSET,
     use_instance_as_main_face: bool | Unset = UNSET,
     status: str | Unset = UNSET,
+    confirmed_by_user: bool | Unset = UNSET,
     sort: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
@@ -34,6 +35,8 @@ def _get_kwargs(
     params["use_instance_as_main_face"] = use_instance_as_main_face
 
     params["status"] = status
+
+    params["confirmed_by_user"] = confirmed_by_user
 
     params["sort"] = sort
 
@@ -103,6 +106,7 @@ def sync_detailed(
     include_admin_details: bool | Unset = UNSET,
     use_instance_as_main_face: bool | Unset = UNSET,
     status: str | Unset = UNSET,
+    confirmed_by_user: bool | Unset = UNSET,
     sort: str | Unset = UNSET,
 ) -> Response[
     Any
@@ -122,6 +126,7 @@ def sync_detailed(
         include_admin_details (bool | Unset):
         use_instance_as_main_face (bool | Unset):
         status (str | Unset):
+        confirmed_by_user (bool | Unset):
         sort (str | Unset):
 
     Raises:
@@ -139,6 +144,7 @@ def sync_detailed(
         include_admin_details=include_admin_details,
         use_instance_as_main_face=use_instance_as_main_face,
         status=status,
+        confirmed_by_user=confirmed_by_user,
         sort=sort,
     )
 
@@ -158,6 +164,7 @@ def sync(
     include_admin_details: bool | Unset = UNSET,
     use_instance_as_main_face: bool | Unset = UNSET,
     status: str | Unset = UNSET,
+    confirmed_by_user: bool | Unset = UNSET,
     sort: str | Unset = UNSET,
 ) -> (
     Any
@@ -178,6 +185,7 @@ def sync(
         include_admin_details (bool | Unset):
         use_instance_as_main_face (bool | Unset):
         status (str | Unset):
+        confirmed_by_user (bool | Unset):
         sort (str | Unset):
 
     Raises:
@@ -196,6 +204,7 @@ def sync(
         include_admin_details=include_admin_details,
         use_instance_as_main_face=use_instance_as_main_face,
         status=status,
+        confirmed_by_user=confirmed_by_user,
         sort=sort,
     ).parsed
 
@@ -209,6 +218,7 @@ async def asyncio_detailed(
     include_admin_details: bool | Unset = UNSET,
     use_instance_as_main_face: bool | Unset = UNSET,
     status: str | Unset = UNSET,
+    confirmed_by_user: bool | Unset = UNSET,
     sort: str | Unset = UNSET,
 ) -> Response[
     Any
@@ -228,6 +238,7 @@ async def asyncio_detailed(
         include_admin_details (bool | Unset):
         use_instance_as_main_face (bool | Unset):
         status (str | Unset):
+        confirmed_by_user (bool | Unset):
         sort (str | Unset):
 
     Raises:
@@ -245,6 +256,7 @@ async def asyncio_detailed(
         include_admin_details=include_admin_details,
         use_instance_as_main_face=use_instance_as_main_face,
         status=status,
+        confirmed_by_user=confirmed_by_user,
         sort=sort,
     )
 
@@ -262,6 +274,7 @@ async def asyncio(
     include_admin_details: bool | Unset = UNSET,
     use_instance_as_main_face: bool | Unset = UNSET,
     status: str | Unset = UNSET,
+    confirmed_by_user: bool | Unset = UNSET,
     sort: str | Unset = UNSET,
 ) -> (
     Any
@@ -282,6 +295,7 @@ async def asyncio(
         include_admin_details (bool | Unset):
         use_instance_as_main_face (bool | Unset):
         status (str | Unset):
+        confirmed_by_user (bool | Unset):
         sort (str | Unset):
 
     Raises:
@@ -301,6 +315,7 @@ async def asyncio(
             include_admin_details=include_admin_details,
             use_instance_as_main_face=use_instance_as_main_face,
             status=status,
+            confirmed_by_user=confirmed_by_user,
             sort=sort,
         )
     ).parsed

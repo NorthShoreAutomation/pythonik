@@ -16,6 +16,7 @@ from ..models.group_with_roles_elastic_schema_group_type import (
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.group_system_metadata_schema import GroupSystemMetadataSchema
     from ..models.role_categories import RoleCategories
 
 
@@ -40,6 +41,7 @@ class GroupWithRolesElasticSchema:
         role_categories (None | RoleCategories | Unset):
         roles (list[str] | None | Unset):
         saml_primary_group_priority (int | None | Unset):
+        system_metadata (GroupSystemMetadataSchema | None | Unset):
     """
 
     name: str
@@ -56,9 +58,11 @@ class GroupWithRolesElasticSchema:
     role_categories: None | RoleCategories | Unset = UNSET
     roles: list[str] | None | Unset = UNSET
     saml_primary_group_priority: int | None | Unset = UNSET
+    system_metadata: GroupSystemMetadataSchema | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.group_system_metadata_schema import GroupSystemMetadataSchema
         from ..models.role_categories import RoleCategories
 
         name = self.name
@@ -154,6 +158,14 @@ class GroupWithRolesElasticSchema:
         else:
             saml_primary_group_priority = self.saml_primary_group_priority
 
+        system_metadata: dict[str, Any] | None | Unset
+        if isinstance(self.system_metadata, Unset):
+            system_metadata = UNSET
+        elif isinstance(self.system_metadata, GroupSystemMetadataSchema):
+            system_metadata = self.system_metadata.to_dict()
+        else:
+            system_metadata = self.system_metadata
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -187,11 +199,14 @@ class GroupWithRolesElasticSchema:
             field_dict["roles"] = roles
         if saml_primary_group_priority is not UNSET:
             field_dict["saml_primary_group_priority"] = saml_primary_group_priority
+        if system_metadata is not UNSET:
+            field_dict["system_metadata"] = system_metadata
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.group_system_metadata_schema import GroupSystemMetadataSchema
         from ..models.role_categories import RoleCategories
 
         d = dict(src_dict)
@@ -364,6 +379,25 @@ class GroupWithRolesElasticSchema:
             d.pop("saml_primary_group_priority", UNSET)
         )
 
+        def _parse_system_metadata(
+            data: object,
+        ) -> GroupSystemMetadataSchema | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                system_metadata_type_1 = GroupSystemMetadataSchema.from_dict(data)
+
+                return system_metadata_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GroupSystemMetadataSchema | None | Unset, data)
+
+        system_metadata = _parse_system_metadata(d.pop("system_metadata", UNSET))
+
         group_with_roles_elastic_schema = cls(
             name=name,
             alias=alias,
@@ -379,6 +413,7 @@ class GroupWithRolesElasticSchema:
             role_categories=role_categories,
             roles=roles,
             saml_primary_group_priority=saml_primary_group_priority,
+            system_metadata=system_metadata,
         )
 
         group_with_roles_elastic_schema.additional_properties = d

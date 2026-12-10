@@ -16,12 +16,15 @@ def _get_kwargs(
     playlist_id: str,
     *,
     body: PlaylistItemSchema,
+    dedupe: bool | Unset = UNSET,
     index_immediately: bool | Unset = UNSET,
     low_priority_indexing: bool | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
 
     params: dict[str, Any] = {}
+
+    params["dedupe"] = dedupe
 
     params["index_immediately"] = index_immediately
 
@@ -48,6 +51,11 @@ def _get_kwargs(
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Any | PlaylistItemSchema | PostPlaylistsByPlaylistIdItemsResponseDefault:
+    if response.status_code == 200:
+        response_200 = PlaylistItemSchema.from_dict(response.json())
+
+        return response_200
+
     if response.status_code == 201:
         response_201 = PlaylistItemSchema.from_dict(response.json())
 
@@ -64,6 +72,14 @@ def _parse_response(
     if response.status_code == 404:
         response_404 = cast(Any, None)
         return response_404
+
+    if response.status_code == 409:
+        response_409 = cast(Any, None)
+        return response_409
+
+    if response.status_code == 423:
+        response_423 = cast(Any, None)
+        return response_423
 
     response_default = PostPlaylistsByPlaylistIdItemsResponseDefault.from_dict(
         response.json()
@@ -88,6 +104,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PlaylistItemSchema,
+    dedupe: bool | Unset = UNSET,
     index_immediately: bool | Unset = UNSET,
     low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PlaylistItemSchema | PostPlaylistsByPlaylistIdItemsResponseDefault]:
@@ -99,6 +116,7 @@ def sync_detailed(
 
     Args:
         playlist_id (str):
+        dedupe (bool | Unset):
         index_immediately (bool | Unset):
         low_priority_indexing (bool | Unset):
         body (PlaylistItemSchema):
@@ -114,6 +132,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         playlist_id=playlist_id,
         body=body,
+        dedupe=dedupe,
         index_immediately=index_immediately,
         low_priority_indexing=low_priority_indexing,
     )
@@ -130,6 +149,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: PlaylistItemSchema,
+    dedupe: bool | Unset = UNSET,
     index_immediately: bool | Unset = UNSET,
     low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PlaylistItemSchema | PostPlaylistsByPlaylistIdItemsResponseDefault | None:
@@ -141,6 +161,7 @@ def sync(
 
     Args:
         playlist_id (str):
+        dedupe (bool | Unset):
         index_immediately (bool | Unset):
         low_priority_indexing (bool | Unset):
         body (PlaylistItemSchema):
@@ -157,6 +178,7 @@ def sync(
         playlist_id=playlist_id,
         client=client,
         body=body,
+        dedupe=dedupe,
         index_immediately=index_immediately,
         low_priority_indexing=low_priority_indexing,
     ).parsed
@@ -167,6 +189,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: PlaylistItemSchema,
+    dedupe: bool | Unset = UNSET,
     index_immediately: bool | Unset = UNSET,
     low_priority_indexing: bool | Unset = UNSET,
 ) -> Response[Any | PlaylistItemSchema | PostPlaylistsByPlaylistIdItemsResponseDefault]:
@@ -178,6 +201,7 @@ async def asyncio_detailed(
 
     Args:
         playlist_id (str):
+        dedupe (bool | Unset):
         index_immediately (bool | Unset):
         low_priority_indexing (bool | Unset):
         body (PlaylistItemSchema):
@@ -193,6 +217,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         playlist_id=playlist_id,
         body=body,
+        dedupe=dedupe,
         index_immediately=index_immediately,
         low_priority_indexing=low_priority_indexing,
     )
@@ -207,6 +232,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: PlaylistItemSchema,
+    dedupe: bool | Unset = UNSET,
     index_immediately: bool | Unset = UNSET,
     low_priority_indexing: bool | Unset = UNSET,
 ) -> Any | PlaylistItemSchema | PostPlaylistsByPlaylistIdItemsResponseDefault | None:
@@ -218,6 +244,7 @@ async def asyncio(
 
     Args:
         playlist_id (str):
+        dedupe (bool | Unset):
         index_immediately (bool | Unset):
         low_priority_indexing (bool | Unset):
         body (PlaylistItemSchema):
@@ -235,6 +262,7 @@ async def asyncio(
             playlist_id=playlist_id,
             client=client,
             body=body,
+            dedupe=dedupe,
             index_immediately=index_immediately,
             low_priority_indexing=low_priority_indexing,
         )

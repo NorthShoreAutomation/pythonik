@@ -153,6 +153,9 @@ from .metadata_filling_playground_run_schema_selected_context_parts_type_0 impor
 from .metadata_filling_playground_run_schema_status import (
     MetadataFillingPlaygroundRunSchemaStatus,
 )
+from .metadata_filling_playground_run_schema_unknown_reasons_type_0 import (
+    MetadataFillingPlaygroundRunSchemaUnknownReasonsType0,
+)
 from .metadata_filling_playground_schema import MetadataFillingPlaygroundSchema
 from .metadata_filling_playground_schema_prompt_overrides_type_0 import (
     MetadataFillingPlaygroundSchemaPromptOverridesType0,
@@ -163,6 +166,9 @@ from .metadata_filling_proposal_by_asset_query_params_schema import (
 from .metadata_filling_proposal_schema import MetadataFillingProposalSchema
 from .metadata_filling_proposal_schema_review_status import (
     MetadataFillingProposalSchemaReviewStatus,
+)
+from .metadata_filling_proposal_schema_unknown_reasons_type_0 import (
+    MetadataFillingProposalSchemaUnknownReasonsType0,
 )
 from .metadata_filling_response_schema import MetadataFillingResponseSchema
 from .metadata_filling_response_schema_metadata_values_type_0 import (
@@ -431,11 +437,13 @@ __all__ = (
     "MetadataFillingPlaygroundRunSchema",
     "MetadataFillingPlaygroundRunSchemaSelectedContextPartsType0",
     "MetadataFillingPlaygroundRunSchemaStatus",
+    "MetadataFillingPlaygroundRunSchemaUnknownReasonsType0",
     "MetadataFillingPlaygroundSchema",
     "MetadataFillingPlaygroundSchemaPromptOverridesType0",
     "MetadataFillingProposalByAssetQueryParamsSchema",
     "MetadataFillingProposalSchema",
     "MetadataFillingProposalSchemaReviewStatus",
+    "MetadataFillingProposalSchemaUnknownReasonsType0",
     "MetadataFillingResponseSchema",
     "MetadataFillingResponseSchemaMetadataValuesType0",
     "MetadataFillingSchema",

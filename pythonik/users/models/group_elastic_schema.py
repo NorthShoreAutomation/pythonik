@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,6 +12,10 @@ from ..models.group_elastic_schema_default_user_type import (
 )
 from ..models.group_elastic_schema_group_type import GroupElasticSchemaGroupType
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.group_system_metadata import GroupSystemMetadata
+
 
 T = TypeVar("T", bound="GroupElasticSchema")
 
@@ -32,6 +36,7 @@ class GroupElasticSchema:
         is_legacy_everyone (bool | None | Unset):
         is_saml_group (bool | None | Unset):
         saml_primary_group_priority (int | None | Unset):
+        system_metadata (GroupSystemMetadata | None | Unset):
     """
 
     name: str
@@ -46,9 +51,12 @@ class GroupElasticSchema:
     is_legacy_everyone: bool | None | Unset = UNSET
     is_saml_group: bool | None | Unset = UNSET
     saml_primary_group_priority: int | None | Unset = UNSET
+    system_metadata: GroupSystemMetadata | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.group_system_metadata import GroupSystemMetadata
+
         name = self.name
 
         alias: None | str | Unset
@@ -123,6 +131,14 @@ class GroupElasticSchema:
         else:
             saml_primary_group_priority = self.saml_primary_group_priority
 
+        system_metadata: dict[str, Any] | None | Unset
+        if isinstance(self.system_metadata, Unset):
+            system_metadata = UNSET
+        elif isinstance(self.system_metadata, GroupSystemMetadata):
+            system_metadata = self.system_metadata.to_dict()
+        else:
+            system_metadata = self.system_metadata
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -152,11 +168,15 @@ class GroupElasticSchema:
             field_dict["is_saml_group"] = is_saml_group
         if saml_primary_group_priority is not UNSET:
             field_dict["saml_primary_group_priority"] = saml_primary_group_priority
+        if system_metadata is not UNSET:
+            field_dict["system_metadata"] = system_metadata
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.group_system_metadata import GroupSystemMetadata
+
         d = dict(src_dict)
         name = d.pop("name")
 
@@ -291,6 +311,23 @@ class GroupElasticSchema:
             d.pop("saml_primary_group_priority", UNSET)
         )
 
+        def _parse_system_metadata(data: object) -> GroupSystemMetadata | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                system_metadata_type_1 = GroupSystemMetadata.from_dict(data)
+
+                return system_metadata_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GroupSystemMetadata | None | Unset, data)
+
+        system_metadata = _parse_system_metadata(d.pop("system_metadata", UNSET))
+
         group_elastic_schema = cls(
             name=name,
             alias=alias,
@@ -304,6 +341,7 @@ class GroupElasticSchema:
             is_legacy_everyone=is_legacy_everyone,
             is_saml_group=is_saml_group,
             saml_primary_group_priority=saml_primary_group_priority,
+            system_metadata=system_metadata,
         )
 
         group_elastic_schema.additional_properties = d

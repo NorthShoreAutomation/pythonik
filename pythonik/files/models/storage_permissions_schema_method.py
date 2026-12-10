@@ -10,6 +10,7 @@ class StoragePermissionsSchemaMethod(str, Enum):
     FTP = "FTP"
     GCS = "GCS"
     HTTP = "HTTP"
+    LOCAL_S3 = "LOCAL_S3"
     PORTAL = "PORTAL"
     S3 = "S3"
     SFTP = "SFTP"

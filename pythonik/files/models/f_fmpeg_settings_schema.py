@@ -22,8 +22,8 @@ class FFmpegSettingsSchema:
         bitrate (int | None | Unset):
         data (None | str | Unset):
         edit_proxy_folder (None | str | Unset):
-        enable_media_understanding (bool | None | Unset): Add Iconik Media Understanding to v2 (WildMoka) transcodes,
-            when the enable_media_understanding system setting is on too
+        enable_media_understanding (bool | None | Unset): Add Iconik Media Understanding to next-generation transcodes.
+            Returned as false when not available for the domain. Default: True.
         enable_multi_channel_audio (bool | None | Unset):
         exclude_patterns (list[str] | None | Unset):
         hdr_brightness (float | None | Unset):
@@ -34,12 +34,13 @@ class FFmpegSettingsSchema:
         hdr_tonemap_peak (float | None | Unset):
         include_patterns (list[str] | None | Unset):
         local (bool | None | Unset):
-        merge_multichannel_audio_tracks (bool | None | Unset):
+        merge_multichannel_audio_tracks (bool | None | Unset):  Default: True.
         overlay_coordinates (None | str | Unset):
         overlay_url (None | str | Unset):
         priority (int | None | Unset):
         scaling_method (FFmpegSettingsSchemaScalingMethod | None | Unset):
-        use_next_generation_transcoder (bool | None | Unset):
+        use_next_generation_transcoder (bool | None | Unset): Use the next-generation transcoder. Returned as false when
+            not available for the domain. Default: True.
         width (int | None | Unset):
     """
 
@@ -47,7 +48,7 @@ class FFmpegSettingsSchema:
     bitrate: int | None | Unset = UNSET
     data: None | str | Unset = UNSET
     edit_proxy_folder: None | str | Unset = UNSET
-    enable_media_understanding: bool | None | Unset = UNSET
+    enable_media_understanding: bool | None | Unset = True
     enable_multi_channel_audio: bool | None | Unset = UNSET
     exclude_patterns: list[str] | None | Unset = UNSET
     hdr_brightness: float | None | Unset = UNSET
@@ -58,12 +59,12 @@ class FFmpegSettingsSchema:
     hdr_tonemap_peak: float | None | Unset = UNSET
     include_patterns: list[str] | None | Unset = UNSET
     local: bool | None | Unset = UNSET
-    merge_multichannel_audio_tracks: bool | None | Unset = UNSET
+    merge_multichannel_audio_tracks: bool | None | Unset = True
     overlay_coordinates: None | str | Unset = UNSET
     overlay_url: None | str | Unset = UNSET
     priority: int | None | Unset = UNSET
     scaling_method: FFmpegSettingsSchemaScalingMethod | None | Unset = UNSET
-    use_next_generation_transcoder: bool | None | Unset = UNSET
+    use_next_generation_transcoder: bool | None | Unset = True
     width: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

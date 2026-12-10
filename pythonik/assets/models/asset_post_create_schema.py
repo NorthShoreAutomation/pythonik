@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from ..models.asset_post_create_schema_publication_metadata_type_0 import (
         AssetPostCreateSchemaPublicationMetadataType0,
     )
+    from ..models.rights_summary import RightsSummary
     from ..models.user import User
 
 
@@ -81,6 +82,7 @@ class AssetPostCreateSchema:
         publication_id (int | None | Unset):
         publication_metadata (AssetPostCreateSchemaPublicationMetadataType0 | None | Unset):
         publication_status (AssetPostCreateSchemaPublicationStatus | None | Unset):
+        rights (None | RightsSummary | Unset):
         site_name (None | str | Unset):
         status (AssetPostCreateSchemaStatus | None | Unset):
         time_end_milliseconds (int | None | Unset):
@@ -90,6 +92,7 @@ class AssetPostCreateSchema:
         updated_by_user_info (None | Unset | User):
         views (int | None | Unset):  Default: 0.
         warning (None | str | Unset):
+        warning_color (None | str | Unset):
     """
 
     title: str
@@ -139,6 +142,7 @@ class AssetPostCreateSchema:
         AssetPostCreateSchemaPublicationMetadataType0 | None | Unset
     ) = UNSET
     publication_status: AssetPostCreateSchemaPublicationStatus | None | Unset = UNSET
+    rights: None | RightsSummary | Unset = UNSET
     site_name: None | str | Unset = UNSET
     status: AssetPostCreateSchemaStatus | None | Unset = UNSET
     time_end_milliseconds: int | None | Unset = UNSET
@@ -148,12 +152,14 @@ class AssetPostCreateSchema:
     updated_by_user_info: None | Unset | User = UNSET
     views: int | None | Unset = 0
     warning: None | str | Unset = UNSET
+    warning_color: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.asset_post_create_schema_publication_metadata_type_0 import (
             AssetPostCreateSchemaPublicationMetadataType0,
         )
+        from ..models.rights_summary import RightsSummary
         from ..models.user import User
 
         title = self.title
@@ -478,6 +484,14 @@ class AssetPostCreateSchema:
         else:
             publication_status = self.publication_status
 
+        rights: dict[str, Any] | None | Unset
+        if isinstance(self.rights, Unset):
+            rights = UNSET
+        elif isinstance(self.rights, RightsSummary):
+            rights = self.rights.to_dict()
+        else:
+            rights = self.rights
+
         site_name: None | str | Unset
         if isinstance(self.site_name, Unset):
             site_name = UNSET
@@ -539,6 +553,12 @@ class AssetPostCreateSchema:
             warning = UNSET
         else:
             warning = self.warning
+
+        warning_color: None | str | Unset
+        if isinstance(self.warning_color, Unset):
+            warning_color = UNSET
+        else:
+            warning_color = self.warning_color
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -631,6 +651,8 @@ class AssetPostCreateSchema:
             field_dict["publication_metadata"] = publication_metadata
         if publication_status is not UNSET:
             field_dict["publication_status"] = publication_status
+        if rights is not UNSET:
+            field_dict["rights"] = rights
         if site_name is not UNSET:
             field_dict["site_name"] = site_name
         if status is not UNSET:
@@ -649,6 +671,8 @@ class AssetPostCreateSchema:
             field_dict["views"] = views
         if warning is not UNSET:
             field_dict["warning"] = warning
+        if warning_color is not UNSET:
+            field_dict["warning_color"] = warning_color
 
         return field_dict
 
@@ -657,6 +681,7 @@ class AssetPostCreateSchema:
         from ..models.asset_post_create_schema_publication_metadata_type_0 import (
             AssetPostCreateSchemaPublicationMetadataType0,
         )
+        from ..models.rights_summary import RightsSummary
         from ..models.user import User
 
         d = dict(src_dict)
@@ -1296,6 +1321,23 @@ class AssetPostCreateSchema:
             d.pop("publication_status", UNSET)
         )
 
+        def _parse_rights(data: object) -> None | RightsSummary | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                rights_type_1 = RightsSummary.from_dict(data)
+
+                return rights_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RightsSummary | Unset, data)
+
+        rights = _parse_rights(d.pop("rights", UNSET))
+
         def _parse_site_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -1415,6 +1457,15 @@ class AssetPostCreateSchema:
 
         warning = _parse_warning(d.pop("warning", UNSET))
 
+        def _parse_warning_color(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        warning_color = _parse_warning_color(d.pop("warning_color", UNSET))
+
         asset_post_create_schema = cls(
             title=title,
             analyze_status=analyze_status,
@@ -1459,6 +1510,7 @@ class AssetPostCreateSchema:
             publication_id=publication_id,
             publication_metadata=publication_metadata,
             publication_status=publication_status,
+            rights=rights,
             site_name=site_name,
             status=status,
             time_end_milliseconds=time_end_milliseconds,
@@ -1468,6 +1520,7 @@ class AssetPostCreateSchema:
             updated_by_user_info=updated_by_user_info,
             views=views,
             warning=warning,
+            warning_color=warning_color,
         )
 
         asset_post_create_schema.additional_properties = d

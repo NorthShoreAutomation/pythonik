@@ -44,6 +44,10 @@ def _parse_response(
         response_404 = cast(Any, None)
         return response_404
 
+    if response.status_code == 423:
+        response_423 = cast(Any, None)
+        return response_423
+
     response_default = DeletePlaylistsByPlaylistIdResponseDefault.from_dict(
         response.json()
     )

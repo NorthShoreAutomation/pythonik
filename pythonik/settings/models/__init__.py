@@ -91,6 +91,9 @@ from .merged_settings_schema_drm import MergedSettingsSchemaDrm
 from .merged_settings_schema_mfa_methods_type_0_item import (
     MergedSettingsSchemaMfaMethodsType0Item,
 )
+from .merged_settings_schema_rights_filters_disabled_type_0_item import (
+    MergedSettingsSchemaRightsFiltersDisabledType0Item,
+)
 from .merged_settings_schema_watermark import MergedSettingsSchemaWatermark
 from .password_checks_type import PasswordChecksType
 from .password_checks_type_schema import PasswordChecksTypeSchema
@@ -138,11 +141,17 @@ from .system_setting_public_schema_drm import SystemSettingPublicSchemaDrm
 from .system_setting_public_schema_mfa_methods_type_0_item import (
     SystemSettingPublicSchemaMfaMethodsType0Item,
 )
+from .system_setting_public_schema_rights_filters_disabled_type_0_item import (
+    SystemSettingPublicSchemaRightsFiltersDisabledType0Item,
+)
 from .system_setting_public_schema_watermark import SystemSettingPublicSchemaWatermark
 from .system_setting_schema import SystemSettingSchema
 from .system_setting_schema_drm import SystemSettingSchemaDrm
 from .system_setting_schema_mfa_methods_type_0_item import (
     SystemSettingSchemaMfaMethodsType0Item,
+)
+from .system_setting_schema_rights_filters_disabled_type_0_item import (
+    SystemSettingSchemaRightsFiltersDisabledType0Item,
 )
 from .system_setting_schema_watermark import SystemSettingSchemaWatermark
 from .theme_base_schema import ThemeBaseSchema
@@ -252,6 +261,7 @@ __all__ = (
     "MergedSettingsSchema",
     "MergedSettingsSchemaDrm",
     "MergedSettingsSchemaMfaMethodsType0Item",
+    "MergedSettingsSchemaRightsFiltersDisabledType0Item",
     "MergedSettingsSchemaWatermark",
     "PasswordChecksType",
     "PasswordChecksTypeSchema",
@@ -283,10 +293,12 @@ __all__ = (
     "SystemSettingPublicSchema",
     "SystemSettingPublicSchemaDrm",
     "SystemSettingPublicSchemaMfaMethodsType0Item",
+    "SystemSettingPublicSchemaRightsFiltersDisabledType0Item",
     "SystemSettingPublicSchemaWatermark",
     "SystemSettingSchema",
     "SystemSettingSchemaDrm",
     "SystemSettingSchemaMfaMethodsType0Item",
+    "SystemSettingSchemaRightsFiltersDisabledType0Item",
     "SystemSettingSchemaWatermark",
     "ThemeBaseSchema",
     "ThemeColors",

@@ -11,6 +11,9 @@ from ..models.merged_settings_schema_drm import MergedSettingsSchemaDrm
 from ..models.merged_settings_schema_mfa_methods_type_0_item import (
     MergedSettingsSchemaMfaMethodsType0Item,
 )
+from ..models.merged_settings_schema_rights_filters_disabled_type_0_item import (
+    MergedSettingsSchemaRightsFiltersDisabledType0Item,
+)
 from ..models.merged_settings_schema_watermark import MergedSettingsSchemaWatermark
 from ..types import UNSET, Unset
 
@@ -107,6 +110,9 @@ class MergedSettingsSchema:
         required_metadata_views (list[str] | None | Unset):
         review_experience_disabled (bool | None | Unset):
         review_experience_disabled_per_share (bool | None | Unset):
+        rights_filters_disabled (list[MergedSettingsSchemaRightsFiltersDisabledType0Item] | None | Unset): Rights search
+            filters hidden from users; the rest are shown
+        rights_management_enabled (bool | None | Unset): Turns rights management on for the domain. Off by default
         safe_searches_metadata_field (None | str | Unset):
         saml_require_groups (bool | None | Unset):
         search_auto_resize_title_column (bool | None | Unset):
@@ -197,6 +203,10 @@ class MergedSettingsSchema:
     required_metadata_views: list[str] | None | Unset = UNSET
     review_experience_disabled: bool | None | Unset = UNSET
     review_experience_disabled_per_share: bool | None | Unset = UNSET
+    rights_filters_disabled: (
+        list[MergedSettingsSchemaRightsFiltersDisabledType0Item] | None | Unset
+    ) = UNSET
+    rights_management_enabled: bool | None | Unset = UNSET
     safe_searches_metadata_field: None | str | Unset = UNSET
     saml_require_groups: bool | None | Unset = UNSET
     search_auto_resize_title_column: bool | None | Unset = UNSET
@@ -687,6 +697,28 @@ class MergedSettingsSchema:
                 self.review_experience_disabled_per_share
             )
 
+        rights_filters_disabled: list[str] | None | Unset
+        if isinstance(self.rights_filters_disabled, Unset):
+            rights_filters_disabled = UNSET
+        elif isinstance(self.rights_filters_disabled, list):
+            rights_filters_disabled = []
+            for (
+                rights_filters_disabled_type_0_item_data
+            ) in self.rights_filters_disabled:
+                rights_filters_disabled_type_0_item = (
+                    rights_filters_disabled_type_0_item_data.value
+                )
+                rights_filters_disabled.append(rights_filters_disabled_type_0_item)
+
+        else:
+            rights_filters_disabled = self.rights_filters_disabled
+
+        rights_management_enabled: bool | None | Unset
+        if isinstance(self.rights_management_enabled, Unset):
+            rights_management_enabled = UNSET
+        else:
+            rights_management_enabled = self.rights_management_enabled
+
         safe_searches_metadata_field: None | str | Unset
         if isinstance(self.safe_searches_metadata_field, Unset):
             safe_searches_metadata_field = UNSET
@@ -999,6 +1031,10 @@ class MergedSettingsSchema:
             field_dict["review_experience_disabled_per_share"] = (
                 review_experience_disabled_per_share
             )
+        if rights_filters_disabled is not UNSET:
+            field_dict["rights_filters_disabled"] = rights_filters_disabled
+        if rights_management_enabled is not UNSET:
+            field_dict["rights_management_enabled"] = rights_management_enabled
         if safe_searches_metadata_field is not UNSET:
             field_dict["safe_searches_metadata_field"] = safe_searches_metadata_field
         if saml_require_groups is not UNSET:
@@ -1920,6 +1956,54 @@ class MergedSettingsSchema:
             )
         )
 
+        def _parse_rights_filters_disabled(
+            data: object,
+        ) -> list[MergedSettingsSchemaRightsFiltersDisabledType0Item] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                rights_filters_disabled_type_0 = []
+                _rights_filters_disabled_type_0 = data
+                for (
+                    rights_filters_disabled_type_0_item_data
+                ) in _rights_filters_disabled_type_0:
+                    rights_filters_disabled_type_0_item = (
+                        MergedSettingsSchemaRightsFiltersDisabledType0Item(
+                            rights_filters_disabled_type_0_item_data
+                        )
+                    )
+
+                    rights_filters_disabled_type_0.append(
+                        rights_filters_disabled_type_0_item
+                    )
+
+                return rights_filters_disabled_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                list[MergedSettingsSchemaRightsFiltersDisabledType0Item] | None | Unset,
+                data,
+            )
+
+        rights_filters_disabled = _parse_rights_filters_disabled(
+            d.pop("rights_filters_disabled", UNSET)
+        )
+
+        def _parse_rights_management_enabled(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        rights_management_enabled = _parse_rights_management_enabled(
+            d.pop("rights_management_enabled", UNSET)
+        )
+
         def _parse_safe_searches_metadata_field(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -2315,6 +2399,8 @@ class MergedSettingsSchema:
             required_metadata_views=required_metadata_views,
             review_experience_disabled=review_experience_disabled,
             review_experience_disabled_per_share=review_experience_disabled_per_share,
+            rights_filters_disabled=rights_filters_disabled,
+            rights_management_enabled=rights_management_enabled,
             safe_searches_metadata_field=safe_searches_metadata_field,
             saml_require_groups=saml_require_groups,
             search_auto_resize_title_column=search_auto_resize_title_column,

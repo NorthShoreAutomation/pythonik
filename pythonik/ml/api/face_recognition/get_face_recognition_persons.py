@@ -22,6 +22,7 @@ def _get_kwargs(
     name: str | Unset = UNSET,
     status_in: str | Unset = UNSET,
     has_name: bool | Unset = UNSET,
+    has_match_targets: bool | Unset = UNSET,
     ids: str | Unset = UNSET,
 ) -> dict[str, Any]:
 
@@ -44,6 +45,8 @@ def _get_kwargs(
     params["status_in"] = status_in
 
     params["has_name"] = has_name
+
+    params["has_match_targets"] = has_match_targets
 
     params["ids"] = ids
 
@@ -112,6 +115,7 @@ def sync_detailed(
     name: str | Unset = UNSET,
     status_in: str | Unset = UNSET,
     has_name: bool | Unset = UNSET,
+    has_match_targets: bool | Unset = UNSET,
     ids: str | Unset = UNSET,
 ) -> Response[Any | GetFaceRecognitionPersonsResponseDefault | PersonListSchema]:
     """Get all persons
@@ -130,6 +134,7 @@ def sync_detailed(
         name (str | Unset):
         status_in (str | Unset):
         has_name (bool | Unset):
+        has_match_targets (bool | Unset):
         ids (str | Unset):
 
     Raises:
@@ -150,6 +155,7 @@ def sync_detailed(
         name=name,
         status_in=status_in,
         has_name=has_name,
+        has_match_targets=has_match_targets,
         ids=ids,
     )
 
@@ -172,6 +178,7 @@ def sync(
     name: str | Unset = UNSET,
     status_in: str | Unset = UNSET,
     has_name: bool | Unset = UNSET,
+    has_match_targets: bool | Unset = UNSET,
     ids: str | Unset = UNSET,
 ) -> Any | GetFaceRecognitionPersonsResponseDefault | PersonListSchema | None:
     """Get all persons
@@ -190,6 +197,7 @@ def sync(
         name (str | Unset):
         status_in (str | Unset):
         has_name (bool | Unset):
+        has_match_targets (bool | Unset):
         ids (str | Unset):
 
     Raises:
@@ -211,6 +219,7 @@ def sync(
         name=name,
         status_in=status_in,
         has_name=has_name,
+        has_match_targets=has_match_targets,
         ids=ids,
     ).parsed
 
@@ -227,6 +236,7 @@ async def asyncio_detailed(
     name: str | Unset = UNSET,
     status_in: str | Unset = UNSET,
     has_name: bool | Unset = UNSET,
+    has_match_targets: bool | Unset = UNSET,
     ids: str | Unset = UNSET,
 ) -> Response[Any | GetFaceRecognitionPersonsResponseDefault | PersonListSchema]:
     """Get all persons
@@ -245,6 +255,7 @@ async def asyncio_detailed(
         name (str | Unset):
         status_in (str | Unset):
         has_name (bool | Unset):
+        has_match_targets (bool | Unset):
         ids (str | Unset):
 
     Raises:
@@ -265,6 +276,7 @@ async def asyncio_detailed(
         name=name,
         status_in=status_in,
         has_name=has_name,
+        has_match_targets=has_match_targets,
         ids=ids,
     )
 
@@ -285,6 +297,7 @@ async def asyncio(
     name: str | Unset = UNSET,
     status_in: str | Unset = UNSET,
     has_name: bool | Unset = UNSET,
+    has_match_targets: bool | Unset = UNSET,
     ids: str | Unset = UNSET,
 ) -> Any | GetFaceRecognitionPersonsResponseDefault | PersonListSchema | None:
     """Get all persons
@@ -303,6 +316,7 @@ async def asyncio(
         name (str | Unset):
         status_in (str | Unset):
         has_name (bool | Unset):
+        has_match_targets (bool | Unset):
         ids (str | Unset):
 
     Raises:
@@ -325,6 +339,7 @@ async def asyncio(
             name=name,
             status_in=status_in,
             has_name=has_name,
+            has_match_targets=has_match_targets,
             ids=ids,
         )
     ).parsed

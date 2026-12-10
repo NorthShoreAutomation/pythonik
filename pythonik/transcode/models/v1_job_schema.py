@@ -42,6 +42,7 @@ class V1JobSchema:
         media_info (None | str | Unset):
         overwrite (bool | None | Unset):
         priority (int | None | Unset):
+        profile_selection (list[str] | None | Unset):
         speakers (int | None | Unset):
         thumbnail (list[V1JobThumbnail] | None | Unset):
         transcode (list[TranscodeJobSchema] | None | Unset):
@@ -67,6 +68,7 @@ class V1JobSchema:
     media_info: None | str | Unset = UNSET
     overwrite: bool | None | Unset = UNSET
     priority: int | None | Unset = UNSET
+    profile_selection: list[str] | None | Unset = UNSET
     speakers: int | None | Unset = UNSET
     thumbnail: list[V1JobThumbnail] | None | Unset = UNSET
     transcode: list[TranscodeJobSchema] | None | Unset = UNSET
@@ -200,6 +202,15 @@ class V1JobSchema:
         else:
             priority = self.priority
 
+        profile_selection: list[str] | None | Unset
+        if isinstance(self.profile_selection, Unset):
+            profile_selection = UNSET
+        elif isinstance(self.profile_selection, list):
+            profile_selection = self.profile_selection
+
+        else:
+            profile_selection = self.profile_selection
+
         speakers: int | None | Unset
         if isinstance(self.speakers, Unset):
             speakers = UNSET
@@ -293,6 +304,8 @@ class V1JobSchema:
             field_dict["overwrite"] = overwrite
         if priority is not UNSET:
             field_dict["priority"] = priority
+        if profile_selection is not UNSET:
+            field_dict["profile_selection"] = profile_selection
         if speakers is not UNSET:
             field_dict["speakers"] = speakers
         if thumbnail is not UNSET:
@@ -528,6 +541,23 @@ class V1JobSchema:
 
         priority = _parse_priority(d.pop("priority", UNSET))
 
+        def _parse_profile_selection(data: object) -> list[str] | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                profile_selection_type_0 = cast(list[str], data)
+
+                return profile_selection_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[str] | None | Unset, data)
+
+        profile_selection = _parse_profile_selection(d.pop("profile_selection", UNSET))
+
         def _parse_speakers(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -639,6 +669,7 @@ class V1JobSchema:
             media_info=media_info,
             overwrite=overwrite,
             priority=priority,
+            profile_selection=profile_selection,
             speakers=speakers,
             thumbnail=thumbnail,
             transcode=transcode,

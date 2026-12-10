@@ -28,15 +28,32 @@ class TranscoderUsageSchema:
         system_name (str):
         transcoder_type (TranscoderUsageSchemaTranscoderType):
         adjusted_duration_seconds (int | None | Unset):
+        cached_tokens (int | None | Unset):
+        context_selection_cached_tokens (int | None | Unset):
+        context_selection_input_tokens (int | None | Unset):
+        context_selection_model (None | str | Unset):
+        context_selection_output_tokens (int | None | Unset):
+        context_summary_cached_tokens (int | None | Unset):
+        context_summary_input_tokens (int | None | Unset):
+        context_summary_model (None | str | Unset):
+        context_summary_output_tokens (int | None | Unset):
         date (datetime.date | None | Unset):
         destination_bytes (int | None | Unset):
         duration_seconds (int | None | Unset):
+        field_fill_cached_tokens (int | None | Unset):
+        field_fill_input_tokens (int | None | Unset):
+        field_fill_model (None | str | Unset):
+        field_fill_output_tokens (int | None | Unset):
         id (None | Unset | UUID):
+        input_tokens (int | None | Unset):
         is_user_transcoder (bool | None | Unset):
         job_id (None | Unset | UUID):
+        media_type (None | str | Unset):
+        model (None | str | Unset):
         object_id (None | Unset | UUID):
         object_type (None | str | Unset):
         operation_type (None | TranscoderUsageSchemaOperationType | Unset):
+        output_tokens (int | None | Unset):
         percent_done (int | None | Unset):
         source_bytes (int | None | Unset):
         system_domain_id (None | Unset | UUID):
@@ -47,15 +64,32 @@ class TranscoderUsageSchema:
     system_name: str
     transcoder_type: TranscoderUsageSchemaTranscoderType
     adjusted_duration_seconds: int | None | Unset = UNSET
+    cached_tokens: int | None | Unset = UNSET
+    context_selection_cached_tokens: int | None | Unset = UNSET
+    context_selection_input_tokens: int | None | Unset = UNSET
+    context_selection_model: None | str | Unset = UNSET
+    context_selection_output_tokens: int | None | Unset = UNSET
+    context_summary_cached_tokens: int | None | Unset = UNSET
+    context_summary_input_tokens: int | None | Unset = UNSET
+    context_summary_model: None | str | Unset = UNSET
+    context_summary_output_tokens: int | None | Unset = UNSET
     date: datetime.date | None | Unset = UNSET
     destination_bytes: int | None | Unset = UNSET
     duration_seconds: int | None | Unset = UNSET
+    field_fill_cached_tokens: int | None | Unset = UNSET
+    field_fill_input_tokens: int | None | Unset = UNSET
+    field_fill_model: None | str | Unset = UNSET
+    field_fill_output_tokens: int | None | Unset = UNSET
     id: None | Unset | UUID = UNSET
+    input_tokens: int | None | Unset = UNSET
     is_user_transcoder: bool | None | Unset = UNSET
     job_id: None | Unset | UUID = UNSET
+    media_type: None | str | Unset = UNSET
+    model: None | str | Unset = UNSET
     object_id: None | Unset | UUID = UNSET
     object_type: None | str | Unset = UNSET
     operation_type: None | TranscoderUsageSchemaOperationType | Unset = UNSET
+    output_tokens: int | None | Unset = UNSET
     percent_done: int | None | Unset = UNSET
     source_bytes: int | None | Unset = UNSET
     system_domain_id: None | Unset | UUID = UNSET
@@ -74,6 +108,60 @@ class TranscoderUsageSchema:
             adjusted_duration_seconds = UNSET
         else:
             adjusted_duration_seconds = self.adjusted_duration_seconds
+
+        cached_tokens: int | None | Unset
+        if isinstance(self.cached_tokens, Unset):
+            cached_tokens = UNSET
+        else:
+            cached_tokens = self.cached_tokens
+
+        context_selection_cached_tokens: int | None | Unset
+        if isinstance(self.context_selection_cached_tokens, Unset):
+            context_selection_cached_tokens = UNSET
+        else:
+            context_selection_cached_tokens = self.context_selection_cached_tokens
+
+        context_selection_input_tokens: int | None | Unset
+        if isinstance(self.context_selection_input_tokens, Unset):
+            context_selection_input_tokens = UNSET
+        else:
+            context_selection_input_tokens = self.context_selection_input_tokens
+
+        context_selection_model: None | str | Unset
+        if isinstance(self.context_selection_model, Unset):
+            context_selection_model = UNSET
+        else:
+            context_selection_model = self.context_selection_model
+
+        context_selection_output_tokens: int | None | Unset
+        if isinstance(self.context_selection_output_tokens, Unset):
+            context_selection_output_tokens = UNSET
+        else:
+            context_selection_output_tokens = self.context_selection_output_tokens
+
+        context_summary_cached_tokens: int | None | Unset
+        if isinstance(self.context_summary_cached_tokens, Unset):
+            context_summary_cached_tokens = UNSET
+        else:
+            context_summary_cached_tokens = self.context_summary_cached_tokens
+
+        context_summary_input_tokens: int | None | Unset
+        if isinstance(self.context_summary_input_tokens, Unset):
+            context_summary_input_tokens = UNSET
+        else:
+            context_summary_input_tokens = self.context_summary_input_tokens
+
+        context_summary_model: None | str | Unset
+        if isinstance(self.context_summary_model, Unset):
+            context_summary_model = UNSET
+        else:
+            context_summary_model = self.context_summary_model
+
+        context_summary_output_tokens: int | None | Unset
+        if isinstance(self.context_summary_output_tokens, Unset):
+            context_summary_output_tokens = UNSET
+        else:
+            context_summary_output_tokens = self.context_summary_output_tokens
 
         date: None | str | Unset
         if isinstance(self.date, Unset):
@@ -95,6 +183,30 @@ class TranscoderUsageSchema:
         else:
             duration_seconds = self.duration_seconds
 
+        field_fill_cached_tokens: int | None | Unset
+        if isinstance(self.field_fill_cached_tokens, Unset):
+            field_fill_cached_tokens = UNSET
+        else:
+            field_fill_cached_tokens = self.field_fill_cached_tokens
+
+        field_fill_input_tokens: int | None | Unset
+        if isinstance(self.field_fill_input_tokens, Unset):
+            field_fill_input_tokens = UNSET
+        else:
+            field_fill_input_tokens = self.field_fill_input_tokens
+
+        field_fill_model: None | str | Unset
+        if isinstance(self.field_fill_model, Unset):
+            field_fill_model = UNSET
+        else:
+            field_fill_model = self.field_fill_model
+
+        field_fill_output_tokens: int | None | Unset
+        if isinstance(self.field_fill_output_tokens, Unset):
+            field_fill_output_tokens = UNSET
+        else:
+            field_fill_output_tokens = self.field_fill_output_tokens
+
         id: None | str | Unset
         if isinstance(self.id, Unset):
             id = UNSET
@@ -102,6 +214,12 @@ class TranscoderUsageSchema:
             id = str(self.id)
         else:
             id = self.id
+
+        input_tokens: int | None | Unset
+        if isinstance(self.input_tokens, Unset):
+            input_tokens = UNSET
+        else:
+            input_tokens = self.input_tokens
 
         is_user_transcoder: bool | None | Unset
         if isinstance(self.is_user_transcoder, Unset):
@@ -116,6 +234,18 @@ class TranscoderUsageSchema:
             job_id = str(self.job_id)
         else:
             job_id = self.job_id
+
+        media_type: None | str | Unset
+        if isinstance(self.media_type, Unset):
+            media_type = UNSET
+        else:
+            media_type = self.media_type
+
+        model: None | str | Unset
+        if isinstance(self.model, Unset):
+            model = UNSET
+        else:
+            model = self.model
 
         object_id: None | str | Unset
         if isinstance(self.object_id, Unset):
@@ -138,6 +268,12 @@ class TranscoderUsageSchema:
             operation_type = self.operation_type.value
         else:
             operation_type = self.operation_type
+
+        output_tokens: int | None | Unset
+        if isinstance(self.output_tokens, Unset):
+            output_tokens = UNSET
+        else:
+            output_tokens = self.output_tokens
 
         percent_done: int | None | Unset
         if isinstance(self.percent_done, Unset):
@@ -178,24 +314,64 @@ class TranscoderUsageSchema:
         )
         if adjusted_duration_seconds is not UNSET:
             field_dict["adjusted_duration_seconds"] = adjusted_duration_seconds
+        if cached_tokens is not UNSET:
+            field_dict["cached_tokens"] = cached_tokens
+        if context_selection_cached_tokens is not UNSET:
+            field_dict["context_selection_cached_tokens"] = (
+                context_selection_cached_tokens
+            )
+        if context_selection_input_tokens is not UNSET:
+            field_dict["context_selection_input_tokens"] = (
+                context_selection_input_tokens
+            )
+        if context_selection_model is not UNSET:
+            field_dict["context_selection_model"] = context_selection_model
+        if context_selection_output_tokens is not UNSET:
+            field_dict["context_selection_output_tokens"] = (
+                context_selection_output_tokens
+            )
+        if context_summary_cached_tokens is not UNSET:
+            field_dict["context_summary_cached_tokens"] = context_summary_cached_tokens
+        if context_summary_input_tokens is not UNSET:
+            field_dict["context_summary_input_tokens"] = context_summary_input_tokens
+        if context_summary_model is not UNSET:
+            field_dict["context_summary_model"] = context_summary_model
+        if context_summary_output_tokens is not UNSET:
+            field_dict["context_summary_output_tokens"] = context_summary_output_tokens
         if date is not UNSET:
             field_dict["date"] = date
         if destination_bytes is not UNSET:
             field_dict["destination_bytes"] = destination_bytes
         if duration_seconds is not UNSET:
             field_dict["duration_seconds"] = duration_seconds
+        if field_fill_cached_tokens is not UNSET:
+            field_dict["field_fill_cached_tokens"] = field_fill_cached_tokens
+        if field_fill_input_tokens is not UNSET:
+            field_dict["field_fill_input_tokens"] = field_fill_input_tokens
+        if field_fill_model is not UNSET:
+            field_dict["field_fill_model"] = field_fill_model
+        if field_fill_output_tokens is not UNSET:
+            field_dict["field_fill_output_tokens"] = field_fill_output_tokens
         if id is not UNSET:
             field_dict["id"] = id
+        if input_tokens is not UNSET:
+            field_dict["input_tokens"] = input_tokens
         if is_user_transcoder is not UNSET:
             field_dict["is_user_transcoder"] = is_user_transcoder
         if job_id is not UNSET:
             field_dict["job_id"] = job_id
+        if media_type is not UNSET:
+            field_dict["media_type"] = media_type
+        if model is not UNSET:
+            field_dict["model"] = model
         if object_id is not UNSET:
             field_dict["object_id"] = object_id
         if object_type is not UNSET:
             field_dict["object_type"] = object_type
         if operation_type is not UNSET:
             field_dict["operation_type"] = operation_type
+        if output_tokens is not UNSET:
+            field_dict["output_tokens"] = output_tokens
         if percent_done is not UNSET:
             field_dict["percent_done"] = percent_done
         if source_bytes is not UNSET:
@@ -225,6 +401,103 @@ class TranscoderUsageSchema:
 
         adjusted_duration_seconds = _parse_adjusted_duration_seconds(
             d.pop("adjusted_duration_seconds", UNSET)
+        )
+
+        def _parse_cached_tokens(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        cached_tokens = _parse_cached_tokens(d.pop("cached_tokens", UNSET))
+
+        def _parse_context_selection_cached_tokens(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        context_selection_cached_tokens = _parse_context_selection_cached_tokens(
+            d.pop("context_selection_cached_tokens", UNSET)
+        )
+
+        def _parse_context_selection_input_tokens(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        context_selection_input_tokens = _parse_context_selection_input_tokens(
+            d.pop("context_selection_input_tokens", UNSET)
+        )
+
+        def _parse_context_selection_model(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        context_selection_model = _parse_context_selection_model(
+            d.pop("context_selection_model", UNSET)
+        )
+
+        def _parse_context_selection_output_tokens(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        context_selection_output_tokens = _parse_context_selection_output_tokens(
+            d.pop("context_selection_output_tokens", UNSET)
+        )
+
+        def _parse_context_summary_cached_tokens(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        context_summary_cached_tokens = _parse_context_summary_cached_tokens(
+            d.pop("context_summary_cached_tokens", UNSET)
+        )
+
+        def _parse_context_summary_input_tokens(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        context_summary_input_tokens = _parse_context_summary_input_tokens(
+            d.pop("context_summary_input_tokens", UNSET)
+        )
+
+        def _parse_context_summary_model(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        context_summary_model = _parse_context_summary_model(
+            d.pop("context_summary_model", UNSET)
+        )
+
+        def _parse_context_summary_output_tokens(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        context_summary_output_tokens = _parse_context_summary_output_tokens(
+            d.pop("context_summary_output_tokens", UNSET)
         )
 
         def _parse_date(data: object) -> datetime.date | None | Unset:
@@ -262,6 +535,48 @@ class TranscoderUsageSchema:
 
         duration_seconds = _parse_duration_seconds(d.pop("duration_seconds", UNSET))
 
+        def _parse_field_fill_cached_tokens(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        field_fill_cached_tokens = _parse_field_fill_cached_tokens(
+            d.pop("field_fill_cached_tokens", UNSET)
+        )
+
+        def _parse_field_fill_input_tokens(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        field_fill_input_tokens = _parse_field_fill_input_tokens(
+            d.pop("field_fill_input_tokens", UNSET)
+        )
+
+        def _parse_field_fill_model(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        field_fill_model = _parse_field_fill_model(d.pop("field_fill_model", UNSET))
+
+        def _parse_field_fill_output_tokens(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        field_fill_output_tokens = _parse_field_fill_output_tokens(
+            d.pop("field_fill_output_tokens", UNSET)
+        )
+
         def _parse_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
@@ -278,6 +593,15 @@ class TranscoderUsageSchema:
             return cast(None | Unset | UUID, data)
 
         id = _parse_id(d.pop("id", UNSET))
+
+        def _parse_input_tokens(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        input_tokens = _parse_input_tokens(d.pop("input_tokens", UNSET))
 
         def _parse_is_user_transcoder(data: object) -> bool | None | Unset:
             if data is None:
@@ -306,6 +630,24 @@ class TranscoderUsageSchema:
             return cast(None | Unset | UUID, data)
 
         job_id = _parse_job_id(d.pop("job_id", UNSET))
+
+        def _parse_media_type(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        media_type = _parse_media_type(d.pop("media_type", UNSET))
+
+        def _parse_model(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        model = _parse_model(d.pop("model", UNSET))
 
         def _parse_object_id(data: object) -> None | Unset | UUID:
             if data is None:
@@ -351,6 +693,15 @@ class TranscoderUsageSchema:
             return cast(None | TranscoderUsageSchemaOperationType | Unset, data)
 
         operation_type = _parse_operation_type(d.pop("operation_type", UNSET))
+
+        def _parse_output_tokens(data: object) -> int | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(int | None | Unset, data)
+
+        output_tokens = _parse_output_tokens(d.pop("output_tokens", UNSET))
 
         def _parse_percent_done(data: object) -> int | None | Unset:
             if data is None:
@@ -409,15 +760,32 @@ class TranscoderUsageSchema:
             system_name=system_name,
             transcoder_type=transcoder_type,
             adjusted_duration_seconds=adjusted_duration_seconds,
+            cached_tokens=cached_tokens,
+            context_selection_cached_tokens=context_selection_cached_tokens,
+            context_selection_input_tokens=context_selection_input_tokens,
+            context_selection_model=context_selection_model,
+            context_selection_output_tokens=context_selection_output_tokens,
+            context_summary_cached_tokens=context_summary_cached_tokens,
+            context_summary_input_tokens=context_summary_input_tokens,
+            context_summary_model=context_summary_model,
+            context_summary_output_tokens=context_summary_output_tokens,
             date=date,
             destination_bytes=destination_bytes,
             duration_seconds=duration_seconds,
+            field_fill_cached_tokens=field_fill_cached_tokens,
+            field_fill_input_tokens=field_fill_input_tokens,
+            field_fill_model=field_fill_model,
+            field_fill_output_tokens=field_fill_output_tokens,
             id=id,
+            input_tokens=input_tokens,
             is_user_transcoder=is_user_transcoder,
             job_id=job_id,
+            media_type=media_type,
+            model=model,
             object_id=object_id,
             object_type=object_type,
             operation_type=operation_type,
+            output_tokens=output_tokens,
             percent_done=percent_done,
             source_bytes=source_bytes,
             system_domain_id=system_domain_id,

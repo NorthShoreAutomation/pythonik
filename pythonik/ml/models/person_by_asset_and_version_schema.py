@@ -33,6 +33,7 @@ class PersonByAssetAndVersionSchema:
         person_version_face_image_url (None | str):
         status (PersonByAssetAndVersionSchemaStatus):
         version_id (UUID):
+        confirmed_by_user (bool | None | Unset):
         face_count (int | None | Unset):
         low_confidence_face_count (int | None | Unset):
         system_domain_id (None | Unset | UUID):
@@ -51,6 +52,7 @@ class PersonByAssetAndVersionSchema:
     person_version_face_image_url: None | str
     status: PersonByAssetAndVersionSchemaStatus
     version_id: UUID
+    confirmed_by_user: bool | None | Unset = UNSET
     face_count: int | None | Unset = UNSET
     low_confidence_face_count: int | None | Unset = UNSET
     system_domain_id: None | Unset | UUID = UNSET
@@ -94,6 +96,12 @@ class PersonByAssetAndVersionSchema:
 
         version_id = str(self.version_id)
 
+        confirmed_by_user: bool | None | Unset
+        if isinstance(self.confirmed_by_user, Unset):
+            confirmed_by_user = UNSET
+        else:
+            confirmed_by_user = self.confirmed_by_user
+
         face_count: int | None | Unset
         if isinstance(self.face_count, Unset):
             face_count = UNSET
@@ -133,6 +141,8 @@ class PersonByAssetAndVersionSchema:
                 "version_id": version_id,
             }
         )
+        if confirmed_by_user is not UNSET:
+            field_dict["confirmed_by_user"] = confirmed_by_user
         if face_count is not UNSET:
             field_dict["face_count"] = face_count
         if low_confidence_face_count is not UNSET:
@@ -214,6 +224,15 @@ class PersonByAssetAndVersionSchema:
 
         version_id = UUID(d.pop("version_id"))
 
+        def _parse_confirmed_by_user(data: object) -> bool | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(bool | None | Unset, data)
+
+        confirmed_by_user = _parse_confirmed_by_user(d.pop("confirmed_by_user", UNSET))
+
         def _parse_face_count(data: object) -> int | None | Unset:
             if data is None:
                 return data
@@ -265,6 +284,7 @@ class PersonByAssetAndVersionSchema:
             person_version_face_image_url=person_version_face_image_url,
             status=status,
             version_id=version_id,
+            confirmed_by_user=confirmed_by_user,
             face_count=face_count,
             low_confidence_face_count=low_confidence_face_count,
             system_domain_id=system_domain_id,

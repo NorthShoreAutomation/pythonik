@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import datetime
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import TYPE_CHECKING, Any, TypeVar, cast
 from uuid import UUID
 
 from attrs import define as _attrs_define
@@ -12,6 +12,12 @@ from ..models.metadata_filling_proposal_schema_review_status import (
     MetadataFillingProposalSchemaReviewStatus,
 )
 from ..types import UNSET, Unset
+
+if TYPE_CHECKING:
+    from ..models.metadata_filling_proposal_schema_unknown_reasons_type_0 import (
+        MetadataFillingProposalSchemaUnknownReasonsType0,
+    )
+
 
 T = TypeVar("T", bound="MetadataFillingProposalSchema")
 
@@ -29,6 +35,7 @@ class MetadataFillingProposalSchema:
         job_id (None | Unset | UUID):
         parent_job_id (None | Unset | UUID):
         review_status (MetadataFillingProposalSchemaReviewStatus | None | Unset):
+        unknown_reasons (MetadataFillingProposalSchemaUnknownReasonsType0 | None | Unset):
         user_id (None | Unset | UUID):
         version_id (None | Unset | UUID):
         view_id (None | Unset | UUID):
@@ -44,6 +51,9 @@ class MetadataFillingProposalSchema:
     job_id: None | Unset | UUID = UNSET
     parent_job_id: None | Unset | UUID = UNSET
     review_status: MetadataFillingProposalSchemaReviewStatus | None | Unset = UNSET
+    unknown_reasons: MetadataFillingProposalSchemaUnknownReasonsType0 | None | Unset = (
+        UNSET
+    )
     user_id: None | Unset | UUID = UNSET
     version_id: None | Unset | UUID = UNSET
     view_id: None | Unset | UUID = UNSET
@@ -51,6 +61,10 @@ class MetadataFillingProposalSchema:
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.metadata_filling_proposal_schema_unknown_reasons_type_0 import (
+            MetadataFillingProposalSchemaUnknownReasonsType0,
+        )
+
         asset_id: None | str | Unset
         if isinstance(self.asset_id, Unset):
             asset_id = UNSET
@@ -117,6 +131,16 @@ class MetadataFillingProposalSchema:
         else:
             review_status = self.review_status
 
+        unknown_reasons: dict[str, Any] | None | Unset
+        if isinstance(self.unknown_reasons, Unset):
+            unknown_reasons = UNSET
+        elif isinstance(
+            self.unknown_reasons, MetadataFillingProposalSchemaUnknownReasonsType0
+        ):
+            unknown_reasons = self.unknown_reasons.to_dict()
+        else:
+            unknown_reasons = self.unknown_reasons
+
         user_id: None | str | Unset
         if isinstance(self.user_id, Unset):
             user_id = UNSET
@@ -171,6 +195,8 @@ class MetadataFillingProposalSchema:
             field_dict["parent_job_id"] = parent_job_id
         if review_status is not UNSET:
             field_dict["review_status"] = review_status
+        if unknown_reasons is not UNSET:
+            field_dict["unknown_reasons"] = unknown_reasons
         if user_id is not UNSET:
             field_dict["user_id"] = user_id
         if version_id is not UNSET:
@@ -184,6 +210,10 @@ class MetadataFillingProposalSchema:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.metadata_filling_proposal_schema_unknown_reasons_type_0 import (
+            MetadataFillingProposalSchemaUnknownReasonsType0,
+        )
+
         d = dict(src_dict)
 
         def _parse_asset_id(data: object) -> None | Unset | UUID:
@@ -320,6 +350,29 @@ class MetadataFillingProposalSchema:
 
         review_status = _parse_review_status(d.pop("review_status", UNSET))
 
+        def _parse_unknown_reasons(
+            data: object,
+        ) -> MetadataFillingProposalSchemaUnknownReasonsType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                unknown_reasons_type_0 = (
+                    MetadataFillingProposalSchemaUnknownReasonsType0.from_dict(data)
+                )
+
+                return unknown_reasons_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                MetadataFillingProposalSchemaUnknownReasonsType0 | None | Unset, data
+            )
+
+        unknown_reasons = _parse_unknown_reasons(d.pop("unknown_reasons", UNSET))
+
         def _parse_user_id(data: object) -> None | Unset | UUID:
             if data is None:
                 return data
@@ -398,6 +451,7 @@ class MetadataFillingProposalSchema:
             job_id=job_id,
             parent_job_id=parent_job_id,
             review_status=review_status,
+            unknown_reasons=unknown_reasons,
             user_id=user_id,
             version_id=version_id,
             view_id=view_id,

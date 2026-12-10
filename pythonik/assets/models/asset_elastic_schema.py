@@ -36,6 +36,7 @@ if TYPE_CHECKING:
     )
     from ..models.asset_version import AssetVersion
     from ..models.relation_elastic import RelationElastic
+    from ..models.rights_summary import RightsSummary
     from ..models.user import User
 
 
@@ -90,6 +91,7 @@ class AssetElasticSchema:
         position (int | None | Unset):
         proxies (list[AssetElasticSchemaProxiesType0Item] | None | Unset):
         relations (list[RelationElastic] | None | Unset):
+        rights (None | RightsSummary | Unset):
         site_name (None | str | Unset):
         status (AssetElasticSchemaStatus | None | Unset):
         time_end_milliseconds (int | None | Unset):
@@ -100,6 +102,7 @@ class AssetElasticSchema:
         versions (list[AssetVersion] | None | Unset):
         versions_number (int | None | Unset):
         warning (None | str | Unset):
+        warning_color (None | str | Unset):
     """
 
     title: str
@@ -148,6 +151,7 @@ class AssetElasticSchema:
     position: int | None | Unset = UNSET
     proxies: list[AssetElasticSchemaProxiesType0Item] | None | Unset = UNSET
     relations: list[RelationElastic] | None | Unset = UNSET
+    rights: None | RightsSummary | Unset = UNSET
     site_name: None | str | Unset = UNSET
     status: AssetElasticSchemaStatus | None | Unset = UNSET
     time_end_milliseconds: int | None | Unset = UNSET
@@ -158,6 +162,7 @@ class AssetElasticSchema:
     versions: list[AssetVersion] | None | Unset = UNSET
     versions_number: int | None | Unset = UNSET
     warning: None | str | Unset = UNSET
+    warning_color: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -165,6 +170,7 @@ class AssetElasticSchema:
         from ..models.asset_elastic_schema_metadata_type_0 import (
             AssetElasticSchemaMetadataType0,
         )
+        from ..models.rights_summary import RightsSummary
         from ..models.user import User
 
         title = self.title
@@ -523,6 +529,14 @@ class AssetElasticSchema:
         else:
             relations = self.relations
 
+        rights: dict[str, Any] | None | Unset
+        if isinstance(self.rights, Unset):
+            rights = UNSET
+        elif isinstance(self.rights, RightsSummary):
+            rights = self.rights.to_dict()
+        else:
+            rights = self.rights
+
         site_name: None | str | Unset
         if isinstance(self.site_name, Unset):
             site_name = UNSET
@@ -596,6 +610,12 @@ class AssetElasticSchema:
             warning = UNSET
         else:
             warning = self.warning
+
+        warning_color: None | str | Unset
+        if isinstance(self.warning_color, Unset):
+            warning_color = UNSET
+        else:
+            warning_color = self.warning_color
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -690,6 +710,8 @@ class AssetElasticSchema:
             field_dict["proxies"] = proxies
         if relations is not UNSET:
             field_dict["relations"] = relations
+        if rights is not UNSET:
+            field_dict["rights"] = rights
         if site_name is not UNSET:
             field_dict["site_name"] = site_name
         if status is not UNSET:
@@ -710,6 +732,8 @@ class AssetElasticSchema:
             field_dict["versions_number"] = versions_number
         if warning is not UNSET:
             field_dict["warning"] = warning
+        if warning_color is not UNSET:
+            field_dict["warning_color"] = warning_color
 
         return field_dict
 
@@ -733,6 +757,7 @@ class AssetElasticSchema:
         )
         from ..models.asset_version import AssetVersion
         from ..models.relation_elastic import RelationElastic
+        from ..models.rights_summary import RightsSummary
         from ..models.user import User
 
         d = dict(src_dict)
@@ -1458,6 +1483,23 @@ class AssetElasticSchema:
 
         relations = _parse_relations(d.pop("relations", UNSET))
 
+        def _parse_rights(data: object) -> None | RightsSummary | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                rights_type_1 = RightsSummary.from_dict(data)
+
+                return rights_type_1
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | RightsSummary | Unset, data)
+
+        rights = _parse_rights(d.pop("rights", UNSET))
+
         def _parse_site_name(data: object) -> None | str | Unset:
             if data is None:
                 return data
@@ -1601,6 +1643,15 @@ class AssetElasticSchema:
 
         warning = _parse_warning(d.pop("warning", UNSET))
 
+        def _parse_warning_color(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        warning_color = _parse_warning_color(d.pop("warning_color", UNSET))
+
         asset_elastic_schema = cls(
             title=title,
             analyze_status=analyze_status,
@@ -1646,6 +1697,7 @@ class AssetElasticSchema:
             position=position,
             proxies=proxies,
             relations=relations,
+            rights=rights,
             site_name=site_name,
             status=status,
             time_end_milliseconds=time_end_milliseconds,
@@ -1656,6 +1708,7 @@ class AssetElasticSchema:
             versions=versions,
             versions_number=versions_number,
             warning=warning,
+            warning_color=warning_color,
         )
 
         asset_elastic_schema.additional_properties = d

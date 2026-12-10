@@ -754,6 +754,21 @@ class Iconik:
             user_id=user_id,
         )
 
+    def delete_object_right_assignments(
+        self, object_type: str, object_id: str, right_id: str
+    ):
+        "Detaches a right from this object only (DELETE /v1/{object_type}/{object_id}/rights/{right_id}/assignments/)"
+        from .assets.api.object_type import (
+            delete_by_object_type_by_object_id_rights_by_right_id_assignments as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            object_type=object_type,
+            object_id=object_id,
+            right_id=right_id,
+        )
+
     def delete_object_share(self, object_type: str, object_id: str, share_id: str):
         "Delete a particular share by id (DELETE /v1/{object_type}/{object_id}/shares/{share_id}/)"
         from .assets.api.object_type import (
@@ -890,6 +905,29 @@ class Iconik:
             client=self._client("assets"), playlist_id=playlist_id
         )
 
+    def delete_playlist_items(
+        self,
+        playlist_id: str,
+        *,
+        object_type,
+        object_id,
+        version_id=UNSET,
+        index_immediately=UNSET,
+    ):
+        "Delete every item of a playlist that points at an object in a version (DELETE /v1/playlists/{playlist_id}/items/)"
+        from .assets.api.playlists import (
+            delete_playlists_by_playlist_id_items as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            playlist_id=playlist_id,
+            object_type=object_type,
+            object_id=object_id,
+            version_id=version_id,
+            index_immediately=index_immediately,
+        )
+
     def delete_playlist_item(
         self, playlist_id: str, item_id: str, *, index_immediately=UNSET
     ):
@@ -906,7 +944,7 @@ class Iconik:
         )
 
     def delete_portal(self, portal_id: str):
-        "Delete a particular portal by id (DELETE /v1/portals/{portal_id}/)"
+        "Delete a particular portal by id, together with every portal below it (DELETE /v1/portals/{portal_id}/)"
         from .assets.api.portals import delete_portals_by_portal_id as _endpoint
 
         return _endpoint.sync_detailed(
@@ -954,6 +992,22 @@ class Iconik:
         )
 
         return _endpoint.sync_detailed(client=self._client("assets"), draft_id=draft_id)
+
+    def delete_right(self, right_id: str):
+        "Deletes a right (DELETE /v1/rights/{right_id}/)"
+        from .assets.api.rights import delete_rights_by_right_id as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("assets"), right_id=right_id)
+
+    def delete_rights_usage_term(self, usage_term_id: str):
+        "Deletes a usage term option. Rights that use it keep showing its name. (DELETE /v1/rights/usage_terms/{usage_term_id}/)"
+        from .assets.api.rights import (
+            delete_rights_usage_terms_by_usage_term_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"), usage_term_id=usage_term_id
+        )
 
     def delete_sequence(self, sequence_id: str):
         "Delete a particular sequence by id (DELETE /v1/sequences/{sequence_id}/)"
@@ -1414,6 +1468,29 @@ class Iconik:
             client=self._client("assets"), object_type=object_type, object_id=object_id
         )
 
+    def get_object_rights(self, object_type: str, object_id: str):
+        "Returns an object's rights and its overall rights status (GET /v1/{object_type}/{object_id}/rights/)"
+        from .assets.api.object_type import (
+            get_by_object_type_by_object_id_rights as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"), object_type=object_type, object_id=object_id
+        )
+
+    def get_object_right(self, object_type: str, object_id: str, right_id: str):
+        "Returns one of the object's rights (GET /v1/{object_type}/{object_id}/rights/{right_id}/)"
+        from .assets.api.object_type import (
+            get_by_object_type_by_object_id_rights_by_right_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            object_type=object_type,
+            object_id=object_id,
+            right_id=right_id,
+        )
+
     def get_object_shares(
         self, object_type: str, object_id: str, *, per_page=UNSET, last_id=UNSET
     ):
@@ -1737,7 +1814,15 @@ class Iconik:
             client=self._client("assets"), per_page=per_page, page=page, sort=sort
         )
 
-    def get_person(self, person_id: str, *, page=UNSET, per_page=UNSET, asset_id=UNSET):
+    def get_person(
+        self,
+        person_id: str,
+        *,
+        page=UNSET,
+        per_page=UNSET,
+        asset_id=UNSET,
+        asset_ids=UNSET,
+    ):
         "Get all assets containing a person_id or specific versions of an asset containing a person_id (GET /v1/persons/{person_id}/)"
         from .assets.api.persons import get_persons_by_person_id as _endpoint
 
@@ -1747,6 +1832,7 @@ class Iconik:
             page=page,
             per_page=per_page,
             asset_id=asset_id,
+            asset_ids=asset_ids,
         )
 
     def get_playlists(
@@ -1811,6 +1897,7 @@ class Iconik:
         status=UNSET,
         ids=UNSET,
         query=UNSET,
+        parent_id=UNSET,
     ):
         "Get list of portals (GET /v1/portals/)"
         from .assets.api.portals import get_portals as _endpoint
@@ -1825,6 +1912,7 @@ class Iconik:
             status=status,
             ids=ids,
             query=query,
+            parent_id=parent_id,
         )
 
     def get_portal(self, portal_id: str, *, include_users=UNSET):
@@ -1835,6 +1923,31 @@ class Iconik:
             client=self._client("assets"),
             portal_id=portal_id,
             include_users=include_users,
+        )
+
+    def get_portal_contents(
+        self,
+        portal_id: str,
+        *,
+        per_page=UNSET,
+        page=UNSET,
+        scroll=UNSET,
+        scroll_id=UNSET,
+        sort=UNSET,
+        query=UNSET,
+    ):
+        "Returns contents of a portal (its direct sub-portals) by id (GET /v1/portals/{portal_id}/contents/)"
+        from .assets.api.portals import get_portals_by_portal_id_contents as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            portal_id=portal_id,
+            per_page=per_page,
+            page=page,
+            scroll=scroll,
+            scroll_id=scroll_id,
+            sort=sort,
+            query=query,
         )
 
     def get_projects(
@@ -1966,6 +2079,29 @@ class Iconik:
     def get_publications_token(self):
         "Returns publication token that can be used for loading publication panel (GET /v1/publications/token/)"
         from .assets.api.publications import get_publications_token as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("assets"))
+
+    def get_right(self, right_id: str):
+        "Returns a right, whatever objects it's assigned to (GET /v1/rights/{right_id}/)"
+        from .assets.api.rights import get_rights_by_right_id as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("assets"), right_id=right_id)
+
+    def get_right_objects(self, right_id: str, *, per_page=UNSET, page=UNSET):
+        "Returns the assets a right is assigned to that the user can read (GET /v1/rights/{right_id}/objects/)"
+        from .assets.api.rights import get_rights_by_right_id_objects as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            right_id=right_id,
+            per_page=per_page,
+            page=page,
+        )
+
+    def get_rights_usage_terms(self):
+        "Returns the usage term options. Deleted ones are left out. (GET /v1/rights/usage_terms/)"
+        from .assets.api.rights import get_rights_usage_terms as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("assets"))
 
@@ -2371,6 +2507,14 @@ class Iconik:
             client=self._client("assets"), draft_id=draft_id, body=body
         )
 
+    def patch_right(self, right_id: str, *, body):
+        "Changes a right's terms, for every object it's assigned to (PATCH /v1/rights/{right_id}/)"
+        from .assets.api.rights import patch_rights_by_right_id as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"), right_id=right_id, body=body
+        )
+
     def patch_sequence(self, sequence_id: str, *, body, low_priority_indexing=UNSET):
         "Update a sequence (PATCH /v1/sequences/{sequence_id}/)"
         from .assets.api.sequences import patch_sequences_by_sequence_id as _endpoint
@@ -2692,6 +2836,47 @@ class Iconik:
             object_type=object_type,
             object_id=object_id,
             body=body,
+        )
+
+    def post_object_rights(self, object_type: str, object_id: str, *, body):
+        "Creates a right for this object only (POST /v1/{object_type}/{object_id}/rights/)"
+        from .assets.api.object_type import (
+            post_by_object_type_by_object_id_rights as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            object_type=object_type,
+            object_id=object_id,
+            body=body,
+        )
+
+    def post_object_right_assignments(
+        self, object_type: str, object_id: str, right_id: str
+    ):
+        "Assigns an existing right to this object as well (POST /v1/{object_type}/{object_id}/rights/{right_id}/assignments/)"
+        from .assets.api.object_type import (
+            post_by_object_type_by_object_id_rights_by_right_id_assignments as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            object_type=object_type,
+            object_id=object_id,
+            right_id=right_id,
+        )
+
+    def post_object_right_copy(self, object_type: str, object_id: str, right_id: str):
+        "Beta: Replaces a right this object shares with other objects by its own copy, so that (POST /v1/{object_type}/{object_id}/rights/{right_id}/copy/)"
+        from .assets.api.object_type import (
+            post_by_object_type_by_object_id_rights_by_right_id_copy as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"),
+            object_type=object_type,
+            object_id=object_id,
+            right_id=right_id,
         )
 
     def post_object_shares(
@@ -3078,6 +3263,7 @@ class Iconik:
         playlist_id: str,
         *,
         body,
+        dedupe=UNSET,
         index_immediately=UNSET,
         low_priority_indexing=UNSET,
     ):
@@ -3090,6 +3276,7 @@ class Iconik:
             client=self._client("assets"),
             playlist_id=playlist_id,
             body=body,
+            dedupe=dedupe,
             index_immediately=index_immediately,
             low_priority_indexing=low_priority_indexing,
         )
@@ -3231,6 +3418,28 @@ class Iconik:
     def post_reindex_bulk(self, *, body):
         "Create a job for bulk reindexing of assets (POST /v1/reindex/bulk/)"
         from .assets.api.reindex import post_reindex_bulk as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+
+    def post_rights(self, *, body):
+        "Creates a right with no objects yet, the first step of applying rights to several assets (POST /v1/rights/)"
+        from .assets.api.rights import post_rights as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("assets"), body=body)
+
+    def post_right_assignments_bulk(self, right_id: str, *, body):
+        "Assigns a right to a list of objects, or unassigns it from them (POST /v1/rights/{right_id}/assignments/bulk/)"
+        from .assets.api.rights import (
+            post_rights_by_right_id_assignments_bulk as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("assets"), right_id=right_id, body=body
+        )
+
+    def post_rights_usage_terms(self, *, body):
+        "Creates a usage term option (POST /v1/rights/usage_terms/)"
+        from .assets.api.rights import post_rights_usage_terms as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("assets"), body=body)
 
@@ -3822,6 +4031,42 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("auth"), code=code)
 
+    def delete_scim_config(self, config_id: str):
+        "Delete a SCIM provisioning config (revokes its token) (DELETE /v1/scim/config/{config_id}/)"
+        from .auth.api.scim import delete_scim_config_by_config_id as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth"), config_id=config_id)
+
+    def delete_scim_config_group(self, config_id: str, group_id: str):
+        "Stop a SCIM config from managing a group (the group is kept) (DELETE /v1/scim/config/{config_id}/groups/{group_id}/)"
+        from .auth.api.scim import (
+            delete_scim_config_by_config_id_groups_by_group_id as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth"), config_id=config_id, group_id=group_id
+        )
+
+    def delete_scim_config_token(self, config_id: str):
+        "Revoke the SCIM bearer token (DELETE /v1/scim/config/{config_id}/token/)"
+        from .auth.api.scim import delete_scim_config_by_config_id_token as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth"), config_id=config_id)
+
+    def delete_scim_group_v2(self, group_id: str):
+        "Delete a SCIM Group (DELETE /v1/scim/v2/Groups/{group_id}/)"
+        from .auth.api.scim import delete_scim_groups_by_group_id as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth", ()), group_id=group_id
+        )
+
+    def delete_scim_user_v2(self, user_id: str):
+        "Deprovision a SCIM User (deactivates the iconik user) (DELETE /v1/scim/v2/Users/{user_id}/)"
+        from .auth.api.scim import delete_scim_users_by_user_id as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth", ()), user_id=user_id)
+
     def delete_system_domain(self, system_domain_id: str):
         "Delete a particular system_domain by id (DELETE /v1/system_domains/{system_domain_id}/)"
         from .auth.api.system_domains import (
@@ -4072,6 +4317,106 @@ class Iconik:
 
         return _endpoint.sync_detailed(client=self._client("auth"))
 
+    def get_scim_configs(self, *, identity_provider_id=UNSET):
+        "List SCIM provisioning configs (GET /v1/scim/config/)"
+        from .auth.api.scim import get_scim_config as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth"), identity_provider_id=identity_provider_id
+        )
+
+    def get_scim_config(self, config_id: str):
+        "Get a SCIM provisioning config (GET /v1/scim/config/{config_id}/)"
+        from .auth.api.scim import get_scim_config_by_config_id as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth"), config_id=config_id)
+
+    def get_scim_config_groups(self, config_id: str):
+        "List the iconik groups managed by a SCIM config (GET /v1/scim/config/{config_id}/groups/)"
+        from .auth.api.scim import get_scim_config_by_config_id_groups as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth"), config_id=config_id)
+
+    def get_scim_groups_v2(
+        self,
+        *,
+        filter_=UNSET,
+        start_index=UNSET,
+        count=UNSET,
+        excluded_attributes=UNSET,
+    ):
+        "List or filter SCIM Groups (GET /v1/scim/v2/Groups/)"
+        from .auth.api.scim import get_scim_groups as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth", ()),
+            filter_=filter_,
+            start_index=start_index,
+            count=count,
+            excluded_attributes=excluded_attributes,
+        )
+
+    def get_scim_group_v2(self, group_id: str, *, excluded_attributes=UNSET):
+        "Get a SCIM Group (GET /v1/scim/v2/Groups/{group_id}/)"
+        from .auth.api.scim import get_scim_groups_by_group_id as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth", ()),
+            group_id=group_id,
+            excluded_attributes=excluded_attributes,
+        )
+
+    def get_scim_resourcetypes_v2(self):
+        "List SCIM ResourceTypes (GET /v1/scim/v2/ResourceTypes/)"
+        from .auth.api.scim import get_scim_resourcetypes as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth", ()))
+
+    def get_scim_resourcetypes_by_resource_v2(self, resource: str):
+        "Get a SCIM ResourceType (GET /v1/scim/v2/ResourceTypes/{resource}/)"
+        from .auth.api.scim import get_scim_resourcetypes_by_resource as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth", ()), resource=resource
+        )
+
+    def get_scim_schemas_v2(self):
+        "List SCIM Schemas (GET /v1/scim/v2/Schemas/)"
+        from .auth.api.scim import get_scim_schemas as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth", ()))
+
+    def get_scim_schema_v2(self, schema_id: str):
+        "Get one SCIM schema by its URN (the `meta.location` of a /Schemas entry) (GET /v1/scim/v2/Schemas/{schema_id}/)"
+        from .auth.api.scim import get_scim_schemas_by_schema_id as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth", ()), schema_id=schema_id
+        )
+
+    def get_scim_serviceproviderconfig_v2(self):
+        "SCIM ServiceProviderConfig (RFC 7643 section 5) (GET /v1/scim/v2/ServiceProviderConfig/)"
+        from .auth.api.scim import get_scim_serviceproviderconfig as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth", ()))
+
+    def get_scim_users_v2(self, *, filter_=UNSET, start_index=UNSET, count=UNSET):
+        "List or filter SCIM Users (GET /v1/scim/v2/Users/)"
+        from .auth.api.scim import get_scim_users as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth", ()),
+            filter_=filter_,
+            start_index=start_index,
+            count=count,
+        )
+
+    def get_scim_user_v2(self, user_id: str):
+        "Get a SCIM User (GET /v1/scim/v2/Users/{user_id}/)"
+        from .auth.api.scim import get_scim_users_by_user_id as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth", ()), user_id=user_id)
+
     def get_system_domains(
         self, *, query=UNSET, statuses=UNSET, types=UNSET, fields=UNSET
     ):
@@ -4171,6 +4516,30 @@ class Iconik:
             client=self._client("auth"),
             identity_provider_id=identity_provider_id,
             body=body,
+        )
+
+    def patch_scim_config(self, config_id: str, *, body):
+        "Update a SCIM provisioning config (PATCH /v1/scim/config/{config_id}/)"
+        from .auth.api.scim import patch_scim_config_by_config_id as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth"), config_id=config_id, body=body
+        )
+
+    def patch_scim_group_v2(self, group_id: str, *, body):
+        "Patch a SCIM Group (rename / membership) (PATCH /v1/scim/v2/Groups/{group_id}/)"
+        from .auth.api.scim import patch_scim_groups_by_group_id as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth", ()), group_id=group_id, body=body
+        )
+
+    def patch_scim_user_v2(self, user_id: str, *, body):
+        "Patch a SCIM User (PATCH /v1/scim/v2/Users/{user_id}/)"
+        from .auth.api.scim import patch_scim_users_by_user_id as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth", ()), user_id=user_id, body=body
         )
 
     def patch_system_domain(self, system_domain_id: str, *, body):
@@ -4423,6 +4792,32 @@ class Iconik:
             client=self._client("auth", ()), email_hash=email_hash, app_name=app_name
         )
 
+    def post_scim_config(self, *, body):
+        "Create a SCIM provisioning config (POST /v1/scim/config/)"
+        from .auth.api.scim import post_scim_config as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth"), body=body)
+
+    def post_scim_config_token(self, config_id: str, *, body=UNSET):
+        "Generate (or rotate) the SCIM bearer token. The token is returned only once (POST /v1/scim/config/{config_id}/token/)"
+        from .auth.api.scim import post_scim_config_by_config_id_token as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth"), config_id=config_id, body=body
+        )
+
+    def post_scim_groups_v2(self, *, body):
+        "Create a SCIM Group (POST /v1/scim/v2/Groups/)"
+        from .auth.api.scim import post_scim_groups as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth", ()), body=body)
+
+    def post_scim_users_v2(self, *, body):
+        "Create a SCIM User (one that already exists, by externalId or userName, is a 409) (POST /v1/scim/v2/Users/)"
+        from .auth.api.scim import post_scim_users as _endpoint
+
+        return _endpoint.sync_detailed(client=self._client("auth", ()), body=body)
+
     def post_system_domains(self, *, body):
         "Create a new system domain (POST /v1/system_domains/)"
         from .auth.api.system_domains import post_system_domains as _endpoint
@@ -4520,6 +4915,38 @@ class Iconik:
 
         return _endpoint.sync_detailed(
             client=self._client("auth", ()), reset_hash=reset_hash, body=body
+        )
+
+    def put_scim_config(self, config_id: str, *, body):
+        "Update a SCIM provisioning config (PUT /v1/scim/config/{config_id}/)"
+        from .auth.api.scim import put_scim_config_by_config_id as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth"), config_id=config_id, body=body
+        )
+
+    def put_scim_config_groups(self, config_id: str, *, body):
+        "Mark existing iconik groups as managed by a SCIM config (PUT /v1/scim/config/{config_id}/groups/)"
+        from .auth.api.scim import put_scim_config_by_config_id_groups as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth"), config_id=config_id, body=body
+        )
+
+    def put_scim_group_v2(self, group_id: str, *, body):
+        "Replace a SCIM Group (displayName, externalId and the full member list) (PUT /v1/scim/v2/Groups/{group_id}/)"
+        from .auth.api.scim import put_scim_groups_by_group_id as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth", ()), group_id=group_id, body=body
+        )
+
+    def put_scim_user_v2(self, user_id: str, *, body):
+        "Replace a SCIM User (omitted name/externalId are cleared, an omitted active is kept) (PUT /v1/scim/v2/Users/{user_id}/)"
+        from .auth.api.scim import put_scim_users_by_user_id as _endpoint
+
+        return _endpoint.sync_detailed(
+            client=self._client("auth", ()), user_id=user_id, body=body
         )
 
     def put_system_domain(self, system_domain_id: str, *, body):
@@ -5784,6 +6211,7 @@ class Iconik:
         per_page=UNSET,
         generate_signed_url=UNSET,
         content_disposition=UNSET,
+        include_filename=UNSET,
         last_id=UNSET,
         bypass_url_cache=UNSET,
         include_all_versions=UNSET,
@@ -5797,6 +6225,7 @@ class Iconik:
             per_page=per_page,
             generate_signed_url=generate_signed_url,
             content_disposition=content_disposition,
+            include_filename=include_filename,
             last_id=last_id,
             bypass_url_cache=bypass_url_cache,
             include_all_versions=include_all_versions,
@@ -6140,6 +6569,7 @@ class Iconik:
         per_page=UNSET,
         generate_signed_url=UNSET,
         content_disposition=UNSET,
+        include_filename=UNSET,
         last_id=UNSET,
     ):
         "Get all asset's proxies by version (GET /v1/assets/{asset_id}/versions/{version_id}/proxies/)"
@@ -6154,6 +6584,7 @@ class Iconik:
             per_page=per_page,
             generate_signed_url=generate_signed_url,
             content_disposition=content_disposition,
+            include_filename=include_filename,
             last_id=last_id,
         )
 
@@ -9736,6 +10167,7 @@ class Iconik:
         name=UNSET,
         status_in=UNSET,
         has_name=UNSET,
+        has_match_targets=UNSET,
         ids=UNSET,
     ):
         "Get all persons (GET /v1/face_recognition/persons/)"
@@ -9752,6 +10184,7 @@ class Iconik:
             name=name,
             status_in=status_in,
             has_name=has_name,
+            has_match_targets=has_match_targets,
             ids=ids,
         )
 
@@ -9820,6 +10253,7 @@ class Iconik:
         include_admin_details=UNSET,
         use_instance_as_main_face=UNSET,
         status=UNSET,
+        confirmed_by_user=UNSET,
         sort=UNSET,
     ):
         "List all person_id instances across assets versions (GET /v1/face_recognition/persons/{person_id}/versions/)"
@@ -9835,6 +10269,7 @@ class Iconik:
             include_admin_details=include_admin_details,
             use_instance_as_main_face=use_instance_as_main_face,
             status=status,
+            confirmed_by_user=confirmed_by_user,
             sort=sort,
         )
 
@@ -10439,6 +10874,14 @@ class Iconik:
             client=self._client("search"), backend_id=backend_id
         )
 
+    def get_search_backends_indexable_v2(self):
+        "List the enabled search backends assets can be indexed on (GET /v2/search_backends/indexable/)"
+        from .search.api.search_backends import (
+            get_search_backends_indexable as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(client=self._client("search"))
+
     def get_search_backends_kinds_v2(self):
         "List the installed search backend kinds and their options schemas (GET /v2/search_backends/kinds/)"
         from .search.api.search_backends import get_search_backends_kinds as _endpoint
@@ -10651,18 +11094,6 @@ class Iconik:
             index_immediately=index_immediately,
         )
 
-    def post_nltf_parse(self, *, body):
-        "Parse a natural language query into structured search filters (POST /v1/nltf_parse/)"
-        from .search.api.nltf_parse import post_nltf_parse as _endpoint
-
-        return _endpoint.sync_detailed(client=self._client("search"), body=body)
-
-    def post_nltf_parse_v2(self, *, body):
-        "NLTF Parse (POST /v2/nltf_parse/)"
-        from .search.api.nltf_parse import post_nltf_parse_1 as _endpoint
-
-        return _endpoint.sync_detailed(client=self._client("search"), body=body)
-
     def post_search(
         self,
         *,
@@ -10734,6 +11165,42 @@ class Iconik:
         from .search.api.search_backends import post_search_backends as _endpoint
 
         return _endpoint.sync_detailed(client=self._client("search"), body=body)
+
+    def post_search_backends_assets_bulk_index_by_backend_v2(
+        self, backend_id: str, *, body
+    ):
+        "Index assets on a configured search backend (POST /v2/search_backends/{backend_id}/assets/bulk/index/)"
+        from .search.api.search_backends import (
+            post_search_backends_by_backend_id_assets_bulk_index as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("search"), backend_id=backend_id, body=body
+        )
+
+    def post_search_backends_asset_index_by_backend_v2(
+        self, backend_id: str, asset_id: str
+    ):
+        "Index an asset on a configured search backend (POST /v2/search_backends/{backend_id}/assets/{asset_id}/index/)"
+        from .search.api.search_backends import (
+            post_search_backends_by_backend_id_assets_by_asset_id_index as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("search"), backend_id=backend_id, asset_id=asset_id
+        )
+
+    def post_search_backends_collections_bulk_index_by_backend_v2(
+        self, backend_id: str, *, body
+    ):
+        "Index the assets of collections on a configured search backend (POST /v2/search_backends/{backend_id}/collections/bulk/index/)"
+        from .search.api.search_backends import (
+            post_search_backends_by_backend_id_collections_bulk_index as _endpoint,
+        )
+
+        return _endpoint.sync_detailed(
+            client=self._client("search"), backend_id=backend_id, body=body
+        )
 
     def post_search_backends_test_by_backend_v2(self, backend_id: str):
         "Test a configured search backend against its remote provider (POST /v2/search_backends/{backend_id}/test/)"
@@ -12257,12 +12724,12 @@ class Iconik:
         page=UNSET,
         per_page=UNSET,
         sort=UNSET,
+        query=UNSET,
         ids=UNSET,
         alias=UNSET,
         description=UNSET,
         name=UNSET,
         group_type=UNSET,
-        query=UNSET,
     ):
         "List all groups without details (GET /v1/groups/all/basic/)"
         from .users.api.groups import get_groups_all_basic as _endpoint
@@ -12272,12 +12739,12 @@ class Iconik:
             page=page,
             per_page=per_page,
             sort=sort,
+            query=query,
             ids=ids,
             alias=alias,
             description=description,
             name=name,
             group_type=group_type,
-            query=query,
         )
 
     def get_groups_basic(
